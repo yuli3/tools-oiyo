@@ -54,11 +54,11 @@ Screen recording only; narration can be read from this script (or captions only)
 1. **0:00 to 0:20, the problem.** Show a spreadsheet of 6 clients in 5 countries. "Every one of these counts its deadline
    differently. One miss costs the client up to £1,500 in the UK or 20% of the tax in Korea."
 2. **0:20 to 1:00, add clients.** Open the DueDesk project page. Click *Load a sample firm*. Add one client by hand
-   (Hudson Labs, US, C corp, 31 Dec). Show the board fill with lozenges: overdue, this week, this month.
+   (Hudson Labs, US, C corp, year end 30 Sep). Show the board fill with lozenges: overdue, this week, this month.
 3. **1:00 to 1:40, tasks.** Click *Create Jira tasks*. Open the project board: tasks with due dates. Open one: source,
    penalty, holiday warning. Click *Create* again: "Every deadline already has a task" (no duplicates).
 4. **1:40 to 2:40, Rovo agent.** Ask "What is due for my clients in the next 30 days?" (table). Ask "Draft a reminder email
-   to Thames Robotics". Ask "Add Kimchi Labs, Korea, year end 30 June" then "Create its tasks".
+   to Thames Robotics". Ask "Add Kimchi Labs, Korea, year end 31 October" then "Create its tasks".
 5. **2:40 to 3:10, reminders.** Show a task with the "7 days left" comment from the daily trigger and the notification.
 6. **3:10 to 3:30, MCP + close.** Show DueDesk tools in Rovo Studio. "DueDesk: every client's statutory deadline, as Jira work."
 

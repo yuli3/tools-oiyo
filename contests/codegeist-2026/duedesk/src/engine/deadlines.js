@@ -206,11 +206,11 @@ export function normaliseClient(input, existingIds = []) {
 /** Sample firm for judges and first-run: one client per country, realistic mixed year ends. */
 export const SAMPLE_CLIENTS = [
   { id: 'kintsugi-trading', name: 'Kintsugi Trading KK', country: 'JP', yearEnd: '2026-03-31', consumptionTax: true, extensionFiled: false },
+  { id: 'sakura-design', name: 'Sakura Design KK', country: 'JP', yearEnd: '2026-10-31', consumptionTax: true, extensionFiled: false },
   { id: 'thames-robotics', name: 'Thames Robotics Ltd', country: 'UK', yearEnd: '2026-03-31' },
-  { id: 'hudson-labs', name: 'Hudson Labs Inc', country: 'US', yearEnd: '2026-12-31', entity: 'ccorp' },
-  { id: 'lyon-ceramique', name: 'Lyon Céramique SAS', country: 'FR', yearEnd: '2026-12-31', online: true },
-  { id: 'hangang-foods', name: 'Hangang Foods Co., Ltd.', country: 'KR', yearEnd: '2026-12-31' },
-  { id: 'pine-partners', name: 'Pine & Partners LLC', country: 'US', yearEnd: '2026-12-31', entity: 'partnership' },
+  { id: 'lyon-ceramique', name: 'Lyon Céramique SAS', country: 'FR', yearEnd: '2026-06-30', online: true },
+  { id: 'hangang-foods', name: 'Hangang Foods Co., Ltd.', country: 'KR', yearEnd: '2026-09-30' },
+  { id: 'pine-partners', name: 'Pine & Partners LLC', country: 'US', yearEnd: '2026-10-31', entity: 'partnership' },
 ];
 
 /** Plain-text summary used by the agent and in Jira descriptions. */

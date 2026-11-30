@@ -21,7 +21,7 @@ client a penalty (UK: £150 to £1,500 for late accounts; Korea: 20% of tax for 
 | **Jira project page** | Add each client once (name, country, year end, one or two filing options). A deadline board shows every open filing with an urgency lozenge, the legal source, and the linked Jira task and status. Load a sample firm in one click. |
 | **Create Jira tasks** | One Task per filing with the due date, labels (`duedesk`, country, client) and a description holding the source and the late-filing consequence. A stable key (client + filing + financial year) means it never creates the same filing twice. |
 | **Daily trigger** | Comments on open tasks 7 days before, on the day, and when overdue, once per stage, so the assignee gets a normal Jira notification. Done tasks are skipped. |
-| **Rovo agent "DueDesk"** | "What is due for my clients in the next 30 days?", "Add Hudson Labs, US C corp, year end 31 December", "Create tasks for everything due by March", "Draft a reminder email to Thames Robotics". Dates always come from the rules engine, never from the model. |
+| **Rovo agent "DueDesk"** | "What is due for my clients in the next 30 days?", "Add Hudson Labs, US C corp, year end 30 September", "Create tasks for everything due by March", "Draft a reminder email to Thames Robotics". Dates always come from the rules engine, never from the model. |
 | **MCP tools** | The same five actions exposed with `rovo:mcp`, so customers can add DueDesk to their own agents in Rovo Studio. |
 
 ## Rules covered (annual company obligations)
