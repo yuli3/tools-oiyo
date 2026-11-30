@@ -1,0 +1,142 @@
+---
+// 내 구독료 정리 (2026-12-01). 세운이 가져온 "Claude Code 활용 29가지" 영상의 '구독료 분석해서 줄이기' 사례에서.
+// 카드·통장 내역을 붙여 넣으면 매달 빠지는 돈을 찾아 1년 합계를 보여 줘요. 계산은 lib/subscription-audit.ts(테스트 있음). 브라우저 안에서만 처리해요.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+
+const title = "내 구독료 정리 — 카드 내역 붙여 넣으면 매달 빠지는 돈 찾기";
+const description = "카드사·은행 앱의 이용 내역을 복사해 붙여 넣거나 엑셀(CSV) 파일을 넣으면 넷플릭스·유튜브·쿠팡 와우·헬스장처럼 매달 빠지는 정기 결제를 찾아 한 달·1년 합계와 해지 메뉴를 보여 줘요. 내역은 브라우저 안에서만 읽어요.";
+const shell = {
+  introTitle: "잊고 있던 정기 결제 찾기",
+  intro: "같은 곳에 두 달 넘게 비슷한 금액이 빠졌거나, 이름이 알려진 구독 서비스면 정기 결제로 골라요. 체크를 끄면 '해지하면 1년에 아끼는 돈'이 바로 바뀌어요.",
+  howToTitle: "쓰는 방법",
+  steps: [
+    "카드사 앱이나 홈페이지에서 최근 3~6개월 이용 내역을 열어요. 표를 길게 눌러 복사하거나, '엑셀 다운로드'로 받은 파일을 CSV로 저장해요.",
+    "아래 칸에 붙여 넣거나 파일을 골라요. 한 줄에 날짜·가맹점·금액이 있으면 읽어요.",
+    "찾은 목록에서 계속 쓸 것은 체크를 끄고, 해지할 것만 남겨 아끼는 돈을 확인해요. 해지 메뉴 위치도 함께 보여 줘요.",
+  ],
+  highlightsTitle: "알아 두면 좋아요",
+  highlights: [
+    { title: "내역은 밖으로 안 나가요", body: "붙여 넣은 내용은 이 브라우저 안에서만 계산하고 저장하거나 서버로 보내지 않아요. 카드번호는 지우고 넣어도 돼요." },
+    { title: "놓치기 쉬운 것", body: "앱스토어·구글 플레이로 결제한 구독은 'APPLE.COM/BILL'·'Google Play' 하나로 묶여 나와요. 폰 설정의 구독 목록에서 따로 확인하세요." },
+    { title: "연간 결제", body: "1년에 한 번 결제하는 구독은 내역 기간이 짧으면 안 보일 수 있어요. 12개월 내역을 넣으면 더 잘 찾아요." },
+    { title: "직접 더하기", body: "목록에 없는 구독은 아래 '직접 더하기'로 이름과 금액을 넣어 합계에 포함해요." },
+  ],
+  disclaimer: "가맹점 이름과 금액으로 추정한 목록이라 정기 결제가 아닌 것이 섞이거나 빠질 수 있어요. 해지 메뉴 위치는 서비스가 바꿀 수 있고, 약정·할인 조건이 있으면 위약금이 생길 수 있으니 해지 전에 확인하세요.",
+};
+const faqs = [
+  { q: "어느 카드사 내역이든 되나요?", a: "날짜(2026.11.03, 11/03, 2026-11-03 등)와 금액이 한 줄에 함께 있으면 대부분 읽어요. 표가 한 칸씩 줄바꿈돼 붙으면 엑셀에서 CSV로 저장해 파일로 넣어 주세요." },
+  { q: "통신사 부가서비스도 찾나요?", a: "카드로 빠지면 찾아요. 휴대폰 요금에 붙어 나가는 부가서비스·소액결제는 통신사 앱의 '가입 상품'과 '소액결제 내역'에서 따로 확인하세요." },
+  { q: "해지 말고 줄이는 방법은요?", a: "가족 요금제·연간 결제로 바꾸거나, 같은 콘텐츠를 주는 통신사·카드 혜택 묶음이 있는지 보세요. 쓰는 달만 켜고 끄는 방법도 있어요." },
+];
+const btn = "inline-flex min-h-11 items-center justify-center rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring";
+const field = "mt-1 block min-h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground";
+---
+<KrFinancePage slug="subscription-audit" locale="ko" title={title} description={description} shell={shell} faqs={faqs} koOnly group="money">
+  <label class="block text-sm font-semibold" for="sa-text">카드·통장 이용 내역 붙여 넣기</label>
+  <textarea id="sa-text" rows="8" class={field + " py-2 font-mono text-sm"} placeholder="2026.11.03  넷플릭스서비시스코리아  17,000&#10;2026.11.05  쿠팡(와우멤버십)  7,890&#10;…"></textarea>
+  <div class="mt-3 flex flex-wrap items-center gap-3">
+    <button type="button" id="sa-run" class={btn + " bg-primary text-primary-foreground hover:bg-primary/90"}>정기 결제 찾기</button>
+    <label class={btn + " cursor-pointer"}>CSV 파일 고르기<input id="sa-file" type="file" accept=".csv,.txt,text/csv,text/plain" class="sr-only" /></label>
+    <button type="button" id="sa-sample" class={btn}>예시로 보기</button>
+  </div>
+  <p id="sa-info" aria-live="polite" class="mt-3 text-sm text-muted-foreground">아직 내역이 없어요.</p>
+
+  <section id="sa-result" class="mt-4 hidden">
+    <div class="grid gap-3 sm:grid-cols-3">
+      <div class="rounded-lg border border-border p-4"><p class="text-sm text-muted-foreground">찾은 정기 결제</p><p class="text-2xl font-bold"><span id="sa-count">0</span>개</p></div>
+      <div class="rounded-lg border border-border p-4"><p class="text-sm text-muted-foreground">한 달 합계</p><p class="text-2xl font-bold"><span id="sa-month">0</span>원</p></div>
+      <div class="rounded-lg border-2 border-primary p-4"><p class="text-sm text-muted-foreground">체크한 것 해지하면 1년에</p><p class="text-2xl font-bold text-primary"><span id="sa-save">0</span>원</p></div>
+    </div>
+    <p class="mt-3 text-sm text-muted-foreground">해지할 것에 체크해요. 처음에는 모두 꺼져 있어요.</p>
+    <ul id="sa-list" class="mt-2 divide-y divide-border rounded-lg border border-border"></ul>
+    <details class="mt-4 rounded-lg border border-border p-3">
+      <summary class="cursor-pointer text-sm font-semibold">직접 더하기</summary>
+      <div class="mt-2 flex flex-wrap items-end gap-2">
+        <label class="text-sm">이름<input id="sa-add-name" class={field} placeholder="예: 학습지" /></label>
+        <label class="text-sm">한 달 금액(원)<input id="sa-add-amt" type="number" inputmode="numeric" min="0" class={field} placeholder="30000" /></label>
+        <button type="button" id="sa-add" class={btn}>더하기</button>
+      </div>
+    </details>
+  </section>
+  <p class="mt-4 text-xs text-muted-foreground">함께 보기: <a class="underline" href="/ko/card-income-deduction-calculator/">신용카드 소득공제 계산기</a></p>
+  <script>
+    import { parseStatement, findRecurring, type Recurring } from "../../lib/subscription-audit.ts";
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const text = $<HTMLTextAreaElement>("sa-text"), info = $("sa-info"), result = $("sa-result"), list = $("sa-list");
+    const won = (n: number) => Math.round(n).toLocaleString("ko-KR");
+    let items: (Recurring & { cut: boolean })[] = [];
+    let logged = false;
+
+    const SAMPLE = [
+      "2026.09.03 넷플릭스서비시스코리아 17,000", "2026.10.03 넷플릭스서비시스코리아 17,000", "2026.11.03 넷플릭스서비시스코리아 17,000",
+      "2026.09.05 쿠팡(와우멤버십) 7,890", "2026.10.05 쿠팡(와우멤버십) 7,890", "2026.11.05 쿠팡(와우멤버십) 7,890",
+      "2026.09.12 GOOGLE*YouTubePremium 14,900", "2026.10.12 GOOGLE*YouTubePremium 14,900", "2026.11.12 GOOGLE*YouTubePremium 14,900",
+      "2026.09.20 티빙 13,900", "2026.10.20 티빙 13,900", "2026.11.20 티빙 13,900",
+      "2026.09.15 KCP 동네피트니스 55,000", "2026.10.15 KCP 동네피트니스 55,000", "2026.11.15 KCP 동네피트니스 55,000",
+      "2026.10.01 밀리의서재 9,900", "2026.11.01 밀리의서재 9,900",
+      "2026.11.02 OPENAI *CHATGPT SUBSCR 29,000",
+      "2026.10.21 GS25 역삼점 3,200", "2026.10.22 GS25 역삼점 4,500", "2026.11.08 스타벅스 6,500",
+    ].join("\n");
+
+    function render() {
+      list.replaceChildren();
+      for (const it of items) {
+        const li = document.createElement("li");
+        li.className = "flex items-start gap-3 p-3";
+        const cb = document.createElement("input");
+        cb.type = "checkbox"; cb.className = "mt-1 size-5 shrink-0"; cb.checked = it.cut;
+        cb.setAttribute("aria-label", `${it.name} 해지`);
+        cb.addEventListener("change", () => { it.cut = cb.checked; sum(); });
+        const body = document.createElement("div");
+        body.className = "min-w-0 flex-1";
+        const head = document.createElement("p");
+        head.className = "font-semibold";
+        head.textContent = `${it.name} · 월 ${won(it.monthly)}원 · 연 ${won(it.yearly)}원`;
+        const sub = document.createElement("p");
+        sub.className = "text-sm text-muted-foreground";
+        sub.textContent = [it.months.length ? `${it.months.length}개월 결제(${it.months[0]}~${it.months[it.months.length - 1]})` : "직접 더함", it.cancel ? `해지: ${it.cancel}` : ""].filter(Boolean).join(" · ");
+        body.append(head, sub);
+        li.append(cb, body);
+        list.append(li);
+      }
+      sum();
+    }
+
+    function sum() {
+      const month = items.reduce((a, r) => a + r.monthly, 0);
+      const save = items.filter((r) => r.cut).reduce((a, r) => a + r.yearly, 0);
+      $("sa-count").textContent = String(items.length);
+      $("sa-month").textContent = won(month);
+      $("sa-save").textContent = won(save);
+    }
+
+    function run(src: string) {
+      const txns = parseStatement(src);
+      const found = findRecurring(txns);
+      items = found.map((r) => ({ ...r, cut: false }));
+      result.classList.toggle("hidden", !txns.length);
+      info.textContent = txns.length
+        ? `거래 ${txns.length}건을 읽고 정기 결제로 보이는 ${found.length}개를 찾았어요.${found.length ? "" : " 3개월 이상 내역을 넣으면 더 잘 찾아요."}`
+        : "날짜와 금액이 함께 있는 줄을 찾지 못했어요. 엑셀에서 CSV로 저장해 파일로 넣어 보세요.";
+      render();
+      if (txns.length && !logged) { logged = true; (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "subscription_audit_run", { found: found.length }); }
+    }
+
+    $("sa-run").addEventListener("click", () => run(text.value));
+    $("sa-sample").addEventListener("click", () => { text.value = SAMPLE; run(SAMPLE); });
+    $<HTMLInputElement>("sa-file").addEventListener("change", async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+      const buf = await f.arrayBuffer();
+      let s = new TextDecoder("utf-8").decode(buf);
+      if (s.includes("�")) { try { s = new TextDecoder("euc-kr").decode(buf); } catch { /* 그대로 */ } }
+      text.value = s; run(s);
+    });
+    $("sa-add").addEventListener("click", () => {
+      const name = $<HTMLInputElement>("sa-add-name").value.trim(), amt = Number($<HTMLInputElement>("sa-add-amt").value);
+      if (!name || !(amt > 0)) return;
+      items.push({ key: `manual-${items.length}`, name, known: false, months: [], monthly: amt, yearly: amt * 12, count: 0, cut: false });
+      result.classList.remove("hidden");
+      render();
+    });
+  </script>
+</KrFinancePage>
