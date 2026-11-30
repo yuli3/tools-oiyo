@@ -78,3 +78,7 @@ html.simple-xl {
   body:has(#office-sheet) #office-sheet, body:has(#office-sheet) #office-sheet * { visibility: visible !important; }
   #office-sheet { position: absolute; inset: 0; padding: 24px; border: none !important; }
 }
+
+/* 2026-11-30 모바일 스마트 헤더: 아래로 스크롤하면 숨고, 위로 올리면 다시 보인다 (스크립트는 헤더 옆 inline). */
+@media (max-width: 767px){[data-site-header]{transition:transform .22s ease-out}html[data-hdr-hidden] [data-site-header]{transform:translateY(-100%)}}
+@media (prefers-reduced-motion: reduce){[data-site-header]{transition:none}}
