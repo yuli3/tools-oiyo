@@ -45,7 +45,7 @@
 ## 검증
 
 - `npm run type-check`: `astro check`
-- `npm run lint`: `astro check` + `npm run lint:shadcn`(공식 @shadcn/lint). 2026-10-17 기존 위반 187건은 `eslint-suppressions.json` 초기 기준선이에요. 새 위반은 고치고, `--suppress-all`로 기준선을 올리지 않아요. 고친 뒤에는 `npm run lint:shadcn:prune`.
+- `npm run lint`: `astro check` + `npm run lint:shadcn`(공식 @shadcn/lint). 2026-10-17 기존 위반 187건은 `eslint-suppressions.json` 초기 기준선이에요. 새 위반은 고치고, `--suppress-all`로 기준선을 올리지 않아요. 고친 뒤에는 `npm run lint:shadcn:prune`. `npm ci`를 하면 `.githooks/pre-commit`이 켜져 커밋할 때 바뀐 파일을 같은 규칙으로 검사한다(2026-11-30). 새 `*.test.*` 파일은 CI가 부르는 곳에 적어야 통과한다(`scripts/check-test-wiring.mjs`).
 - `npm test`: 요율 정본 패리티·벡터 테스트
 - `npm run build`: 정적 HTML 빌드 (`dist/`)
 
