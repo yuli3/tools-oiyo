@@ -1,0 +1,160 @@
+---
+// 내 달리기 히트맵 (2026-11-30). 세운이 가져온 "AI로 wild하게 만드는 사람들" 영상의 '스트라바 없이 무료 달리기 히트맵' 사례에서.
+// GPX·TCX를 브라우저 안에서만 읽어 경로를 겹쳐 그려요. 계산은 lib/run-heatmap.ts(테스트 있음). 지도 타일 없이 선만 그려 외부 요청이 없어요.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+
+const title = "내 달리기 히트맵 — 스트라바 구독 없이 GPX로 만드는 러닝 지도 포스터";
+const description = "가민·스트라바·애플워치에서 내보낸 GPX·TCX 파일을 여러 개 끌어 놓으면 내가 달린 길을 한 장의 히트맵으로 겹쳐 그려 줘요. 파일은 브라우저 안에서만 읽고 서버로 보내지 않아요. PNG로 저장해 배경화면이나 SNS에 쓰세요.";
+const shell = {
+  introTitle: "자주 달린 길일수록 밝게",
+  intro: "기록 파일마다 경로를 반투명한 선으로 겹쳐 그려요. 여러 번 달린 길은 선이 쌓여 밝게 빛나고, 한 번 간 길은 희미하게 남아요. 유료 구독 없이 내 기록 파일만으로 만드는 러닝 지도예요.",
+  howToTitle: "만드는 방법",
+  steps: [
+    "운동 앱에서 GPX 파일을 내려받아요. 스트라바는 활동 화면의 '…' → 'GPX 내보내기', 가민 커넥트는 활동의 톱니바퀴 → 'GPX로 내보내기'예요. 여러 개를 한꺼번에 받으려면 스트라바 '설정 → 내 계정 → 내 데이터 다운로드'를 써요.",
+    "아래 상자에 파일을 끌어 놓거나 눌러서 골라요. 여러 개를 한 번에 넣을 수 있어요.",
+    "색과 '집 근처 가리기' 거리를 고른 뒤 'PNG로 저장'을 눌러요.",
+  ],
+  highlightsTitle: "알아 두면 좋아요",
+  highlights: [
+    { title: "파일은 밖으로 안 나가요", body: "파일은 이 브라우저 안에서만 읽어요. 업로드하지 않고, 지도 타일도 불러오지 않아서 내 경로가 다른 서버로 가지 않아요." },
+    { title: "집 위치 가리기", body: "기본으로 각 기록의 시작·끝 200m를 지워요. 집이나 회사에서 출발하는 경우 그림에 위치가 드러나지 않게 해요. 0~1km로 바꿀 수 있어요." },
+    { title: "다른 도시 기록", body: "여행지에서 한 번 뛴 기록 때문에 그림이 작아지면 '가장 많이 달린 동네만'을 켜요. 시작점이 가장 많이 모인 곳 반경 15km 안 기록만 그려요." },
+    { title: "읽는 형식", body: "GPX와 TCX를 읽어요. FIT 파일(가민 원본)은 아직 못 읽어요. 앱에서 GPX로 내보내 주세요." },
+  ],
+  disclaimer: "거리는 기록 점 사이 직선거리를 더한 값이라 앱에 표시된 거리와 조금 다를 수 있어요. 공유하기 전에 집 위치가 보이지 않는지 한 번 더 확인하세요.",
+};
+const faqs = [
+  { q: "스트라바 히트맵과 뭐가 달라요?", a: "스트라바의 개인 히트맵은 유료 구독 기능이에요. 여기서는 내가 가진 기록 파일만으로 무료로 그려요. 대신 지도 배경 없이 경로 선만 그린 포스터 모양이에요." },
+  { q: "애플워치 기록도 되나요?", a: "건강 앱 자체는 GPX를 내보내지 않아요. 기록을 스트라바나 다른 운동 앱에 연동한 뒤 거기서 GPX로 내보내면 돼요." },
+  { q: "자전거·등산 기록도 되나요?", a: "GPX·TCX면 무엇이든 그려요. 등산로나 자전거 길 모음 포스터로도 쓸 수 있어요." },
+];
+const btn = "inline-flex min-h-11 items-center justify-center rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring";
+const field = "mt-1 block min-h-11 rounded-md border border-input bg-background px-3 text-base text-foreground";
+---
+<KrFinancePage slug="running-heatmap" locale="ko" title={title} description={description} shell={shell} faqs={faqs} koOnly group="health">
+  <label id="rh-drop" class="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border p-4 text-center text-sm text-muted-foreground hover:bg-muted focus-within:outline-2 focus-within:outline-ring">
+    <span class="text-base font-semibold text-foreground">GPX·TCX 파일을 여기에 끌어 놓거나 눌러서 골라요</span>
+    <span>여러 개 가능 · 브라우저 안에서만 읽어요</span>
+    <input id="rh-files" type="file" accept=".gpx,.tcx,application/gpx+xml" multiple class="sr-only" />
+  </label>
+  <div class="mt-4 flex flex-wrap items-end gap-3">
+    <label class="text-sm font-semibold">색
+      <select id="rh-color" class={field}>
+        <option value="fire">불꽃 (주황)</option>
+        <option value="ice">얼음 (하늘)</option>
+        <option value="neon">네온 (초록)</option>
+        <option value="paper">종이 (검정 선)</option>
+      </select>
+    </label>
+    <label class="text-sm font-semibold">집 근처 가리기
+      <select id="rh-trim" class={field}>
+        <option value="0">안 함</option>
+        <option value="200" selected>시작·끝 200m</option>
+        <option value="500">시작·끝 500m</option>
+        <option value="1000">시작·끝 1km</option>
+      </select>
+    </label>
+    <label class="flex min-h-11 items-center gap-2 text-sm font-semibold"><input id="rh-focus" type="checkbox" class="size-5" /> 가장 많이 달린 동네만</label>
+    <button type="button" id="rh-save" class={btn} disabled>PNG로 저장</button>
+    <button type="button" id="rh-sample" class={btn}>예시로 보기</button>
+  </div>
+  <canvas id="rh-canvas" width="1080" height="1350" class="mt-4 w-full max-w-xl rounded-lg border border-border" role="img" aria-label="내 달리기 경로 히트맵"></canvas>
+  <p id="rh-stats" aria-live="polite" class="mt-3 text-sm text-foreground">아직 파일이 없어요. '예시로 보기'를 누르면 가짜 기록으로 그려 봐요.</p>
+  <p class="mt-4 text-xs text-muted-foreground">함께 보기: <a class="underline" href="/ko/daylight-poster/">2027 우리 동네 낮과 밤 포스터</a></p>
+  <script>
+    import { parseTrack, trimEnds, projector, summarize, focusTracks, type Track, type LatLon } from "../../lib/run-heatmap.ts";
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const input = $<HTMLInputElement>("rh-files"), drop = $("rh-drop"), cv = $<HTMLCanvasElement>("rh-canvas");
+    const color = $<HTMLSelectElement>("rh-color"), trim = $<HTMLSelectElement>("rh-trim"), focus = $<HTMLInputElement>("rh-focus");
+    const save = $<HTMLButtonElement>("rh-save"), stats = $("rh-stats");
+    const W = 1080, H = 1350;
+    const THEMES: Record<string, { bg: string; line: string; text: string; sub: string; alpha: number; blend: GlobalCompositeOperation }> = {
+      fire: { bg: "#0b0b12", line: "255,120,40", text: "#f8fafc", sub: "#94a3b8", alpha: 0.45, blend: "lighter" },
+      ice: { bg: "#07111f", line: "90,190,255", text: "#f8fafc", sub: "#94a3b8", alpha: 0.45, blend: "lighter" },
+      neon: { bg: "#050a08", line: "60,255,150", text: "#f8fafc", sub: "#94a3b8", alpha: 0.3, blend: "lighter" },
+      paper: { bg: "#f5f1e8", line: "20,20,20", text: "#111827", sub: "#57534e", alpha: 0.25, blend: "source-over" },
+    };
+    let tracks: Track[] = [];
+    let skipped = 0;
+
+    function draw() {
+      const ctx = cv.getContext("2d")!;
+      const th = THEMES[color.value] ?? THEMES.fire;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+      const use = focus.checked ? focusTracks(tracks, 15) : tracks;
+      const lines: LatLon[][] = use.map((t) => trimEnds(t.points, Number(trim.value))).filter((p) => p.length > 1);
+      if (!lines.length) { save.disabled = true; return; }
+      const top = 170, bottom = 120;
+      const pr = projector(lines, W, H - top - bottom, 60);
+      ctx.save(); ctx.translate(0, top);
+      ctx.globalCompositeOperation = th.blend;
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = `rgba(${th.line},${th.alpha})`;
+      ctx.lineWidth = 4;
+      for (const p of lines) {
+        ctx.beginPath();
+        p.forEach((pt, i) => { const [x, y] = pr(pt); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.globalCompositeOperation = "source-over";
+      const s = summarize(use);
+      ctx.fillStyle = th.text; ctx.font = "800 60px system-ui, sans-serif";
+      ctx.fillText("내가 달린 길", 60, 100);
+      ctx.fillStyle = th.sub; ctx.font = "30px system-ui, sans-serif";
+      ctx.fillText(`${s.count}번 · ${s.km.toFixed(1)}km${s.from ? ` · ${s.from} ~ ${s.to}` : ""}`, 60, 148);
+      ctx.font = "22px system-ui, sans-serif";
+      ctx.fillText("tools.oiyo.net/ko/running-heatmap", 60, H - 50);
+      save.disabled = false;
+      stats.textContent = `${s.count}개 기록, 모두 ${s.km.toFixed(1)}km를 그렸어요. 가장 긴 기록은 ${s.longest.toFixed(1)}km예요.${skipped ? ` 읽지 못한 파일 ${skipped}개는 뺐어요(GPX·TCX만 읽어요).` : ""}${focus.checked && use.length < tracks.length ? ` 다른 동네 기록 ${tracks.length - use.length}개는 뺐어요.` : ""}`;
+    }
+
+    async function load(files: FileList | File[]) {
+      const list = Array.from(files);
+      const read = await Promise.all(list.map(async (f) => parseTrack(await f.text(), f.name)));
+      const ok = read.filter((t): t is Track => !!t);
+      skipped = list.length - ok.length;
+      tracks = ok;
+      if (!ok.length) { stats.textContent = "읽을 수 있는 GPX·TCX 기록이 없어요. FIT 파일이면 앱에서 GPX로 내보내 주세요."; save.disabled = true; return; }
+      draw();
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      w.gtag?.("event", "running_heatmap_load", { files: ok.length });
+    }
+
+    function sample() {
+      // 가짜 기록: 한강 근처 가상의 고리 코스 몇 개(실제 사람 기록 아님).
+      const base: LatLon = [37.528, 126.934];
+      const t: Track[] = [];
+      for (let k = 0; k < 24; k++) {
+        const pts: LatLon[] = [];
+        const r = 0.008 + (k % 4) * 0.004, ph = k * 0.7;
+        for (let i = 0; i <= 120; i++) {
+          const a = (i / 120) * Math.PI * 2;
+          pts.push([base[0] + r * Math.sin(a + ph) * 0.8 + (k % 3) * 0.002, base[1] + r * 1.4 * Math.cos(a) + (k % 5) * 0.003]);
+        }
+        t.push({ name: `sample-${k}`, points: pts, km: 0, start: `2026-${String(1 + (k % 11)).padStart(2, "0")}-0${1 + (k % 9)}` });
+      }
+      import("../../lib/run-heatmap.ts").then(({ pathKm }) => { t.forEach((x) => (x.km = pathKm(x.points))); tracks = t; skipped = 0; draw(); stats.textContent = "예시(가짜 기록 24개)로 그렸어요. 내 파일을 넣으면 내 길로 바뀌어요."; });
+    }
+
+    input.addEventListener("change", () => input.files && load(input.files));
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); });
+    drop.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer?.files) load(e.dataTransfer.files); });
+    for (const el of [color, trim, focus]) el.addEventListener("change", () => tracks.length && draw());
+    $("rh-sample").addEventListener("click", sample);
+    save.addEventListener("click", () => {
+      cv.toBlob((b) => {
+        if (!b) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "running-heatmap.png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }, "image/png");
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      w.gtag?.("event", "running_heatmap_save", { theme: color.value });
+    });
+    draw();
+  </script>
+</KrFinancePage>
