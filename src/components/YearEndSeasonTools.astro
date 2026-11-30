@@ -1,0 +1,27 @@
+---
+// 2026 연말정산 시즌 허브의 "도구 한곳에" 목록(2026-11-30). 데이터: data/year-end-season.ts
+// 정적 HTML이라 크롤러도 읽어요. 카드 한 겹 규칙대로 그룹은 구분선, 도구는 목록으로만 그려요.
+import { SEASON_GROUPS } from '../data/year-end-season';
+---
+<section id="season-tools" class="mt-8" aria-labelledby="season-tools-title">
+  <h2 id="season-tools-title" class="text-lg font-semibold text-foreground">연말정산 도구, 때에 맞춰 한곳에</h2>
+  <p class="mt-1 text-sm text-muted-foreground">위 일정 순서대로 지금 쓸 도구부터 골라요.</p>
+  <ol class="mt-4 space-y-6">
+    {SEASON_GROUPS.map((g, i) => (
+      <li class="border-t border-border pt-4">
+        <h3 class="text-base font-semibold text-foreground"><span class="mr-2 font-mono text-primary">{i + 1}</span>{g.title}</h3>
+        <p class="mt-1 text-sm text-muted-foreground">{g.lead}</p>
+        <ul class="mt-2 grid gap-x-6 sm:grid-cols-2">
+          {g.tools.map((t) => (
+            <li class="py-1.5">
+              <a class="flex min-h-11 flex-col justify-center text-sm" href={`/ko/${t.slug}/`}>
+                <span class="text-primary underline underline-offset-4">{t.title}</span>
+                <span class="text-xs text-muted-foreground">{t.when}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
