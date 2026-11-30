@@ -9,7 +9,7 @@ import { COUNTRIES, LEVEL_LABEL, RULES_AS_OF, describeDeadline } from './engine/
 // instead of the class, so unwrap whichever shape arrives. Same for @forge/api.
 const Resolver = [ResolverModule.default?.default, ResolverModule.default, ResolverModule].find((x) => typeof x === 'function');
 const api = typeof ForgeApi.asUser === 'function' ? ForgeApi : ForgeApi.default;
-const { assumeTrustedRoute } = api;
+const assumeTrustedRoute = ForgeApi.assumeTrustedRoute ?? ForgeApi.default?.assumeTrustedRoute ?? ((p) => p);
 
 const store = { get: (k) => kvs.get(k), set: (k, v) => kvs.set(k, v) };
 
