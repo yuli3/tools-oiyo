@@ -91,7 +91,11 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
 
-  const load = async (d = days) => setData(await invoke('getBoard', { days: d }));
+  const [loadError, setLoadError] = useState(null);
+  const load = async (d = days) => {
+    try { setData(await invoke('getBoard', { days: d })); setLoadError(null); }
+    catch (e) { setLoadError(e?.message ?? String(e)); }
+  };
   useEffect(() => { load(); }, []);
 
   const createTasks = async () => {
@@ -105,6 +109,7 @@ function App() {
   const sample = async () => { await invoke('loadSample'); load(); };
   const remove = async (id) => { await invoke('removeClient', { id }); load(); };
 
+  if (!data && loadError) return <SectionMessage appearance="error" title="DueDesk could not load"><Text>{loadError}</Text><Button onClick={() => load()}>Try again</Button></SectionMessage>;
   if (!data) return <Spinner label="Loading DueDesk" />;
   const { board, clients } = data;
 

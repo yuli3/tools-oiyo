@@ -1,9 +1,15 @@
 // Forge entry points: Jira project page resolver, Rovo agent / MCP actions, daily scheduled trigger.
-import Resolver from '@forge/resolver';
-import api, { assumeTrustedRoute } from '@forge/api';
+import * as ResolverModule from '@forge/resolver';
+import * as ForgeApi from '@forge/api';
 import { kvs } from '@forge/kvs';
 import { createService } from './core.js';
 import { COUNTRIES, LEVEL_LABEL, RULES_AS_OF, describeDeadline } from './engine/deadlines.js';
+
+// @forge/resolver is CommonJS; with "type": "module" the bundler can hand us the namespace object
+// instead of the class, so unwrap whichever shape arrives. Same for @forge/api.
+const Resolver = [ResolverModule.default?.default, ResolverModule.default, ResolverModule].find((x) => typeof x === 'function');
+const api = typeof ForgeApi.asUser === 'function' ? ForgeApi : ForgeApi.default;
+const { assumeTrustedRoute } = api;
 
 const store = { get: (k) => kvs.get(k), set: (k, v) => kvs.set(k, v) };
 
