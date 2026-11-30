@@ -45,7 +45,7 @@
 ## 검증
 
 - `npm run type-check`: `astro check`
-- `npm run lint`: `astro check` + `npm run lint:shadcn`(공식 @shadcn/lint). 2026-10-17 기존 위반 187건은 `eslint-suppressions.json` 초기 기준선이에요. 새 위반은 고치고, `--suppress-all`로 기준선을 올리지 않아요. 고친 뒤에는 `npm run lint:shadcn:prune`.
+- `npm run lint`: `astro check` + `npm run lint:shadcn`(공식 @shadcn/lint). 2026-10-17 기존 위반 187건은 `eslint-suppressions.json` 초기 기준선이에요. 새 위반은 고치고, `--suppress-all`로 기준선을 올리지 않아요. 고친 뒤에는 `npm run lint:shadcn:prune`. `npm ci`를 하면 `.githooks/pre-commit`이 켜져 커밋할 때 바뀐 파일을 같은 규칙으로 검사한다(2026-11-30). 새 `*.test.*` 파일은 CI가 부르는 곳에 적어야 통과한다(`scripts/check-test-wiring.mjs`).
 - `npm test`: 요율 정본 패리티·벡터 테스트
 - `npm run build`: 정적 HTML 빌드 (`dist/`)
 
@@ -68,3 +68,7 @@
 - 블로그 위젯: `/ko/embed/<slug>/`(noindex, 사이트맵 제외, `_headers`에서 `/ko/embed/*`만 X-Frame-Options 해제). 목록은 `src/data/embeddable-tools.ts`, 코드 복사 페이지 `/ko/widgets/`. 붙여 넣는 코드의 iframe 바깥 출처 링크를 지우지 않아요.
 - 사무소용 화이트라벨 위젯(시제품): `/ko/widgets/office/`가 `/ko/embed/<tool>/?office=&tel=&site=&color=` 코드를 만들어요. 값은 주소에만 있고 embed 페이지가 textContent·검증된 href로만 넣어요. GA4 `office_widget_build`.
 - 낮 길이 포스터: `/ko/daylight-poster/`, 계산 `lib/daylight.ts`(NOAA 근사, 테스트로 astronomy-engine 대비 2분 안).
+
+## 우리집 가구 배치 (2026-11-25)
+- `/ko/furniture-layout-planner/`(company-brain #216 적용 3번). 로직 `src/lib/furniture-layout.ts`(예시 평면 5종·가구 31종 cm·겹침/벽 넘음/60cm 통로 검사·방별 점유율·공유 주소 `#p=`), 화면 `components/tools/home/FurnitureLayout.tsx`.
+- 예시 평면은 흔한 구조의 단순화라 특정 단지 도면이 아니라고 화면에 밝혀요. 도면 이미지는 브라우저 objectURL로만 쓰고 업로드·주소 저장하지 않아요. SVG 색은 PNG 저장 때문에 `INK` 상수 값으로 둬요.

@@ -35,7 +35,7 @@ Astro 정적 빌드 + React 섬(client:load). Cloudflare Pages. GA4·AdSense 사
 
 ## Brand Commitments
 
-SOUL.md가 이긴다: 올리브/그린 primary 토큰, 시스템 글꼴, 다크모드 없음, 애니메이션은 필요한 곳에만, 해요체, 사실만 쓰는 문구("제로 트래킹" 금지). impeccable의 bolder·overdrive·colorize는 요청이 있을 때만 쓴다.
+SOUL.md가 이긴다: 올리브/그린 primary 토큰, 본문은 시스템 고딕·제목(h1·h2)만 명조(2026-11-30 가족 글꼴 규칙), 다크모드 없음, 애니메이션은 필요한 곳에만, 해요체, 사실만 쓰는 문구("제로 트래킹" 금지). impeccable의 bolder·overdrive·colorize는 요청이 있을 때만 쓴다.
 
 ## Accessibility & Inclusion
 

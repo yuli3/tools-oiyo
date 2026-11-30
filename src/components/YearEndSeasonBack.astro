@@ -1,0 +1,8 @@
+---
+// 연말정산 시즌 도구 페이지 → 허브로 돌아가는 한 줄(2026-11-30). RelatedUtilities가 ko이고 SEASON_SLUGS에 있을 때만 그려요.
+import { SEASON_HUB, SEASON_HUB_LABEL } from '../data/year-end-season';
+---
+<p data-season-hub class="mt-8 border-t border-border pt-4 text-sm">
+  <span class="text-muted-foreground">2026 귀속 연말정산 시즌 · </span>
+  <a class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" href={SEASON_HUB}>{SEASON_HUB_LABEL}</a>
+</p>

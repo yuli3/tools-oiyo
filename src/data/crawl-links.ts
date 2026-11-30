@@ -1,7 +1,7 @@
 // 색인된 페이지 → 아직 Google이 읽지 않은 관련 도구 링크 (2026-11-21, 크롤 진단 대책 3).
 // WHY: tools.oiyo.net 1,472주소 중 색인 293개. Google이 모르는 페이지는 들어오는 내부 링크가 적었어요(중앙값 11 vs 색인 35).
 // 색인된 페이지는 자주 다시 읽히므로, 거기서 주제가 맞는 새 도구로 링크를 걸어 발견을 앞당겨요.
-// 원자료: company-brain projects/oiyo-ecosystem/tools-index-status-2026-11-21.csv. 키는 색인된 ko 페이지 slug, 값은 미색인 관련 도구.
+// 원자료: company-brain projects/oiyo-ecosystem/tools-index-status-2026-11-21.csv, 2차는 2026-11-30 ko 375개 URL 검사(색인 56→95). 키는 색인된 ko 페이지 slug, 값은 미색인 관련 도구.
 // 대상 페이지가 색인되면 다른 미색인 도구로 바꿔요. crawl-links.test.ts가 slug가 실제 페이지인지 확인해요.
 export type CrawlLink = { slug: string; label: string };
 const L = (slug: string, label: string): CrawlLink => ({ slug, label });
@@ -18,6 +18,7 @@ const T = {
   exemptReport: L("exempt-business-report-checker", "사업장현황신고 점검"),
   statement: L("withholding-statement-penalty-calculator", "지급명세서 기한·가산세 계산기"),
   freelanceContract: L("freelance-contract-check", "프리랜서 계약서 점검"),
+  incomeTaxMistakes: L("income-tax-filing-mistake-check", "종합소득세 신고 전 실수 점검"),
   taxPenalty: L("tax-penalty-calculator", "국세 가산세 계산기"),
   expenseRatio: L("expense-ratio-calculator", "경비율 vs 장부 소득 비교"),
   pensionChoice: L("private-pension-separate-tax-calculator", "사적연금 분리 vs 종합과세 계산기"),
@@ -35,7 +36,6 @@ const T = {
   lawGuide: L("law-guide", "법령 길잡이"),
   selfReg: L("self-registration-cost-calculator", "셀프 등기 총비용 계산기"),
   auction: L("auction-distribution-calculator", "경매 배당 계산기"),
-  inheritTax: L("inheritance-tax-calculator", "상속세 계산기"),
   jeonseBuy: L("jeonse-vs-buy-calculator", "전세 vs 매매 비교"),
   compRe: L("comprehensive-real-estate-tax-calculator", "종합부동산세 계산기"),
   rentalIncome: L("housing-rental-income-tax-calculator", "주택 임대소득세 계산기"),
@@ -55,7 +55,6 @@ const T = {
   costAcct: L("cost-accounting-simulator", "원가계산 시뮬레이터"),
   bookBridge: L("bookkeeping-data-bridge", "장부 입력 자료 정리기"),
   presentValue: L("present-value-calculator", "연금 현재가치 계산기"),
-  savingsCmp: L("savings-comparison-calculator", "저축 상품 비교 계산기"),
   youthSavings: L("youth-future-savings-calculator", "청년미래적금 계산기"),
   foreignAcct: L("foreign-account", "해외금융계좌 신고 자가진단"),
   fxFee: L("foreign-exchange-fee-calculator", "해외 결제 비용 비교"),
@@ -69,7 +68,6 @@ const T = {
   maternity: L("maternity-leave-pay-calculator", "출산전후휴가 급여 계산기"),
   parental: L("parental-leave-calculator", "육아휴직 급여 계산기"),
   reducedHours: L("reduced-hours-childcare-pay-calculator", "육아기 근로시간 단축 급여 계산기"),
-  childHeight: L("child-height-calculator", "아이 예상 키 계산기"),
   bodyFat: L("body-fat-calculator", "체지방률 계산기"),
   heightWorld: L("height-world-travel", "내 키 세계여행"),
   dday: L("dday-counter", "디데이 계산기"),
@@ -84,7 +82,7 @@ export const CRAWL_LINKS: Record<string, CrawlLink[]> = {
   "isa-vs-pension-calculator": [T.pensionChoice, T.sepComp, T.stockEtf, T.pensionOpt],
   "incorporation-calculator": [T.incConv, T.corpTax, T.acctSched, T.vatCredit, T.statement],
   "tax-savings-roadmap": [T.taxPenalty, T.vatCredit, T.corpTax, T.bookEstimate, T.advisorKit, T.lawGuide],
-  "acquisition-tax-calculator": [T.selfReg, T.auction, T.inheritTax, T.jeonseBuy],
+  "acquisition-tax-calculator": [T.selfReg, T.auction, T.inheritShare, T.jeonseBuy],
   "property-tax-calculator": [T.compRe, T.rentalIncome, T.inheritShare, T.appraisal],
   "annual-leave-calculator": [T.leaveCombo, T.leavePromo, T.workforce, T.unpaidWage, T.injury, T.ordinaryWage],
   "labor-law-quick-check": [T.workforce, T.unpaidWage, T.injury, T.probation, T.laborGuide],
@@ -93,13 +91,30 @@ export const CRAWL_LINKS: Record<string, CrawlLink[]> = {
   "rental-yield-calculator": [T.rentalIncome, T.deemedRent, T.apartment],
   "rental-roi-calculator": [T.rentalIncome, T.deemedRent, T.apartment],
   "journal-entry-trainer": [T.jeAnalytics, T.acctSched, T.costAcct, T.bookBridge],
-  "fire-retirement-calculator": [T.pensionChoice, T.presentValue, T.savingsCmp, T.youthSavings],
+  "fire-retirement-calculator": [T.pensionChoice, T.presentValue, T.dbdc, T.youthSavings],
   "overseas-stock-tax": [T.stockEtf, T.foreignAcct, T.fxFee, T.dividend],
-  "brokerage-calculator": [T.dividend, T.savingsCmp, T.stockEtf],
+  "brokerage-calculator": [T.dividend, T.fxFee, T.stockEtf],
   "subscription-points-calculator": [T.specialSupply, T.housingLoan, T.youthRent],
   "insurance-premium-calculator": [T.insBasics, T.disabilityClaim, T.copayCap, T.ltc],
-  "pregnancy-calculator": [T.maternity, T.parental, T.reducedHours, T.childHeight, T.dday],
+  "pregnancy-calculator": [T.maternity, T.parental, T.reducedHours, T.copayCap, T.dday],
   // 2026-11-22: 옛 ahoxy 인기 페이지(아이 키 3,174 세션·디데이·체지방)의 301 목적지가 "발견됨 - 색인 안 됨"이에요.
-  "bmi-calculator": [T.bodyFat, T.childHeight, T.heightWorld],
+  "bmi-calculator": [T.bodyFat, T.heightWorld, T.dday],
   "world-clock": [T.dday, T.dateCalc],
+  // 2026-11-30 2차: URL 검사로 새로 색인된 ko 페이지(11-21 39개 증가)를 징검다리로 써요. 대상은 아직 미색인인 도구만.
+  "child-height-calculator": [T.heightWorld, T.bodyFat, T.dday],
+  "capital-gains-tax-calculator": [T.stockEtf, T.sepComp, T.compRe, T.rentalIncome, T.taxPenalty],
+  "inheritance-tax-calculator": [T.inheritShare, T.compRe, T.selfReg, T.appraisal, T.appeal],
+  "gift-tax-calculator": [T.inheritShare, T.appraisal, T.selfReg, T.appeal],
+  "deposit-calculator": [T.presentValue, T.youthSavings, T.sepComp, T.pensionChoice],
+  "savings-comparison-calculator": [T.youthSavings, T.presentValue, T.sepComp, T.dividend],
+  "compound2-calculator": [T.presentValue, T.youthSavings, T.pensionOpt],
+  "vat-calculator": [T.vatCredit, T.deemedRent, T.exemptReport, T.statement, T.taxPenalty],
+  "labor-cost-calculator": [T.ordinaryWage, T.workforce, T.healthIns, T.probation, T.unpaidWage, T.leavePromo],
+  "jeonse-vs-rent-calculator": [T.jeonseBuy, T.youthRent, T.dsr, T.housingLoan],
+  "tax-calendar": [T.statement, T.exemptReport, T.incomeTaxMistakes, T.taxPenalty, T.appeal, T.yearEnd],
+  "health-insurance-leaver-settlement": [T.healthIns, T.copayCap, T.ltc, T.yearEnd],
+  "import-duty-fta-calculator": [T.vatCredit, T.fxFee, T.corpTax],
+  "statute-limitations-calculator": [T.courtDeposit, T.appeal, T.unpaidWage, T.lawGuide, T.laborGuide],
+  "overseas-stock-saver-calculator": [T.stockEtf, T.foreignAcct, T.fxFee, T.dividend, T.sepComp],
+  "t-account-visualizer": [T.jeAnalytics, T.acctSched, T.costAcct, T.bookBridge],
 };
