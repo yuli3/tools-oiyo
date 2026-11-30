@@ -110,3 +110,21 @@ test('createTasks asks for a project when none is known', async () => {
   assert.equal(r.ok, false);
   assert.match(r.errors[0], /project key/);
 });
+
+test('todayIn uses the firm time zone, and the board is sorted by due date', async () => {
+  const { todayIn } = await import('../src/core.js');
+  const now = new Date('2026-11-30T22:30:00Z');
+  assert.equal(todayIn('Asia/Seoul', now), '2026-12-01');
+  assert.equal(todayIn('America/New_York', now), '2026-11-30');
+  assert.equal(todayIn('Not/AZone', now), new Date().toISOString().slice(0, 10));
+  const mem = new Map();
+  const store = { get: async (k) => mem.get(k), set: async (k, v) => { mem.set(k, v); } };
+  const jira = { request: async () => ({ ok: true, json: { issues: [] } }) };
+  const svc = createService({ store, jira, today: () => '2026-12-01' });
+  await svc.loadSample();
+  const { rows } = await svc.upcoming({ days: 90 });
+  const dues = rows.map((r) => r.due);
+  assert.deepEqual(dues, [...dues].sort());
+  await svc.rememberTimeZone('Asia/Seoul');
+  assert.equal((await svc.getSettings()).timeZone, 'Asia/Seoul');
+});

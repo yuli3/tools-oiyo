@@ -31,20 +31,21 @@ const jiraClient = (as) => ({
   },
 });
 
-const userService = () => createService({ store, jira: jiraClient(api.asUser()) });
+const userService = (timeZone) => createService({ store, jira: jiraClient(api.asUser()), timeZone });
 const appService = () => createService({ store, jira: jiraClient(api.asApp()) });
 
 // ── Jira project page (UI Kit) ───────────────────────────────────────
 const resolver = new Resolver();
-resolver.define('getBoard', async ({ payload }) => {
-  const svc = userService();
+resolver.define('getBoard', async ({ payload, context }) => {
+  const svc = userService(context?.timezone);
+  await svc.rememberTimeZone(context?.timezone);
   const [board, clients, settings] = await Promise.all([svc.upcoming({ days: payload?.days ?? 120 }), svc.getClients(), svc.getSettings()]);
   return { board, clients, settings, rulesAsOf: RULES_AS_OF, countries: COUNTRIES };
 });
 resolver.define('addClient', ({ payload }) => userService().addClient(payload ?? {}));
 resolver.define('removeClient', ({ payload }) => userService().removeClient(payload?.id));
 resolver.define('loadSample', () => userService().loadSample());
-resolver.define('createTasks', ({ payload }) => userService().createTasks(payload ?? {}));
+resolver.define('createTasks', ({ payload, context }) => userService(context?.timezone).createTasks(payload ?? {}));
 export const handler = resolver.getDefinitions();
 
 // ── Rovo agent + MCP actions ─────────────────────────────────────────

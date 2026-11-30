@@ -11,6 +11,14 @@ const K_SETTINGS = 'duedesk:settings';
 
 export const todayUtc = () => new Date().toISOString().slice(0, 10);
 
+/** Calendar date in an IANA time zone (the firm's), falling back to UTC for unknown zones. */
+export function todayIn(timeZone, now = new Date()) {
+  if (!timeZone) return todayUtc();
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  } catch { return todayUtc(); }
+}
+
 const text = (t) => ({ type: 'text', text: t });
 const para = (...nodes) => ({ type: 'paragraph', content: nodes });
 const adf = (...content) => ({ type: 'doc', version: 1, content });
@@ -32,7 +40,15 @@ export function taskDescription(d) {
   return adf(...rows);
 }
 
-export function createService({ store, jira, today = todayUtc }) {
+export function createService({ store, jira, today, timeZone }) {
+  // The firm's calendar day: explicit clock (tests) > caller's zone > zone saved from the last page visit > UTC.
+  const currentDay = async () => (today ? today() : todayIn(timeZone ?? (await getSettings()).timeZone));
+  /** Remember the viewer's zone so the daily trigger and the agent count days the same way. */
+  async function rememberTimeZone(tz) {
+    if (!tz) return;
+    const s = await getSettings();
+    if (s.timeZone !== tz) await store.set(K_SETTINGS, { ...s, timeZone: tz });
+  }
   const getClients = async () => (await store.get(K_CLIENTS)) ?? [];
   const getTasks = async () => (await store.get(K_TASKS)) ?? {};
   const getSettings = async () => (await store.get(K_SETTINGS)) ?? {};
@@ -95,7 +111,7 @@ export function createService({ store, jira, today = todayUtc }) {
    * days: look-ahead window. client: optional name or id filter.
    */
   async function upcoming({ days = 60, client, includeDone = false } = {}) {
-    const t = today();
+    const t = await currentDay();
     const from = addDays(t, -30);
     const to = addDays(t, Math.max(1, Math.min(730, Number(days) || 60)));
     let clients = await getClients();
@@ -110,7 +126,8 @@ export function createService({ store, jira, today = todayUtc }) {
       return { ...d, ...urgency(t, d.due), issueKey: task?.issueKey ?? null, status: s?.status ?? null, done: !!s?.done, assignee: s?.assignee ?? null };
     }).filter((r) => includeDone || !r.done)
       // Past deadlines only matter while their task is open or missing.
-      .filter((r) => r.days >= 0 || !r.done);
+      .filter((r) => r.days >= 0 || !r.done)
+      .sort((a, b) => a.due.localeCompare(b.due) || a.clientName.localeCompare(b.clientName));
     const counts = { overdue: 0, today: 0, week: 0, month: 0, later: 0 };
     for (const r of rows) counts[r.level]++;
     return { today: t, from, to, counts, rows, clients: clients.length };
@@ -134,7 +151,7 @@ export function createService({ store, jira, today = todayUtc }) {
     const pk = (projectKey || settings.projectKey || '').trim().toUpperCase();
     if (!pk) return { ok: false, errors: ['Which Jira project should the filing tasks go to? Give a project key.'] };
     if (pk !== settings.projectKey) await store.set(K_SETTINGS, { ...settings, projectKey: pk });
-    const t = today();
+    const t = await currentDay();
     let clients = await getClients();
     if (client) { const c = await findClient(client); if (!c) return { ok: false, errors: [`No client matches "${client}".`] }; clients = [c]; }
     const tasks = await getTasks();
@@ -169,7 +186,7 @@ export function createService({ store, jira, today = todayUtc }) {
 
   /** Daily trigger: one comment per stage (7 days left, due today, overdue) on open tasks. */
   async function dailyCheck() {
-    const t = today();
+    const t = await currentDay();
     const tasks = await getTasks();
     const due = Object.entries(tasks).filter(([, v]) => urgency(t, v.due).days <= 7);
     if (!due.length) return { checked: 0, commented: [] };
@@ -203,5 +220,5 @@ export function createService({ store, jira, today = todayUtc }) {
     };
   }
 
-  return { getClients, addClient, removeClient, loadSample, upcoming, createTasks, dailyCheck, reminderContext, getSettings, findClient };
+  return { getClients, addClient, removeClient, loadSample, upcoming, createTasks, dailyCheck, reminderContext, getSettings, findClient, rememberTimeZone };
 }
