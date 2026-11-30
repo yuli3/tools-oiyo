@@ -24,6 +24,7 @@ export const SEASON_GROUPS: SeasonGroup[] = [
     title: "항목별로 따져 보기",
     lead: "자주 빠지거나 자주 틀리는 공제를 하나씩 계산해요.",
     tools: [
+      { slug: "card-income-deduction-calculator", title: "신용카드 소득공제 계산기", when: "25% 문턱, 체크카드로 바꾸면 얼마 더" },
       { slug: "monthly-rent-tax-credit-calculator", title: "월세 세액공제 계산기", when: "월세 15%·17%, 간소화에 없을 수 있어요" },
       { slug: "medical-expense-tax-credit-calculator", title: "의료비 세액공제 계산기", when: "총급여 3% 문턱과 한도" },
       { slug: "dependent-deduction-checker", title: "부양가족 공제 체크", when: "누가 누구를 올릴지, 중복 공제 피하기" },
