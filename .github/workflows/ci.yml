@@ -23,6 +23,9 @@ jobs:
       - run: npm run type-check
       - name: shadcn lint
         run: npm run lint:shadcn
+      # 2026-11-30: CI에 연결 안 된 테스트 파일을 막는다(그때 빌드 결과를 읽는 5개가 한 번도 돌지 않았다).
+      - name: Test wiring (every test file runs in CI)
+        run: node scripts/check-test-wiring.mjs
       - name: kr-rates parity + vectors
         run: npm test
       - name: Korean 2027 comparison regression
@@ -44,3 +47,5 @@ jobs:
         run: npm run test:country-labor-html
       - name: Regional labor scope and native discovery
         run: npm run test:regional-labor-html
+      - name: Debt planning, file utilities, monitor PPI, usage cost HTML and search baseline
+        run: npm run test:debt-planning-html && npm run test:file-utilities-html && npm run test:monitor-ppi-html && npm run test:usage-cost-html && node --test scripts/test/search-baseline.test.mjs
