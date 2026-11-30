@@ -14,4 +14,7 @@ test("year-end preview timeline", () => {
   assert.equal(tipsFor("renter").some((x) => x.id === "rent"), true);
   assert.equal(tipsFor("single").some((x) => x.id === "rent"), false);
   assert.equal(tipsFor("all").length, YE_TIPS.length);
+  assert.equal(tipsFor("parent").some((x) => x.id === "child"), true);
+  assert.equal(tipsFor("renter").some((x) => x.id === "child"), false);
+  assert.equal(new Set(YE_TIPS.map((x) => x.id)).size, YE_TIPS.length);
 });
