@@ -56,17 +56,19 @@ function ClientForm({ onSaved }) {
   const [f, setF] = useState(emptyForm);
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
+  // The name box is uncontrolled: a controlled UI Kit Textfield drops characters when typing fast.
+  const [nameKey, setNameKey] = useState(0);
   const set = (k) => (v) => setF((p) => ({ ...p, [k]: v }));
   const save = async () => {
     setBusy(true);
     const r = await invoke('addClient', f);
     setBusy(false);
-    if (r.ok) { setMsg({ ok: true, text: `Saved ${r.client.name}.` }); setF(emptyForm); onSaved(); } else setMsg({ ok: false, text: r.errors.join(' ') });
+    if (r.ok) { setMsg({ ok: true, text: `Saved ${r.client.name}.` }); setF(emptyForm); setNameKey((n) => n + 1); onSaved(); } else setMsg({ ok: false, text: r.errors.join(' ') });
   };
   return (
     <Stack space="space.150">
       <Label labelFor="dd-name">Client name</Label>
-      <Textfield id="dd-name" value={f.name} onChange={(e) => set('name')(e.target.value)} placeholder="Thames Robotics Ltd" />
+      <Textfield key={nameKey} id="dd-name" defaultValue="" onChange={(e) => set('name')(e.target.value)} placeholder="Thames Robotics Ltd" />
       <Label labelFor="dd-country">Country</Label>
       <Select inputId="dd-country" options={COUNTRY_OPTIONS} value={COUNTRY_OPTIONS.find((o) => o.value === f.country)} onChange={(o) => set('country')(o.value)} />
       <Label labelFor="dd-ye">Financial year end</Label>
