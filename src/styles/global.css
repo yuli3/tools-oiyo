@@ -5,19 +5,20 @@
      (원본 ~/coding/shared/tokens/oiyo-light.css)을 그대로 쓰고, 사이트 색 하나만 다르다.
      tools 의 사이트 색은 청록(185°) — 지면 위 대비 5.65:1, 그 위 밝은 글자 6.27:1.
      muted-foreground 는 원본(0.520)보다 어두운 0.47 — bg-muted 위 작은 글자도 AA 를 지키려고. */
-  --color-background: oklch(0.951 0.011 123.5);
+  /* 2026-12-01 세운: 배경도 사이트마다. 공통 녹색 지면 대신 사이트 색(청록, 185°) 쪽으로 아주 옅게 물들인 지면. 밝기는 그대로라 글자 대비(15:1)는 같다. 색 감사는 첫 :root만 원본과 비교한다. */
+  --color-background: oklch(0.951 0.012 185);
   --color-foreground: oklch(0.207 0.020 138.8);
-  --color-card: oklch(0.985 0.007 124.4);
+  --color-card: oklch(0.986 0.005 185);
   --color-card-foreground: oklch(0.207 0.020 138.8);
   --color-primary: oklch(0.47 0.085 185);
   --color-primary-strong: oklch(0.41 0.085 185);
   --color-primary-foreground: oklch(0.986 0.022 118);
-  --color-muted: oklch(0.926 0.020 125.8);
+  --color-muted: oklch(0.926 0.019 185);
   --color-muted-foreground: oklch(0.47 0.028 132.3);
-  --color-accent: oklch(0.915 0.038 125.2);
-  --color-surface-subtle: oklch(0.966 0.020 125.0);
-  --color-border: oklch(0.857 0.030 126.0);
-  --color-input: oklch(0.857 0.030 126.0);
+  --color-accent: oklch(0.915 0.036 185);
+  --color-surface-subtle: oklch(0.966 0.018 185);
+  --color-border: oklch(0.857 0.026 185);
+  --color-input: oklch(0.857 0.026 185);
   --color-ring: oklch(0.60 0.07 185);
   --color-warning: oklch(0.7 0.16 75);
   --color-warning-foreground: oklch(0.2 0.05 75);
