@@ -47,26 +47,39 @@ clients upload documents against each filing, and a Marketplace listing.
 
 **Built with:** forge, ui-kit, rovo, mcp, jira, javascript, node.js
 
-## Demo video (≤ 5 min, YouTube public). Script, about 3 min 30 s
+## Demo video (≤ 5 min, YouTube public), about 2 min 30 s
 
-Screen recording only; narration can be read from this script (or captions only).
+The video is built from real screenshots of the production app on the demo site (1 Dec 2026) with English narration
+and matching captions. Sources live in `docs/video/`: `shots/`, `scenes.json` (narration = captions), `audio/` and
+`build.py` (`python3 build.py out.mp4`, needs Pillow and ffmpeg).
 
-1. **0:00 to 0:20, the problem.** Show a spreadsheet of 6 clients in 5 countries. "Every one of these counts its deadline
-   differently. One miss costs the client up to £1,500 in the UK or 20% of the tax in Korea."
-2. **0:20 to 1:00, add clients.** Open the DueDesk project page. Click *Load a sample firm*. Add one client by hand
-   (Hudson Labs, US, C corp, year end 30 Sep). Show the board fill with lozenges: overdue, this week, this month.
-3. **1:00 to 1:40, tasks.** Click *Create Jira tasks*. Open the project board: tasks with due dates. Open one: source,
-   penalty, holiday warning. Click *Create* again: "Every deadline already has a task" (no duplicates).
-4. **1:40 to 2:40, Rovo agent.** Ask "What is due for my clients in the next 30 days?" (table). Ask "Draft a reminder email
-   to Thames Robotics". Ask "Add Kimchi Labs, Korea, year end 31 October" then "Create its tasks".
-5. **2:40 to 3:10, reminders.** Show a task with the "7 days left" comment from the daily trigger and the notification.
-6. **3:10 to 3:30, MCP + close.** Show DueDesk tools in Rovo Studio. "DueDesk: every client's statutory deadline, as Jira work."
+| # | Screen | Narration and caption |
+|---|---|---|
+| 1 | title card | Accounting firms track hundreds of statutory filing deadlines, for clients in different countries. Each country counts the date differently. Missing one can cost a client fifteen hundred pounds in the UK, or twenty percent of the tax in Korea. |
+| 2 | 01-empty.jpg | DueDesk puts those deadlines inside Jira. It is a Forge app with a project page, a Rovo agent, and MCP tools. |
+| 3 | 02-sample.jpg | One click loads a sample firm: six clients in Japan, the UK, the US, France and South Korea. The board shows what is overdue, due this month and later, each with its legal source. |
+| 4 | 03-addclient.jpg | Adding a client takes three fields: name, country and financial year end. Here, a US C corporation with a September year end. |
+| 5 | 04-saved.jpg | The rules engine computes every filing date from that. Nobody types a due date by hand. |
+| 6 | 05-created.jpg | Create Jira tasks turns every open deadline into a task. Eleven tasks, in a few seconds. |
+| 7 | 07-board.jpg | They land on the normal Jira board, with due dates and labels for client and country, ready to assign. |
+| 8 | 08-issue.jpg | Each task carries the due date, the official source, and the late filing penalty. |
+| 9 | 06-nodup.jpg | Clicking again creates nothing. DueDesk never makes the same filing twice. |
+| 10 | 09-ask.jpg | Now the Rovo agent. We ask: what is due for my clients in the next thirty days? |
+| 11 | 10-answer.jpg | It answers from the same data, with links to the Jira issues. The agent never calculates a date itself. Every date comes from an action. |
+| 12 | 11-email.jpg | Ask for a reminder email to a client, and it drafts one with the real deadlines and penalties. |
+| 13 | 12-confirm.jpg | The agent can also add a client. Rovo asks for confirmation before any change. |
+| 14 | 13-created.jpg | Then it creates that client's tasks in the project. |
+| 15 | 14-how.jpg | A daily trigger comments on open tasks seven days before, on the day, and when overdue, so the assignee gets a normal Jira notification. The same five actions are exposed as MCP tools. |
+| 16 | closing card | DueDesk. Every client's statutory filing deadline, as Jira work. |
+
+Not shown live: the daily trigger's comment (it runs once a day; the first comment on the overdue Kintsugi task appears
+after the next run). The How it works tab stands in for it.
 
 ## Checklist before pressing Submit
 
 - [x] App deployed to production environment and installed on the demo site (1 Dec, one-atlas-azak.atlassian.net)
 - [ ] Installation link pasted in Devpost (generated 1 Dec: Developer console → DueDesk → Distribution → Installation link, copy button)
-- [ ] Demo site has sample firm loaded, tasks created, one trigger comment visible
+- [x] Demo site has sample firm loaded and tasks created (trigger comment appears after the next daily run)
 - [ ] Video uploaded (public), link pasted
 - [ ] Category: Specialized Industries; bonus prizes ticked: Rovo agent, MCP
-- [ ] Screenshots: board, task detail, agent answer, reminder email
+- [x] Screenshots: board, task detail, agent answer, reminder email (`docs/video/shots/`)
