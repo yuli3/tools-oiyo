@@ -11,6 +11,7 @@ import {
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const man = (n: number) => `${(n / 10_000).toLocaleString("ko-KR")}만 원`;
@@ -97,12 +98,12 @@ export default function CopayCapCalculator() {
             {result.refund > 0 ? (
               <>
                 <p className="mt-1 text-sm text-muted-foreground">돌려받을 수 있는 금액(추정)</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(result.refund)}</p>
+                <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(result.refund)} /></p>
               </>
             ) : (
               <>
                 <p className="mt-1 text-sm text-muted-foreground">아직 상한액에 닿지 않았어요. 남은 금액</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(result.remaining)}</p>
+                <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(result.remaining)} /></p>
               </>
             )}
             <ResultSteps

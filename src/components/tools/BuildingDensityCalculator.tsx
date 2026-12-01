@@ -2,6 +2,7 @@ import { useState } from "react";
 import { density, toPyeong, ZONES } from "../../lib/kr-presale-2026";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const m2 = (n: number) => `${(Math.round(n * 10) / 10).toLocaleString("ko-KR")}㎡`;
 const py = (n: number) => `${(Math.round(toPyeong(n) * 10) / 10).toLocaleString("ko-KR")}평`;
@@ -65,12 +66,12 @@ export default function BuildingDensityCalculator() {
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-sm text-muted-foreground">건폐율</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground">{pct(d.coverage)}</dd>
+                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={pct(d.coverage)} /></dd>
                 <dd className="text-sm text-muted-foreground">{d.coverageOk ? `상한 ${coverageLimit}% 이내` : `상한 ${coverageLimit}% 초과`}</dd>
               </div>
               <div>
                 <dt className="text-sm text-muted-foreground">용적률</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground">{pct(d.far)}</dd>
+                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={pct(d.far)} /></dd>
                 <dd className="text-sm text-muted-foreground">{d.farOk ? `상한 ${farLimit}% 이내` : `상한 ${farLimit}% 초과`}</dd>
               </div>
             </dl>

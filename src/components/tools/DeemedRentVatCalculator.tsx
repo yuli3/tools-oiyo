@@ -5,6 +5,7 @@ import DateField from "./payroll/DateField";
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 
@@ -66,7 +67,7 @@ export default function DeemedRentVatCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">이번 과세기간 간주임대료에 붙는 부가세</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(r.vat)}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.vat)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">간주임대료(과세표준)</dt>

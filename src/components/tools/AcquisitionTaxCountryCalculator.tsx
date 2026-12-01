@@ -15,6 +15,7 @@ import {
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import CurveShell from "./viz/CurveShell";
+import RollNumber from "../motion/RollNumber";
 
 // One calculator per country's own law. The Korean rule lives in AcquisitionTaxCalculator (ko/en).
 interface Props {
@@ -30,7 +31,7 @@ function Result({ label, value, note }: { label: string; value: string; note?: s
   return (
     <div className="rounded-md border border-border bg-background px-4 py-3">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-bold text-foreground">{value}</p>
+      <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
       {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import { propertyTax } from "../../lib/kr-real-estate-tax";
+import RollNumber from "../motion/RollNumber";
 
 type Lang = "ko" | "en";
 const T = {
@@ -36,7 +37,7 @@ export default function KrPropertyTaxCalculator({ locale = "ko" }: { locale?: st
       </div>
       <div className="space-y-3 rounded-2xl border-2 border-primary/30 bg-card p-6 shadow-sm">
         <div className="text-xs font-bold text-muted-foreground">{t.total}</div>
-        <div className="text-3xl font-black text-primary">{won(r.total, lang)}</div>
+        <div className="text-3xl font-black text-primary"><RollNumber value={won(r.total, lang)} /></div>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-muted-foreground">{t.ratio}</dt><dd>{Math.round(r.ratio * 100)}%</dd></div>
           <div className="flex justify-between"><dt className="text-muted-foreground">{t.base}</dt><dd>{won(r.base, lang)}</dd></div>

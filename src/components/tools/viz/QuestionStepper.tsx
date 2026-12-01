@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type RefObject } from "react";
+import { useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useVizText } from "./i18n";
 
 export interface Question<K extends string> {
@@ -22,25 +22,30 @@ export default function QuestionStepper<K extends string>({ questions, onUnknown
         </p>
         <div className="flex gap-1" aria-hidden="true">
           {questions.map((_, n) => (
-            <span key={n} className={"size-2 rounded-full " + (n === i ? "bg-primary" : n < i ? "bg-muted-foreground" : "bg-border")} />
+            <span key={n} className={"motion-dot h-2 rounded-full " + (n === i ? "w-5 bg-primary" : n < i ? "w-2 bg-muted-foreground" : "w-2 bg-border")} />
           ))}
         </div>
       </div>
-      <h2 className="mt-2 text-lg font-semibold text-foreground">{cur.title}</h2>
-      <div className="mt-3">{cur.body}</div>
+      <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+        <div className="motion-bar h-full w-(--progress) rounded-full bg-primary" style={{ "--progress": `${((i + 1) / questions.length) * 100}%` } as CSSProperties} />
+      </div>
+      <div key={i} className="motion-step-in">
+        <h2 className="mt-3 text-lg font-semibold text-foreground">{cur.title}</h2>
+        <div className="mt-3">{cur.body}</div>
+      </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" disabled={i === 0} onClick={() => setQ(i - 1)} className="min-h-11 rounded-md border border-border px-3 text-sm text-foreground disabled:opacity-40">
+        <button type="button" disabled={i === 0} onClick={() => setQ(i - 1)} className="motion-press min-h-11 rounded-md border border-border px-3 text-sm text-foreground disabled:opacity-40">
           {t.prev}
         </button>
-        <button type="button" onClick={() => onUnknown(cur.keys)} className="min-h-11 rounded-md border border-border px-3 text-sm text-muted-foreground hover:bg-muted">
+        <button type="button" onClick={() => onUnknown(cur.keys)} className="motion-press min-h-11 rounded-md border border-border px-3 text-sm text-muted-foreground hover:bg-muted">
           {t.unknown}
         </button>
         <button
           type="button"
           onClick={() => (last ? resultRef?.current?.scrollIntoView({ behavior: "smooth", block: "start" }) : setQ(i + 1))}
-          className="ml-auto min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
+          className="motion-press ml-auto min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
         >
-          {last ? t.seeResult : t.next}
+          {last ? t.seeResult : t.next} <span aria-hidden="true" className="motion-nudge inline-block">→</span>
         </button>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{t.stepperNote}</p>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { quartiles } from "../../lib/quartile";
 import type { Locale } from "../../lib/i18n";
+import RollNumber from "../motion/RollNumber";
 
 // 2026-10-29: migrated from the statistical Blog utility, not the Lost Ark q1q3 route.
 const L: Record<Locale, {
@@ -71,7 +72,7 @@ export default function QuartileCalculator({ locale }: { locale: Locale }) {
           </div>
           <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-primary">{t.iqr}</p>
-            <p className="text-2xl font-black tabular-nums text-primary">{fmt(result.iqr)}</p>
+            <p className="text-2xl font-black tabular-nums text-primary"><RollNumber value={fmt(result.iqr)} /></p>
             <p className="mt-1 text-xs text-muted-foreground">{t.fence}: {fmt(result.lo)} ~ {fmt(result.hi)}</p>
           </div>
           <div className="rounded-xl bg-muted/40 p-3 text-xs">

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import RollNumber from "../motion/RollNumber";
 
 type Locale = 'ko' | 'en' | 'ja' | 'fr' | 'es' | 'zh';
 
@@ -335,7 +336,7 @@ const InsurancePremiumCalculator: React.FC<{ locale?: Locale }> = ({ locale = 'e
         <div className="grid grid-cols-3 gap-3">
           <div className="col-span-3 sm:col-span-1 p-5 rounded-2xl bg-primary/10 border border-primary/20 text-center">
             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">{t.monthlyPremium}</p>
-            <p className="text-3xl font-black text-primary">{fmtMoney(result.monthly)}</p>
+            <p className="text-3xl font-black text-primary"><RollNumber value={fmtMoney(result.monthly)} /></p>
             <p className="text-xs text-muted-foreground">{t.currency}</p>
           </div>
           <div className="p-4 rounded-2xl bg-muted/20 border border-border text-center">

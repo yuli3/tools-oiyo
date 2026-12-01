@@ -2,6 +2,7 @@ import { useState } from "react";
 import { depositInterest, type DepositKind } from "../../lib/kr-deposit";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
+import RollNumber from "../motion/RollNumber";
 
 type Lang = "ko" | "en";
 type TaxKind = "normal" | "none" | "custom";
@@ -87,7 +88,7 @@ export default function DepositCalculator({ locale = "ko" }: { locale?: Lang }) 
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">{t.total}</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{money(r.total)}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={money(r.total)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               {[
                 [t.principal, money(r.principal)],

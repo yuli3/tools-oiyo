@@ -25,6 +25,7 @@ import {
 } from "../../lib/pension-countries";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
+import RollNumber from "../motion/RollNumber";
 
 // Private-pension tax relief under each country's own scheme (iDeCo/NISA, 个人养老金, PER, plan de pensiones).
 // The three pension pages share this calculator and open on a different tab. The Korean 연금저축·IRP calculators
@@ -44,7 +45,7 @@ function Result({ label, value, note }: { label: string; value: string; note?: s
   return (
     <div className="rounded-md border border-border bg-background px-4 py-3">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-bold text-foreground">{value}</p>
+      <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
       {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
     </div>
   );

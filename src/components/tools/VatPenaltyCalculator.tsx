@@ -15,6 +15,7 @@ import DateField from "./payroll/DateField";
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const pct = (rate: number) => `${Number((rate * 100).toFixed(3))}%`;
@@ -115,7 +116,7 @@ export default function VatPenaltyCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">예상 가산세 합계</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(r.total)}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
             <ul className="mt-4 divide-y divide-border text-sm">
               {r.lines.map((line) => (
                 <li key={line.id} className="flex items-baseline justify-between gap-3 py-2">

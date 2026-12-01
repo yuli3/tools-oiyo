@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import RollNumber from "../motion/RollNumber";
 
 type Method = 'compound' | 'hoffman';
 
@@ -170,7 +171,7 @@ const PresentValueCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = '
               <p className="text-sm font-semibold opacity-80 mb-1">
                 {ko ? '현재 가치 (PV)' : 'Present Value (PV)'}
               </p>
-              <p className="text-3xl font-black">{fmt(result.presentValue)}</p>
+              <p className="text-3xl font-black"><RollNumber value={fmt(result.presentValue)} /></p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">

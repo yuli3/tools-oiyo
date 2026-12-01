@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ToolPanel } from './ToolPanel';
 import { BASIC_DEDUCTION, SI_BASE_CAP, SI_BASE_MIN, annualIIT as calcMonthlyIIT } from '../../lib/china-salary';
+import RollNumber from "../motion/RollNumber";
 
 interface Props {
     locale?: 'zh' | 'en';
@@ -120,15 +121,15 @@ const ChinaSalaryCalculator: React.FC<Props> = ({ locale = 'zh' }) => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="rounded-2xl bg-destructive/10 border border-destructive/30 p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-destructive uppercase tracking-wide">{t.cardGross}</span>
-                        <span className="text-2xl font-bold text-destructive">{fmt(monthlyGross)}</span>
+                        <span className="text-2xl font-bold text-destructive"><RollNumber value={fmt(monthlyGross)} /></span>
                     </div>
                     <div className="rounded-2xl bg-destructive p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-destructive uppercase tracking-wide">{t.cardNet}</span>
-                        <span className="text-2xl font-bold text-white">{fmt(monthlyNet)}</span>
+                        <span className="text-2xl font-bold text-white"><RollNumber value={fmt(monthlyNet)} /></span>
                     </div>
                     <div className="rounded-2xl bg-destructive/10 border border-destructive/30 p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-destructive uppercase tracking-wide">{t.cardAnnual}</span>
-                        <span className="text-2xl font-bold text-destructive">{fmt(annualNet)}</span>
+                        <span className="text-2xl font-bold text-destructive"><RollNumber value={fmt(annualNet)} /></span>
                     </div>
                 </div>
 

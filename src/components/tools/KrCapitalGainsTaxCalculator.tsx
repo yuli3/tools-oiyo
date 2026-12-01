@@ -2,6 +2,7 @@ import { useState } from "react";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import { capitalGainsTax, type AssetKind } from "../../lib/kr-real-estate-tax";
+import RollNumber from "../motion/RollNumber";
 
 type Lang = "ko" | "en";
 const T = {
@@ -58,7 +59,7 @@ export default function KrCapitalGainsTaxCalculator({ locale = "ko" }: { locale?
       </div>
       <div className="space-y-3 rounded-2xl border-2 border-primary/30 bg-card p-6 shadow-sm">
         <div className="text-xs font-bold text-muted-foreground">{t.total}</div>
-        <div className="text-3xl font-black text-primary">{won(r.total, lang)}</div>
+        <div className="text-3xl font-black text-primary"><RollNumber value={won(r.total, lang)} /></div>
         {r.exempt ? (
           <p className="text-sm text-muted-foreground">{t.exemptMsg}</p>
         ) : (

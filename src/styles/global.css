@@ -64,6 +64,31 @@
 .motion-stagger > :nth-child(n + 8) { animation-delay: calc(var(--stagger) * 7); }
 .motion-pop { animation: motion-pop var(--dur-pop) var(--ease-pop) both; }
 .motion-bar { transition: width var(--dur-settle) var(--ease-settle); }
+/* 2026-12-01 2차: 공용 부품에 쓰는 움직임 (designbookmark Motion 59종 중 쓸 곳 있는 것을 우리 코드로 다시 지음).
+   누를 때 살짝 눌림(버튼 전체), 두 칸 전환 손잡이 미끄러짐, 펼침(높이 0→내용), 숫자 굴림, 슬라이더 손잡이. */
+.motion-press { transition: transform var(--dur-pop) var(--ease-pop), background-color 150ms, border-color 150ms, color 150ms; }
+.motion-press:active { transform: scale(0.95); transition-duration: 90ms; }
+.motion-seg { position: relative; isolation: isolate; }
+.motion-seg-thumb { position: absolute; z-index: -1; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: calc(50% - 0.375rem); border-radius: 0.375rem; transition: transform var(--dur-settle) var(--ease-settle); }
+.motion-seg-thumb[data-at="1"] { transform: translateX(calc(100% + 0.25rem)); }
+.motion-expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-soft) var(--ease-soft), opacity var(--dur-fade) var(--ease-fade); }
+.motion-expand[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.motion-expand > * { min-height: 0; overflow: hidden; }
+.motion-roll { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.motion-roll-digit { display: inline-block; height: 1.2em; height: 1lh; overflow: hidden; vertical-align: top; }
+.motion-roll-col { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -10%)); transition: transform var(--dur-settle) var(--ease-settle); }
+.motion-dot { transition: width var(--dur-settle) var(--ease-settle), background-color 200ms; }
+.motion-nudge { transition: transform var(--dur-pop) var(--ease-pop); }
+a:hover > .motion-nudge, button:hover > .motion-nudge { transform: translateX(3px); }
+.motion-range { -webkit-appearance: none; appearance: none; background: transparent; }
+.motion-range::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 999px; background: linear-gradient(to right, var(--color-primary) var(--fill, 50%), var(--color-border) var(--fill, 50%)); }
+.motion-range::-moz-range-track { height: 0.5rem; border-radius: 999px; background: var(--color-border); }
+.motion-range::-moz-range-progress { height: 0.5rem; border-radius: 999px; background: var(--color-primary); }
+.motion-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-top: -0.625rem; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: var(--color-background); border: 3px solid var(--color-primary); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); transition: transform var(--dur-pop) var(--ease-pop); }
+.motion-range::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--color-background); border: 3px solid var(--color-primary); transition: transform var(--dur-pop) var(--ease-pop); }
+.motion-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.motion-range:active::-moz-range-thumb { transform: scale(1.15); }
+.motion-range:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

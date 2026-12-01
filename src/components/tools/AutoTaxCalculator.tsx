@@ -2,6 +2,7 @@ import { useState } from "react";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import { annualPaymentCredit, autoTax, type FuelKind, type Half } from "../../lib/kr-auto-tax";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const MONTHS = [1, 3, 6, 9] as const;
@@ -57,7 +58,7 @@ export default function AutoTaxCalculator() {
       <div className="space-y-4 rounded-2xl border-2 border-primary/30 bg-card p-6 shadow-sm">
         <div>
           <div className="text-xs font-bold text-muted-foreground">{thisYear}년 자동차세 합계 (지방교육세 포함)</div>
-          <div className="mt-1 text-3xl font-black text-primary">{won(r.total)}</div>
+          <div className="mt-1 text-3xl font-black text-primary"><RollNumber value={won(r.total)} /></div>
         </div>
         <div className="space-y-2 text-sm">
           {r.periods.map((p) => (

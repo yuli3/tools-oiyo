@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Locale } from '../../lib/i18n';
 import { LOTTO_BRACKET, LOTTO_TAX_FREE_LIMIT, lottoTax } from '../../lib/lotto-tax';
+import RollNumber from "../motion/RollNumber";
 
 /* Korean lotto prize after tax, then "spend it" with the net amount.
  * The spend part moved from oiyo.net/{locale}/lotto/simulator on 2026-10-27 (W3);
@@ -98,7 +99,7 @@ export default function LottoAfterTax({ locale }: { locale: Locale }) {
         <div className="mt-5 rounded-xl border border-border bg-muted p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <span className="shrink-0 text-sm font-semibold">{t.net}</span>
-            <span className="font-mono text-xl font-extrabold text-primary sm:text-2xl">{won(r.net)}</span>
+            <span className="font-mono text-xl font-extrabold text-primary sm:text-2xl"><RollNumber value={won(r.net)} /></span>
           </div>
           {r.totalTax === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">{prize > 0 && prize <= LOTTO_TAX_FREE_LIMIT ? t.free : ''}</p>
