@@ -4,6 +4,7 @@ import ToolShell from '../../components/ToolShell.astro';
 import Layout from '../../components/Layout.astro';
 import UtilityArticle, { type UtilityContent } from '../../components/UtilityArticle.astro';
 import RelatedUtilities from '../../components/RelatedUtilities.astro';
+import TradingGameLink from '../../components/TradingGameLink.astro';
 import EtfRecommender from '../../components/tools/EtfRecommender';
 import { locales } from '../../lib/i18n';
 import { utilityJsonLd } from '../../lib/utility-jsonld';
@@ -189,6 +190,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
   <ToolShell title={m.title} description={m.description}>
     <EtfRecommender client:load locale={locale === 'ko' ? 'ko' : 'en'} />
     <UtilityArticle c={c} />
+    <TradingGameLink locale={locale} />
     <RelatedUtilities locale={locale} current="etf-recommender" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

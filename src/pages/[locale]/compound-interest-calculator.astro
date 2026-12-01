@@ -4,6 +4,7 @@ import ToolShell from '../../components/ToolShell.astro';
 import Layout from '../../components/Layout.astro';
 import UtilityArticle, { type UtilityContent } from '../../components/UtilityArticle.astro';
 import RelatedUtilities from '../../components/RelatedUtilities.astro';
+import TradingGameLink from '../../components/TradingGameLink.astro';
 import CompoundWorld from '../../components/tools/world/CompoundWorld';
 import CompoundScenario from '../../components/tools/CompoundScenario';
 import { locales } from '../../lib/i18n';
@@ -190,6 +191,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
   <ToolShell title={m.title} description={m.description}>
     {locale === 'ko' ? <CompoundScenario client:load /> : <CompoundWorld client:load lang={locale} />}
     <UtilityArticle c={c} />
+    <TradingGameLink locale={locale} />
     <RelatedUtilities locale={locale} current="compound-interest-calculator" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

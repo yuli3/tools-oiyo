@@ -4,6 +4,7 @@ import ToolShell from '../../components/ToolShell.astro';
 import Layout from '../../components/Layout.astro';
 import UtilityArticle, { type UtilityContent } from '../../components/UtilityArticle.astro';
 import RelatedUtilities from '../../components/RelatedUtilities.astro';
+import TradingGameLink from '../../components/TradingGameLink.astro';
 import StockAverageWorld from '../../components/tools/world/StockAverageWorld';
 import StockAverageScenario from '../../components/tools/StockAverageScenario';
 import { locales } from '../../lib/i18n';
@@ -166,6 +167,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
   <ToolShell title={m.title} description={m.description}>
     {locale === 'ko' ? <StockAverageScenario client:load /> : <StockAverageWorld client:load lang={locale} />}
     <UtilityArticle c={c} />
+    <TradingGameLink locale={locale} />
     <RelatedUtilities locale={locale} current="stock-average-calculator" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

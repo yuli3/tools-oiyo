@@ -1,0 +1,22 @@
+---
+// WHY 2026-12-01: CHOSEUN asked for a play-money long/short game on game.oiyo.net and links to it
+// from the money tools. One plain line after the calculator, not a card: it's a side door to
+// practise reading a chart, never advice. Shown on stock, ETF and compound-interest pages.
+import type { Locale } from '../lib/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy: Record<Locale, { lead: string; link: string; note: string }> = {
+  ko: { lead: "차트 감각을 연습해 보고 싶다면", link: "롱숏 아레나 — 가상 1,000만 원 모의투자 게임", note: "가상 머니·가상 종목이에요. 실제 돈과 투자 권유와는 관계없어요." },
+  en: { lead: "Want to practise reading a chart?", link: "Long Short Arena — a play-money trading game", note: "Play money and fictional tickers only. No real money, not investment advice." },
+  ja: { lead: "チャートを読む練習をしたいなら", link: "ロングショート・アリーナ — 仮想1,000万ウォンのトレードゲーム", note: "仮想マネー・架空の銘柄です。実際のお金や投資勧誘とは関係ありません。" },
+  zh: { lead: "想练练看K线的感觉？", link: "多空竞技场 — 1,000万虚拟韩元模拟交易游戏", note: "虚拟货币和虚构标的，与真钱和投资建议无关。" },
+  fr: { lead: "Envie de vous entraîner à lire un graphique ?", link: "Long Short Arena — un jeu de trading en argent fictif", note: "Argent et titres fictifs uniquement. Pas d'argent réel, pas de conseil en investissement." },
+  es: { lead: "¿Quieres practicar a leer un gráfico?", link: "Long Short Arena — un juego de trading con dinero ficticio", note: "Solo dinero y valores ficticios. Sin dinero real ni consejo de inversión." },
+};
+const c = copy[locale] ?? copy.en;
+---
+<p data-trading-game class="mt-8 text-sm text-muted-foreground">
+  {c.lead}{" "}
+  <a class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" href={`https://game.oiyo.net/${locale}/long-short-arena/`}>{c.link} →</a>
+  <span class="block text-xs">{c.note}</span>
+</p>
