@@ -47,7 +47,7 @@ clients upload documents against each filing, and a Marketplace listing.
 
 **Built with:** forge, ui-kit, rovo, mcp, jira, javascript, node.js
 
-## Demo video (≤ 5 min, YouTube public), about 2 min 30 s
+## Demo video (≤ 5 min, YouTube public), about 2 min
 
 The video is built from real screenshots of the production app on the demo site (1 Dec 2026) with English narration
 and matching captions. Sources live in `docs/video/`: `shots/`, `scenes.json` (narration = captions), `audio/` and

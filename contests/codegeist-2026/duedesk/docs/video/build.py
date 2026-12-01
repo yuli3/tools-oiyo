@@ -45,7 +45,7 @@ def frame(sc,n,total):
 os.makedirs(f'{S}/frames',exist_ok=True); os.makedirs(f'{S}/parts',exist_ok=True)
 scenes=json.load(open(f'{S}/scenes.json')); parts=[]
 for i,sc in enumerate(scenes):
-    p=frame(sc,i,len(scenes)); a=f'{S}/audio/{sc["id"]}.wav'; out=f'{S}/parts/{sc["id"]}.mp4'
+    p=frame(sc,i,len(scenes)); a=f'{S}/audio/{sc["id"]}.m4a'; out=f'{S}/parts/{sc["id"]}.mp4'
     if os.path.exists(a):
         dur=float(subprocess.check_output(['ffprobe','-v','0','-show_entries','format=duration','-of','csv=p=0',a]))+0.7
         ain=['-i',a]
