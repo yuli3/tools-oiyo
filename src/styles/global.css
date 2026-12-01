@@ -78,6 +78,14 @@
 .motion-roll-digit { display: inline-block; height: 1.2em; height: 1lh; overflow: hidden; vertical-align: top; }
 .motion-roll-col { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -10%)); transition: transform var(--dur-settle) var(--ease-settle); }
 .motion-dot { transition: width var(--dur-settle) var(--ease-settle), background-color 200ms; }
+.motion-thumb { transition: transform var(--dur-settle) var(--ease-settle); }
+.motion-drop { transition: transform var(--dur-settle) var(--ease-settle), background-color 150ms, border-color 150ms; }
+.motion-drop[data-over="true"] { transform: scale(1.02); }
+input:is([type="checkbox"], [type="radio"]) { accent-color: var(--color-primary); }
+input:is([type="checkbox"], [type="radio"]):checked { animation: motion-pop var(--dur-pop) var(--ease-pop); }
+#tools-grid > .tool-card { animation: motion-fade-up var(--dur-fade) var(--ease-fade) both; }
+.motion-svg-bar { transition: width var(--dur-settle) var(--ease-settle), x var(--dur-settle) var(--ease-settle); }
+.motion-word { transition: background-color 120ms, color 120ms; }
 .motion-nudge { transition: transform var(--dur-pop) var(--ease-pop); }
 a:hover > .motion-nudge, button:hover > .motion-nudge { transform: translateX(3px); }
 .motion-range { -webkit-appearance: none; appearance: none; background: transparent; }

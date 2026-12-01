@@ -69,7 +69,7 @@ const on = 'border-primary bg-primary font-bold text-primary-foreground';
 
     <div class="mb-4">
       <label for="tool-search" class="sr-only">{HUB.searchLabel}</label>
-      <input id="tool-search" type="search" inputmode="search" autocomplete="off" placeholder={HUB.search} class="min-h-12 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring" />
+      <input id="tool-search" aria-keyshortcuts="/" type="search" inputmode="search" autocomplete="off" placeholder={HUB.search} class="min-h-12 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring" />
       <p id="tool-search-status" class="mt-2 text-sm text-muted-foreground" aria-live="polite"></p>
     </div>
 
@@ -132,6 +132,18 @@ const on = 'border-primary bg-primary font-bold text-primary-foreground';
   more?.addEventListener('click', () => { limit += 24; apply(); });
   let timer: number | undefined;
   search?.addEventListener('input', () => { window.clearTimeout(timer); timer = window.setTimeout(apply, 120); });
+  // 2026-12-01 명령 검색: / 키로 바로 검색, Enter면 첫 도구로 (한국어 허브와 같음).
+  document.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLElement | null;
+    const typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && search) { e.preventDefault(); search.scrollIntoView({ behavior: 'smooth', block: 'center' }); search.focus({ preventScroll: true }); }
+  });
+  search?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    apply();
+    const first = Array.from(cards).find((c) => c.style.display !== 'none') as HTMLAnchorElement | undefined;
+    if (first) { e.preventDefault(); first.click(); }
+  });
   buttons.forEach((btn) => btn.addEventListener('click', () => {
     buttons.forEach((b) => { b.className = b.className.replace(copy.on, copy.off).replace(' shadow-xs', ''); b.setAttribute('aria-pressed', 'false'); });
     btn.className = btn.className.replace(copy.off, copy.on);

@@ -181,14 +181,18 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     {/* WHY 2026-11-03 (impeccable pilot): 250여 개 카드를 모바일에서 끝없이 내리지 않도록 이름·설명 검색을 먼저 둬요. */}
     <div class="mb-4">
       <label for="tool-search" class="sr-only">도구 검색</label>
-      <input
-        id="tool-search"
-        type="search"
-        inputmode="search"
-        autocomplete="off"
-        placeholder="도구 이름이나 할 일로 찾기 (예: 실업급여, 환율, PDF)"
-        class="min-h-12 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring"
-      />
+      <div class="relative">
+        <input
+          id="tool-search"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          aria-keyshortcuts="/"
+          placeholder="도구 이름이나 할 일로 찾기 (예: 실업급여, ㅅㅇㄱㅇ, PDF)"
+          class="min-h-12 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring md:pr-24"
+        />
+        <kbd class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground md:block" aria-hidden="true">/ 로 찾기</kbd>
+      </div>
       <p id="tool-search-status" class="mt-2 text-sm text-muted-foreground" aria-live="polite"></p>
     </div>
 
@@ -196,7 +200,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     <div class="mb-4 flex items-center gap-2 overflow-x-auto pb-2" id="filter-bar">
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-primary bg-primary min-h-11 px-3.5 py-1.5 text-xs font-bold text-primary-foreground transition shadow-xs"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-primary bg-primary min-h-11 px-3.5 py-1.5 text-xs font-bold text-primary-foreground transition shadow-xs"
         data-filter="all"
         aria-pressed="true"
       >
@@ -204,7 +208,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="money"
         aria-pressed="false"
       >
@@ -212,7 +216,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="health"
         aria-pressed="false"
       >
@@ -220,7 +224,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="labor"
         aria-pressed="false"
       >
@@ -228,7 +232,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="living"
         aria-pressed="false"
       >
@@ -236,7 +240,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
       data-filter="calendar"
       aria-pressed="false"
       >
@@ -244,7 +248,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="utility"
         aria-pressed="false"
       >
@@ -337,7 +341,15 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       const more = document.querySelector<HTMLButtonElement>("#tools-show-more");
       // 카드 텍스트(제목·분류·설명)를 한 번만 읽어 둬요.
       const haystack = new Map<HTMLElement, string>();
-      cards.forEach((card) => haystack.set(card, (card.textContent || "").toLowerCase().replace(/\s+/g, " ")));
+      // 2026-12-01 명령 검색(Command palette): 띄어쓰기 무시, 초성(ㅅㅇㄱㅇ)으로도 찾기, / 키로 바로 검색, Enter면 첫 도구로.
+      const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+      const chosung = (t: string) => t.replace(/[가-힣]/g, (c) => CHO[Math.floor((c.charCodeAt(0) - 0xac00) / 588)]);
+      const choHay = new Map<HTMLElement, string>();
+      cards.forEach((card) => {
+        const text = (card.textContent || "").toLowerCase().replace(/\s+/g, " ");
+        haystack.set(card, text + " " + text.replace(/ /g, ""));
+        choHay.set(card, chosung(text).replace(/ /g, ""));
+      });
 
       function apply() {
         const q = (search?.value || "").trim().toLowerCase();
@@ -348,7 +360,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
         ordered.forEach((card) => {
           const groupOk = filter === "all" || card.getAttribute("data-group") === filter;
           const text = haystack.get(card) || "";
-          const textOk = terms.every((term) => text.includes(term));
+          const textOk = terms.every((term) => text.includes(term) || (/^[ㄱ-ㅎ]+$/.test(term) && (choHay.get(card) || "").includes(term)));
           const match = groupOk && textOk;
           if (match) shown += 1;
           // 2026-11-06: search scans every card; pagination limits browsing only.
@@ -361,6 +373,23 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
 
       more?.addEventListener("click", () => { limit += 24; apply(); });
       apply();
+
+      document.addEventListener("keydown", (e) => {
+        const el = e.target as HTMLElement | null;
+        const typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+        if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && search) {
+          e.preventDefault();
+          search.scrollIntoView({ behavior: "smooth", block: "center" });
+          search.focus({ preventScroll: true });
+        }
+      });
+      search?.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing) return;
+        apply();
+        const first = (grid ? Array.from(grid.children) as HTMLElement[] : original).find((c) => c.style.display !== "none");
+        const link = first?.matches("a") ? (first as HTMLAnchorElement) : first?.querySelector<HTMLAnchorElement>("a[href]");
+        if (link) { e.preventDefault(); link.click(); }
+      });
 
       let timer: number | undefined;
       search?.addEventListener("input", () => {
@@ -378,6 +407,8 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           btn.classList.add("border-primary", "bg-primary", "text-primary-foreground", "font-bold");
           btn.classList.remove("border-border", "bg-card", "text-muted-foreground", "font-medium");
           btn.setAttribute("aria-pressed", "true");
+          // 고른 분야 칩이 한 번 튀어요(Tab pill). 다시 눌러도 튀도록 클래스를 뺐다 넣어요.
+          btn.classList.remove("motion-pop"); void btn.offsetWidth; btn.classList.add("motion-pop");
           filter = btn.getAttribute("data-filter") || "all";
           limit = 24;
           apply();
