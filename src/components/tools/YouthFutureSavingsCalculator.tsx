@@ -13,6 +13,7 @@ import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const pct = (r: number) => `${(r * 100).toFixed(1).replace(/\.0$/, "")}%`;
@@ -80,7 +81,7 @@ export default function YouthFutureSavingsCalculator() {
           ) : (
             <div className="rounded-md border border-border bg-background px-4 py-4">
               <p className="text-sm text-muted-foreground">3년 만기 예상 수령액 ({KIND_LABEL[kind]}, 세금 없음)</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(r.total)}</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <dt className="text-muted-foreground">낸 원금</dt>

@@ -3,6 +3,7 @@ import { presaleSchedule, type InterestMode } from "../../lib/kr-presale-2026";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const eok = (n: number) => {
@@ -95,11 +96,11 @@ export default function PresalePaymentCalculator() {
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-sm text-muted-foreground">입주 전까지 내 돈</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground">{eok(r.cashBeforeMoveIn)}</dd>
+                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={eok(r.cashBeforeMoveIn)} /></dd>
               </div>
               <div>
                 <dt className="text-sm text-muted-foreground">입주 때 필요한 돈</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground">{eok(r.moveIn)}</dd>
+                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={eok(r.moveIn)} /></dd>
               </div>
             </dl>
             <p className="mt-3 text-sm text-muted-foreground">

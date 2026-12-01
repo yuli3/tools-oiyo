@@ -10,6 +10,7 @@ import {
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const MAX = 100_000_000;
@@ -79,7 +80,7 @@ export default function SilsonGenerationCalculator() {
         ) : (
           <div className="rounded-lg border border-border bg-card px-5 py-5">
             <p className="text-sm text-muted-foreground">{GENERATION_LABEL[mine]} 예상 보험금</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(me.payout)}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(me.payout)} /></p>
             <ResultSteps
               steps={[
                 ...me.lines.map((l) => `${l.label} ${won(l.base)} − 공제 ${won(l.deductible)} (${l.rule})`),

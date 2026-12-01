@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ChoiceChips from './payroll/ChoiceChips';
 import NumberField from './payroll/NumberField';
+import RollNumber from "../motion/RollNumber";
 
 type IncomeType = 'earned' | 'comprehensive';
 
@@ -57,7 +58,7 @@ export default function PensionTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
       </div>
       <div className="space-y-3 rounded-2xl border-2 border-primary/30 bg-card p-6 shadow-sm">
         <div className="text-xs font-bold text-muted-foreground">{ko ? '예상 세액공제 (지방소득세 포함)' : 'Estimated tax credit (incl. local tax)'}</div>
-        <div className="text-3xl font-black text-primary">{fmt(r.refundAmount)}</div>
+        <div className="text-3xl font-black text-primary"><RollNumber value={fmt(r.refundAmount)} /></div>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-muted-foreground">{ko ? '적용 공제율' : 'Credit rate'}</dt><dd>{r.ratePercentage}</dd></div>
           <div className="flex justify-between"><dt className="text-muted-foreground">{ko ? '연금저축 인정액 (한도 600만 원)' : 'Pension savings counted (cap 6M)'}</dt><dd>{fmt(r.pensionRecognized)}</dd></div>

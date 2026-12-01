@@ -3,6 +3,7 @@ import { leaverHealthSettlement, parseLeaverText, RATES } from "../../lib/kr-pay
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 
@@ -53,7 +54,7 @@ export default function HealthInsuranceLeaverSettlement() {
             <p className="text-sm text-muted-foreground">
               {r.total === 0 ? "정산할 금액이 없습니다" : owe ? "퇴사월 급여에서 더 떼는 금액 (근로자분)" : "퇴사자에게 돌려주는 금액 (근로자분)"}
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(Math.abs(r.total))}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(Math.abs(r.total))} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">건강보험</dt>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import RollNumber from "../motion/RollNumber";
 
 // ISA constants
 const ISA_MAX_ANNUAL = 20_000_000;
@@ -268,7 +269,7 @@ const IsaVsPensionCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = '
               <h3 className="text-base font-black text-foreground text-center">ISA</h3>
               <div className="text-center">
                 <p className="text-xs text-primary font-semibold">{ko ? '최종 수령액' : 'Final Amount'}</p>
-                <p className="text-2xl font-black text-foreground">{fmt(result.isa.finalAmount)}</p>
+                <p className="text-2xl font-black text-foreground"><RollNumber value={fmt(result.isa.finalAmount)} /></p>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[
@@ -292,7 +293,7 @@ const IsaVsPensionCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = '
               </h3>
               <div className="text-center">
                 <p className="text-xs text-primary font-semibold">{ko ? '최종 수령액' : 'Final Amount'}</p>
-                <p className="text-2xl font-black text-foreground">{fmt(result.pension.finalAmount)}</p>
+                <p className="text-2xl font-black text-foreground"><RollNumber value={fmt(result.pension.finalAmount)} /></p>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[

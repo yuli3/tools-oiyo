@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ToolPanel } from './ToolPanel';
 import { calcCotisations, calcIR } from '../../lib/france-salary';
+import RollNumber from "../motion/RollNumber";
 
 interface Props {
     locale?: 'fr' | 'en';
@@ -141,15 +142,15 @@ const FranceSalaryCalculator: React.FC<Props> = ({ locale = 'fr' }) => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="rounded-2xl bg-success/10 border border-success/30 p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-success uppercase tracking-wide">{t.monthlyGross}</span>
-                        <span className="text-2xl font-bold text-success">{fmtEuro(monthlyGross)}</span>
+                        <span className="text-2xl font-bold text-success"><RollNumber value={fmtEuro(monthlyGross)} /></span>
                     </div>
                     <div className="rounded-2xl bg-success p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-success uppercase tracking-wide">{t.monthlyNet}</span>
-                        <span className="text-2xl font-bold text-white">{fmtEuro(monthlyNet)}</span>
+                        <span className="text-2xl font-bold text-white"><RollNumber value={fmtEuro(monthlyNet)} /></span>
                     </div>
                     <div className="rounded-2xl bg-success/10 border border-success/30 p-5 flex flex-col gap-1">
                         <span className="text-xs font-bold text-success uppercase tracking-wide">{t.annualNet}</span>
-                        <span className="text-2xl font-bold text-success">{fmtEuro(annualNet)}</span>
+                        <span className="text-2xl font-bold text-success"><RollNumber value={fmtEuro(annualNet)} /></span>
                     </div>
                 </div>
 

@@ -132,7 +132,7 @@ const PasswordGenerator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }
         className={`relative w-10 h-6 rounded-full transition-colors ${checked ? 'bg-success' : 'bg-muted'}`}
       >
         <span
-          className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-card shadow transition-transform ${checked ? 'translate-x-4' : ''}`}
+          className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-card shadow motion-thumb ${checked ? 'translate-x-4' : ''}`}
         />
       </button>
       <span className="text-sm text-muted-foreground">{label}</span>
@@ -193,13 +193,13 @@ const PasswordGenerator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }
         <div className="flex items-center gap-3">
           <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
             <div
-              className={`h-full w-(--strength-width) rounded-full transition-all ${strengthColors[strengthIndex]}`}
+              className={`motion-bar h-full w-(--strength-width) rounded-full ${strengthColors[strengthIndex]}`}
               style={{ '--strength-width': `${Math.min((entropy / 128) * 100, 100)}%` } as CSSProperties}
               role="presentation"
             />
           </div>
           <span className="text-xs font-bold text-muted-foreground whitespace-nowrap">
-            {t.strengthLabels[strengthIndex]} — {entropy} {t.bits}
+            <span key={strengthIndex} className="motion-pop inline-block">{t.strengthLabels[strengthIndex]}</span> — {entropy} {t.bits}
           </span>
         </div>
 

@@ -203,7 +203,8 @@ export default function ImageConverter({ locale = "ko" }: { locale?: Locale }) {
       <h1 className="text-2xl font-black tracking-tight text-foreground">{t.title}</h1>
 
       <div
-        className={`mt-4 grid place-items-center gap-2 rounded-xl border-2 border-dashed p-6 text-center ${over ? "border-primary bg-primary/10" : "border-border bg-muted"}`}
+        data-over={over}
+        className={`motion-drop mt-4 grid place-items-center gap-2 rounded-xl border-2 border-dashed p-6 text-center ${over ? "border-primary bg-primary/10" : "border-border bg-muted"}`}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) add(e.dataTransfer.files); }}

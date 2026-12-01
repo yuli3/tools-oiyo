@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import { niceStep, type AssumptionUnit } from "../../../lib/scenario";
 import { formatUnit, type AdvisoryMode } from "./format";
 import { useVizCtx, useVizText } from "./i18n";
@@ -45,7 +45,8 @@ export default function AssumptionSlider({ label, unit, value, range, onChange, 
         step={step}
         value={clamped}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-1 h-11 w-full cursor-pointer accent-primary"
+        style={{ "--fill": `${max > min ? ((clamped - min) / (max - min)) * 100 : 0}%` } as CSSProperties}
+        className="motion-range mt-1 h-11 w-full cursor-pointer"
       />
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>{formatUnit(unit, min, "easy", lang, currency)}</span>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { brokerageFee, leaseBase } from "../../lib/kr-brokerage-fee";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
+import RollNumber from "../motion/RollNumber";
 
 type Lang = "ko" | "en";
 type Kind = "sale" | "lease";
@@ -63,7 +64,7 @@ export default function BrokerageCalculator({ locale = "ko" }: { locale?: Lang }
       </div>
       <div aria-live="polite" className="mt-5 rounded-md border border-border bg-background px-4 py-4">
         <p className="text-sm text-muted-foreground">{t.result}</p>
-        <p className="mt-1 font-mono text-3xl font-bold text-foreground">{money(r.fee)}</p>
+        <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={money(r.fee)} /></p>
         <p className="mt-1 text-xs text-muted-foreground">{t.vat(money(r.vat))}</p>
         <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
           <div><dt className="text-muted-foreground">{t.base}</dt><dd className="font-mono font-semibold text-foreground">{money(base)}</dd></div>

@@ -113,26 +113,45 @@ const stepBtn = 'min-h-16 min-w-16 rounded-xl border-2 border-border bg-card tex
 const inputCls = 'min-h-16 w-full rounded-xl border-2 border-input bg-background px-4 text-3xl font-bold tabular-nums text-foreground focus:border-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-ring';
 const labelCls = 'block text-xl font-bold text-foreground';
 
+// 2026-12-01 따라 읽기(Read along): 소리로 읽는 동안 지금 읽는 낱말을 크게 칠해 보여 줘요. 귀와 눈을 같이 써요.
 function useSpeech(lang: string) {
   const [speaking, setSpeaking] = useState(false);
   const [supported, setSupported] = useState(true);
+  const [spoken, setSpoken] = useState('');
+  const [at, setAt] = useState(-1);
   useEffect(() => { setSupported(typeof window !== 'undefined' && 'speechSynthesis' in window); }, []);
   const speak = (text: string) => {
     if (!supported) return;
     const s = window.speechSynthesis;
-    if (speaking) { s.cancel(); setSpeaking(false); return; }
+    if (speaking) { s.cancel(); setSpeaking(false); setAt(-1); return; }
     s.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang; u.rate = 0.9;
-    u.onend = () => setSpeaking(false); u.onerror = () => setSpeaking(false);
-    setSpeaking(true); s.speak(u);
+    u.onboundary = (e) => { if (e.name === 'word' || e.name === undefined) setAt(e.charIndex); };
+    u.onend = () => { setSpeaking(false); setAt(-1); }; u.onerror = () => { setSpeaking(false); setAt(-1); };
+    setSpoken(text); setAt(0); setSpeaking(true); s.speak(u);
   };
-  return { speak, speaking, supported };
+  return { speak, speaking, supported, spoken, at };
+}
+
+function ReadAlong({ text, at }: { text: string; at: number }) {
+  let pos = 0;
+  const words = text.split(/(\s+)/);
+  return (
+    <p aria-hidden="true" className="motion-step-in rounded-xl bg-background p-4 text-2xl font-bold leading-relaxed text-foreground">
+      {words.map((w, i) => {
+        const start = pos; pos += w.length;
+        if (/^\s+$/.test(w)) return w;
+        const on = at >= start && at < pos;
+        return <span key={i} className={`motion-word rounded-md px-0.5 ${on ? 'bg-primary text-primary-foreground' : ''}`}>{w}</span>;
+      })}
+    </p>
+  );
 }
 
 function Answer({ locale, main, sub, speech }: { locale: Locale; main: string; sub?: string; speech?: string }) {
   const ui = SIMPLE_UI[locale];
-  const { speak, speaking, supported } = useSpeech(ui.speechLang);
+  const { speak, speaking, supported, spoken, at } = useSpeech(ui.speechLang);
   return (
     <section className="space-y-4 rounded-2xl border-2 border-primary bg-primary/5 p-5">
       <div aria-live="polite" aria-atomic="true">
@@ -144,6 +163,7 @@ function Answer({ locale, main, sub, speech }: { locale: Locale; main: string; s
           <span aria-hidden="true">{speaking ? '⏹ ' : '🔊 '}</span>{speaking ? ui.stop : ui.listen}
         </button>
       ) : <p className="text-base text-muted-foreground">{ui.noSpeech}</p>}
+      {speaking && at >= 0 && <ReadAlong text={spoken} at={at} />}
     </section>
   );
 }

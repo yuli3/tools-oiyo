@@ -4,6 +4,7 @@ import ChoiceChips from "./payroll/ChoiceChips";
 import DateField from "./payroll/DateField";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
+import RollNumber from "../motion/RollNumber";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const pct = (r: number) => `${Number((r * 100).toFixed(3))}%`;
@@ -59,7 +60,7 @@ export default function LegalInterestCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">붙는 이자(지연손해금)</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{won(r.interest)}</p>
+            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.interest)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">원금 + 이자</dt>

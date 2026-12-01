@@ -55,9 +55,10 @@ export default function CasePrepFlow({ flow: id }: { flow: CaseFlowId }) {
 
   return (
     <div className="space-y-4">
-      <div role="radiogroup" aria-label="화면 고르기" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted p-1">
+      <div role="radiogroup" aria-label="화면 고르기" className="motion-seg grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted p-1">
+        <span aria-hidden="true" data-at={view === "pro" ? "1" : "0"} className="motion-seg-thumb bg-background shadow-sm" />
         {([["easy", "처음이에요", "한 문제씩 크게"], ["pro", "상담하는 분", "한눈에 빠르게"]] as const).map(([v, label, sub]) => (
-          <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => pickView(v)} className={`min-h-12 rounded-lg px-3 text-sm ${view === v ? "bg-background font-bold text-foreground shadow-sm" : "text-muted-foreground"}`}>
+          <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => pickView(v)} className={`min-h-12 rounded-lg px-3 text-sm transition-colors ${view === v ? "font-bold text-foreground" : "text-muted-foreground"}`}>
             {label}<span className="block text-xs font-normal">{sub}</span>
           </button>
         ))}
@@ -66,8 +67,8 @@ export default function CasePrepFlow({ flow: id }: { flow: CaseFlowId }) {
       {stored && answered === 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-4 text-sm">
           <span>{stored.savedAt}에 저장한 사건 파일이 있어요.</span>
-          <button type="button" onClick={load} className="min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground">불러오기</button>
-          <button type="button" onClick={forget} className="min-h-11 rounded-md border border-border px-4">지우기</button>
+          <button type="button" onClick={load} className="motion-press min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground">불러오기</button>
+          <button type="button" onClick={forget} className="motion-press min-h-11 rounded-md border border-border px-4">지우기</button>
         </div>
       )}
 

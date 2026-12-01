@@ -44,6 +44,10 @@ export interface VizText {
   bridgeHead: [string, string, string];
   howCalc: string;
   nextCheck: string;
+  less: string;
+  more: string;
+  copySteps: string;
+  copied: string;
 }
 
 const pctWord = (p: number) => `${p}%`;
@@ -60,7 +64,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "점선은 법이나 기준이 바뀌는 지점이에요. 그래프를 누르거나 끌어도 값이 바뀌어요.", sweepPlain: "그래프를 누르거나 끌어도 값이 바뀌어요.",
     tornadoTitle: "무엇이 결과를 가장 크게 흔드나요?", tornadoCaption: (p) => `각 가정을 ${p}% 낮추거나 높였을 때 결과가 움직이는 범위예요. 위에 있을수록 중요해요. 세로선은 지금 결과예요.`,
     tornadoHead: (p) => ["가정", `−${p}%일 때`, `+${p}%일 때`, "폭"], lower: "가정을 낮췄을 때", higher: "가정을 높였을 때",
-    table: "표로 보기", caseHead: ["경우", "금액"], now: " (지금)", diff: "차이", bridgeHead: ["단계", "금액", "누계"], howCalc: "어떻게 계산했나요?", nextCheck: "다음에 확인할 것",
+    table: "표로 보기", caseHead: ["경우", "금액"], now: " (지금)", diff: "차이", bridgeHead: ["단계", "금액", "누계"], howCalc: "어떻게 계산했나요?", nextCheck: "다음에 확인할 것", less: "줄이기", more: "늘리기", copySteps: "계산 과정 복사", copied: "복사했어요",
   },
   en: {
     modeGroup: "View mode", easy: "Simple", easyHint: "Answer a few questions", expert: "Expert", expertHint: "Enter numbers directly", input: "Inputs", questions: "Questions",
@@ -73,7 +77,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "Dashed lines mark thresholds where the rules change. Tap or drag the chart to set a value.", sweepPlain: "Tap or drag the chart to set a value.",
     tornadoTitle: "What moves the result most?", tornadoCaption: (p) => `Range of the result when each assumption is ${pctWord(p)} lower or higher. Higher rows matter more. The vertical line is the current result.`,
     tornadoHead: (p) => ["Assumption", `At −${p}%`, `At +${p}%`, "Range"], lower: "Assumption lower", higher: "Assumption higher",
-    table: "Show as table", caseHead: ["Case", "Amount"], now: " (now)", diff: "Difference", bridgeHead: ["Step", "Amount", "Running total"], howCalc: "How was this calculated?", nextCheck: "Check next",
+    table: "Show as table", caseHead: ["Case", "Amount"], now: " (now)", diff: "Difference", bridgeHead: ["Step", "Amount", "Running total"], howCalc: "How was this calculated?", nextCheck: "Check next", less: "Decrease", more: "Increase", copySteps: "Copy the steps", copied: "Copied",
   },
   ja: {
     modeGroup: "表示モード", easy: "かんたん", easyHint: "質問に答えるだけ", expert: "専門家", expertHint: "数値を直接入力", input: "入力", questions: "質問",
@@ -86,7 +90,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "点線は制度や基準が変わる境目です。グラフをタップ・ドラッグしても値が変わります。", sweepPlain: "グラフをタップ・ドラッグしても値が変わります。",
     tornadoTitle: "結果を最も大きく動かすのは？", tornadoCaption: (p) => `各仮定を${p}%下げた・上げたときの結果の幅です。上ほど重要です。縦線は現在の結果です。`,
     tornadoHead: (p) => ["仮定", `−${p}%`, `+${p}%`, "幅"], lower: "仮定を下げたとき", higher: "仮定を上げたとき",
-    table: "表で見る", caseHead: ["ケース", "金額"], now: "（現在）", diff: "差", bridgeHead: ["段階", "金額", "累計"], howCalc: "計算のしかた", nextCheck: "次に確認すること",
+    table: "表で見る", caseHead: ["ケース", "金額"], now: "（現在）", diff: "差", bridgeHead: ["段階", "金額", "累計"], howCalc: "計算のしかた", nextCheck: "次に確認すること", less: "減らす", more: "増やす", copySteps: "計算過程をコピー", copied: "コピーしました",
   },
   zh: {
     modeGroup: "显示模式", easy: "简单", easyHint: "回答几个问题即可", expert: "专业", expertHint: "直接输入数值", input: "输入", questions: "问题",
@@ -99,7 +103,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "虚线是规则或标准改变的位置。点击或拖动图表也可改变数值。", sweepPlain: "点击或拖动图表也可改变数值。",
     tornadoTitle: "什么对结果影响最大？", tornadoCaption: (p) => `每个假设降低或提高${p}%时结果的变动范围。越靠上越重要。竖线为当前结果。`,
     tornadoHead: (p) => ["假设", `−${p}%`, `+${p}%`, "幅度"], lower: "假设降低时", higher: "假设提高时",
-    table: "以表格查看", caseHead: ["情形", "金额"], now: "（当前）", diff: "差额", bridgeHead: ["步骤", "金额", "累计"], howCalc: "如何计算？", nextCheck: "接下来查看",
+    table: "以表格查看", caseHead: ["情形", "金额"], now: "（当前）", diff: "差额", bridgeHead: ["步骤", "金额", "累计"], howCalc: "如何计算？", nextCheck: "接下来查看", less: "减少", more: "增加", copySteps: "复制计算过程", copied: "已复制",
   },
   fr: {
     modeGroup: "Mode d'affichage", easy: "Simple", easyHint: "Répondez à quelques questions", expert: "Expert", expertHint: "Saisissez les chiffres", input: "Saisie", questions: "Questions",
@@ -112,7 +116,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "Les pointillés marquent les seuils où les règles changent. Touchez ou glissez sur le graphique.", sweepPlain: "Touchez ou glissez sur le graphique pour changer la valeur.",
     tornadoTitle: "Qu'est-ce qui pèse le plus ?", tornadoCaption: (p) => `Variation du résultat quand chaque hypothèse baisse ou monte de ${p} %. Les lignes du haut comptent le plus. La ligne verticale est le résultat actuel.`,
     tornadoHead: (p) => ["Hypothèse", `À −${p} %`, `À +${p} %`, "Écart"], lower: "Hypothèse plus basse", higher: "Hypothèse plus haute",
-    table: "Voir en tableau", caseHead: ["Cas", "Montant"], now: " (actuel)", diff: "Écart", bridgeHead: ["Étape", "Montant", "Cumul"], howCalc: "Comment est-ce calculé ?", nextCheck: "À vérifier ensuite",
+    table: "Voir en tableau", caseHead: ["Cas", "Montant"], now: " (actuel)", diff: "Écart", bridgeHead: ["Étape", "Montant", "Cumul"], howCalc: "Comment est-ce calculé ?", nextCheck: "À vérifier ensuite", less: "Diminuer", more: "Augmenter", copySteps: "Copier le calcul", copied: "Copié",
   },
   es: {
     modeGroup: "Modo de vista", easy: "Sencillo", easyHint: "Responde unas preguntas", expert: "Experto", expertHint: "Introduce los números", input: "Datos", questions: "Preguntas",
@@ -125,7 +129,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     sweepMarks: "Las líneas discontinuas marcan umbrales donde cambian las reglas. Toca o arrastra el gráfico.", sweepPlain: "Toca o arrastra el gráfico para cambiar el valor.",
     tornadoTitle: "¿Qué mueve más el resultado?", tornadoCaption: (p) => `Rango del resultado si cada supuesto baja o sube un ${p} %. Arriba, lo que más importa. La línea vertical es el resultado actual.`,
     tornadoHead: (p) => ["Supuesto", `Con −${p} %`, `Con +${p} %`, "Rango"], lower: "Supuesto más bajo", higher: "Supuesto más alto",
-    table: "Ver como tabla", caseHead: ["Caso", "Importe"], now: " (actual)", diff: "Diferencia", bridgeHead: ["Paso", "Importe", "Acumulado"], howCalc: "¿Cómo se calculó?", nextCheck: "Revisa después",
+    table: "Ver como tabla", caseHead: ["Caso", "Importe"], now: " (actual)", diff: "Diferencia", bridgeHead: ["Paso", "Importe", "Acumulado"], howCalc: "¿Cómo se calculó?", nextCheck: "Revisa después", less: "Reducir", more: "Aumentar", copySteps: "Copiar el cálculo", copied: "Copiado",
   },
 };
 

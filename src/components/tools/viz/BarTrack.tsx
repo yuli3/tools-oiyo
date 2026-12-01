@@ -20,7 +20,7 @@ export default function BarTrack({ segments, marker }: { segments: Segment[]; ma
       {segments.map((s, i) => {
         const a = clamp(Math.min(s.from, s.to));
         const b = clamp(Math.max(s.from, s.to));
-        return <rect key={i} x={a} y="1" width={Math.max(b - a, 0.4)} height="8" rx="0.8" className={TONE[s.tone] + " transition-all duration-150 motion-reduce:transition-none"} />;
+        return <rect key={i} x={a} y="1" width={Math.max(b - a, 0.4)} height="8" rx="0.8" className={TONE[s.tone] + " motion-svg-bar"} />;
       })}
       {marker !== undefined && <rect x={clamp(marker) - 0.25} y="0" width="0.5" height="10" className="fill-foreground" />}
     </svg>

@@ -4,6 +4,7 @@ import { simplifiedWithholding } from "../../../lib/kr-payroll-month-2026";
 import NumberField from "../payroll/NumberField";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
+import RollNumber from "../../motion/RollNumber";
 
 const TOOL_ID = "simplified-withholding-tax-calculator";
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
@@ -32,15 +33,15 @@ export default function SimplifiedWithholding() {
       <section className="grid gap-3 sm:grid-cols-3" aria-label="결과">
         <div className="rounded-xl border border-primary bg-primary/5 p-4">
           <p className="text-sm text-muted-foreground">이번 달 뗄 소득세</p>
-          <p className="mt-1 text-2xl font-bold text-primary">{won(r.incomeTax)}</p>
+          <p className="mt-1 text-2xl font-bold text-primary"><RollNumber value={won(r.incomeTax)} /></p>
         </div>
         <div className="rounded-xl border p-4">
           <p className="text-sm text-muted-foreground">지방소득세(10%)</p>
-          <p className="mt-1 text-2xl font-bold">{won(r.localTax)}</p>
+          <p className="mt-1 text-2xl font-bold"><RollNumber value={won(r.localTax)} /></p>
         </div>
         <div className="rounded-xl border p-4">
           <p className="text-sm text-muted-foreground">합계</p>
-          <p className="mt-1 text-2xl font-bold">{won(r.total)}</p>
+          <p className="mt-1 text-2xl font-bold"><RollNumber value={won(r.total)} /></p>
         </div>
       </section>
 

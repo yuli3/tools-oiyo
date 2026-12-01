@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { Field, FieldGroup, FieldLabel } from './FieldShim';
 import { InputGroup, InputGroupAddon, InputGroupInput } from './FieldShim';
+import RollNumber from "../motion/RollNumber";
 
 // ── Shared helpers ────────────────────────────────────────────────────────────
 
@@ -305,7 +306,7 @@ export const MultiplierCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ local
           <p className="text-xs text-primary mb-1">
             {locale === 'ko' ? '승수 k = 1/(1-MPC)' : 'Multiplier k = 1/(1-MPC)'}
           </p>
-          <p className="text-2xl font-bold text-foreground">{fmt(multiplier)}</p>
+          <p className="text-2xl font-bold text-foreground"><RollNumber value={fmt(multiplier)} /></p>
         </div>
         <div className="bg-muted border border-border rounded-xl p-3 text-center">
           <p className="text-xs text-primary mb-1">

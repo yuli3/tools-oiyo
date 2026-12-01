@@ -4,6 +4,7 @@ import { FEES_AS_OF, SURCHARGE_CASES, appraisalFee, type SurchargeId } from "../
 import LaborResult from "../labor/LaborResult";
 import NumberField from "../payroll/NumberField";
 import { track } from "../viz/track";
+import RollNumber from "../../motion/RollNumber";
 
 const TOOL_ID = "appraisal-fee-calculator";
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
@@ -31,9 +32,9 @@ export default function AppraisalFee() {
         </div>
       </fieldset>
       <section className="grid gap-3 sm:grid-cols-3" aria-label="수수료 범위">
-        <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">하한(0.8배)</p><p className="mt-1 text-2xl font-bold">{won(r.low)}</p></div>
-        <div className="rounded-xl border border-primary bg-primary/5 p-4"><p className="text-sm text-muted-foreground">기준 수수료</p><p className="mt-1 text-2xl font-bold text-primary">{won(r.base)}</p></div>
-        <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">상한(1.2배)</p><p className="mt-1 text-2xl font-bold">{won(r.high)}</p></div>
+        <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">하한(0.8배)</p><p className="mt-1 text-2xl font-bold"><RollNumber value={won(r.low)} /></p></div>
+        <div className="rounded-xl border border-primary bg-primary/5 p-4"><p className="text-sm text-muted-foreground">기준 수수료</p><p className="mt-1 text-2xl font-bold text-primary"><RollNumber value={won(r.base)} /></p></div>
+        <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">상한(1.2배)</p><p className="mt-1 text-2xl font-bold"><RollNumber value={won(r.high)} /></p></div>
       </section>
       <LaborResult headline={r.surcharged ? "할증 전 별표 수수료예요" : "별표 수수료 범위예요"} items={r.items} dates={[]} datesTitle="날짜" note={`일반 정보예요. 감정평가를 의뢰받지 않아요. 국토교통부공고 제2026-145호 원문 기준, 확인 ${FEES_AS_OF}. 입력은 브라우저 밖으로 나가지 않아요.`} />
     </div>
