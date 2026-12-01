@@ -1,0 +1,18 @@
+[
+ {"id":"s01","card":"problem","text":"Accounting firms track hundreds of statutory filing deadlines, for clients in different countries. Each country counts the date differently. Missing one can cost a client fifteen hundred pounds in the UK, or twenty percent of the tax in Korea."},
+ {"id":"s02","shot":"01-empty.jpg","text":"DueDesk puts those deadlines inside Jira. It is a Forge app with a project page, a Rovo agent, and MCP tools."},
+ {"id":"s03","shot":"02-sample.jpg","text":"One click loads a sample firm: six clients in Japan, the UK, the US, France and South Korea. The board shows what is overdue, due this month and later, each with its legal source."},
+ {"id":"s04","shot":"03-addclient.jpg","text":"Adding a client takes three fields: name, country and financial year end. Here, a US C corporation with a September year end."},
+ {"id":"s05","shot":"04-saved.jpg","text":"The rules engine computes every filing date from that. Nobody types a due date by hand."},
+ {"id":"s06","shot":"05-created.jpg","text":"Create Jira tasks turns every open deadline into a task. Eleven tasks, in a few seconds."},
+ {"id":"s07","shot":"07-board.jpg","text":"They land on the normal Jira board, with due dates and labels for client and country, ready to assign."},
+ {"id":"s08","shot":"08-issue.jpg","text":"Each task carries the due date, the official source, and the late filing penalty."},
+ {"id":"s09","shot":"06-nodup.jpg","text":"Clicking again creates nothing. DueDesk never makes the same filing twice."},
+ {"id":"s10","shot":"09-ask.jpg","text":"Now the Rovo agent. We ask: what is due for my clients in the next thirty days?"},
+ {"id":"s11","shot":"10-answer.jpg","text":"It answers from the same data, with links to the Jira issues. The agent never calculates a date itself. Every date comes from an action."},
+ {"id":"s12","shot":"11-email.jpg","text":"Ask for a reminder email to a client, and it drafts one with the real deadlines and penalties."},
+ {"id":"s13","shot":"12-confirm.jpg","text":"The agent can also add a client. Rovo asks for confirmation before any change."},
+ {"id":"s14","shot":"13-created.jpg","text":"Then it creates that client's tasks in the project."},
+ {"id":"s15","shot":"14-how.jpg","text":"A daily trigger comments on open tasks seven days before, on the day, and when overdue, so the assignee gets a normal Jira notification. The same five actions are exposed as MCP tools."},
+ {"id":"s16","card":"close","text":"DueDesk. Every client's statutory filing deadline, as Jira work."}
+]
