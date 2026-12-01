@@ -78,8 +78,9 @@ after the next run). The How it works tab stands in for it.
 ## Checklist before pressing Submit
 
 - [x] App deployed to production environment and installed on the demo site (1 Dec, one-atlas-azak.atlassian.net)
-- [ ] Installation link pasted in Devpost (generated 1 Dec: Developer console → DueDesk → Distribution → Installation link, copy button)
+- [x] Installation link pasted in Devpost (generated 1 Dec: Developer console → DueDesk → Distribution → Installation link, copy button)
 - [x] Demo site has sample firm loaded and tasks created (trigger comment appears after the next daily run)
-- [ ] Video uploaded (public), link pasted
-- [ ] Category: Specialized Industries; bonus prizes ticked: Rovo agent, MCP
+- [x] Video uploaded (public), link pasted: https://www.youtube.com/watch?v=v7hVBgYzXnw
+- [x] Category: Specialized Industries; bonus prize: Rovo agents (Devpost allows one)
+- [x] Submitted on Devpost 1 Dec 2026: https://devpost.com/software/duedesk (editable until 22 Dec, 12:00 PT)
 - [x] Screenshots: board, task detail, agent answer, reminder email (`docs/video/shots/`)
