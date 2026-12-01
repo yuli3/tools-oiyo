@@ -1,0 +1,28 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/plan/CasePrepFlow';
+// AI 전문가 집중 계획 6번 상황 (2026-12-01). Logic: lib/case-prep-2026.ts (kr-desks-2026 claimrefused + consult-memo-2026 재사용, 계산·판단 없음).
+const c = {
+  introTitle: '보험금을 거절당하거나 깎였을 때, 상담 전에 한 번에 정리',
+  intro: '어떤 보험인지, 보험사가 말한 이유, 지난 기간을 고르면 먼저 확인할 것과 할 일, 근거 조문, 무료 창구를 한 화면에 모아 줘요. 챙길 서류를 체크하고 날짜를 넣으면 금융감독원 분쟁조정이나 손해사정·법률 상담에 가져갈 준비서가 만들어지고, 이 브라우저에 저장해 두었다가 이어서 쓸 수 있어요.',
+  formulaTitle: '이렇게 정리해요',
+  formulas: [
+    { title: '판단하지 않아요', body: '보험금을 받을 수 있는지, 얼마인지는 판단하지 않아요. 상법과 약관 관련 법에 적힌 기한과 확인할 점만 보여 줘요.' },
+    { title: '가장 중요한 기한', body: '보험금 청구권은 3년이 지나면 시효로 사라질 수 있어요(상법 제662조). 고지의무를 이유로 한 해지는 보험사가 안 날부터 1개월, 계약일부터 3년이 지나면 할 수 없어요(상법 제651조).' },
+    { title: '저장', body: '저장을 누를 때만 이 브라우저에 남아요. 서버로 보내지 않아요.' },
+  ],
+  howToTitle: '이렇게 써요',
+  steps: ['보험 종류와 지금 상황, 보험사가 말한 이유를 골라요.', '가입일·사고일·청구일·통지받은 날 중 아는 날짜를 넣어요.', '가진 서류를 체크하고 먼저 확인할 것을 읽어요.', '준비서를 복사하거나 인쇄해서 상담에 가져가요.'],
+  faqTitle: '자주 묻는 질문',
+  faqs: [
+    { question: '분쟁조정은 돈이 드나요?', answer: '금융감독원 분쟁조정은 비용이 들지 않아요. e-금융민원센터나 1332로 신청해요(금융소비자 보호에 관한 법률 제36조).' },
+    { question: '가입할 때 병력을 말하지 않았어요. 무조건 못 받나요?', answer: '알리지 않은 사실과 사고 사이에 관계가 없다는 것이 증명되면 보험금은 지급돼요(상법 제655조). 해지할 수 있는 기간도 정해져 있어요(제651조).' },
+    { question: '저장한 내용은 어디에 있나요?', answer: '이 기기의 이 브라우저에만 있어요. "지우기"로 언제든 지울 수 있어요.' },
+  ],
+  disclaimer: '일반 정보이며 법률·보험 자문이 아니에요. 개별 사안은 금융감독원 등 무료 공식 창구나 자격사에 확인하세요.',
+};
+const sources: [string, string][] = [['국가법령정보센터 상법', 'https://www.law.go.kr/법령/상법'], ['국가법령정보센터 약관의 규제에 관한 법률', 'https://www.law.go.kr/법령/약관의규제에관한법률'], ['국가법령정보센터 금융소비자 보호에 관한 법률', 'https://www.law.go.kr/법령/금융소비자보호에관한법률']];
+---
+<DebtReliefPage slug="insurance-claim-denied-consult-prep" c={c} sources={sources} sourcesTitle="출처" checked="조문 확인: 2026-12-01">
+  <T client:load flow="insurance" />
+</DebtReliefPage>

@@ -36,6 +36,38 @@
   --color-office-desk-dark: #1f1912;
 }
 
+/* 2026-12-01 움직임 토큰 (세운: "애니메이션은 최소, 필요한 곳은 과감하게", 모션 감소 존중).
+   스프링(강성·감쇠)을 lib/spring-motion.ts로 표본 떠서 CSS linear()로 미리 계산했어요. 숫자를 바꾸면 spring-motion.test.ts가 알려 줘요.
+   쓰는 곳: 상담 준비서 한 문제씩 넘기기, 진행 막대, 결과 목록 차례로 나타나기, 복사 성공. */
+:root {
+  --ease-settle: linear(0, 0.087, 0.259, 0.47, 0.666, 0.824, 0.931, 1.005, 1.045, 1.06, 1.06, 1.051, 1.039, 1.027, 1.016, 1.007, 1.002, 0.998, 0.997, 0.996, 0.997, 0.997, 0.998, 0.999, 1);
+  --dur-settle: 628ms;
+  --ease-soft: linear(0, 0.056, 0.19, 0.342, 0.494, 0.632, 0.756, 0.847, 0.915, 0.966, 0.997, 1.015, 1.025, 1.028, 1.027, 1.024, 1.019, 1.015, 1.011, 1.007, 1.005, 1.003, 1.001, 1, 1);
+  --dur-soft: 532ms;
+  --ease-pop: linear(0, 0.266, 0.76, 1.152, 1.303, 1.247, 1.1, 0.97, 0.91, 0.918, 0.961, 1.003, 1.026, 1.027, 1.015, 1.001, 0.993, 0.992, 0.995, 0.999, 1.002, 1.003, 1.002, 1.001, 1);
+  --dur-pop: 840ms;
+  --ease-fade: linear(0, 0.064, 0.2, 0.36, 0.503, 0.643, 0.758, 0.847, 0.912, 0.957, 0.984, 1.003, 1.013, 1.017, 1.017, 1.015, 1.013, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1);
+  --dur-fade: 433ms;
+  --stagger: 45ms;
+}
+@keyframes motion-step-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes motion-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes motion-pop { 0% { transform: scale(0.92); } 100% { transform: scale(1); } }
+.motion-step-in { animation: motion-step-in var(--dur-soft) var(--ease-soft) both; }
+.motion-stagger > * { animation: motion-fade-up var(--dur-fade) var(--ease-fade) both; }
+.motion-stagger > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+.motion-stagger > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.motion-stagger > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+.motion-stagger > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+.motion-stagger > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+.motion-stagger > :nth-child(7) { animation-delay: calc(var(--stagger) * 6); }
+.motion-stagger > :nth-child(n + 8) { animation-delay: calc(var(--stagger) * 7); }
+.motion-pop { animation: motion-pop var(--dur-pop) var(--ease-pop) both; }
+.motion-bar { transition: width var(--dur-settle) var(--ease-settle); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
 /* 2026-11-30 가족 글꼴 규칙: 본문·UI 는 시스템 고딕, 페이지·구역 제목(h1·h2)만 명조.
    oiyo·wiki·blog·news 와 같은 규칙이라 사이트를 오가도 한 가족으로 보인다.
    명조는 oiyo-astro 와 같은 KS X 1001 2,350자 서브셋(191KB)이고, h1·h2 가 있는 화면에서만 받는다.

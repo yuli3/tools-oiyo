@@ -71,3 +71,47 @@ test("inherit: debts after 3 months points to special qualified acceptance and �
   assert.ok(t.memo.includes("세무사"));
   assert.ok(!t.tools.some((x) => x.href === "/ko/inheritance-consult-prep/"));
 });
+
+test("insurance: disclosure denial over 3 years, no written reason", () => {
+  const r = buildCasePrep("insurance", { answers: { kind: "health", stage: "cancel", reason: "disclose", written: "no", elapsed: "over" }, have: ["보험증권", "없는 서류"] });
+  assert.ok(r.checks.some((c) => c.includes("제651조")));
+  assert.ok(r.checks.some((c) => c.includes("제655조")));
+  assert.ok(r.checks.some((c) => c.includes("서면으로 달라고")));
+  assert.ok(r.checks.some((c) => c.includes("제662조")));
+  assert.ok(r.checks.some((c) => c.includes("분쟁조정")));
+  assert.ok(r.laws.includes("상법 제662조"));
+  assert.ok(r.memo.includes("[v] 보험증권"));
+  assert.ok(r.memo.includes("[ ] 약관·상품설명서"));
+  assert.ok(!r.memo.includes("없는 서류"));
+  assert.equal(r.missing.length, r.docs.length - 1);
+  const car = buildCasePrep("insurance", { answers: { kind: "car", stage: "denied", reason: "exclude", written: "yes", elapsed: "y1" } });
+  assert.ok(car.checks.some((c) => c.includes("과실비율")));
+  assert.ok(car.checks.some((c) => c.includes("약관의 규제")));
+  assert.ok(!car.checks.some((c) => c.includes("서면으로 달라고")));
+});
+
+test("debt: late 90 days, no income, loan shark, court papers, harassment, crisis", () => {
+  const r = buildCasePrep("debt", { answers: { late: "d90", income: "none", lender: "loan", court: "paper", harass: "yes", living: "crisis" }, amount: 40000000 });
+  assert.ok(r.checks.some((c) => c.includes("개인채무조정")));
+  assert.ok(r.checks.some((c) => c.includes("개인파산")));
+  assert.ok(r.checks.some((c) => c.includes("연 20%")));
+  assert.ok(r.checks.some((c) => c.includes("2주 안에")));
+  assert.ok(r.checks.some((c) => c.includes("밤 9시")));
+  assert.ok(r.checks.some((c) => c.includes("129")));
+  assert.ok(r.help.includes("신용회복위원회 1600-5500"));
+  assert.ok(r.tools.some((t) => t.href === "/ko/personal-rehabilitation-calculator/"));
+  const s = buildCasePrep("debt", { answers: { late: "none", income: "steady", lender: "family", court: "seize", harass: "no", living: "ok" } });
+  assert.ok(s.checks.some((c) => c.includes("신속채무조정")));
+  assert.ok(!s.checks.some((c) => c.includes("제579조")));
+  assert.ok(s.checks.some((c) => c.includes("채무조정 대상이 아니에요")));
+  assert.ok(s.checks.some((c) => c.includes("제246조")));
+});
+
+test("every flow has docs, a page and unique slug", () => {
+  const slugs = Object.values(CASE_FLOWS).map((f) => f.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const f of Object.values(CASE_FLOWS)) {
+    assert.ok(f.docs.length >= 3, f.id);
+    assert.ok(existsSync(new URL(`../pages/ko/${f.slug}.astro`, import.meta.url)), f.slug);
+  }
+});

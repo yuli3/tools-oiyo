@@ -297,7 +297,7 @@ export const KR_DESKS: Desk[] = [
       { when: "다투고 싶다면", what: "금융감독원 분쟁조정을 신청할 수 있어요." },
       { when: "3년 안", what: "보험금 청구권은 3년이 지나면 소멸해요.", law: "상법 제662조" },
     ],
-    tools: [T("/ko/insurance-law-guide/", "보험 법령 길잡이"), T("/ko/silson-insurance-generation-calculator/", "실손 세대별 자기부담"), T("/ko/disability-fault-claim-calculator/", "장해·과실 보험금"), T("/ko/statute-limitations-calculator/", "소멸시효")],
+    tools: [T("/ko/insurance-claim-denied-consult-prep/", "상담 준비서 만들기"), T("/ko/insurance-law-guide/", "보험 법령 길잡이"), T("/ko/silson-insurance-generation-calculator/", "실손 세대별 자기부담"), T("/ko/disability-fault-claim-calculator/", "장해·과실 보험금"), T("/ko/statute-limitations-calculator/", "소멸시효")],
     help: ["금융감독원 1332"],
   },
   // ── 상담을 많이 찾는 일 2 (2026-11-24, CHOSEUN "상담자 니즈에 따른 도구와 스킬 계속 추가") ──

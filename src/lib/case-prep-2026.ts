@@ -5,8 +5,8 @@
 import { KR_DESKS, type Desk } from "./kr-desks-2026.ts";
 import { buildConsultMemo } from "./consult-memo-2026.ts";
 
-export const CASE_PREP_AS_OF = "2026-11-24";
-export type CaseFlowId = "deposit" | "lend" | "yearend" | "inherit";
+export const CASE_PREP_AS_OF = "2026-12-01";
+export type CaseFlowId = "deposit" | "lend" | "yearend" | "inherit" | "insurance" | "debt";
 export type Choice = { id: string; label: string };
 export type Question = { id: string; label: string; choices: Choice[] };
 export type DateField = { id: string; label: string; what: string };
@@ -16,6 +16,7 @@ export type CaseInput = {
   amount?: number;
   wants?: string;
   questions?: string[];
+  have?: string[]; // 체크한 서류 (docs 중)
 };
 type Rule = { when: (a: Record<string, string>, x: CaseInput) => boolean; text: string };
 type Step = { when: string; what: string; law?: string };
@@ -34,6 +35,7 @@ export type CaseFlow = {
   dates: DateField[];
   rules: Rule[];
   extraTools: Link[];
+  docs: string[]; // 챙길 서류 체크리스트 (2026-12-01). 체크한 것·안 한 것이 준비서에 들어가요.
 };
 
 const yn = (yes: string, no: string): Choice[] => [{ id: "yes", label: yes }, { id: "no", label: no }, { id: "unknown", label: "모르겠어요" }];
@@ -71,6 +73,7 @@ export const CASE_FLOWS: Record<CaseFlowId, CaseFlow> = {
       { when: () => true, text: "임대차계약서, 등기부등본, 보증금 이체 내역, 집주인과 주고받은 문자를 모아 두면 상담과 신청이 빨라져요." },
     ],
     extraTools: [{ href: "/ko/housing-lease-report-checker/", title: "전월세 신고 확인" }],
+    docs: ["임대차계약서", "등기부등본(최근 것)", "보증금 이체 내역", "전입신고·확정일자 확인 자료", "집주인과 주고받은 문자·통화 기록", "보증보험 증서(가입했다면)"],
   },
   lend: {
     id: "lend",
@@ -104,6 +107,7 @@ export const CASE_FLOWS: Record<CaseFlowId, CaseFlow> = {
       { when: (a) => a.kind !== "wage", text: "내용증명은 독촉한 기록을 남겨요. 다만 내용증명만으로는 시효가 멈추지 않고, 6개월 안에 지급명령·소송 같은 절차를 밟아야 해요(민법 제174조)." },
     ],
     extraTools: [{ href: "/ko/job-exit-consult-prep/", title: "퇴사·해고·체불 상담 준비서" }],
+    docs: ["차용증·계약서", "이체 내역", "빌려준 돈이라는 내용의 문자·카톡", "상대 이름·연락처·주소", "독촉한 기록(내용증명 등)"],
   },
 
   yearend: {
@@ -147,6 +151,7 @@ export const CASE_FLOWS: Record<CaseFlowId, CaseFlow> = {
       { when: () => true, text: "안경·교복비, 일부 기부금처럼 간소화에 안 나오는 자료는 영수증을 따로 받아야 해요." },
     ],
     extraTools: [],
+    docs: ["이전 회사 근로소득 원천징수영수증(옮겼다면)", "간소화에 없는 영수증(안경·교복·기부금)", "부양가족 가족관계증명서", "월세 계약서·이체 내역(월세라면)", "작년 원천징수영수증(빠뜨린 공제가 있다면)"],
   },
   inherit: {
     id: "inherit",
@@ -180,6 +185,90 @@ export const CASE_FLOWS: Record<CaseFlowId, CaseFlow> = {
       { when: () => true, text: "상속세는 상속이 시작된 달의 말일부터 6개월 안에 신고해요(상속세 및 증여세법 제67조). 낼 세금이 없어 보여도 상담 때 재산 목록을 가져가세요." },
     ],
     extraTools: [],
+    docs: ["가족관계증명서·기본증명서(돌아가신 분)", "사망진단서", "안심상속 조회 결과", "유언장(있다면, 뜯지 말고)", "부동산 등기부등본", "빚 관련 통지서"],
+  },
+  // AI 전문가 집중 계획 6·7번 (2026-12-01): 보험금 거절, 빚·생활위기. 계산·판단 없음.
+  insurance: {
+    id: "insurance",
+    slug: "insurance-claim-denied-consult-prep",
+    desk: "claimrefused",
+    expert: "court",
+    title: "보험금 거절·삭감",
+    amountLabel: "청구한 보험금(원)",
+    questions: [
+      { id: "kind", label: "어떤 보험인가요?", choices: [{ id: "silson", label: "실손의료보험" }, { id: "health", label: "진단·수술·입원 보험(상해·질병)" }, { id: "car", label: "자동차보험" }, { id: "life", label: "생명(사망)보험" }] },
+      { id: "stage", label: "지금 어떤 상황인가요?", choices: [{ id: "review", label: "심사 중이거나 서류를 더 달래요" }, { id: "denied", label: "거절·삭감 통지를 받았어요" }, { id: "cancel", label: "계약 해지 통보까지 받았어요" }] },
+      { id: "reason", label: "보험사가 말한 이유는요?", choices: [{ id: "disclose", label: "가입할 때 알리지 않은 병력(고지의무)" }, { id: "exclude", label: "약관상 보장하지 않는 경우(면책)" }, { id: "medical", label: "의료자문 결과" }, { id: "unknown", label: "이유를 잘 모르겠어요" }] },
+      { id: "written", label: "거절 이유를 서면(문서·문자)으로 받았나요?", choices: yn("받았어요", "말로만 들었어요") },
+      { id: "elapsed", label: "사고·진단 뒤 얼마나 지났나요?", choices: [{ id: "y1", label: "1년이 안 됐어요" }, { id: "y3", label: "1~3년" }, { id: "over", label: "3년이 넘었어요" }] },
+    ],
+    dates: [
+      { id: "join", label: "보험 가입일", what: "보험 가입(계약 성립)" },
+      { id: "event", label: "사고·진단일", what: "보험사고(사고·진단)" },
+      { id: "claim", label: "보험금 청구일", what: "보험금 청구" },
+      { id: "notice", label: "거절·해지 통지 받은 날", what: "보험사 거절·해지 통지" },
+    ],
+    rules: [
+      { when: (a) => a.written !== "yes", text: "거절·삭감 이유와 근거가 된 약관 조항을 서면으로 달라고 요청해요. 말로 들은 내용은 날짜와 담당자 이름을 적어 두세요." },
+      { when: (a) => a.reason === "disclose", text: "고지의무 위반을 이유로 한 해지는 보험사가 그 사실을 안 날부터 1개월, 계약한 날부터 3년이 지나면 할 수 없어요. 보험사가 계약 때 이미 알았거나 중대한 과실로 몰랐을 때도 해지할 수 없어요(상법 제651조)." },
+      { when: (a) => a.reason === "disclose", text: "알리지 않은 사실과 이번 사고 사이에 관계가 없다는 것이 증명되면 보험금은 지급돼요(상법 제655조). 가입할 때 설계사가 '알릴 필요 없다'고 했다면 그 내용과 날짜를 적어 두세요." },
+      { when: (a) => a.reason === "exclude", text: "보험사가 가입할 때 중요한 약관 내용을 설명하지 않았다면 그 조항을 계약 내용이라고 주장할 수 없어요(약관의 규제에 관한 법률 제3조). 가입 때 받은 약관·상품설명서·청약서를 찾아 두세요." },
+      { when: (a) => a.reason === "medical", text: "의료자문 결과에 동의하지 않으면 주치의 소견서와 진료기록을 준비해요. 약관에 의견이 다를 때 양쪽이 함께 정한 제3의 의료기관에서 다시 판정받는 절차가 있는지 확인하세요(상품마다 달라요)." },
+      { when: (a) => a.reason === "unknown", text: "이유를 모르면 다툴 곳도 정할 수 없어요. 보험사 고객센터에 거절 사유서와 심사 결과를 요청하는 것부터 해요." },
+      { when: (a) => a.stage === "cancel", text: "해지 통보를 받았다면 해지 사유와 통지 날짜를 확인하고, 해지환급금과 보험금을 각각 어떻게 처리했는지 서면으로 받아 두세요." },
+      { when: (a) => a.kind === "car", text: "자동차 사고의 과실 비율이 다투어지면 손해보험협회의 과실비율 분쟁 심의 절차도 있어요. 블랙박스 영상과 사고 사진을 지우지 말고 보관하세요." },
+      { when: (a) => a.kind === "silson", text: "실손보험은 가입 시기(세대)마다 자기부담 비율과 보장 범위가 달라요. 아래 계산기로 내 세대를 먼저 확인하세요." },
+      { when: (a) => a.elapsed === "over", text: "보험금 청구권은 3년이 지나면 시효로 사라질 수 있어요(상법 제662조). 그동안 청구하거나 보험사가 답한 기록이 있다면 날짜순으로 모아 바로 상담받으세요." },
+      { when: (a) => a.elapsed === "y3", text: "보험금 청구권의 시효는 3년이에요(상법 제662조). 3년이 가까워지고 있다면 분쟁조정 신청을 미루지 마세요." },
+      { when: () => true, text: "금융감독원에 분쟁조정을 신청할 수 있어요(금융소비자 보호에 관한 법률 제36조). 비용이 들지 않고 온라인(e-금융민원센터)이나 1332로 접수해요." },
+    ],
+    extraTools: [{ href: "/ko/insurance-explanation-record/", title: "보험 설명 기록 확인" }],
+    docs: ["보험증권", "약관·상품설명서", "청약서(가입 때 알린 내용)", "거절·삭감 통지서", "진단서·진료기록·영수증", "보험사와 통화·문자 기록"],
+  },
+  debt: {
+    id: "debt",
+    slug: "debt-crisis-consult-prep",
+    expert: "court",
+    title: "빚·생활위기",
+    amountLabel: "갚아야 할 빚 합계(원, 대략)",
+    questions: [
+      { id: "late", label: "연체는 어느 정도인가요?", choices: [{ id: "none", label: "아직 연체 전인데 갚기 힘들어요" }, { id: "d30", label: "30일 안쪽으로 밀렸어요" }, { id: "d89", label: "31~89일 밀렸어요" }, { id: "d90", label: "90일 넘게 밀렸어요" }] },
+      { id: "income", label: "소득은 어떤가요?", choices: [{ id: "steady", label: "월급처럼 꾸준히 들어와요" }, { id: "low", label: "들쭉날쭉하거나 적어요" }, { id: "none", label: "지금은 소득이 없어요" }] },
+      { id: "lender", label: "주로 어디에 진 빚인가요?", choices: [{ id: "bank", label: "은행·카드사·캐피탈" }, { id: "loan", label: "대부업체·사채" }, { id: "family", label: "가족·지인" }, { id: "mixed", label: "여러 곳이 섞여 있어요" }] },
+      { id: "court", label: "독촉 말고 법원 서류나 압류가 있었나요?", choices: [{ id: "no", label: "아직 없어요" }, { id: "paper", label: "지급명령·소장을 받았어요" }, { id: "seize", label: "통장·월급이 압류됐어요" }] },
+      { id: "harass", label: "밤늦은 전화, 가족에게 알리기 같은 독촉을 받나요?", choices: yn("받고 있어요", "없어요") },
+      { id: "living", label: "생활비·월세·공과금은요?", choices: [{ id: "ok", label: "아직은 감당돼요" }, { id: "crisis", label: "생활비도 밀리기 시작했어요" }] },
+    ],
+    dates: [
+      { id: "first", label: "처음 연체한 날", what: "처음 연체" },
+      { id: "paper", label: "법원 서류 받은 날", what: "법원 서류(지급명령·소장) 받음" },
+      { id: "seize", label: "압류된 날", what: "통장·급여 압류" },
+    ],
+    steps: [
+      { when: "먼저", what: "빚 목록을 만들어요. 어디에, 얼마를, 이자 몇 %로, 언제부터 밀렸는지 한 줄씩 적어요." },
+      { when: "연체 전·초기", what: "신용회복위원회(1600-5500)에서 연체 기간에 맞는 채무조정을 상담해요. 연체 전·30일 이하는 신속채무조정, 31~89일은 사전채무조정, 90일 이상은 개인채무조정이에요." },
+      { when: "은행·카드 빚이 3천만 원 미만이면", what: "금융회사에 직접 채무조정을 요청할 수도 있어요.", law: "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률" },
+      { when: "꾸준한 소득이 있으면", what: "법원 개인회생으로 보통 3년 동안 갚을 수 있는 만큼 갚고 나머지를 면책받는 길이 있어요.", law: "채무자 회생 및 파산에 관한 법률 제579조" },
+      { when: "갚을 수 없으면", what: "법원 개인파산·면책 신청을 상담해요.", law: "채무자 회생 및 파산에 관한 법률 제556조" },
+    ],
+    tools: [{ href: "/ko/personal-rehabilitation-calculator/", title: "개인회생 월 변제금" }, { href: "/ko/household-money-checkup/", title: "가계 재무 건강검진" }, { href: "/ko/statute-limitations-calculator/", title: "소멸시효" }, { href: "/ko/legal-aid-eligibility-check/", title: "법률구조공단 소송지원 대상" }],
+    help: ["신용회복위원회 1600-5500", "서민금융통합지원센터 1397", "금융감독원 불법사금융신고 1332", "보건복지상담센터 129 (긴급복지)", "대한법률구조공단 132"],
+    rules: [
+      { when: (a) => a.late === "none" || a.late === "d30", text: "연체가 길어지기 전에 상담할수록 고를 수 있는 방법이 많아요. 신용회복위원회 신속채무조정은 연체 전이나 30일 이하일 때 신청해요." },
+      { when: (a) => a.late === "d89", text: "연체 31~89일이면 신용회복위원회 사전채무조정을 상담해요. 90일을 넘기면 개인채무조정으로 넘어가요." },
+      { when: (a) => a.late === "d90", text: "연체 90일이 넘었다면 신용회복위원회 개인채무조정과 법원 개인회생·파산을 함께 비교해 상담받으세요." },
+      { when: (a) => a.income === "steady" && a.late !== "none", text: "꾸준한 소득이 있으면 개인회생을 쓸 수 있어요(담보 없는 빚 10억 원, 담보 있는 빚 15억 원 이하, 채무자회생법 제579조). 아래 계산기로 월 변제금을 어림해 보세요." },
+      { when: (a) => a.income === "none", text: "소득이 없어 갚을 수 없다면 법원 개인파산·면책을 상담해요. 법률구조공단과 법원 상담 창구에서 무료로 안내받을 수 있어요." },
+      { when: (a) => a.lender === "loan" || a.lender === "mixed", text: "이자는 연 20%를 넘을 수 없고, 넘는 부분은 무효예요(이자제한법 제2조, 대부업법). 미등록 업체이거나 이자가 이보다 높으면 금융감독원 1332에 신고하고 상담하세요." },
+      { when: (a) => a.lender === "family", text: "가족·지인 빚은 신용회복위원회 채무조정 대상이 아니에요. 개인회생·파산에는 함께 넣어야 하니 빌린 날짜와 금액을 적어 두세요." },
+      { when: (a) => a.harass === "yes", text: "정당한 이유 없이 밤 9시부터 아침 8시 사이에 전화·방문하는 독촉은 금지되고, 가족·직장에 빚을 알리는 것도 제한돼요(채권의 공정한 추심에 관한 법률 제9조 등). 금융회사 빚은 7일에 7번을 넘는 추심 연락도 제한돼요. 통화 녹음과 문자를 남겨 두세요." },
+      { when: (a) => a.court === "paper", text: "지급명령은 받은 날부터 2주 안에 이의신청하지 않으면 확정돼요(민사소송법 제470조). 소장을 받았다면 30일 안에 답변서를 내요(제256조). 받은 날짜를 꼭 적어 두세요." },
+      { when: (a) => a.court === "seize", text: "생계에 필요한 일정 금액의 예금과 급여는 압류가 금지돼요(민사집행법 제246조). 압류된 통장이 있으면 법원에 압류금지채권 범위 변경을 신청할 수 있는지 상담하세요." },
+      { when: (a) => a.living === "crisis", text: "생활비까지 밀렸다면 129(보건복지상담센터)로 긴급복지 생계지원을 먼저 문의해요. 주민센터에서도 신청할 수 있어요." },
+      { when: () => true, text: "오래된 빚은 소멸시효가 지났을 수 있어요(금융회사 빚은 보통 5년, 상법 제64조). 시효가 의심되는 빚은 일부라도 갚기 전에 먼저 상담하세요." },
+    ],
+    extraTools: [],
+    docs: ["빚 목록(어디·얼마·이자율·연체 시작일)", "신용정보 조회 결과(무료 조회)", "최근 3개월 소득 자료", "임대차계약서·월세 이체 내역", "법원 서류·압류 통지서", "독촉 문자·통화 녹음"],
   },
 };
 
@@ -203,6 +292,7 @@ export function buildCasePrep(id: CaseFlowId, x: CaseInput) {
   const events = flow.dates
     .map((f) => (x.dates?.[f.id] && dateRe.test(x.dates[f.id]) ? { date: x.dates[f.id], what: f.what } : null))
     .filter(Boolean) as { date: string; what: string }[];
+  const have = new Set((x.have ?? []).filter((h) => flow.docs.includes(h)));
   const situation = `${flow.title} · ${flow.questions.map((q) => q.choices.find((c) => c.id === x.answers[q.id])?.label).join(" · ")}`;
   const memo = buildConsultMemo({ expert: typeof flow.expert === "function" ? flow.expert(x.answers) : flow.expert, situation, events, amount: x.amount, wants: x.wants, questions: x.questions });
   const text = [
@@ -216,8 +306,12 @@ export function buildCasePrep(id: CaseFlowId, x: CaseInput) {
     "",
     "10. 무료 창구",
     ...d.help.map((h) => `- ${h}`),
+    "",
+    "11. 챙길 서류",
+    ...flow.docs.map((doc) => `${have.has(doc) ? "[v]" : "[ ]"} ${doc}`),
   ].join("\n");
-  return { asOf: CASE_PREP_AS_OF, flow: flow.id, title: d.title, steps: d.steps, tools, help: d.help, laws, checks, memo: text };
+  const missing = flow.docs.filter((doc) => !have.has(doc));
+  return { asOf: CASE_PREP_AS_OF, flow: flow.id, title: d.title, steps: d.steps, tools, help: d.help, laws, checks, docs: flow.docs, missing, memo: text };
 }
 
 // 사건 파일: 흐름마다 다른 키로 이 브라우저에만 저장해요 (퇴사 흐름의 oiyo-case-v1과 겹치지 않게).
