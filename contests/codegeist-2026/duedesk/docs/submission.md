@@ -64,8 +64,8 @@ Screen recording only; narration can be read from this script (or captions only)
 
 ## Checklist before pressing Submit
 
-- [ ] App deployed to production environment and installed on the demo site
-- [ ] Installation link generated (Developer console → Distribution → sharing on) and pasted in Devpost
+- [x] App deployed to production environment and installed on the demo site (1 Dec, one-atlas-azak.atlassian.net)
+- [ ] Installation link pasted in Devpost (generated 1 Dec: Developer console → DueDesk → Distribution → Installation link, copy button)
 - [ ] Demo site has sample firm loaded, tasks created, one trigger comment visible
 - [ ] Video uploaded (public), link pasted
 - [ ] Category: Specialized Industries; bonus prizes ticked: Rovo agent, MCP
