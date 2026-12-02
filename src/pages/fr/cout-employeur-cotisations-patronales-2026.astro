@@ -1,0 +1,57 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrEmployerCost as T } from '../../components/tools/fr/FrGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/fr-gap-pack-2026.ts
+const c = {
+  "introTitle": "Combien coûte un salarié au-delà du brut ?",
+  "intro": "Au salaire brut s'ajoutent les cotisations patronales : maladie (7 % ou 13 %), solidarité autonomie 0,3 %, vieillesse 8,55 % jusqu'au plafond et 2,11 % sur la totalité, allocations familiales (3,45 % ou 5,25 %), chômage 4 % et AGS 0,25 %, retraite complémentaire, FNAL et dialogue social. Le plafond mensuel de la sécurité sociale est de 4 005 € en 2026. La réduction générale, qui allège le coût des bas salaires, n'est pas calculée ici.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Sur la totalité",
+      "body": "Maladie 7 % ou 13 % ; CSA 0,3 % ; vieillesse 2,11 % ; famille 3,45 % ou 5,25 % ; dialogue social 0,16 %."
+    },
+    {
+      "title": "Jusqu’au plafond (4 005 €)",
+      "body": "Vieillesse 8,55 % ; retraite complémentaire 4,72 % + CEG 1,29 % ; FNAL 0,10 % (moins de 50 salariés)."
+    },
+    {
+      "title": "Jusqu’à 4 plafonds",
+      "body": "Chômage 4 % ; AGS 0,25 %."
+    },
+    {
+      "title": "Non calculé",
+      "body": "Réduction générale, formation, apprentissage, versement mobilité, prévoyance, mutuelle."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Saisissez le salaire brut mensuel.",
+    "Choisissez les taux réduits ou non, et saisissez le taux accidents du travail.",
+    "Lisez le coût total et le détail."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Quand s’appliquent les taux réduits ?",
+      "answer": "En dessous de seuils exprimés en multiples du SMIC. Le SMIC 2026 n’a pas été vérifié ici : choisissez le taux applicable."
+    },
+    {
+      "question": "Est-ce valable pour un cadre ?",
+      "answer": "Non. Le calcul vise un salarié non cadre."
+    },
+    {
+      "question": "Mes saisies sont-elles enregistrées ?",
+      "answer": "Non. Le calcul se fait dans votre navigateur et rien n’est envoyé au serveur."
+    }
+  ],
+  "disclaimer": "Estimation à partir des taux publiés ; ce n’est pas un bulletin de paie."
+};
+const sources: [string, string][] = [
+  ["CLEISS : taux de cotisations au 1er janvier 2026", "https://www.cleiss.fr/docs/cotisations/france.html"],
+  ["service-public.gouv.fr : cotisations salariales", "https://entreprendre.service-public.gouv.fr/vosdroits/F2302?profil=tout"],
+];
+---
+<DebtReliefPage slug="cout-employeur-cotisations-patronales-2026" c={c} sources={sources} sourcesTitle="Sources" checked="cleiss.fr vérifié le 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

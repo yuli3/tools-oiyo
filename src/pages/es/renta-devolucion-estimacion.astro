@@ -1,0 +1,52 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { EsRenta as T } from '../../components/tools/es/EsGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/es-gap-pack-2026.ts
+const c = {
+  "introTitle": "¿Me devolverá Hacienda o tendré que pagar?",
+  "intro": "El resultado de la Renta es la cuota del impuesto menos lo que ya te han retenido durante el año. Esta página aplica la escala estatal y, como ejemplo, la autonómica de la Comunidad de Madrid a tu base liquidable general, resta el efecto del mínimo personal y familiar, las deducciones y las retenciones, y te dice si el resultado aproximado es a devolver o a pagar.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Cuota",
+      "body": "Escala estatal + escala autonómica sobre la base liquidable, menos la parte que corresponde al mínimo personal y familiar (5.550 € por defecto)."
+    },
+    {
+      "title": "Resultado",
+      "body": "Cuota − deducciones − retenciones."
+    },
+    {
+      "title": "No incluido",
+      "body": "Otras comunidades, base del ahorro, tributación conjunta y reducción por rendimientos del trabajo."
+    }
+  ],
+  "howToTitle": "Cómo se usa",
+  "steps": [
+    "Mira la base liquidable general en tu borrador o en la declaración del año pasado.",
+    "Escribe las retenciones de tus certificados.",
+    "Lee si sale a devolver o a pagar."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Vale para mi comunidad?",
+      "answer": "Solo como aproximación. Cada comunidad tiene su propia escala."
+    },
+    {
+      "question": "¿Sustituye a Renta WEB?",
+      "answer": "No. El resultado oficial es el de Renta WEB."
+    },
+    {
+      "question": "¿Se guardan mis datos?",
+      "answer": "No. El cálculo se hace en tu navegador y no se envía nada al servidor."
+    }
+  ],
+  "disclaimer": "Estimación; no prepara ni presenta la declaración."
+};
+const sources: [string, string][] = [
+  ["AEAT: Renta", "https://sede.agenciatributaria.gob.es/Sede/Renta.html"],
+];
+---
+<DebtReliefPage slug="renta-devolucion-estimacion" c={c} sources={sources} sourcesTitle="Fuentes" checked="Escalas del Manual de Renta 2025 (comprobadas el 2026-11-21)">
+  <T client:load />
+</DebtReliefPage>

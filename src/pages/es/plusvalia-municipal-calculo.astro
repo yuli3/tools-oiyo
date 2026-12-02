@@ -1,0 +1,56 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { EsPlusvalia as T } from '../../components/tools/es/EsGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/es-gap-pack-2026.ts
+const c = {
+  "introTitle": "¿Cuánto pago de plusvalía al vender?",
+  "intro": "El impuesto sobre el incremento de valor de los terrenos se calcula de dos maneras. Método objetivo: valor catastral del suelo por el coeficiente que corresponde a los años transcurridos, hasta un máximo de veinte. Método real: la diferencia entre el precio de venta y el de compra, en la proporción que el suelo representa en el valor catastral. Puedes pedir que se aplique el menor. Si no hay incremento, la transmisión no está sujeta. El coeficiente y el tipo los fija cada ayuntamiento.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Método objetivo",
+      "body": "Valor catastral del suelo × coeficiente del periodo. Con menos de un año se prorratea por meses completos."
+    },
+    {
+      "title": "Método real",
+      "body": "(Venta − compra) × valor catastral del suelo ÷ valor catastral total."
+    },
+    {
+      "title": "Reducción",
+      "body": "El ayuntamiento puede reducir el valor del suelo hasta un 15 %."
+    },
+    {
+      "title": "No comprobado",
+      "body": "Coeficientes máximos vigentes en 2026 y tipo máximo: usa los de tu ordenanza fiscal."
+    }
+  ],
+  "howToTitle": "Cómo se usa",
+  "steps": [
+    "Busca en el recibo del IBI el valor catastral del suelo y el total.",
+    "Escribe el coeficiente y el tipo de tu ordenanza.",
+    "Escribe los precios de compra y venta."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Por qué no aparecen los coeficientes?",
+      "answer": "Los máximos legales cambiaron varias veces en 2026 y no se han podido comprobar en el BOE. Además, cada ayuntamiento puede fijar otros más bajos."
+    },
+    {
+      "question": "¿Y en una herencia?",
+      "answer": "Los valores que se comparan son los declarados en el Impuesto sobre Sucesiones y Donaciones. Este cálculo no lo cubre."
+    },
+    {
+      "question": "¿Se guardan mis datos?",
+      "answer": "No. El cálculo se hace en tu navegador y no se envía nada al servidor."
+    }
+  ],
+  "disclaimer": "Estimación; la liquidación la hace o comprueba tu ayuntamiento."
+};
+const sources: [string, string][] = [
+  ["Real Decreto-ley 26/2021 (Ministerio de Hacienda)", "https://www.hacienda.gob.es/BoletinesHacienda/Boletines/2021/74472.pdf"],
+];
+---
+<DebtReliefPage slug="plusvalia-municipal-calculo" c={c} sources={sources} sourcesTitle="Fuentes" checked="RDL 26/2021 consultado el 2026-12-02 (coeficientes de 2026 no comprobados)">
+  <T client:load />
+</DebtReliefPage>
