@@ -36,7 +36,7 @@ export default function KrYearEndScenario() {
                   ["credit", "debit", "pension", "medical", "rent"],
                 )}
               />
-              <MoneyField label="1년 연봉(식대 같은 비과세는 빼고)" value={input.salary} onChange={(v) => edit({ salary: v, withheld: estimateWithheld(v, input.persons) }, ["salary"])} />
+              <MoneyField label="1년 연봉(식대 같은 비과세는 빼고)" value={input.salary} onChange={(v) => edit({ salary: v, withheld: estimateWithheld(v, input.persons) }, ["salary"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
               <MoneyField label="회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)" value={input.withheld} onChange={(v) => edit({ withheld: v }, ["withheld"])} />
               <p className="text-xs text-muted-foreground">급여명세서의 소득세를 12달 더한 값이에요. 비워 두면 연봉으로 어림한 값을 써요.</p>
             </div>
@@ -57,8 +57,8 @@ export default function KrYearEndScenario() {
           keys: ["credit", "debit"],
           body: (
             <div className="grid gap-3 sm:grid-cols-2">
-              <MoneyField label="신용카드" value={input.credit} onChange={(v) => edit({ credit: v }, ["credit"])} />
-              <MoneyField label="체크카드·현금영수증" value={input.debit} onChange={(v) => edit({ debit: v }, ["debit"])} />
+              <MoneyField label="신용카드" value={input.credit} onChange={(v) => edit({ credit: v }, ["credit"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
+              <MoneyField label="체크카드·현금영수증" value={input.debit} onChange={(v) => edit({ debit: v }, ["debit"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
             </div>
           ),
         },

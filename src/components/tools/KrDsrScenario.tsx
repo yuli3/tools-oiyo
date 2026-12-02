@@ -34,10 +34,10 @@ export default function KrDsrScenario() {
       evaluate={dsrMaxLoan}
       resultName="대출 한도"
       questions={({ input, edit }) => [
-        { title: "1년 소득은 얼마인가요?", keys: ["income"], body: <MoneyField label="연 소득(세전, 부부 합산 가능)" value={input.income} onChange={(v) => edit({ income: v }, ["income"])} /> },
+        { title: "1년 소득은 얼마인가요?", keys: ["income"], body: <MoneyField label="연 소득(세전, 부부 합산 가능)" value={input.income} onChange={(v) => edit({ income: v }, ["income"])} quick={[1_000_000, 5_000_000, 10_000_000]} /> },
         { title: "어떤 집을 사려고 하나요?", keys: ["housePrice", "area"], body: (
           <div className="space-y-3">
-            <MoneyField label="집값(시가)" value={input.housePrice} onChange={(v) => edit({ housePrice: v }, ["housePrice"])} />
+            <MoneyField label="집값(시가)" value={input.housePrice} onChange={(v) => edit({ housePrice: v }, ["housePrice"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
             <ChoiceChips<DsrArea> legend="서울 전체와 경기 12곳은 규제지역이에요(10.15 대책)" value={input.area} options={AREA} onChange={(v) => edit({ area: v }, ["area"])} />
           </div>
         ) },

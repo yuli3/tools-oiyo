@@ -64,7 +64,7 @@ export default function KrCapitalGainsScenario() {
           body: (
             <div className="space-y-4">
               <ChoiceChips<AssetKind> legend="파는 것" value={input.kind} options={KIND} onChange={(v) => edit({ kind: v }, ["kind"])} />
-              <MoneyField label="파는 값" value={input.sale} onChange={(v) => edit({ sale: v }, ["sale"])} />
+              <MoneyField label="파는 값" value={input.sale} onChange={(v) => edit({ sale: v }, ["sale"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
             </div>
           ),
         },
@@ -73,7 +73,7 @@ export default function KrCapitalGainsScenario() {
           keys: ["purchase", "expenses"],
           body: (
             <div className="space-y-3">
-              <MoneyField label="산 값" value={input.purchase} onChange={(v) => edit({ purchase: v }, ["purchase"])} />
+              <MoneyField label="산 값" value={input.purchase} onChange={(v) => edit({ purchase: v }, ["purchase"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
               <MoneyField label="산 뒤 들인 돈(취득세·중개수수료·확장 공사 등)" value={input.expenses} onChange={(v) => edit({ expenses: v }, ["expenses"])} />
               <p className="text-xs text-muted-foreground">도배·장판 같은 단순 수리비는 빼 주지 않아요. 영수증이 있는 큰 공사만 넣어 주세요.</p>
             </div>
