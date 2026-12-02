@@ -36,7 +36,7 @@ export function SgStampDuty() {
   const r = sgStampDuty({ value: x.value, residential: x.residential === "y", buyer: x.buyer, propertyCount: Number(x.nth) });
   return (
     <div className="space-y-4">
-      <NumberField label="Purchase price or market value, whichever is higher" value={x.value} onChange={(v) => upd({ value: v })} suffix="S$" step={50_000} />
+      <NumberField label="Purchase price or market value, whichever is higher" value={x.value} onChange={(v) => upd({ value: v })} suffix="S$" step={50_000} quick={[100_000, 500_000, 1_000_000]} />
       <ChoiceChips<YN> legend="Residential property?" value={x.residential} options={YES_NO} onChange={(v) => upd({ residential: v })} />
       {x.residential === "y" && (
         <>
@@ -116,7 +116,7 @@ export function SgTdsr() {
         <NumberField label="Fixed monthly income" value={x.fixedIncome} onChange={(v) => upd({ fixedIncome: v })} suffix="S$" step={500} />
         <NumberField label="Variable monthly income (average)" value={x.variableIncome} onChange={(v) => upd({ variableIncome: v })} suffix="S$" step={500} />
         <NumberField label="Other monthly debt repayments" value={x.otherDebts} onChange={(v) => upd({ otherDebts: v })} suffix="S$" step={100} />
-        <NumberField label="Loan you want" value={x.loan} onChange={(v) => upd({ loan: v })} suffix="S$" step={10_000} />
+        <NumberField label="Loan you want" value={x.loan} onChange={(v) => upd({ loan: v })} suffix="S$" step={10_000} quick={[50_000, 100_000, 500_000]} />
         <NumberField label="Loan interest rate" value={x.ratePct} onChange={(v) => upd({ ratePct: v })} suffix="%" step={0.1} />
         <NumberField label="Loan tenure" value={x.years} onChange={(v) => upd({ years: v })} suffix="years" step={1} />
       </div>
