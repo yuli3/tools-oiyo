@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgCalendar as T } from '../../components/tools/world/SgGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/sg-gap-pack-2026.ts
+const c = {
+  "introTitle": "When are Singapore tax returns due?",
+  "intro": "IRAS lists 16 filing dates for 2026. Individuals and partnerships file by 18 April. Companies file their return by 30 November and their estimated chargeable income within three months of the financial year-end. GST returns are due one month after each quarter. Employers send income records by 1 March.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Individuals and partnerships",
+      "body": "18 April."
+    },
+    {
+      "title": "Companies",
+      "body": "ECI within three months of the financial year-end; Form C-S, C-S (Lite) or C by 30 November."
+    },
+    {
+      "title": "GST",
+      "body": "31 January, 30 April, 31 July and 31 October for quarters ending in December, March, June and September."
+    },
+    {
+      "title": "Employers",
+      "body": "Employment and self-employment income records by 1 March; donation records by 31 January."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the kind of tax.",
+    "Read the next date and how many days are left.",
+    "Dates already passed are greyed out."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where are the 2027 dates?",
+      "answer": "IRAS had not published them when this page was checked. The pattern usually repeats, but 2027 is not verified here."
+    },
+    {
+      "question": "My GST quarters end in other months.",
+      "answer": "The IRAS list shows the standard quarters only. Your return is due one month after your own accounting period ends; check your GST filing schedule."
+    },
+    {
+      "question": "Is property tax here?",
+      "answer": "No. Only the dates on the IRAS due dates list are shown."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A copy of the IRAS due dates list for 2026. Check IRAS for changes and extensions."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS: Due Dates",
+    "https://www.iras.gov.sg/due-dates"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-tax-calendar-2026" c={c} sources={sources} sourcesTitle="Sources" checked="iras.gov.sg read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

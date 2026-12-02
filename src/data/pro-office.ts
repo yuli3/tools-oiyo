@@ -118,7 +118,11 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/ja/japan-overtime-calculator/", title: "日本の残業・深夜・法定休日手当を計算", who: "public" },
     { href: "/ja/japan-fixed-overtime-comparison/", title: "固定残業代と実際の時間外手当を比較", who: "public" },
   ] },
-  SG: { labor: [
+  SG: { tax: [
+    { href: "/en/singapore-tax-calendar-2026/", title: "Singapore tax calendar 2026: IRAS due dates", who: "pro" },
+    { href: "/en/singapore-gst-registration-threshold-check/", title: "GST registration: S$1 million threshold check", who: "public" },
+    { href: "/en/singapore-bsd-absd-stamp-duty-calculator/", title: "Stamp duty: BSD and ABSD", who: "public" },
+  ], admin: [{ href: "/en/singapore-tdsr-msr-calculator/", title: "TDSR and MSR: how much home loan fits", who: "public" }], labor: [
     { href: "/en/singapore-overtime-calculator/", title: "Singapore monthly-rated overtime pay breakdown", who: "public" },
     { href: "/en/singapore-rest-day-pay-calculator/", title: "Singapore rest-day pay: employer vs employee request", who: "public" },
     { href: "/en/singapore-incomplete-month-calculator/", title: "Singapore incomplete-month salary calculator", who: "public" },
