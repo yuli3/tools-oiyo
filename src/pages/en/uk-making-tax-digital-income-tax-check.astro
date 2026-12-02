@@ -1,0 +1,75 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UkMtd as T } from '../../components/tools/world/EnGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/en-gap-pack-2026.ts
+const c = {
+  "introTitle": "Do I have to use Making Tax Digital for Income Tax?",
+  "intro": "Sole traders and landlords have to keep digital records and send HMRC a quarterly update once their qualifying income passes a threshold. Qualifying income is self-employment and property income added together, before expenses. The threshold is over £50,000 from 6 April 2026, over £30,000 from 6 April 2027 and over £20,000 from 6 April 2028. HMRC looks at a past Self Assessment return, not at this year's income.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Qualifying income",
+      "body": "Self-employment turnover plus property income, before expenses. PAYE wages, dividends, pensions and partnership profit shares do not count."
+    },
+    {
+      "title": "Thresholds",
+      "body": "Over £50,000 (2024 to 2025 return) from 6 April 2026; over £30,000 (2025 to 2026 return) from 6 April 2027; over £20,000 (2026 to 2027 return) from 6 April 2028."
+    },
+    {
+      "title": "Quarterly updates",
+      "body": "Due by 7 August, 7 November, 7 February and 7 May. The tax return and payment stay due by 31 January."
+    },
+    {
+      "title": "Penalties",
+      "body": "No penalty points for late quarterly updates in your first tax year. After that, 4 points bring a £200 penalty."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose which description fits you.",
+    "Type your self-employment turnover and your property income, both before expenses.",
+    "Read whether you are in, and from which date."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "I am employed and also rent out a flat. Does my salary count?",
+      "answer": "No. Only self-employment and property income count towards the threshold."
+    },
+    {
+      "question": "Do partnerships have to use it?",
+      "answer": "Not currently. Your share of partnership profit is also left out of qualifying income."
+    },
+    {
+      "question": "Can I be exempt?",
+      "answer": "Some groups are exempt automatically, and you can apply if you are digitally excluded, for example because of age, disability or no internet where you live. Cost or not being used to software is not accepted."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The check runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A general check from gov.uk guidance. HMRC decides from your filed return and writes to you. The April 2028 step rests on regulations this page has not checked."
+};
+const sources: [string, string][] = [
+  [
+    "GOV.UK: Use Making Tax Digital for Income Tax",
+    "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/before-you-use-this-guide"
+  ],
+  [
+    "GOV.UK: Work out your qualifying income",
+    "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax"
+  ],
+  [
+    "GOV.UK: Find out if you can get an exemption",
+    "https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax"
+  ],
+  [
+    "GOV.UK: Penalties for Making Tax Digital for Income Tax",
+    "https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax"
+  ]
+];
+---
+<DebtReliefPage slug="uk-making-tax-digital-income-tax-check" c={c} sources={sources} sourcesTitle="Sources" checked="gov.uk read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

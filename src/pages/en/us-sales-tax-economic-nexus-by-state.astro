@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UsNexus as T } from '../../components/tools/world/EnGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/en-gap-pack-2026.ts
+const c = {
+  "introTitle": "Do my online sales create sales tax nexus in this state?",
+  "intro": "Since 2018 a state can require an out-of-state seller to collect its sales tax once the seller's sales into the state pass a threshold, even with no office or staff there. This is called economic nexus. Most states use $100,000 in sales. A few use $250,000 or $500,000, and some also count the number of separate transactions. Pick a state, type your sales and orders, and see where you stand.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Sales test",
+      "body": "Your sales into the state compared with that state's dollar threshold."
+    },
+    {
+      "title": "Transaction test",
+      "body": "Where a state has one, it is joined to the sales test by \"or\" (either is enough) or \"and\" (both needed, as in New York and Connecticut)."
+    },
+    {
+      "title": "Close to the line",
+      "body": "Within 20% of a threshold is shown as close, so you can start tracking monthly."
+    },
+    {
+      "title": "Not modelled",
+      "body": "Which sales count (gross, retail or taxable; with or without marketplace sales) differs by state. Physical presence creates nexus at any level."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the state you ship to.",
+    "Type your sales and the number of separate orders into that state for the period shown.",
+    "Read the result, then confirm with the state's revenue department before you register."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where do these thresholds come from?",
+      "answer": "From one non-official chart (TaxCloud, updated 22 September 2026). Only Pennsylvania was read on the state's own page. Check the state's revenue department before acting."
+    },
+    {
+      "question": "I sell only through a marketplace. Do I still count those sales?",
+      "answer": "It depends on the state. Many states have the marketplace collect the tax, and some leave those sales out of the seller's threshold. This page does not model that."
+    },
+    {
+      "question": "Which states have no statewide sales tax?",
+      "answer": "Delaware, Montana, New Hampshire and Oregon are listed without a threshold. The chart lists $100,000 for Alaska; how that applies to Alaska's local taxes was not checked here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The check runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A general check, not tax advice. The thresholds are not verified against state law, except Pennsylvania."
+};
+const sources: [string, string][] = [
+  [
+    "TaxCloud: sales tax nexus by state (non-official chart)",
+    "https://taxcloud.com/blog/sales-tax-nexus-by-state/"
+  ],
+  [
+    "Pennsylvania Department of Revenue: Online Retailers",
+    "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/online-retailers"
+  ]
+];
+---
+<DebtReliefPage slug="us-sales-tax-economic-nexus-by-state" c={c} sources={sources} sourcesTitle="Sources" checked="TaxCloud chart and pa.gov read on 2026-12-02; other states not verified">
+  <T client:load />
+</DebtReliefPage>
