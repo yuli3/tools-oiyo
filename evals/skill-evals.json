@@ -3872,6 +3872,131 @@
           "eq": 32000
         }
       ]
+    },
+    {
+      "skill": "oiyo-world-immigration-points-guide",
+      "id": "immi-ca-single-509",
+      "ask": "I'm 29, single, master's degree, CLB 9 in all four, 1 year of Canadian work and 3 years abroad. What is my CRS score?",
+      "run": [
+        "ca",
+        {
+          "age": 29,
+          "education": "master",
+          "firstClb": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "canadianWorkYears": 1,
+          "foreignWorkYears": 3
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.total",
+          "eq": 509
+        },
+        {
+          "path": "asOf",
+          "truthy": true
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-immigration-points-guide",
+      "id": "immi-au-75",
+      "ask": "I'm 30, proficient English, bachelor degree, 5 years of work overseas, single. How many points for the 189 visa?",
+      "run": [
+        "au",
+        {
+          "age": 30,
+          "english": "proficient",
+          "qualification": "bachelor",
+          "overseasWorkYears": 5,
+          "partner": "single_or_au_partner"
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.total",
+          "eq": 75
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-immigration-points-guide",
+      "id": "immi-jp-85-pass",
+      "ask": "32歳、修士、実務7年、年収700万円、日本語能力試験N1です。高度専門職のポイントは?",
+      "run": [
+        "jp",
+        {
+          "age": 32,
+          "degree": "master",
+          "careerYears": 7,
+          "annualSalary": 7000000,
+          "japanese": "advanced"
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.total",
+          "eq": 85
+        },
+        {
+          "path": "result.pass",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-immigration-points-guide",
+      "id": "immi-uk-new-entrant",
+      "ask": "I'm 24 with a £35,000 offer; the going rate for the job is £38,000. Is that enough for a Skilled Worker visa?",
+      "run": [
+        "uk",
+        {
+          "salary": 35000,
+          "goingRate": 38000,
+          "route": "new_entrant"
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.required",
+          "eq": 33400
+        },
+        {
+          "path": "result.meets",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-immigration-points-guide",
+      "id": "immi-uk-standard-short",
+      "ask": "Offer of £40,000, going rate £38,000, no discount applies. Does it meet the salary rule?",
+      "run": [
+        "uk",
+        {
+          "salary": 40000,
+          "goingRate": 38000
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.required",
+          "eq": 41700
+        },
+        {
+          "path": "result.meets",
+          "eq": false
+        },
+        {
+          "path": "result.shortfall",
+          "eq": 1700
+        }
+      ]
     }
   ],
   "boundaries": {
