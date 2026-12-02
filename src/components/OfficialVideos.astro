@@ -1,0 +1,25 @@
+---
+// 국세청 공식 유튜브 참고 영상(세운 2026-12-02). 접힌 상태로 두어 도구가 먼저 보이고,
+// 펼치기 전에는 유튜브 플레이어를 불러오지 않는다(페이지 속도 유지). 임베드만 하고 대본·캡처는 옮기지 않는다.
+import { ntsVideosFor } from '../data/nts-videos';
+const videos = ntsVideosFor(Astro.url.pathname);
+---
+{videos.length > 0 && (
+  <details data-official-videos class="rounded-lg border border-border bg-muted/20 p-4">
+    <summary class="cursor-pointer text-base font-semibold">국세청 영상으로 더 알아보기 ({videos.length}개)</summary>
+    <div class="mt-4 space-y-5">
+      {videos.map((v) => (
+        <figure class="space-y-2">
+          <div class="aspect-video w-full overflow-hidden rounded-md bg-muted">
+            <iframe class="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.title} loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <figcaption class="text-sm leading-relaxed text-muted-foreground">
+            <a class="underline underline-offset-2" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">{v.title}</a> · 출처: 국세청 유튜브
+          </figcaption>
+        </figure>
+      ))}
+      <p class="text-sm leading-relaxed text-muted-foreground">국세청 공식 채널 영상을 그대로 보여 드려요. Oiyo는 국세청과 관계가 없고, 영상의 기준 연도가 이 도구와 다를 수 있어요.</p>
+    </div>
+  </details>
+)}
