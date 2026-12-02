@@ -33,8 +33,8 @@ export default function KrJeonseBuyScenario() {
       questions={({ input, edit }) => [
         { title: "같은 집의 매매가와 전세가는요?", keys: ["price", "jeonse"], body: (
           <div className="grid gap-3 sm:grid-cols-2">
-            <MoneyField label="매매가" value={input.price} onChange={(v) => edit({ price: v }, ["price"])} />
-            <MoneyField label="전세 보증금" value={input.jeonse} onChange={(v) => edit({ jeonse: v }, ["jeonse"])} />
+            <MoneyField label="매매가" value={input.price} onChange={(v) => edit({ price: v }, ["price"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
+            <MoneyField label="전세 보증금" value={input.jeonse} onChange={(v) => edit({ jeonse: v }, ["jeonse"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
           </div>
         ) },
         { title: "몇 년 살 건가요?", keys: ["years"], body: <NumberField label="살 기간" value={input.years} onChange={(v) => edit({ years: v }, ["years"])} suffix="년" step={1} min={1} /> },
