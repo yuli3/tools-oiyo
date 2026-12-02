@@ -1,0 +1,53 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnBonus as T } from '../../components/tools/cn/CnGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/cn-gap-pack-2026.ts
+const c = {
+  "introTitle": "年终奖怎么计税更省",
+  "intro": "全年一次性奖金可以不并入当年综合所得，单独计税：把奖金除以12个月，按月换算后的综合所得税率表找到税率和速算扣除数，税额＝奖金×税率－速算扣除数。也可以选择并入综合所得一起计税。哪种更省取决于工资和扣除的多少：工资较低、扣除用不完时并入通常更好，工资较高时单独计税通常更好。输入数字后，本页同时算出两种方式的全年税额。",
+  "formulaTitle": "依据",
+  "formulas": [
+    {
+      "title": "单独计税",
+      "body": "奖金÷12后查月度表：不超过3,000元3%；至12,000元10%，速算扣除数210；至25,000元20%，1,410；至35,000元25%，2,660；至55,000元30%，4,410；至80,000元35%，7,160；超过80,000元45%，15,160。"
+    },
+    {
+      "title": "并入综合所得",
+      "body": "（工资＋奖金－60,000－各项扣除）按3%至45%的综合所得税率计算。"
+    },
+    {
+      "title": "期限",
+      "body": "单独计税政策执行至2027年12月31日。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入全年工资（不含年终奖）。",
+    "输入年终奖和全年各项扣除。",
+    "比较两种方式的税额，在年度汇算时选择。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "为什么多发1元奖金税会多很多？",
+      "answer": "单独计税时，速算扣除数只减一次。奖金刚超过36,000元、144,000元等临界点时，税额会明显上升。"
+    },
+    {
+      "question": "可以每年都用单独计税吗？",
+      "answer": "政策目前执行至2027年12月31日。一个纳税年度内只能用一次的规定出自更早的文件，本页未核对原文。"
+    },
+    {
+      "question": "输入的内容会被保存吗？",
+      "answer": "输入内容只保存在你的浏览器中，不会发送到服务器。"
+    }
+  ],
+  "disclaimer": "根据公告整理的估算，不是个案涉税咨询。"
+};
+const sources: [string, string][] = [
+  ["财政部 税务总局公告2023年第30号", "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"],
+  ["按月换算后的综合所得税率表（附件）", "https://www.gov.cn/zhengce/zhengceku/202308/P020230828633757032068.pdf"],
+];
+---
+<DebtReliefPage slug="china-year-end-bonus-tax-comparison" c={c} sources={sources} sourcesTitle="来源" checked="中国政府网政策文件库 2026-12-02 查阅">
+  <T client:load />
+</DebtReliefPage>

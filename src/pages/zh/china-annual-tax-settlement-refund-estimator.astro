@@ -1,0 +1,53 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnSettlement as T } from '../../components/tools/cn/CnGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/cn-gap-pack-2026.ts
+const c = {
+  "introTitle": "汇算清缴能退多少，要不要办",
+  "intro": "每年3月1日至6月30日办理上一年度的个人所得税综合所得汇算清缴。计算方法是：全年收入额减去60,000元和各项扣除后，按综合所得税率算出全年应纳税额，再减去已经预缴的税额。结果为负可以申请退税，为正需要补税。全年综合所得收入不超过12万元且需要补税的，或者补税不超过400元的，可以免予办理。",
+  "formulaTitle": "依据",
+  "formulas": [
+    {
+      "title": "公式",
+      "body": "应退或应补税额＝[（综合所得收入额－60,000元－专项扣除－专项附加扣除－其他扣除－捐赠）×适用税率－速算扣除数]－减免税额－已预缴税额。"
+    },
+    {
+      "title": "办理时间",
+      "body": "次年3月1日至6月30日。"
+    },
+    {
+      "title": "免予办理",
+      "body": "全年综合所得收入不超过12万元且需要补税，或补税不超过400元（适用至2027年12月31日取得的所得；扣缴义务人未依法预扣预缴的除外）。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "从个人所得税App查看全年收入额和已缴税额。",
+    "输入专项扣除、专项附加扣除等。",
+    "查看预计退税或补税金额，以及是否需要办理。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "退税会自动到账吗？",
+      "answer": "不会。需要自己办理汇算并申请退税；不申请退税的可以不办。"
+    },
+    {
+      "question": "劳务报酬怎么填？",
+      "answer": "本页未核对劳务报酬、稿酬换算收入额的规定，请直接填入个人所得税App显示的收入额。"
+    },
+    {
+      "question": "输入的内容会被保存吗？",
+      "answer": "输入内容只保存在你的浏览器中，不会发送到服务器。"
+    }
+  ],
+  "disclaimer": "根据办法整理的估算，不是个案涉税咨询，本工具不代办申报。"
+};
+const sources: [string, string][] = [
+  ["个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）", "https://www.gov.cn/zhengce/202502/content_7006605.htm"],
+  ["财政部 税务总局公告2023年第32号", "https://www.gov.cn/zhengce/zhengceku/202308/content_6900594.htm"],
+];
+---
+<DebtReliefPage slug="china-annual-tax-settlement-refund-estimator" c={c} sources={sources} sourcesTitle="来源" checked="中国政府网政策文件库 2026-12-02 查阅">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,53 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnEmployerCost as T } from '../../components/tools/cn/CnGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/cn-gap-pack-2026.ts
+const c = {
+  "introTitle": "雇一名员工，公司在工资之外要付多少",
+  "intro": "公司除了工资，还要为员工缴纳养老、医疗（多数地区已含生育）、失业、工伤保险和住房公积金的单位部分。缴费比例和缴费基数上下限由各省市规定，并且每年调整，所以本页没有内置任何城市的数值：请填入当地社保、医保和公积金管理部门公布的单位比例，本页负责相乘和合计。",
+  "formulaTitle": "计算方法",
+  "formulas": [
+    {
+      "title": "各项金额",
+      "body": "缴费基数×单位比例。"
+    },
+    {
+      "title": "总成本",
+      "body": "工资＋各项单位缴纳金额。"
+    },
+    {
+      "title": "本页没有核对的内容",
+      "body": "各地的比例和基数上下限、阶段性降费政策、残疾人就业保障金、工会经费。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "在当地社保和公积金管理部门网站查到单位缴费比例。",
+    "输入月工资、缴费基数和各项比例。",
+    "查看单位每月和每年的总成本。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "为什么不直接给出我所在城市的比例？",
+      "answer": "各地比例不同并经常调整。未经官方来源核对的数字，本页不提供。"
+    },
+    {
+      "question": "基数和工资不一样怎么办？",
+      "answer": "工资超过当地上限或低于下限时，把缴费基数改为上限或下限。"
+    },
+    {
+      "question": "输入的内容会被保存吗？",
+      "answer": "输入内容只保存在你的浏览器中，不会发送到服务器。"
+    }
+  ],
+  "disclaimer": "按你填写的比例计算的估算，不是个案咨询。"
+};
+const sources: [string, string][] = [
+  ["人力资源和社会保障部", "https://www.mohrss.gov.cn/"],
+  ["个人所得税综合所得汇算清缴管理办法（“三险一金”等专项扣除）", "https://www.gov.cn/zhengce/202502/content_7006605.htm"],
+];
+---
+<DebtReliefPage slug="china-employer-social-insurance-housing-fund-cost" c={c} sources={sources} sourcesTitle="来源" checked="比例由用户填写；页面未内置地方数值（2026-12-02）">
+  <T client:load />
+</DebtReliefPage>

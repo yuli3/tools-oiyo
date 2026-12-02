@@ -92,8 +92,8 @@ const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "can
 const rel = (url: string) => url.replace("https://tools.oiyo.net", "");
 // 나라별 페이지 중 WORLD_TOOLS 목록에 빠져 어느 방에도 안 보이던 것(2026-11-23 점검, 21개). 새 계산 없음, 연결만 해요.
 const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "plan" | "trade">, OfficeTool[]>>>> = {
-  CN: { tax: [{ href: "/zh/china-tax-agent-scope/", title: "谁可以代办涉税业务？涉税专业服务与免费办税渠道", who: "public" }] },
-  DE: { tax: [{ href: "/de/steuererklaerung-unterlagen-anfordern/", title: "Steuererklärung: Unterlagen beim Mandanten anfordern", who: "pro" }, { href: "/de/erstgespraech-mandant-checkliste/", title: "Erstgespräch mit Mandanten: Checkliste", who: "pro" }], labor: [
+  CN: { tax: [{ href: "/zh/china-tax-agent-scope/", title: "谁可以代办涉税业务？涉税专业服务与免费办税渠道", who: "public" }, { href: "/zh/china-year-end-bonus-tax-comparison/", title: "年终奖个税：单独计税和并入综合所得比较", who: "public" }, { href: "/zh/china-annual-tax-settlement-refund-estimator/", title: "个税汇算清缴退税补税估算", who: "public" }], labor: [{ href: "/zh/china-employer-social-insurance-housing-fund-cost/", title: "五险一金单位成本计算", who: "pro" }] },
+  DE: { tax: [{ href: "/de/steuererklaerung-unterlagen-anfordern/", title: "Steuererklärung: Unterlagen beim Mandanten anfordern", who: "pro" }, { href: "/de/steuerkalender-2026/", title: "Steuerkalender 2026", who: "pro" }, { href: "/de/kleinunternehmer-grenze-rechner/", title: "Kleinunternehmer-Grenze prüfen (§ 19 UStG)", who: "pro" }, { href: "/de/afa-rechner-2026/", title: "AfA-Rechner 2026", who: "pro" }, { href: "/de/grunderwerbsteuer-rechner-bundeslaender/", title: "Grunderwerbsteuer-Rechner", who: "public" }, { href: "/de/arbeitgeberkosten-rechner-2026/", title: "Arbeitgeberkosten-Rechner 2026", who: "pro" }, { href: "/de/minijob-rechner-2026/", title: "Minijob-Rechner 2026", who: "public" }, { href: "/de/erstgespraech-mandant-checkliste/", title: "Erstgespräch mit Mandanten: Checkliste", who: "pro" }], labor: [
     { href: "/de/germany-annual-leave-minimum/", title: "Gesetzlicher Mindesturlaub bei fester Arbeitswoche", who: "public" },
     { href: "/de/germany-gross-offer-comparison/", title: "Bestätigte Brutto-Gehaltsangebote vergleichen", who: "public" },
     { href: "/de/germany-work-rest-guide/", title: "Arbeitszeit und Ruhezeiten: Unterlagen prüfen", who: "public" },
@@ -113,8 +113,9 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/en/singapore-incomplete-month-calculator/", title: "Singapore incomplete-month salary calculator", who: "public" },
   ] },
   TW: {
-    tax: [{ href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }],
+    tax: [{ href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }, { href: "/zh/taiwan-nhi-supplementary-premium-calculator/", title: "二代健保補充保費試算", who: "public" }, { href: "/zh/taiwan-house-land-income-tax-2-calculator/", title: "房地合一稅 2.0 試算", who: "public" }],
     labor: [
+      { href: "/zh/taiwan-employer-labor-health-insurance-cost/", title: "雇主勞健保與勞退成本試算", who: "pro" },
       { href: "/zh/taiwan-annual-leave-calculator/", title: "台灣特休天數與週年制日曆", who: "public" },
       { href: "/zh/taiwan-overtime-pay-calculator/", title: "台灣月薪制加班費：平日、休息日與國定假日", who: "public" },
       { href: "/zh/taiwan-lianjia-2027/", title: "2027年（民國116年）連假與請假攻略", who: "public" },

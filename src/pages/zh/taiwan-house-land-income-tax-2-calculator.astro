@@ -1,0 +1,57 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwHouseLand as T } from '../../components/tools/tw/TwGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/tw-gap-pack-2026.ts
+const c = {
+  "introTitle": "賣房子要繳多少房地合一稅",
+  "intro": "105 年 1 月 1 日以後取得的房屋、土地，在 110 年 7 月 1 日以後出售，適用房地合一稅 2.0。課稅所得是成交價額減去取得成本、費用與土地漲價總數額，再依持有期間適用稅率：2 年以內 45%、超過 2 年未逾 5 年 35%、超過 5 年未逾 10 年 20%、超過 10 年 15%。自住並設籍滿 6 年的，課稅所得 400 萬元以下免稅，超過的部分 10%。不論有沒有稅額，都要在移轉登記日的次日起 30 日內申報。",
+  "formulaTitle": "依據",
+  "formulas": [
+    {
+      "title": "課稅所得",
+      "body": "成交價額 − 取得成本 − 相關費用 − 土地漲價總數額。沒有費用證明時，以成交價額 3% 計算，上限 30 萬元。"
+    },
+    {
+      "title": "境內居住者稅率",
+      "body": "2 年以內 45%；超過 2 年未逾 5 年 35%；超過 5 年未逾 10 年 20%；超過 10 年 15%。"
+    },
+    {
+      "title": "20% 的情形",
+      "body": "調職、非自願離職等非自願因素，或合建、都更、危老重建後第一次移轉，持有 5 年以下。"
+    },
+    {
+      "title": "非境內居住者",
+      "body": "2 年以內 45%，超過 2 年 35%。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入成交價額、取得成本與土地漲價總數額。",
+    "輸入持有期間，選擇是否自住。",
+    "查看稅率、稅額與申報期限。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "賠錢賣也要申報嗎？",
+      "answer": "要。沒有應納稅額也要在 30 日內申報。"
+    },
+    {
+      "question": "自住優惠還有什麼條件？",
+      "answer": "本頁只檢查持有並設籍滿 6 年。其他條件請以法條與國稅局說明為準。"
+    },
+    {
+      "question": "輸入的內容會被保存嗎？",
+      "answer": "不會。輸入的內容只留在您的瀏覽器，不會傳到伺服器。"
+    }
+  ],
+  "disclaimer": "依法規與財政部資料整理的試算，不是個案諮詢，也不代辦申報。"
+};
+const sources: [string, string][] = [
+  ["財政部：房地合一稅 2.0 問答", "https://download.tax.nat.gov.tw/irn/IRN2_QA.pdf"],
+  ["總統府公報：所得稅法修正（110 年 4 月 28 日）", "https://www.president.gov.tw/File/Doc/a1cf2c8b-31ca-427a-aa2d-41b314248a31"],
+];
+---
+<DebtReliefPage slug="taiwan-house-land-income-tax-2-calculator" c={c} sources={sources} sourcesTitle="來源" checked="財政部、總統府公報 2026-12-02 查閱">
+  <T client:load />
+</DebtReliefPage>
