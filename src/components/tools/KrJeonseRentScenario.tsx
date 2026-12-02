@@ -38,14 +38,14 @@ export default function KrJeonseRentScenario() {
       questions={({ input, edit }) => [
         { title: "전세는 얼마인가요?", keys: ["jeonse", "loanRatio"], body: (
           <div className="space-y-3">
-            <MoneyField label="전세 보증금" value={input.jeonse} onChange={(v) => edit({ jeonse: v }, ["jeonse"])} />
+            <MoneyField label="전세 보증금" value={input.jeonse} onChange={(v) => edit({ jeonse: v }, ["jeonse"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
             <ChoiceChips<Ratio> legend="보증금 중 대출로 내는 비율" value={nearestRatio(input.loanRatio)} options={ratioOptions} onChange={(v) => edit({ loanRatio: Number(v) }, ["loanRatio"])} />
           </div>
         ) },
         { title: "월세 조건은요?", keys: ["rentDeposit", "monthlyRent"], body: (
           <div className="grid gap-3 sm:grid-cols-2">
-            <MoneyField label="월세 보증금" value={input.rentDeposit} onChange={(v) => edit({ rentDeposit: v }, ["rentDeposit"])} />
-            <MoneyField label="월세" value={input.monthlyRent} onChange={(v) => edit({ monthlyRent: v }, ["monthlyRent"])} />
+            <MoneyField label="월세 보증금" value={input.rentDeposit} onChange={(v) => edit({ rentDeposit: v }, ["rentDeposit"])} quick={[10_000_000, 50_000_000, 100_000_000]} />
+            <MoneyField label="월세" value={input.monthlyRent} onChange={(v) => edit({ monthlyRent: v }, ["monthlyRent"])} quick={[100_000, 500_000, 1_000_000]} />
           </div>
         ) },
         { title: "금리는 어떻게 볼까요?", keys: ["loanRate", "savingsRate"], body: (

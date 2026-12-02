@@ -50,7 +50,7 @@ export default function KrIncomeScenario({ variant = "comprehensive" }: { varian
             keys: ["revenue"] as Key[],
             body: (
               <>
-                <MoneyField label={free ? "1년 수입(3.3% 떼기 전)" : "1년 매출"} value={input.revenue} onChange={(v) => edit({ revenue: v }, ["revenue"])} />
+                <MoneyField label={free ? "1년 수입(3.3% 떼기 전)" : "1년 매출"} value={input.revenue} onChange={(v) => edit({ revenue: v }, ["revenue"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
                 {free && <p className="mt-2 text-xs text-muted-foreground">홈택스 지급명세서나 통장 입금액 ÷ 0.967로 구할 수 있어요.</p>}
               </>
             ),
@@ -63,7 +63,7 @@ export default function KrIncomeScenario({ variant = "comprehensive" }: { varian
             keys: ["salary", "other", "prepaid"],
             body: (
               <div className="space-y-3">
-                <MoneyField label="회사에서 받은 1년 급여(세전)" value={input.salary} onChange={(v) => edit({ salary: v }, ["salary"])} />
+                <MoneyField label="회사에서 받은 1년 급여(세전)" value={input.salary} onChange={(v) => edit({ salary: v }, ["salary"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
                 <MoneyField label="강연료·원고료 같은 기타소득(경비 뺀 금액)" value={input.other} onChange={(v) => edit({ other: v }, ["other"])} />
                 <MoneyField label="이미 낸 소득세(원천징수·중간예납)" value={input.prepaid} onChange={(v) => edit({ prepaid: v }, ["prepaid"])} />
               </div>

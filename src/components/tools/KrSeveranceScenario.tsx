@@ -27,7 +27,7 @@ export default function KrSeveranceScenario() {
           keys: ["monthly"],
           body: (
             <>
-              <MoneyField label="세전 월급(야근·주휴수당 포함)" value={input.monthly} onChange={(v) => edit({ monthly: v }, ["monthly"])} />
+              <MoneyField label="세전 월급(야근·주휴수당 포함)" value={input.monthly} onChange={(v) => edit({ monthly: v }, ["monthly"])} quick={[100_000, 500_000, 1_000_000]} />
               <p className="mt-2 text-xs text-muted-foreground">달마다 다르면 3개월 합계를 3으로 나눠 넣어 주세요.</p>
             </>
           ),

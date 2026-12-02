@@ -54,13 +54,13 @@ export default function KrVatScenario() {
         questions={({ input, edit }) => [
           { title: "이번 신고 기간 매출은 얼마인가요?", keys: ["sales", "individual"], body: (
             <div className="space-y-3">
-              <MoneyField label="매출(부가세 빼고)" value={input.sales} onChange={(v) => edit({ sales: v }, ["sales"])} hint="부가세 포함 금액만 안다면 위 '금액 하나 나누기'로 공급가액을 먼저 구해요" />
+              <MoneyField label="매출(부가세 빼고)" value={input.sales} onChange={(v) => edit({ sales: v }, ["sales"])} hint="부가세 포함 금액만 안다면 위 '금액 하나 나누기'로 공급가액을 먼저 구해요" quick={[1_000_000, 5_000_000, 10_000_000]} />
               {who(input, edit)}
             </div>
           ) },
           { title: "증빙 있는 매입은 얼마인가요?", keys: ["purchases"], body: (
             <>
-              <MoneyField label="세금계산서·사업용 카드로 산 것(부가세 빼고)" value={input.purchases} onChange={(v) => edit({ purchases: v }, ["purchases"])} />
+              <MoneyField label="세금계산서·사업용 카드로 산 것(부가세 빼고)" value={input.purchases} onChange={(v) => edit({ purchases: v }, ["purchases"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
               <p className="mt-2 text-xs text-muted-foreground">재료·임대료·장비·광고비처럼 사업에 쓴 것만요. 간이영수증이나 개인 카드 생활비는 빼요.</p>
             </>
           ) },
