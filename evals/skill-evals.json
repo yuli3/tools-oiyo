@@ -3777,6 +3777,101 @@
           "eq": 252
         }
       ]
+    },
+    {
+      "skill": "oiyo-world-local-rules-guide",
+      "id": "local-au-help-86380",
+      "ask": "My repayment income is A$86,380 in 2026-27. How much HELP do I have to repay?",
+      "run": [
+        "au-help",
+        {
+          "year": "2026-27",
+          "taxableIncome": 86380
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.repayment",
+          "eq": 2527.8
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-local-rules-guide",
+      "id": "local-sg-second-home",
+      "ask": "I'm a Singapore citizen buying a second home for S$1,000,000. What stamp duty do I pay?",
+      "run": [
+        "sg-stamp-duty",
+        {
+          "value": 1000000,
+          "buyer": "sc",
+          "propertyCount": 2
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.bsd",
+          "eq": 24600
+        },
+        {
+          "path": "result.absd",
+          "eq": 200000
+        },
+        {
+          "path": "result.total",
+          "eq": 224600
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-local-rules-guide",
+      "id": "local-ca-termination-5y",
+      "ask": "My federally regulated employer in Canada is letting me go after 5 years at $1,000 a week. What notice and severance?",
+      "run": [
+        "ca-termination",
+        {
+          "years": 5,
+          "weeklyWage": 1000
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.noticeWeeks",
+          "eq": 5
+        },
+        {
+          "path": "result.severanceDays",
+          "eq": 10
+        },
+        {
+          "path": "result.severance",
+          "eq": 2000
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-local-rules-guide",
+      "id": "local-ca-fhsa-carry",
+      "ask": "I put $8,000 in my FHSA in year one and nothing in year two. What is my room now?",
+      "run": [
+        "ca-fhsa",
+        {
+          "prior": [
+            8000,
+            0
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.room",
+          "eq": 16000
+        },
+        {
+          "path": "result.lifetimeLeft",
+          "eq": 32000
+        }
+      ]
     }
   ],
   "boundaries": {
