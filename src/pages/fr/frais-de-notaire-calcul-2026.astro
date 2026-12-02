@@ -1,0 +1,56 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrNotary as T } from '../../components/tools/fr/FrGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/fr-gap-pack-2026.ts
+const c = {
+  "introTitle": "Combien de frais de notaire pour mon achat ?",
+  "intro": "Ce qu'on appelle les frais de notaire est surtout composé de taxes. Dans l'ancien, la taxe départementale va de 1,20 % à 5 % jusqu'au 31 mars 2028 (4,5 % au plus pour un premier achat de résidence principale), à laquelle s'ajoutent la taxe communale de 1,20 % et des frais d'assiette. Dans le neuf, le taux global est d'environ 0,71 %. Le notaire perçoit ensuite des émoluments calculés par tranches, soumis à la TVA, et l'État une contribution de sécurité immobilière de 0,1 %.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Droits dans l’ancien",
+      "body": "Prix × (taux du département + 1,20 %) + 2,37 % de la part départementale."
+    },
+    {
+      "title": "Émoluments",
+      "body": "3,870 % jusqu’à 6 500 € ; 1,596 % de 6 500 à 17 000 € ; 1,064 % de 17 000 à 60 000 € ; 0,799 % au-delà. TVA de 20 % en plus."
+    },
+    {
+      "title": "Sécurité immobilière",
+      "body": "0,1 % du prix, 15 € au minimum."
+    },
+    {
+      "title": "Non calculé",
+      "body": "Débours et formalités, remise sur émoluments, frais de prêt et de garantie."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Choisissez ancien ou neuf.",
+    "Saisissez le prix et le taux de votre département.",
+    "Lisez le total et le détail par poste."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Pourquoi dois-je saisir le taux du département ?",
+      "answer": "Chaque département fixe son taux. Cette page ne contient pas la liste des taux par département."
+    },
+    {
+      "question": "Le résultat est-il le montant exact ?",
+      "answer": "Non. Les débours varient selon le dossier ; l’étude vous remet un décompte."
+    },
+    {
+      "question": "Mes saisies sont-elles enregistrées ?",
+      "answer": "Non. Le calcul se fait dans votre navigateur et rien n’est envoyé au serveur."
+    }
+  ],
+  "disclaimer": "Estimation à partir des fiches officielles ; ce n’est pas un conseil personnalisé."
+};
+const sources: [string, string][] = [
+  ["impots.gouv.fr : J’achète un bien immobilier. Quels frais chez le notaire ?", "https://www.impots.gouv.fr/particulier/questions/jachete-un-bien-immobilier-quaurai-je-payer-comme-frais-au-notaire"],
+];
+---
+<DebtReliefPage slug="frais-de-notaire-calcul-2026" c={c} sources={sources} sourcesTitle="Sources" checked="impots.gouv.fr vérifié le 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

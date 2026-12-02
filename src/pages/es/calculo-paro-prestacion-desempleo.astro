@@ -1,0 +1,53 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { EsParo as T } from '../../components/tools/es/EsGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/es-gap-pack-2026.ts
+const c = {
+  "introTitle": "¿Cuánto voy a cobrar de paro?",
+  "intro": "La prestación contributiva se calcula sobre la base reguladora, que es la media de las bases de cotización de los últimos 180 días trabajados. Durante los primeros 180 días se cobra el 70 % y a partir del día 181 el 60 %. La duración depende de los días cotizados en los últimos 6 años: desde 120 días de prestación con 360 cotizados hasta 720 con 2.160. Hay un mínimo y un máximo ligados al IPREM y a los hijos a cargo.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Cuantía",
+      "body": "70 % de la base reguladora (días 1 a 180); 60 % desde el día 181."
+    },
+    {
+      "title": "Duración",
+      "body": "360 días cotizados → 120 de prestación; cada 180 más → 60 más; máximo 720."
+    },
+    {
+      "title": "Topes",
+      "body": "Mínimo y máximo según IPREM e hijos. Las cuantías de 2026 no se han comprobado: escríbelas tú."
+    }
+  ],
+  "howToTitle": "Cómo se usa",
+  "steps": [
+    "Escribe tu base reguladora mensual.",
+    "Escribe los días cotizados.",
+    "Si conoces los topes del SEPE, escríbelos."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Es el importe neto?",
+      "answer": "No. Faltan la cotización a la Seguridad Social y la retención de IRPF."
+    },
+    {
+      "question": "¿Dónde veo los topes?",
+      "answer": "En la página «Cuantías anuales» del SEPE."
+    },
+    {
+      "question": "¿Se guardan mis datos?",
+      "answer": "No. El cálculo se hace en tu navegador y no se envía nada al servidor."
+    }
+  ],
+  "disclaimer": "Estimación; el SEPE reconoce y calcula la prestación."
+};
+const sources: [string, string][] = [
+  ["SEPE: preguntas frecuentes sobre prestaciones", "https://www.sepe.es/HomeSepe/en/preguntas-frecuentes/preguntas-frecuentes-prestaciones-desempleo.html"],
+  ["SEPE: cuantías anuales", "https://www.sepe.es/HomeSepe/es/prestaciones-desempleo/Cuantias-anuales.html"],
+];
+---
+<DebtReliefPage slug="calculo-paro-prestacion-desempleo" c={c} sources={sources} sourcesTitle="Fuentes" checked="SEPE consultado el 2026-12-02 (cuantías anuales no comprobadas)">
+  <T client:load />
+</DebtReliefPage>

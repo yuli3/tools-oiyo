@@ -1,0 +1,57 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrAre as T } from '../../components/tools/fr/FrGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/fr-gap-pack-2026.ts
+const c = {
+  "introTitle": "Combien vais-je toucher au chômage ?",
+  "intro": "L'allocation d'aide au retour à l'emploi est calculée à partir du salaire journalier de référence (SJR). Deux formules sont comparées : 40,4 % du SJR plus une partie fixe de 13,18 €, ou 57 % du SJR. La plus élevée est retenue, sans dépasser 75 % du SJR et sans descendre sous 32,13 € par jour. Le versement se fait sur 30 jours par mois. Pour les salaires élevés, l'allocation baisse de 30 % à partir du 7e mois.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Formules",
+      "body": "max(40,4 % × SJR + 13,18 € ; 57 % × SJR), plafonné à 75 % du SJR."
+    },
+    {
+      "title": "Minimum",
+      "body": "32,13 € par jour."
+    },
+    {
+      "title": "Retenue retraite",
+      "body": "3 % du SJR, sans faire passer l’allocation sous 32,13 €."
+    },
+    {
+      "title": "Dégressivité",
+      "body": "Au-delà d’un salaire journalier de 159,68 € : −30 % dès le 7e mois, plancher 92,57 € ; pas à partir de 55 ans."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Saisissez votre salaire brut mensuel moyen, ou votre SJR si vous le connaissez.",
+    "Indiquez votre âge à la fin du contrat.",
+    "Lisez le montant par jour et par mois."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Pendant combien de temps ?",
+      "answer": "La durée des droits dépend de votre période travaillée et de votre âge. Elle n’est pas calculée ici."
+    },
+    {
+      "question": "Est-ce le montant net ?",
+      "answer": "Non. La CSG et la CRDS ne sont pas calculées."
+    },
+    {
+      "question": "Mes saisies sont-elles enregistrées ?",
+      "answer": "Non. Le calcul se fait dans votre navigateur et rien n’est envoyé au serveur."
+    }
+  ],
+  "disclaimer": "Estimation ; France Travail calcule vos droits à partir de vos attestations."
+};
+const sources: [string, string][] = [
+  ["service-public.gouv.fr : allocation chômage (ARE)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F14860?quest2=1"],
+  ["France Travail : comment est calculé le montant de mon allocation ?", "https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/lessentiel-a-savoir-sur-lallocat/quelle-somme-vais-je-recevoir/comment-est-calcule-le-montant-d.html"],
+];
+---
+<DebtReliefPage slug="allocation-chomage-are-calcul" c={c} sources={sources} sourcesTitle="Sources" checked="service-public.gouv.fr et francetravail.fr vérifiés le 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
