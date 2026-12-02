@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuGst as T } from '../../components/tools/world/AuGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/au-gap-pack-2026.ts
+const c = {
+  "introTitle": "Do I need to register for GST?",
+  "intro": "You must register once your GST turnover is $75,000 or more ($150,000 for non-profit organisations). The ATO looks both backwards, at this month plus the previous 11, and forwards, at this month plus the next 11. Once you pass the threshold you have 21 days to register. Taxi and ride-sourcing drivers must register from the first dollar.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Threshold",
+      "body": "$75,000; $150,000 for non-profit organisations."
+    },
+    {
+      "title": "Current GST turnover",
+      "body": "This month plus the previous 11 months."
+    },
+    {
+      "title": "Projected GST turnover",
+      "body": "This month plus the next 11 months."
+    },
+    {
+      "title": "Deadline",
+      "body": "Within 21 days of going over the threshold."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose your kind of business.",
+    "Type your turnover for the previous 11 months, this month and what you expect for the next 11.",
+    "Read whether you must register."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is turnover the same as profit?",
+      "answer": "No. It is your total business income before expenses, without the GST in your prices."
+    },
+    {
+      "question": "What if I register late?",
+      "answer": "You may have to pay GST on sales made since the date you should have registered, even if you did not charge it."
+    },
+    {
+      "question": "Can I register below the threshold?",
+      "answer": "Yes. You then generally have to stay registered for at least 12 months."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check from the ATO's registration page. Non-residents and GST groups have extra rules that are not covered."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Registering for GST",
+    "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst"
+  ]
+];
+---
+<DebtReliefPage slug="australia-gst-registration-threshold-check" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
