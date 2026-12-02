@@ -1,0 +1,71 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaPlanRoom as T } from '../../components/tools/world/CaGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much can I put into my RRSP, TFSA or FHSA?",
+  "intro": "Each account has its own room. RRSP room grows by 18% of last year's earned income, up to a yearly limit ($33,810 for 2026, $35,390 for 2027). TFSA room is the yearly limits added up since 2009 or the year you turned 18 ($7,000 for 2026, $7,500 for 2027). FHSA room is $8,000 a year with up to $8,000 carried forward, inside a $40,000 total.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "RRSP",
+      "body": "Lesser of 18% of last year's earned income and the yearly limit, minus your pension adjustment, plus unused room."
+    },
+    {
+      "title": "TFSA",
+      "body": "Yearly limits from 2009 (or the year you turned 18) to this year, minus what you put in."
+    },
+    {
+      "title": "FHSA",
+      "body": "$8,000 a year plus up to $8,000 unused from before, never more than $40,000 in total."
+    },
+    {
+      "title": "Over the limit",
+      "body": "RRSP: 1% a month on the excess over $2,000. FHSA: 1% a month on the excess."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the account.",
+    "Type the figures asked for. Your notice of assessment shows your pension adjustment and unused RRSP room.",
+    "Read the room for the year."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where is my official number?",
+      "answer": "In CRA My Account and on your notice of assessment. This page is an estimate from the yearly limits."
+    },
+    {
+      "question": "Why is the 2015 TFSA limit $10,000?",
+      "answer": "That is the limit the CRA table shows for 2015."
+    },
+    {
+      "question": "Does the FHSA estimate know when I contributed?",
+      "answer": "No. It spreads your total evenly over the years you typed, which can differ slightly from your real carryforward."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate from CRA tables. Residency, withdrawals and transfers between plans are not modelled."
+};
+const sources: [string, string][] = [
+  [
+    "CRA: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE",
+    "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
+  ],
+  [
+    "CRA: Participating in your FHSAs",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html"
+  ],
+  [
+    "CRA T4040: RRSPs and Other Registered Plans for Retirement",
+    "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4040/rrsps-other-registered-plans-retirement.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-rrsp-tfsa-fhsa-contribution-room-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

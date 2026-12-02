@@ -81,6 +81,11 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/canada-mortgage-stress-test-calculator/", title: "Mortgage stress test", who: "public" },
     { href: "/en/canada-federal-vacation-calculator/", title: "Federal vacation pay", who: "public" },
     { href: "/en/canada-federal-holiday-pay-calculator/", title: "Federal holiday pay", who: "public" },
+    { href: "/en/canada-rrsp-tfsa-fhsa-contribution-room-calculator/", title: "RRSP, TFSA and FHSA contribution room", who: "public" },
+    { href: "/en/canada-cpp-ei-contributions-calculator-2026/", title: "CPP, CPP2 and EI contributions 2026", who: "public" },
+    { href: "/en/canada-self-employed-tax-cpp-calculator-2026/", title: "Self-employed: CPP and income tax to set aside", who: "public" },
+    { href: "/en/canada-gst-hst-registration-threshold-check/", title: "GST/HST registration: $30,000 small supplier check", who: "public" },
+    { href: "/en/canada-federal-termination-notice-severance-calculator/", title: "Federal termination notice and severance pay", who: "public" },
   ],
   AU: [
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
@@ -88,7 +93,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/australia-annual-leave-accrual-calculator/", title: "Annual leave accrual", who: "public" },
   ],
 };
-const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
+const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
 const rel = (url: string) => url.replace("https://tools.oiyo.net", "");
 // 나라별 페이지 중 WORLD_TOOLS 목록에 빠져 어느 방에도 안 보이던 것(2026-11-23 점검, 21개). 새 계산 없음, 연결만 해요.
 const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "plan" | "trade">, OfficeTool[]>>>> = {
