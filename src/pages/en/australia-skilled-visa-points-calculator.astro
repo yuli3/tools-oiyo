@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuPoints as T } from '../../components/tools/world/ImmigrationPoints';
+// Immigration points pack (2026-12-02). Engine: lib/world-immigration-points-2026.ts
+const c = {
+  "introTitle": "How many points do I have for a skilled visa?",
+  "intro": "Australia invites skilled workers by points claimed in an expression of interest. This tool adds up the Home Affairs points table for the Skilled Independent visa (subclass 189), one row at a time.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Age",
+      "body": "18–24: 25. 25–32: 30. 33–39: 25. 40–44: 15."
+    },
+    {
+      "title": "English",
+      "body": "Competent 0, proficient 10, superior 20."
+    },
+    {
+      "title": "Skilled employment (capped at 20)",
+      "body": "Overseas: 3 years 5, 5 years 10, 8 years 15. In Australia: 1 year 5, 3 years 10, 5 years 15, 8 years 20."
+    },
+    {
+      "title": "Qualifications and other items",
+      "body": "Doctorate 20, bachelor 15, diploma or trade 10. Australian study, regional study, Professional Year and community language 5 each. Specialist STEM research degree 10."
+    },
+    {
+      "title": "Partner",
+      "body": "Single or partner is a citizen or permanent resident 10. Skilled partner 10. Partner with competent English 5."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your age and pick your English level and highest qualification.",
+    "Type years of skilled work in and outside Australia.",
+    "Pick the partner row and tick any other items."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is this the pass mark?",
+      "answer": "The page read lists the points only, so the tool shows your total without a pass mark. Invitation rounds also have their own cut-offs."
+    },
+    {
+      "question": "Does state nomination add points?",
+      "answer": "Nomination points belong to other visa subclasses and are not on this table, so they are not added."
+    },
+    {
+      "question": "Which work counts?",
+      "answer": "Work in your nominated or a closely related occupation, for at least 20 hours a week, in the 10 years before invitation."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A total from the published table. You also need an eligible occupation, a skills assessment and an invitation."
+};
+const sources: [string, string][] = [
+  [
+    "Home Affairs: Points table for Skilled Independent visa (subclass 189)",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table"
+  ]
+];
+---
+<DebtReliefPage slug="australia-skilled-visa-points-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="immi.homeaffairs.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
