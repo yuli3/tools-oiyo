@@ -37,7 +37,7 @@ export function AuHelp() {
     <div className="space-y-4">
       <ChoiceChips<AuLoanYear> legend="Income year" value={x.year} options={[{ value: "2026-27", label: "2026–27" }, { value: "2025-26", label: "2025–26" }]} onChange={(v) => upd({ year: v })} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <NumberField label="Taxable income" value={x.taxableIncome} onChange={(v) => upd({ taxableIncome: v })} suffix="$" step={1_000} />
+        <NumberField label="Taxable income" value={x.taxableIncome} onChange={(v) => upd({ taxableIncome: v })} suffix="$" step={1_000} quick={[5_000, 10_000, 50_000]} />
         <NumberField label="Loan balance (optional)" value={x.debt} onChange={(v) => upd({ debt: v })} suffix="$" step={1_000} />
         <NumberField label="Reportable fringe benefits" value={x.fringeBenefits} onChange={(v) => upd({ fringeBenefits: v })} suffix="$" step={500} />
         <NumberField label="Net investment losses" value={x.investmentLoss} onChange={(v) => upd({ investmentLoss: v })} suffix="$" step={500} />
@@ -59,7 +59,7 @@ export function AuDuty() {
   return (
     <div className="space-y-4">
       <ChoiceChips<AuDutyState> legend="State" value={x.state} options={[{ value: "nsw", label: "New South Wales" }, { value: "qld", label: "Queensland" }]} onChange={(v) => upd({ state: v })} />
-      <NumberField label="Price or dutiable value" value={x.value} onChange={(v) => upd({ value: v })} suffix="$" step={10_000} />
+      <NumberField label="Price or dutiable value" value={x.value} onChange={(v) => upd({ value: v })} suffix="$" step={10_000} quick={[50_000, 100_000, 500_000]} />
       {x.state === "nsw" && <ChoiceChips<YN> legend="Residential land?" value={x.residential} options={YES_NO} onChange={(v) => upd({ residential: v })} />}
       <div className="grid gap-3 sm:grid-cols-2">
         <Big label="Transfer duty" value={aud2(r.duty)} />

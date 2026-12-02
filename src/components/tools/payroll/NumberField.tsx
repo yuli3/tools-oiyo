@@ -8,12 +8,14 @@ interface Props {
   suffix?: string;
   step?: number;
   min?: number;
+  /** 금액 칩(2026-12-02): 누르면 그만큼 더해요. 큰 금액을 휴대폰에서 빨리 넣게 해요. */
+  quick?: number[];
 }
 
 const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
 
 /** 숫자 입력 + −/＋ 단추(Number stepper). 직접 써도 되고, 단추로 step만큼 올리고 내려요. 누르면 살짝 눌려요. */
-export default function NumberField({ label, value, onChange, suffix, step = 1, min = 0 }: Props) {
+export default function NumberField({ label, value, onChange, suffix, step = 1, min = 0, quick }: Props) {
   const id = useId();
   const t = useVizText();
   const nudge = (dir: 1 | -1) => {
@@ -47,6 +49,21 @@ export default function NumberField({ label, value, onChange, suffix, step = 1, 
         </button>
         {suffix && <span className="ml-1 shrink-0 text-sm text-muted-foreground">{suffix}</span>}
       </div>
+      {quick && quick.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {quick.map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-label={`${label} +${n.toLocaleString()}`}
+              onClick={() => onChange(Math.max(min, (Number.isFinite(value) ? value : 0) + n))}
+              className="motion-press inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3 font-mono text-sm font-semibold text-foreground hover:bg-muted"
+            >
+              +{n.toLocaleString()}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
