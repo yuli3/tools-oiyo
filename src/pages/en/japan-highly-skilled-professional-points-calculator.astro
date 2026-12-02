@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { JpHsp as T } from '../../components/tools/world/ImmigrationPoints';
+// Immigration points pack (2026-12-02). Engine: lib/world-immigration-points-2026.ts
+const c = {
+  "introTitle": "Do I reach 70 points for the Highly Skilled Professional visa?",
+  "intro": "Japan's Highly Skilled Professional status uses a points table. For category (b), specialised or technical work under a contract with a Japanese organisation, you need 70 points and an annual salary of at least ¥3,000,000.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Degree and career",
+      "body": "Doctorate 30, MBA or MOT 25, master's 20, bachelor's 10, plus 5 for degrees in more than one field. Career: 3 years 5, 5 years 10, 7 years 15, 10 years 20."
+    },
+    {
+      "title": "Salary, by age",
+      "body": "¥4m 10 up to ¥10m 40, in steps of 5 per ¥1m. Under 30 scores from ¥4m, 30–34 from ¥5m, 35–39 from ¥6m, 40 and over from ¥8m."
+    },
+    {
+      "title": "Age",
+      "body": "Under 30: 15. 30–34: 10. 35–39: 5."
+    },
+    {
+      "title": "Special additions",
+      "body": "Advanced Japanese 15 or intermediate 10, Japanese degree 10, designated university 10, research record 15, qualifications 5 or 10, employer and field additions 5 to 20."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your age, degree and years of experience.",
+    "Type the annual salary the Japanese employer will pay.",
+    "Tick the additions that apply and compare the total with 70."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does N2 count if I studied in Japan?",
+      "answer": "No. Intermediate Japanese is not added when a Japanese degree or advanced Japanese already scores."
+    },
+    {
+      "question": "Why did my salary score 0?",
+      "answer": "Lower salary rows are open only to younger applicants. At 40 or over, salary points start at ¥8,000,000."
+    },
+    {
+      "question": "Does this cover researchers and managers?",
+      "answer": "No. This is category (b) only. Categories (a) and (c) use different columns and are not computed."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A points total from the ordinance. The immigration office decides on the documents you submit."
+};
+const sources: [string, string][] = [
+  [
+    "e-Gov: 高度専門職省令 (平成26年法務省令第37号)",
+    "https://laws.e-gov.go.jp/api/1/lawdata/426M60000010037"
+  ],
+  [
+    "Immigration Services Agency: How the points system works",
+    "https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html"
+  ]
+];
+---
+<DebtReliefPage slug="japan-highly-skilled-professional-points-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="laws.e-gov.go.jp read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

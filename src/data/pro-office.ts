@@ -86,6 +86,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/canada-self-employed-tax-cpp-calculator-2026/", title: "Self-employed: CPP and income tax to set aside", who: "public", mcp: "calculate_ca_self_employed_tax" },
     { href: "/en/canada-gst-hst-registration-threshold-check/", title: "GST/HST registration: $30,000 small supplier check", who: "public", mcp: "check_ca_gst_hst_registration" },
     { href: "/en/canada-federal-termination-notice-severance-calculator/", title: "Federal termination notice and severance pay", who: "public", mcp: "calculate_ca_federal_termination" },
+    { href: "/en/canada-express-entry-crs-calculator/", title: "Express Entry CRS score (new points from 3 Nov 2026)", who: "public", mcp: "calculate_ca_crs_score" },
   ],
   AU: [
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
@@ -96,9 +97,10 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/australia-redundancy-pay-calculator/", title: "Redundancy pay and notice", who: "public", mcp: "calculate_au_redundancy_pay" },
     { href: "/en/australia-gst-registration-threshold-check/", title: "GST registration: $75,000 threshold check", who: "public", mcp: "check_au_gst_registration" },
     { href: "/en/australia-rental-bond-maximum-check/", title: "Rental bond maximum: Queensland and Victoria", who: "public", mcp: "check_au_rental_bond" },
+    { href: "/en/australia-skilled-visa-points-calculator/", title: "Skilled visa points (subclass 189 table)", who: "public", mcp: "calculate_au_skilled_points" },
   ],
 };
-const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
+const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "canada-express-entry-crs-calculator": "admin", "australia-skilled-visa-points-calculator": "admin", "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
 const rel = (url: string) => url.replace("https://tools.oiyo.net", "");
 // 나라별 페이지 중 WORLD_TOOLS 목록에 빠져 어느 방에도 안 보이던 것(2026-11-23 점검, 21개). 새 계산 없음, 연결만 해요.
 const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "plan" | "trade">, OfficeTool[]>>>> = {
@@ -114,7 +116,7 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/es/spain-salary-payments-comparison/", title: "Comparar salario en 12 o 14 pagas: bruto anual", who: "public" },
   ] },
   FR: { tax: [{ href: "/fr/frais-de-notaire-calcul-2026/", title: "Frais de notaire : droits, émoluments et TVA", who: "public", mcp: "calculate_fr_notary_fees" }, { href: "/fr/declaration-revenus-pieces-a-demander-client/", title: "Déclaration de revenus : pièces à demander au client", who: "pro" }, { href: "/fr/premier-rendez-vous-client-questionnaire/", title: "Premier rendez-vous client : questionnaire", who: "pro" }], labor: [{ href: "/fr/allocation-chomage-are-calcul/", title: "Allocation chômage (ARE) : montant", who: "public", mcp: "calculate_fr_unemployment_benefit" }, { href: "/fr/cout-employeur-cotisations-patronales-2026/", title: "Coût employeur 2026", who: "pro", mcp: "calculate_fr_employer_cost" }, { href: "/fr/france-resignation-notice-guide/", title: "Trouver son préavis de démission", who: "public" }], legal: [{ href: "/fr/aide-juridictionnelle-plafonds-2026/", title: "Aide juridictionnelle : plafonds 2026", who: "public" }] },
-  JP: { tax: [{ href: "/ja/tax-return-document-request-letter/", title: "確定申告の書類依頼文メーカー", who: "pro" }, { href: "/ja/first-consultation-intake-sheet/", title: "初回相談ヒアリングシート", who: "pro" }], legal: [{ href: "/ja/houterasu-eligibility-check/", title: "法テラスの収入・資産基準チェック", who: "public" }], labor: [
+  JP: { admin: [{ href: "/en/japan-highly-skilled-professional-points-calculator/", title: "Highly Skilled Professional visa points (70-point check)", who: "public", mcp: "calculate_jp_hsp_points" }], tax: [{ href: "/ja/tax-return-document-request-letter/", title: "確定申告の書類依頼文メーカー", who: "pro" }, { href: "/ja/first-consultation-intake-sheet/", title: "初回相談ヒアリングシート", who: "pro" }], legal: [{ href: "/ja/houterasu-eligibility-check/", title: "法テラスの収入・資産基準チェック", who: "public" }], labor: [
     { href: "/ja/japan-overtime-calculator/", title: "日本の残業・深夜・法定休日手当を計算", who: "public" },
     { href: "/ja/japan-fixed-overtime-comparison/", title: "固定残業代と実際の時間外手当を比較", who: "public" },
   ] },
@@ -137,6 +139,7 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     ],
   },
   UK: {
+    admin: [{ href: "/en/uk-skilled-worker-visa-salary-check/", title: "Skilled Worker visa: salary check (£41,700 and going rate)", who: "public", mcp: "check_uk_skilled_worker_salary" }],
     tax: [{ href: "/en/uk-making-tax-digital-income-tax-check/", title: "Making Tax Digital for Income Tax: am I in, and from when?", who: "public", mcp: "check_uk_making_tax_digital" }, { href: "/en/uk-self-assessment-client-records-request/", title: "Self Assessment client records request", who: "pro" }, { href: "/en/uk-client-intake-checklist/", title: "UK client intake checklist for a first consultation", who: "pro" }, { href: "/en/uk-tax-adviser-registration-free-help/", title: "Who can deal with HMRC for you? Tax adviser registration and free tax help", who: "public" }],
     labor: [{ href: "/en/uk-annual-leave-planner-2027/", title: "Booking leave around 2027 bank holidays", who: "public" }],
     legal: [{ href: "/en/uk-debt-relief-options/", title: "UK debt options: DRO, IVA or bankruptcy (England & Wales)", who: "public" }],

@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaCrs as T } from '../../components/tools/world/ImmigrationPoints';
+// Immigration points pack (2026-12-02). Engine: lib/world-immigration-points-2026.ts
+const c = {
+  "introTitle": "What is my CRS score under the new points?",
+  "intro": "Express Entry ranks candidates with the Comprehensive Ranking System, up to 1,200 points. On 3 November 2026 IRCC changed how Canadian work experience and job offers score and added points for high-wage work. This tool adds up the four parts from the current table.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Core (up to 570 alone, 530 with a spouse)",
+      "body": "Age, education, first and second official language, and labour market integration: Canadian work experience plus high-wage work."
+    },
+    {
+      "title": "Spouse or partner (up to 40)",
+      "body": "Their education up to 10, language up to 20 and Canadian work up to 10."
+    },
+    {
+      "title": "Skill transferability (up to 100)",
+      "body": "Education and foreign work each combine with language and Canadian work, up to 50 per group. A trade certificate adds up to 50."
+    },
+    {
+      "title": "Additional (up to 600)",
+      "body": "Sibling in Canada 15, French 25 or 50, study in Canada 15 or 30, provincial nomination 600."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick your age, education and whether a spouse or partner comes with you.",
+    "Pick your lowest language level across reading, writing, listening and speaking.",
+    "Add work years and any extra points, then read the total and the four bars."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What score do I need?",
+      "answer": "There is no fixed pass mark. Each invitation round has its own cut-off, so this tool shows only your score."
+    },
+    {
+      "question": "Why is my score different from an older calculator?",
+      "answer": "IRCC changed the points on 3 November 2026. Older tools still use the previous table."
+    },
+    {
+      "question": "Are job offer points included?",
+      "answer": "No. The page lists 50, 70 or 100 points for a high-wage job offer, but not how they sit under the section maximum, so they are left out."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A score from the published table. It does not check that you are eligible for a program."
+};
+const sources: [string, string][] = [
+  [
+    "IRCC: Comprehensive Ranking System (CRS) criteria",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-express-entry-crs-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

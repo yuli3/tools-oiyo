@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UkSkilledWorker as T } from '../../components/tools/world/ImmigrationPoints';
+// Immigration points pack (2026-12-02). Engine: lib/world-immigration-points-2026.ts
+const c = {
+  "introTitle": "Is this salary enough for a Skilled Worker visa?",
+  "intro": "You must usually be paid the higher of £41,700 a year and the going rate for your occupation code. Some people can be paid 70% to 90% of the going rate, but never under £33,400.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Standard",
+      "body": "The higher of £41,700 and 100% of the going rate."
+    },
+    {
+      "title": "Under 26, student, recent graduate or in training",
+      "body": "The higher of £33,400 and 70% of the going rate. Total stay up to 4 years."
+    },
+    {
+      "title": "PhD relevant to the job",
+      "body": "STEM: the higher of £33,400 and 80%. Non-STEM: the higher of £37,500 and 90%."
+    },
+    {
+      "title": "Immigration salary list and postdoctoral roles",
+      "body": "Salary list: £33,400 and the full going rate. Postdoctoral roles in listed codes: 70% of the going rate."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the yearly salary on the offer.",
+    "Look up the going rate for your occupation code on GOV.UK and type it.",
+    "Pick the rule that fits you and read the amount needed."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where do I find the going rate?",
+      "answer": "GOV.UK publishes a table of going rates by 4-digit occupation code. Your employer's certificate of sponsorship shows the code."
+    },
+    {
+      "question": "Does this check that my job is eligible?",
+      "answer": "No. It checks the salary only. Medium-skilled jobs are eligible only in limited cases."
+    },
+    {
+      "question": "What about healthcare and teaching?",
+      "answer": "They follow national pay scales with different rules, which are not computed here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A salary comparison from GOV.UK guidance. The Home Office decides each application."
+};
+const sources: [string, string][] = [
+  [
+    "GOV.UK: Skilled Worker visa: Your job",
+    "https://www.gov.uk/skilled-worker-visa/your-job"
+  ],
+  [
+    "GOV.UK: Skilled Worker visa: When you can be paid less",
+    "https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less"
+  ]
+];
+---
+<DebtReliefPage slug="uk-skilled-worker-visa-salary-check" c={c} sources={sources} sourcesTitle="Sources" checked="gov.uk read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
