@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwEmployerCost as T } from '../../components/tools/tw/TwGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/tw-gap-pack-2026.ts
+const c = {
+  "introTitle": "請一位員工，工資之外還要付多少",
+  "intro": "雇主除了工資，還要負擔勞保與就業保險費的 70%、健保費的 60%（並按本人加平均眷口數共 1.56 人計算），以及至少 6% 的勞工退休金。115 年勞保與就業保險費率合計 12.5%，投保薪資最高 45,800 元；健保費率 5.17%，投保金額最高 313,000 元。職業災害保險費也由雇主負擔，費率依行業別而不同，請自行填入。",
+  "formulaTitle": "依據",
+  "formulas": [
+    {
+      "title": "勞保與就業保險",
+      "body": "投保薪資 × 12.5% × 70%（投保薪資最高 45,800 元）。"
+    },
+    {
+      "title": "健保",
+      "body": "投保金額 × 5.17% × 60% × 1.56（最高 313,000 元）。"
+    },
+    {
+      "title": "勞工退休金",
+      "body": "工資 × 6% 以上。"
+    },
+    {
+      "title": "沒有計算的項目",
+      "body": "分級表級距、勞退提繳工資上限、補充保險費、工資墊償基金、年滿 65 歲等特殊情形。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入每月工資。",
+    "需要時調整勞退提繳率，填入職災保險費率。",
+    "查看雇主每月與每年的總成本。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "為什麼和繳款單差幾元？",
+      "answer": "實際金額要先對照投保薪資分級表取級距再計算，本頁直接用輸入的工資計算。"
+    },
+    {
+      "question": "部分工時人員也適用嗎？",
+      "answer": "也要投保與提繳，但級距不同，本頁沒有另外處理。"
+    },
+    {
+      "question": "輸入的內容會被保存嗎？",
+      "answer": "不會。輸入的內容只留在您的瀏覽器，不會傳到伺服器。"
+    }
+  ],
+  "disclaimer": "依主管機關資料整理的試算，不是個案諮詢。"
+};
+const sources: [string, string][] = [
+  ["勞動部：勞工保險普通事故保險費率", "https://www.mol.gov.tw/1607/28690/2282/2340/2344/7416/"],
+  ["勞保局：保險費費率及負擔比例", "https://www.bli.gov.tw/0005478.html"],
+  ["健保署：保險費負擔金額表（三）", "https://www.nhi.gov.tw/ch/dl-79108-d41e9a31b7e44b589ebb3fa019c2f813-1.pdf"],
+  ["勞動部：勞退新制", "https://www.mol.gov.tw/1607/28162/28540/28560/"],
+];
+---
+<DebtReliefPage slug="taiwan-employer-labor-health-insurance-cost" c={c} sources={sources} sourcesTitle="來源" checked="勞動部、勞保局、健保署 2026-12-02 查閱">
+  <T client:load />
+</DebtReliefPage>

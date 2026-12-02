@@ -1,0 +1,57 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwSupplement as T } from '../../components/tools/tw/TwGap';
+// Country gap batch 1 (2026-12-02). Engine: lib/tw-gap-pack-2026.ts
+const c = {
+  "introTitle": "這筆錢要不要扣補充保費，扣多少",
+  "intro": "除了每月的一般保費，領到六類所得時還要扣 2.11% 的補充保險費：獎金（全年累計超過當月投保金額 4 倍的部分）、兼職薪資（單次給付達基本工資，115 年為 29,500 元）、執行業務收入、股利、利息與租金（單次給付達 2 萬元）。單次給付超過 1,000 萬元的部分不計。雇主另外要就每月薪資總額超過投保金額總額的差額繳 2.11%。",
+  "formulaTitle": "依據",
+  "formulas": [
+    {
+      "title": "費率",
+      "body": "2.11%（自 110 年 1 月 1 日起）。"
+    },
+    {
+      "title": "獎金",
+      "body": "全年累計獎金 − 當月投保金額 × 4，超過的部分計費。"
+    },
+    {
+      "title": "其他五類",
+      "body": "兼職薪資達基本工資、其餘單次達 20,000 元時，以全額計費，上限 1,000 萬元。"
+    },
+    {
+      "title": "雇主",
+      "body": "（每月支付薪資所得總額 − 受僱者當月投保金額總額）× 2.11%。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "選擇所得類別。",
+    "輸入本次給付金額；獎金另外輸入投保金額與今年已領獎金。",
+    "查看要扣的金額。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "誰來扣？",
+      "answer": "由給付單位在給付時扣取並繳納。"
+    },
+    {
+      "question": "有沒有免扣的情形？",
+      "answer": "有，例如部分身分或已列入投保金額的所得。本頁沒有計算免扣情形。"
+    },
+    {
+      "question": "輸入的內容會被保存嗎？",
+      "answer": "不會。輸入的內容只留在您的瀏覽器，不會傳到伺服器。"
+    }
+  ],
+  "disclaimer": "依健保署資料整理的試算，不是個案諮詢。"
+};
+const sources: [string, string][] = [
+  ["健保署：二代健保補充保險費簡介（115.01.05 版）", "https://www.nhi.gov.tw/ch/dl-26429-47de962ef1464d8f91828d4421028290-1.pdf"],
+  ["健保署：二代健保補充保險費規定（114 年 1 月）", "https://www.nhi.gov.tw/ch/dl-85340-4e58804757e24feda5bf27f429fbbdbc-1.pdf"],
+];
+---
+<DebtReliefPage slug="taiwan-nhi-supplementary-premium-calculator" c={c} sources={sources} sourcesTitle="來源" checked="衛生福利部中央健康保險署 2026-12-02 查閱">
+  <T client:load />
+</DebtReliefPage>
