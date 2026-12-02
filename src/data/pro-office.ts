@@ -81,68 +81,68 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/canada-mortgage-stress-test-calculator/", title: "Mortgage stress test", who: "public" },
     { href: "/en/canada-federal-vacation-calculator/", title: "Federal vacation pay", who: "public" },
     { href: "/en/canada-federal-holiday-pay-calculator/", title: "Federal holiday pay", who: "public" },
-    { href: "/en/canada-rrsp-tfsa-fhsa-contribution-room-calculator/", title: "RRSP, TFSA and FHSA contribution room", who: "public" },
-    { href: "/en/canada-cpp-ei-contributions-calculator-2026/", title: "CPP, CPP2 and EI contributions 2026", who: "public" },
-    { href: "/en/canada-self-employed-tax-cpp-calculator-2026/", title: "Self-employed: CPP and income tax to set aside", who: "public" },
-    { href: "/en/canada-gst-hst-registration-threshold-check/", title: "GST/HST registration: $30,000 small supplier check", who: "public" },
-    { href: "/en/canada-federal-termination-notice-severance-calculator/", title: "Federal termination notice and severance pay", who: "public" },
+    { href: "/en/canada-rrsp-tfsa-fhsa-contribution-room-calculator/", title: "RRSP, TFSA and FHSA contribution room", who: "public", mcp: "calculate_ca_registered_plan_room" },
+    { href: "/en/canada-cpp-ei-contributions-calculator-2026/", title: "CPP, CPP2 and EI contributions 2026", who: "public", mcp: "calculate_ca_cpp_ei" },
+    { href: "/en/canada-self-employed-tax-cpp-calculator-2026/", title: "Self-employed: CPP and income tax to set aside", who: "public", mcp: "calculate_ca_self_employed_tax" },
+    { href: "/en/canada-gst-hst-registration-threshold-check/", title: "GST/HST registration: $30,000 small supplier check", who: "public", mcp: "check_ca_gst_hst_registration" },
+    { href: "/en/canada-federal-termination-notice-severance-calculator/", title: "Federal termination notice and severance pay", who: "public", mcp: "calculate_ca_federal_termination" },
   ],
   AU: [
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
     { href: "/en/australia-job-offer-comparison/", title: "Job offer comparison", who: "public" },
     { href: "/en/australia-annual-leave-accrual-calculator/", title: "Annual leave accrual", who: "public" },
-    { href: "/en/australia-help-debt-repayment-calculator-2026-27/", title: "HELP debt repayment 2026–27", who: "public" },
-    { href: "/en/australia-stamp-duty-calculator-nsw-qld/", title: "Stamp duty: NSW and Queensland", who: "public" },
-    { href: "/en/australia-redundancy-pay-calculator/", title: "Redundancy pay and notice", who: "public" },
-    { href: "/en/australia-gst-registration-threshold-check/", title: "GST registration: $75,000 threshold check", who: "public" },
-    { href: "/en/australia-rental-bond-maximum-check/", title: "Rental bond maximum: Queensland and Victoria", who: "public" },
+    { href: "/en/australia-help-debt-repayment-calculator-2026-27/", title: "HELP debt repayment 2026–27", who: "public", mcp: "calculate_au_help_repayment" },
+    { href: "/en/australia-stamp-duty-calculator-nsw-qld/", title: "Stamp duty: NSW and Queensland", who: "public", mcp: "calculate_au_transfer_duty" },
+    { href: "/en/australia-redundancy-pay-calculator/", title: "Redundancy pay and notice", who: "public", mcp: "calculate_au_redundancy_pay" },
+    { href: "/en/australia-gst-registration-threshold-check/", title: "GST registration: $75,000 threshold check", who: "public", mcp: "check_au_gst_registration" },
+    { href: "/en/australia-rental-bond-maximum-check/", title: "Rental bond maximum: Queensland and Victoria", who: "public", mcp: "check_au_rental_bond" },
   ],
 };
 const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
 const rel = (url: string) => url.replace("https://tools.oiyo.net", "");
 // 나라별 페이지 중 WORLD_TOOLS 목록에 빠져 어느 방에도 안 보이던 것(2026-11-23 점검, 21개). 새 계산 없음, 연결만 해요.
 const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "plan" | "trade">, OfficeTool[]>>>> = {
-  CN: { tax: [{ href: "/zh/china-tax-agent-scope/", title: "谁可以代办涉税业务？涉税专业服务与免费办税渠道", who: "public" }, { href: "/zh/china-year-end-bonus-tax-comparison/", title: "年终奖个税：单独计税和并入综合所得比较", who: "public" }, { href: "/zh/china-annual-tax-settlement-refund-estimator/", title: "个税汇算清缴退税补税估算", who: "public" }], labor: [{ href: "/zh/china-employer-social-insurance-housing-fund-cost/", title: "五险一金单位成本计算", who: "pro" }] },
-  DE: { tax: [{ href: "/de/steuererklaerung-unterlagen-anfordern/", title: "Steuererklärung: Unterlagen beim Mandanten anfordern", who: "pro" }, { href: "/de/steuerkalender-2026/", title: "Steuerkalender 2026", who: "pro" }, { href: "/de/kleinunternehmer-grenze-rechner/", title: "Kleinunternehmer-Grenze prüfen (§ 19 UStG)", who: "pro" }, { href: "/de/afa-rechner-2026/", title: "AfA-Rechner 2026", who: "pro" }, { href: "/de/grunderwerbsteuer-rechner-bundeslaender/", title: "Grunderwerbsteuer-Rechner", who: "public" }, { href: "/de/arbeitgeberkosten-rechner-2026/", title: "Arbeitgeberkosten-Rechner 2026", who: "pro" }, { href: "/de/minijob-rechner-2026/", title: "Minijob-Rechner 2026", who: "public" }, { href: "/de/erstgespraech-mandant-checkliste/", title: "Erstgespräch mit Mandanten: Checkliste", who: "pro" }], labor: [
+  CN: { tax: [{ href: "/zh/china-tax-agent-scope/", title: "谁可以代办涉税业务？涉税专业服务与免费办税渠道", who: "public" }, { href: "/zh/china-year-end-bonus-tax-comparison/", title: "年终奖个税：单独计税和并入综合所得比较", who: "public", mcp: "compare_cn_year_end_bonus_tax" }, { href: "/zh/china-annual-tax-settlement-refund-estimator/", title: "个税汇算清缴退税补税估算", who: "public", mcp: "estimate_cn_annual_tax_settlement" }], labor: [{ href: "/zh/china-employer-social-insurance-housing-fund-cost/", title: "五险一金单位成本计算", who: "pro", mcp: "calculate_cn_employer_social_insurance_cost" }] },
+  DE: { tax: [{ href: "/de/steuererklaerung-unterlagen-anfordern/", title: "Steuererklärung: Unterlagen beim Mandanten anfordern", who: "pro" }, { href: "/de/steuerkalender-2026/", title: "Steuerkalender 2026", who: "pro", mcp: "get_de_tax_calendar" }, { href: "/de/kleinunternehmer-grenze-rechner/", title: "Kleinunternehmer-Grenze prüfen (§ 19 UStG)", who: "pro" }, { href: "/de/afa-rechner-2026/", title: "AfA-Rechner 2026", who: "pro", mcp: "calculate_de_afa" }, { href: "/de/grunderwerbsteuer-rechner-bundeslaender/", title: "Grunderwerbsteuer-Rechner", who: "public", mcp: "calculate_de_grunderwerbsteuer" }, { href: "/de/arbeitgeberkosten-rechner-2026/", title: "Arbeitgeberkosten-Rechner 2026", who: "pro", mcp: "calculate_de_employer_cost" }, { href: "/de/minijob-rechner-2026/", title: "Minijob-Rechner 2026", who: "public", mcp: "calculate_de_minijob" }, { href: "/de/erstgespraech-mandant-checkliste/", title: "Erstgespräch mit Mandanten: Checkliste", who: "pro" }], labor: [
     { href: "/de/germany-annual-leave-minimum/", title: "Gesetzlicher Mindesturlaub bei fester Arbeitswoche", who: "public" },
     { href: "/de/germany-gross-offer-comparison/", title: "Bestätigte Brutto-Gehaltsangebote vergleichen", who: "public" },
     { href: "/de/germany-work-rest-guide/", title: "Arbeitszeit und Ruhezeiten: Unterlagen prüfen", who: "public" },
   ] },
-  ES: { tax: [{ href: "/es/plusvalia-municipal-calculo/", title: "Plusvalía municipal: cálculo", who: "public" }, { href: "/es/renta-devolucion-estimacion/", title: "Renta: ¿a devolver o a pagar?", who: "public" }, { href: "/es/renta-documentacion-pedir-cliente/", title: "Renta: documentación que pedir al cliente", who: "pro" }, { href: "/es/primera-consulta-cliente-cuestionario/", title: "Primera consulta con el cliente: cuestionario", who: "pro" }], labor: [
-    { href: "/es/calculo-paro-prestacion-desempleo/", title: "Cálculo del paro", who: "public" },
+  ES: { tax: [{ href: "/es/plusvalia-municipal-calculo/", title: "Plusvalía municipal: cálculo", who: "public", mcp: "calculate_es_plusvalia_municipal" }, { href: "/es/renta-devolucion-estimacion/", title: "Renta: ¿a devolver o a pagar?", who: "public", mcp: "estimate_es_renta_result" }, { href: "/es/renta-documentacion-pedir-cliente/", title: "Renta: documentación que pedir al cliente", who: "pro" }, { href: "/es/primera-consulta-cliente-cuestionario/", title: "Primera consulta con el cliente: cuestionario", who: "pro" }], labor: [
+    { href: "/es/calculo-paro-prestacion-desempleo/", title: "Cálculo del paro", who: "public", mcp: "calculate_es_unemployment_benefit" },
     { href: "/es/spain-final-pay-checklist/", title: "Revisar el finiquito: documentos y conceptos", who: "public" },
     { href: "/es/spain-salary-payments-comparison/", title: "Comparar salario en 12 o 14 pagas: bruto anual", who: "public" },
   ] },
-  FR: { tax: [{ href: "/fr/frais-de-notaire-calcul-2026/", title: "Frais de notaire : droits, émoluments et TVA", who: "public" }, { href: "/fr/declaration-revenus-pieces-a-demander-client/", title: "Déclaration de revenus : pièces à demander au client", who: "pro" }, { href: "/fr/premier-rendez-vous-client-questionnaire/", title: "Premier rendez-vous client : questionnaire", who: "pro" }], labor: [{ href: "/fr/allocation-chomage-are-calcul/", title: "Allocation chômage (ARE) : montant", who: "public" }, { href: "/fr/cout-employeur-cotisations-patronales-2026/", title: "Coût employeur 2026", who: "pro" }, { href: "/fr/france-resignation-notice-guide/", title: "Trouver son préavis de démission", who: "public" }], legal: [{ href: "/fr/aide-juridictionnelle-plafonds-2026/", title: "Aide juridictionnelle : plafonds 2026", who: "public" }] },
+  FR: { tax: [{ href: "/fr/frais-de-notaire-calcul-2026/", title: "Frais de notaire : droits, émoluments et TVA", who: "public", mcp: "calculate_fr_notary_fees" }, { href: "/fr/declaration-revenus-pieces-a-demander-client/", title: "Déclaration de revenus : pièces à demander au client", who: "pro" }, { href: "/fr/premier-rendez-vous-client-questionnaire/", title: "Premier rendez-vous client : questionnaire", who: "pro" }], labor: [{ href: "/fr/allocation-chomage-are-calcul/", title: "Allocation chômage (ARE) : montant", who: "public", mcp: "calculate_fr_unemployment_benefit" }, { href: "/fr/cout-employeur-cotisations-patronales-2026/", title: "Coût employeur 2026", who: "pro", mcp: "calculate_fr_employer_cost" }, { href: "/fr/france-resignation-notice-guide/", title: "Trouver son préavis de démission", who: "public" }], legal: [{ href: "/fr/aide-juridictionnelle-plafonds-2026/", title: "Aide juridictionnelle : plafonds 2026", who: "public" }] },
   JP: { tax: [{ href: "/ja/tax-return-document-request-letter/", title: "確定申告の書類依頼文メーカー", who: "pro" }, { href: "/ja/first-consultation-intake-sheet/", title: "初回相談ヒアリングシート", who: "pro" }], legal: [{ href: "/ja/houterasu-eligibility-check/", title: "法テラスの収入・資産基準チェック", who: "public" }], labor: [
     { href: "/ja/japan-overtime-calculator/", title: "日本の残業・深夜・法定休日手当を計算", who: "public" },
     { href: "/ja/japan-fixed-overtime-comparison/", title: "固定残業代と実際の時間外手当を比較", who: "public" },
   ] },
   SG: { tax: [
-    { href: "/en/singapore-tax-calendar-2026/", title: "Singapore tax calendar 2026: IRAS due dates", who: "pro" },
-    { href: "/en/singapore-gst-registration-threshold-check/", title: "GST registration: S$1 million threshold check", who: "public" },
-    { href: "/en/singapore-bsd-absd-stamp-duty-calculator/", title: "Stamp duty: BSD and ABSD", who: "public" },
-  ], admin: [{ href: "/en/singapore-tdsr-msr-calculator/", title: "TDSR and MSR: how much home loan fits", who: "public" }], labor: [
+    { href: "/en/singapore-tax-calendar-2026/", title: "Singapore tax calendar 2026: IRAS due dates", who: "pro", mcp: "get_sg_tax_calendar" },
+    { href: "/en/singapore-gst-registration-threshold-check/", title: "GST registration: S$1 million threshold check", who: "public", mcp: "calculate_sg_gst_registration" },
+    { href: "/en/singapore-bsd-absd-stamp-duty-calculator/", title: "Stamp duty: BSD and ABSD", who: "public", mcp: "calculate_sg_stamp_duty" },
+  ], admin: [{ href: "/en/singapore-tdsr-msr-calculator/", title: "TDSR and MSR: how much home loan fits", who: "public", mcp: "calculate_sg_tdsr" }], labor: [
     { href: "/en/singapore-overtime-calculator/", title: "Singapore monthly-rated overtime pay breakdown", who: "public" },
     { href: "/en/singapore-rest-day-pay-calculator/", title: "Singapore rest-day pay: employer vs employee request", who: "public" },
     { href: "/en/singapore-incomplete-month-calculator/", title: "Singapore incomplete-month salary calculator", who: "public" },
   ] },
   TW: {
-    tax: [{ href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }, { href: "/zh/taiwan-nhi-supplementary-premium-calculator/", title: "二代健保補充保費試算", who: "public" }, { href: "/zh/taiwan-house-land-income-tax-2-calculator/", title: "房地合一稅 2.0 試算", who: "public" }],
+    tax: [{ href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }, { href: "/zh/taiwan-nhi-supplementary-premium-calculator/", title: "二代健保補充保費試算", who: "public", mcp: "calculate_tw_nhi_supplementary_premium" }, { href: "/zh/taiwan-house-land-income-tax-2-calculator/", title: "房地合一稅 2.0 試算", who: "public", mcp: "calculate_tw_house_land_tax" }],
     labor: [
-      { href: "/zh/taiwan-employer-labor-health-insurance-cost/", title: "雇主勞健保與勞退成本試算", who: "pro" },
+      { href: "/zh/taiwan-employer-labor-health-insurance-cost/", title: "雇主勞健保與勞退成本試算", who: "pro", mcp: "calculate_tw_employer_cost" },
       { href: "/zh/taiwan-annual-leave-calculator/", title: "台灣特休天數與週年制日曆", who: "public" },
       { href: "/zh/taiwan-overtime-pay-calculator/", title: "台灣月薪制加班費：平日、休息日與國定假日", who: "public" },
       { href: "/zh/taiwan-lianjia-2027/", title: "2027年（民國116年）連假與請假攻略", who: "public" },
     ],
   },
   UK: {
-    tax: [{ href: "/en/uk-making-tax-digital-income-tax-check/", title: "Making Tax Digital for Income Tax: am I in, and from when?", who: "public" }, { href: "/en/uk-self-assessment-client-records-request/", title: "Self Assessment client records request", who: "pro" }, { href: "/en/uk-client-intake-checklist/", title: "UK client intake checklist for a first consultation", who: "pro" }, { href: "/en/uk-tax-adviser-registration-free-help/", title: "Who can deal with HMRC for you? Tax adviser registration and free tax help", who: "public" }],
+    tax: [{ href: "/en/uk-making-tax-digital-income-tax-check/", title: "Making Tax Digital for Income Tax: am I in, and from when?", who: "public", mcp: "check_uk_making_tax_digital" }, { href: "/en/uk-self-assessment-client-records-request/", title: "Self Assessment client records request", who: "pro" }, { href: "/en/uk-client-intake-checklist/", title: "UK client intake checklist for a first consultation", who: "pro" }, { href: "/en/uk-tax-adviser-registration-free-help/", title: "Who can deal with HMRC for you? Tax adviser registration and free tax help", who: "public" }],
     labor: [{ href: "/en/uk-annual-leave-planner-2027/", title: "Booking leave around 2027 bank holidays", who: "public" }],
     legal: [{ href: "/en/uk-debt-relief-options/", title: "UK debt options: DRO, IVA or bankruptcy (England & Wales)", who: "public" }],
   },
   US: {
-    tax: [{ href: "/en/us-sales-tax-economic-nexus-by-state/", title: "Sales tax economic nexus by state", who: "public" }, { href: "/en/us-tax-return-client-document-request/", title: "Client document request for a 1040", who: "pro" }, { href: "/en/us-client-intake-checklist/", title: "US client intake checklist for a first consultation", who: "pro" }],
+    tax: [{ href: "/en/us-sales-tax-economic-nexus-by-state/", title: "Sales tax economic nexus by state", who: "public", mcp: "check_us_sales_tax_nexus" }, { href: "/en/us-tax-return-client-document-request/", title: "Client document request for a 1040", who: "pro" }, { href: "/en/us-client-intake-checklist/", title: "US client intake checklist for a first consultation", who: "pro" }],
     labor: [{ href: "/en/us-pto-planner-2027/", title: "Where to put PTO in 2027", who: "public" }],
     legal: [{ href: "/en/us-bankruptcy-income-worksheet/", title: "US bankruptcy income worksheet — six-month average", who: "public" }],
   },
