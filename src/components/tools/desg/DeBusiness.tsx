@@ -1,7 +1,7 @@
 // Deutschland, Unternehmen (2026-12-02): Steuerkalender, Grunderwerbsteuer, Minijob, Arbeitgeberkosten, Kleinunternehmer.
 // Logic: lib/de-business-pack-2026.ts and lib/world-small-business-vat-2026.ts
 import { useEffect, useState } from "react";
-import { DE_BIZ_AS_OF, DE_LAENDER, deEmployerCost, deGrunderwerbsteuer, deMinijob, deTaxCalendar, type DeFiler, type DeLand } from "../../../lib/de-business-pack-2026";
+import { DE_BIZ_AS_OF, DE_LAENDER, deAfa, type DeAfaMethod, deEmployerCost, deGrunderwerbsteuer, deMinijob, deTaxCalendar, type DeFiler, type DeLand } from "../../../lib/de-business-pack-2026";
 import { deKleinunternehmer } from "../../../lib/world-small-business-vat-2026";
 import RollNumber from "../../motion/RollNumber";
 import LaborResult from "../labor/LaborResult";
@@ -145,6 +145,38 @@ export function DeKleinunternehmer() {
         <ChoiceChips<YN> legend="Auf die Regelung verzichtet?" value={x.optedOut} options={YES_NO} onChange={(v) => upd({ optedOut: v })} />
       </div>
       <LaborResult headline={HEAD[r.status]} sub={`Vorjahr ${eur0(x.priorYear)} · laufendes Jahr ${eur0(x.currentYear)}`} items={r.items.map((i) => ({ ...i }))} dates={[]} datesTitle="" note={NOTE} />
+    </div>
+  );
+}
+
+export function DeAfa() {
+  const [x, upd] = use("afa-rechner-2026", { cost: 12_000, life: 5, purchase: "2026-07-01", method: "linear" as DeAfaMethod });
+  const r = deAfa(x);
+  return (
+    <div className="space-y-4">
+      <ChoiceChips<DeAfaMethod> legend="Methode" value={x.method} options={[{ value: "linear", label: "Linear" }, { value: "degressive", label: "Degressiv" }, { value: "ev", label: "Elektrofahrzeug" }]} onChange={(v) => upd({ method: v })} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <NumberField label="Anschaffungskosten, netto (€)" value={x.cost} onChange={(v) => upd({ cost: v })} step={500} />
+        <NumberField label="Nutzungsdauer (Jahre)" value={x.life} onChange={(v) => upd({ life: v })} step={1} />
+      </div>
+      <label className="block text-sm font-medium text-muted-foreground">
+        Tag der Anschaffung
+        <input type="date" value={x.purchase} onChange={(e) => upd({ purchase: e.target.value })} className="mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground" />
+      </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Big label={`AfA im ersten Jahr (${r.rows[0]?.year ?? ""})`} value={eur(r.firstYear)} />
+        <Big label="Restwert danach" value={eur(r.rows[0]?.rest ?? 0)} />
+      </div>
+      <div className="overflow-x-auto rounded-md border border-border bg-card">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Abschreibungsplan</caption>
+          <thead><tr className="text-left text-muted-foreground"><th scope="col" className="px-3 py-2 font-medium">Jahr</th><th scope="col" className="px-3 py-2 text-right font-medium">AfA</th><th scope="col" className="px-3 py-2 text-right font-medium">Restwert</th><th scope="col" className="px-3 py-2 font-medium">Methode</th></tr></thead>
+          <tbody className="motion-stagger">
+            {r.rows.map((row) => <tr key={row.year} className="border-t border-border"><td className="px-3 py-2">{row.year}</td><td className="px-3 py-2 text-right font-mono">{eur(row.amount)}</td><td className="px-3 py-2 text-right font-mono">{eur(row.rest)}</td><td className="px-3 py-2 text-muted-foreground">{row.mode}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <LaborResult headline={r.method === "linear" ? "Lineare AfA" : r.method === "degressive" ? "Degressive AfA" : "AfA für Elektrofahrzeuge"} sub={r.rate !== null ? `Satz: ${r.rate.toLocaleString("de-DE")} %` : undefined} items={r.items} dates={[]} datesTitle="" note={NOTE} />
     </div>
   );
 }

@@ -1,0 +1,56 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeAfa as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts (deAfa)
+const c = {
+  "introTitle": "Wie viel darf ich im Jahr abschreiben?",
+  "intro": "Maschinen, Fahrzeuge oder Computer im Betrieb werden über ihre Nutzungsdauer abgeschrieben. Bei der linearen AfA ist der Betrag jedes Jahr gleich; im Jahr der Anschaffung zählt nur der Anteil ab dem Kaufmonat. Für bewegliche Wirtschaftsgüter, die nach dem 30. Juni 2025 und vor dem 1. Januar 2028 angeschafft werden, ist auch die degressive AfA erlaubt: höchstens das Dreifache des linearen Satzes und höchstens 30 % vom Restwert. Für Elektrofahrzeuge im selben Zeitraum gibt es feste Sätze, beginnend mit 75 % im ersten Jahr.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Linear (§ 7 Abs. 1 EStG)",
+      "body": "Anschaffungskosten ÷ Nutzungsdauer. Im ersten Jahr abzüglich ein Zwölftel für jeden vollen Monat vor dem Anschaffungsmonat."
+    },
+    {
+      "title": "Degressiv (§ 7 Abs. 2 EStG)",
+      "body": "Satz = min(3 × linearer Satz, 30 %) vom Restwert, nur bei Anschaffung vom 1. Juli 2025 bis 31. Dezember 2027. Der Wechsel zur linearen AfA ist erlaubt (Abs. 3)."
+    },
+    {
+      "title": "Elektrofahrzeuge (§ 7 Abs. 2a EStG)",
+      "body": "75 %, 10 %, 5 %, 5 %, 3 %, 2 % der Anschaffungskosten, ohne Kürzung nach Monaten."
+    },
+    {
+      "title": "Nicht berechnet",
+      "body": "Gebäude (§ 7 Abs. 4 und 5a), Sonderabschreibungen, Sammelposten und die amtlichen AfA-Tabellen."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Methode wählen.",
+    "Anschaffungskosten, Nutzungsdauer und Tag der Anschaffung eingeben.",
+    "Den Plan Jahr für Jahr ablesen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Woher bekomme ich die Nutzungsdauer?",
+      "answer": "Aus den amtlichen AfA-Tabellen des Bundesfinanzministeriums. Diese Seite enthält die Tabellen nicht; Sie geben die Jahre selbst ein."
+    },
+    {
+      "question": "Was gilt für kleine Anschaffungen?",
+      "answer": "Bis 800 € netto kann ein selbstständig nutzbares Wirtschaftsgut sofort voll abgezogen werden (§ 6 Abs. 2 EStG)."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung."
+};
+const sources: [string, string][] = [
+  ['§ 7 EStG (gesetze-im-internet.de)', 'https://www.gesetze-im-internet.de/estg/__7.html'],
+];
+---
+<DeToolPage slug="afa-rechner-2026" c={c} sources={sources} checked="§ 7 EStG am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>

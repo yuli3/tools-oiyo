@@ -136,3 +136,48 @@ export function deEmployerCost(x: { monthlyGross: number; extraRate?: number; u1
   else if (gross <= DE_MINIJOB_2026.midijobMax && gross > 0) items.unshift({ tone: "warn", text: "Zwischen 603,01 € und 2.000 € (Midijob) trägt der Arbeitgeber einen höheren Anteil als die Hälfte. Diese Besonderheit ist hier nicht berechnet.", cite: "Deutsche Rentenversicherung; TK" });
   return { ok: true as const, gross, parts, total, cost: r2(gross + total), pct: gross > 0 ? r2(total / gross * 100) : 0, items };
 }
+
+// ── 5. AfA für bewegliche Wirtschaftsgüter (§ 7 EStG, read 2026-12-02 on gesetze-im-internet.de) ─────────────
+// Abs. 1: equal yearly amounts, first year minus 1/12 per full month before the purchase month.
+// Abs. 2: declining balance for purchases after 2025-06-30 and before 2028-01-01, at most 3x the linear rate and 30 %.
+// Abs. 2a: electric vehicles in the same window: 75 / 10 / 5 / 5 / 3 / 2 % of cost, no monthly reduction.
+// Abs. 3: switching from declining balance to linear is allowed. Buildings (Abs. 4, 5a) are not computed.
+export type DeAfaMethod = "linear" | "degressive" | "ev";
+export const DE_AFA_WINDOW = { from: "2025-07-01", to: "2027-12-31" } as const;
+export const DE_AFA_EV = [75, 10, 5, 5, 3, 2] as const;
+export const DE_GWG_LIMIT = 800;
+export function deAfa(x: { cost: number; life: number; purchase: string; method: DeAfaMethod }) {
+  const cost = pos(x.cost);
+  const life = Math.min(50, Math.max(1, Math.round(pos(x.life)) || 1));
+  const ok = /^\d{4}-\d{2}-\d{2}$/.test(x.purchase);
+  const year0 = ok ? Number(x.purchase.slice(0, 4)) : 2026;
+  const month = ok ? Math.min(12, Math.max(1, Number(x.purchase.slice(5, 7)))) : 1;
+  const inWindow = ok && x.purchase >= DE_AFA_WINDOW.from && x.purchase <= DE_AFA_WINDOW.to;
+  const method: DeAfaMethod = x.method !== "linear" && !inWindow ? "linear" : x.method;
+  const first = (13 - month) / 12;
+  const linearRate = 100 / life;
+  const rate = Math.min(3 * linearRate, 30);
+  const rows: { year: number; amount: number; rest: number; mode: "linear" | "degressiv" | "E-Fahrzeug" }[] = [];
+  let rest = cost;
+  if (method === "ev") {
+    DE_AFA_EV.forEach((p, i) => { const a = i === DE_AFA_EV.length - 1 ? rest : r2(cost * p / 100); rest = r2(rest - a); rows.push({ year: year0 + i, amount: a, rest, mode: "E-Fahrzeug" }); });
+  } else {
+    for (let k = 0; rest > 0.004 && k < life + 1; k++) {
+      const remaining = k === 0 ? life : life - first - (k - 1);
+      const lin = k === 0 ? cost / life * first : remaining <= 1 ? rest : rest / remaining;
+      const deg = method === "degressive" ? rest * rate / 100 * (k === 0 ? first : 1) : 0;
+      const useDeg = method === "degressive" && deg > lin;
+      const a = Math.min(rest, r2(method === "linear" ? (k === 0 ? lin : Math.min(rest, cost / life)) : useDeg ? deg : lin));
+      rest = r2(rest - a);
+      rows.push({ year: year0 + k, amount: a, rest, mode: useDeg ? "degressiv" : "linear" });
+    }
+  }
+  const items: GItem[] = [];
+  if (x.method !== "linear" && !inWindow) items.push({ tone: "warn", text: "Degressive AfA und die Sonderregel für Elektrofahrzeuge gelten nur bei Anschaffung nach dem 30. Juni 2025 und vor dem 1. Januar 2028. Für dieses Datum ist linear gerechnet.", cite: "§ 7 Abs. 2, 2a EStG" });
+  if (method === "linear") items.push({ tone: "info", text: `Linear: ${r2(linearRate).toLocaleString("de-DE")} % im Jahr über ${life} Jahre. Im Anschaffungsjahr ${13 - month} von 12 Monaten.`, cite: "§ 7 Abs. 1 EStG" });
+  if (method === "degressive") items.push({ tone: "info", text: `Degressiv: ${r2(rate).toLocaleString("de-DE")} % vom Restwert (höchstens das Dreifache des linearen Satzes und höchstens 30 %). Sobald linear auf die Restlaufzeit mehr ergibt, ist hier gewechselt; der Wechsel ist erlaubt, zurück nicht.`, cite: "§ 7 Abs. 2, 3 EStG" });
+  if (method === "ev") items.push({ tone: "info", text: "Elektrofahrzeug im Anlagevermögen: 75 %, 10 %, 5 %, 5 %, 3 %, 2 % der Anschaffungskosten, ohne Kürzung nach Monaten. Nicht möglich, wenn eine Sonderabschreibung genutzt wurde.", cite: "§ 7 Abs. 2a EStG" });
+  if (cost > 0 && cost <= DE_GWG_LIMIT) items.push({ tone: "good", text: `Bis ${DE_GWG_LIMIT} € netto kann ein selbstständig nutzbares Wirtschaftsgut im Jahr der Anschaffung sofort voll abgezogen werden (geringwertiges Wirtschaftsgut).`, cite: "§ 6 Abs. 2 EStG" });
+  items.push({ tone: "warn", text: "Die Nutzungsdauer geben Sie selbst ein. Die amtlichen AfA-Tabellen, Gebäude (§ 7 Abs. 4, 5a), Sonderabschreibungen (§ 7g) und der Sammelposten sind hier nicht berechnet.", cite: "nicht geprüft" });
+  return { method, inWindow, rate: method === "degressive" ? r2(rate) : method === "linear" ? r2(linearRate) : null, firstYear: rows[0]?.amount ?? 0, rows, items };
+}

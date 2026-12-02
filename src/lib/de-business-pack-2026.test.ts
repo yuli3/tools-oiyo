@@ -54,3 +54,24 @@ test("Arbeitgeberkosten 2026: Beitragsbemessungsgrenzen greifen", () => {
   assert.equal(high.parts.rv, 785.85);
   assert.match(deEmployerCost({ monthlyGross: 500 }).items[0].text, /Minijob/);
 });
+
+test("AfA: linear, degressive with switch, electric vehicle", async () => {
+  const { deAfa } = await import("./de-business-pack-2026.ts");
+  const lin = deAfa({ cost: 12_000, life: 5, purchase: "2026-07-10", method: "linear" });
+  assert.deepEqual(lin.rows.map((r) => r.amount), [1200, 2400, 2400, 2400, 2400, 1200]);
+  const deg = deAfa({ cost: 10_000, life: 5, purchase: "2026-01-15", method: "degressive" });
+  assert.equal(deg.rate, 30);
+  assert.equal(deg.rows[0].amount, 3000);
+  assert.equal(deg.rows[1].amount, 2100);
+  assert.equal(deg.rows.at(-1)!.rest, 0);
+  assert.equal(r2sum(deg.rows.map((r) => r.amount)), 10_000);
+  assert.equal(deg.rows.length, 5);
+  const old = deAfa({ cost: 10_000, life: 5, purchase: "2025-06-30", method: "degressive" });
+  assert.equal(old.method, "linear");
+  const ev = deAfa({ cost: 40_000, life: 6, purchase: "2026-11-01", method: "ev" });
+  assert.deepEqual(ev.rows.map((r) => r.amount), [30000, 4000, 2000, 2000, 1200, 800]);
+  const long = deAfa({ cost: 9_000, life: 13, purchase: "2026-04-01", method: "degressive" });
+  assert.equal(long.rate, 23.08);
+  assert.equal(r2sum(long.rows.map((r) => r.amount)), 9_000);
+});
+function r2sum(a: number[]) { return Math.round(a.reduce((s, n) => s + n, 0) * 100) / 100; }
