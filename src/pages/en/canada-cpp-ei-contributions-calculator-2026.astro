@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaCppEi as T } from '../../components/tools/world/CaGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much CPP and EI comes off my pay?",
+  "intro": "In 2026 employees pay CPP of 5.95% on earnings between $3,500 and $74,600 (at most $4,230.45), a second contribution (CPP2) of 4% between $74,600 and $85,000 (at most $416), and EI of 1.63% up to $68,900 (at most $1,123.07). Employers match CPP and pay 1.4 times the EI premium. Self-employed people pay both halves of CPP and no EI unless they opt in.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "CPP",
+      "body": "(earnings up to the ceiling − $3,500) × rate. 2026: 5.95%, ceiling $74,600. 2027: 5.75%, ceiling $76,700."
+    },
+    {
+      "title": "CPP2",
+      "body": "4% of earnings between the first and second ceiling. 2026: $85,000. 2027: $87,400."
+    },
+    {
+      "title": "EI 2026",
+      "body": "1.63% up to $68,900. Employer: 1.4 times."
+    },
+    {
+      "title": "Self-employed",
+      "body": "Both halves of CPP and CPP2; EI only if you opted in, at the employee rate."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose employee or self-employed, and the year.",
+    "Type your pay or net self-employment income for the year.",
+    "Read what you pay and what your employer pays."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why is EI zero for 2027?",
+      "answer": "The 2027 EI figures were not read from an official page, so they are left out."
+    },
+    {
+      "question": "Does this cover Quebec?",
+      "answer": "No. Quebec uses the QPP and QPIP and a lower EI rate."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate for the year as a whole. Payroll deducts CPP per pay period, so single cheques can differ."
+};
+const sources: [string, string][] = [
+  [
+    "CRA: CPP contribution rates, maximums and exemptions",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"
+  ],
+  [
+    "CRA: Second additional CPP contribution rates and maximums",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html"
+  ],
+  [
+    "ESDC: 2026 Employment Insurance premium rate summary",
+    "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2026.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-cpp-ei-contributions-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

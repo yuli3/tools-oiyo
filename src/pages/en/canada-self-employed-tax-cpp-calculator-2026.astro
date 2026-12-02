@@ -1,0 +1,71 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaSelfEmployed as T } from '../../components/tools/world/CaGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much should I set aside as a self-employed person in Canada?",
+  "intro": "Nobody withholds tax from self-employed income, so the bill arrives with the return. It has two parts: CPP, where you pay both the employee and employer halves (up to $8,460.90 plus $832 of CPP2 in 2026), and income tax. Type your net income and province to see an amount to set aside each month.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "CPP, both halves",
+      "body": "2 × 5.95% of net income between $3,500 and $74,600, plus 2 × 4% up to $85,000."
+    },
+    {
+      "title": "Federal tax",
+      "body": "2026 brackets from 14% to 33%, less the basic personal amount."
+    },
+    {
+      "title": "Provincial tax",
+      "body": "Ontario, British Columbia or Alberta brackets, less the basic personal amount."
+    },
+    {
+      "title": "Left out",
+      "body": "The CPP deduction and credit, the Ontario surtax and health premium, and other credits. The result is a little high."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick your province.",
+    "Type your net self-employment income after expenses.",
+    "Read the yearly and monthly amount to set aside."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is this what I will owe?",
+      "answer": "It is a cautious estimate. The CPP deduction and your other credits will lower the real figure."
+    },
+    {
+      "question": "Do I need to charge GST/HST?",
+      "answer": "That depends on revenue, not profit. Use the registration check."
+    },
+    {
+      "question": "My province is not listed.",
+      "answer": "Only Ontario, British Columbia and Alberta rates have been checked so far."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A cautious estimate, not a tax return. Instalments are not covered."
+};
+const sources: [string, string][] = [
+  [
+    "CRA: CPP contribution rates, maximums and exemptions",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"
+  ],
+  [
+    "CRA: Second additional CPP contribution rates and maximums",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html"
+  ],
+  [
+    "ESDC: 2026 Employment Insurance premium rate summary",
+    "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2026.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-self-employed-tax-cpp-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

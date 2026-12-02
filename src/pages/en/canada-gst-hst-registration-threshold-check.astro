@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaGst as T } from '../../components/tools/world/CaGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
+const c = {
+  "introTitle": "Do I have to register for GST/HST yet?",
+  "intro": "You are a small supplier, and do not have to register, while your taxable revenue is $30,000 or less in any single calendar quarter and across the last four consecutive calendar quarters. Go over in one quarter and you are registered from the sale that put you over. Go over across four quarters and you have until the end of the next month. Either way you have 29 days to register.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Threshold",
+      "body": "$30,000; $50,000 for public service bodies."
+    },
+    {
+      "title": "Over in one quarter",
+      "body": "Registered from the day of the sale that put you over. Register within 29 days."
+    },
+    {
+      "title": "Over across four quarters",
+      "body": "Small supplier for those quarters and one more month. Register within 29 days of your first sale after that."
+    },
+    {
+      "title": "Always",
+      "body": "Taxi and ride-sharing businesses must register whatever their revenue."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your taxable revenue for the last three quarters and this quarter so far.",
+    "Choose your kind of business.",
+    "Read whether you must register and by when."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What counts as revenue?",
+      "answer": "Worldwide taxable sales, including zero-rated ones, of all your businesses and associates. Financial services, sales of capital property and goodwill are left out."
+    },
+    {
+      "question": "Can I register earlier?",
+      "answer": "Yes, voluntarily. You then have to stay registered for at least one year."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check from CRA guide RC4022. Digital economy businesses and non-residents have separate rules that are not covered."
+};
+const sources: [string, string][] = [
+  [
+    "CRA RC4022: General Information for GST/HST Registrants",
+    "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-gst-hst-registration-threshold-check" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

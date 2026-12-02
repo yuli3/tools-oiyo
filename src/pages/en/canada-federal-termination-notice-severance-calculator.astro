@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaTermination as T } from '../../components/tools/world/CaGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much notice and severance pay does a federally regulated employer owe?",
+  "intro": "Under Part III of the Canada Labour Code, an employee with at least 3 months of service gets at least 2 weeks of written notice. From 3 years of service it is 1 week per completed year, up to 8 weeks. The employer can pay regular wages instead. After 12 months of service there is also severance pay: 2 days' wages per full year, and at least 5 days' wages.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Notice",
+      "body": "Under 3 months: none. 3 months to under 3 years: 2 weeks. From 3 years: 1 week per completed year, at most 8."
+    },
+    {
+      "title": "Pay instead of notice",
+      "body": "Notice weeks × regular weekly wages."
+    },
+    {
+      "title": "Severance pay",
+      "body": "Greater of 2 days' wages × full years and 5 days' wages, after 12 months."
+    },
+    {
+      "title": "Not owed",
+      "body": "When you resign or are dismissed for just cause."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose how the job ended.",
+    "Type your length of service, weekly wages and days worked per week.",
+    "Read the notice weeks and severance pay."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this apply to my job?",
+      "answer": "Only if your employer is federally regulated, for example a bank, airline or telecom. Most jobs follow provincial rules, which are not covered here."
+    },
+    {
+      "question": "Can I get more than this?",
+      "answer": "Possibly. Your contract, a collective agreement or the courts may give more than the Code's minimum."
+    },
+    {
+      "question": "What if the dismissal was unfair?",
+      "answer": "An unjust dismissal complaint must be filed within 90 days. It needs 12 months of service and is not open to managers."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "Minimums under the Canada Labour Code. This does not decide your case."
+};
+const sources: [string, string][] = [
+  [
+    "Canada.ca: Termination, layoff or dismissal",
+    "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/termination.html"
+  ],
+  [
+    "Canada.ca: Federal labour standards, eligibility and timelines",
+    "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/eligibility-timelines.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-federal-termination-notice-severance-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
