@@ -1,0 +1,54 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeGrunderwerb as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts
+const c = {
+  "introTitle": "Wie viel Grunderwerbsteuer zahle ich?",
+  "intro": "Wer in Deutschland ein Grundstück, ein Haus oder eine Wohnung kauft, zahlt Grunderwerbsteuer auf den Kaufpreis. Den Satz legt jedes Bundesland selbst fest: derzeit zwischen 3,5 % in Bayern und 6,5 % in mehreren Ländern. Bremen hat den Satz zum 1. Juli 2025 auf 5,5 % angehoben. Wählen Sie das Bundesland und geben Sie den Kaufpreis ein. Mitgekauftes Inventar wie eine Einbauküche können Sie getrennt angeben; es zählt nicht zum Grundstück.",
+  "formulaTitle": "Die verwendete Regel",
+  "formulas": [
+    {
+      "title": "Steuer",
+      "body": "Grunderwerbsteuer = (Kaufpreis − Inventar) × Satz des Bundeslandes, auf volle Euro abgerundet."
+    },
+    {
+      "title": "Sätze",
+      "body": "Bayern 3,5 %. Die übrigen Länder liegen zwischen 5,0 % und 6,5 %; der Satz steht in der Auswahlliste neben dem Land."
+    },
+    {
+      "title": "Nicht berechnet",
+      "body": "Notar- und Grundbuchkosten, Makler, Befreiungen (zum Beispiel unter Ehegatten oder in gerader Linie) und Freigrenzen sind nicht geprüft und nicht enthalten."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Bundesland wählen.",
+    "Kaufpreis und, falls vorhanden, den Wert des Inventars eingeben.",
+    "Steuer ablesen und mit dem niedrigsten und höchsten Satz vergleichen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Woher stammen die Sätze?",
+      "answer": "Der Satz für Bremen stammt aus dem Bremischen Gesetzblatt. Die übrigen Sätze stammen aus zwei übereinstimmenden Übersichten, nicht aus den Landesgesetzen selbst. Lassen Sie den Satz vor dem Notartermin vom Finanzamt bestätigen."
+    },
+    {
+      "question": "Erkennt das Finanzamt den Abzug für Inventar immer an?",
+      "answer": "Nein. Das hängt vom Kaufvertrag und vom realistischen Wert der Gegenstände ab."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuer- oder Rechtsberatung."
+};
+const sources: [string, string][] = [
+  ["Gesetzblatt der Freien Hansestadt Bremen 2025 Nr. 9 (5,5 % ab 1. Juli 2025)", "https://www.gesetzblatt.bremen.de/fastmedia/218/2025_02_05_GBl_Nr_0009_signed.pdf"],
+  ["Übersicht der Sätze je Bundesland (finanz-tools.de, nicht amtlich)", "https://www.finanz-tools.de/grunderwerbsteuer/bundeslaender-tabelle"],
+  ["Übersicht der Sätze je Bundesland (baufi24.de, nicht amtlich)", "https://www.baufi24.de/grunderwerbsteuer/"],
+];
+---
+<DeToolPage slug="grunderwerbsteuer-rechner-bundeslaender" c={c} sources={sources} checked="Bremen im Gesetzblatt, übrige Länder in zwei übereinstimmenden Übersichten am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>

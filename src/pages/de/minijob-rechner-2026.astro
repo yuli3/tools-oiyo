@@ -1,0 +1,59 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeMinijob as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts
+const c = {
+  "introTitle": "Ist das noch ein Minijob, und was kostet er?",
+  "intro": "Seit dem 1. Januar 2026 liegt die Minijob-Grenze bei 603 € im Monat (7.236 € im Jahr), weil der Mindestlohn auf 13,90 € gestiegen ist. Das sind höchstens rund 43 Stunden im Monat. Der Arbeitgeber zahlt Pauschalabgaben an die Minijob-Zentrale: im Gewerbe 13 % Krankenversicherung, 15 % Rentenversicherung und 2 % Pauschalsteuer, dazu Umlagen. Im Privathaushalt sind es je 5 %. Sie selbst zahlen nur den Aufstockungsbeitrag zur Rentenversicherung: 3,6 % im Gewerbe, 13,6 % im Privathaushalt. Davon können Sie sich befreien lassen.",
+  "formulaTitle": "Die verwendeten Werte",
+  "formulas": [
+    {
+      "title": "Grenzen 2026",
+      "body": "603 € im Monat, 7.236 € im Jahr. Bei unvorhergesehenem Mehrverdienst bis 1.206 € in höchstens zwei Monaten (Jahr dann höchstens 8.442 €)."
+    },
+    {
+      "title": "Arbeitgeber im Gewerbe",
+      "body": "KV 13 %, RV 15 %, Pauschalsteuer 2 %, U1 0,8 %, U2 0,22 %, Insolvenzgeldumlage 0,15 %. Unfallversicherung kommt je Branche dazu."
+    },
+    {
+      "title": "Arbeitgeber im Privathaushalt",
+      "body": "KV 5 %, RV 5 %, Pauschalsteuer 2 %, U1 0,8 %, U2 0,22 %, Unfallversicherung 1,6 %."
+    },
+    {
+      "title": "Über 603 €",
+      "body": "Bis 2.000 € ist es ein Midijob. Die Beiträge im Midijob hängen vom Faktor F ab; sie sind hier nicht geprüft und werden nicht berechnet."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Betrieb oder Privathaushalt wählen.",
+    "Monatsverdienst und Stunden eingeben.",
+    "Ablesen, ob es ein Minijob ist, was Sie bekommen und was der Arbeitgeber zahlt."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was passiert, wenn mein Stundenlohn unter 13,90 € liegt?",
+      "answer": "Die Seite zeigt eine Warnung. Der gesetzliche Mindestlohn gilt auch im Minijob."
+    },
+    {
+      "question": "Was ändert sich 2027?",
+      "answer": "Geplant sind 14,60 € Mindestlohn und 633 € Minijob-Grenze. Diese Werte sind hier noch nicht eingerechnet."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Rechts- oder Steuerberatung."
+};
+const sources: [string, string][] = [
+  ["Minijob-Zentrale: Minijob mit Verdienstgrenze", "https://www.minijob-zentrale.de/DE/die-minijobs/minijob-mit-verdienstgrenze"],
+  ["Minijob-Zentrale: Abgaben und Steuern für Gewerbetreibende", "https://www.minijob-zentrale.de/DE/fuer-gewerbetreibende/abgaben-und-steuern"],
+  ["Minijob-Magazin: Beiträge 2026", "https://magazin.minijob-zentrale.de/minijob-beitraege-2026/"],
+  ["Deutsche Rentenversicherung: Verdienstgrenzen für Minijob und Midijob steigen", "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260223-minijob-midijob-verdienstgrenzen-steigen.html"],
+];
+---
+<DeToolPage slug="minijob-rechner-2026" c={c} sources={sources} checked="Minijob-Zentrale und Deutsche Rentenversicherung am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>

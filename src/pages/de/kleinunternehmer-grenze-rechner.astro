@@ -1,0 +1,57 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeKleinunternehmer as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts
+const c = {
+  "introTitle": "Bin ich noch Kleinunternehmer?",
+  "intro": "Seit 2025 gelten zwei Grenzen: Ihr Umsatz im Vorjahr darf 25.000 € nicht überschritten haben, und im laufenden Jahr dürfen es höchstens 100.000 € sein. Wird die Grenze von 100.000 € überschritten, endet die Regelung noch im laufenden Jahr. Wer auf die Regelung verzichtet, ist fünf Jahre an die Regelbesteuerung gebunden. Geben Sie die beiden Umsätze ein, und die Seite zeigt Ihren Status.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Vorjahr",
+      "body": "Gesamtumsatz im vorangegangenen Kalenderjahr höchstens 25.000 € (netto)."
+    },
+    {
+      "title": "Laufendes Jahr",
+      "body": "Höchstens 100.000 €. Darüber wechseln Sie noch im Jahr zur Regelbesteuerung. Ab welchem Umsatz genau umgestellt wird, ist hier nicht geprüft."
+    },
+    {
+      "title": "Gründung",
+      "body": "Neugründer starten als Kleinunternehmer. Die Umsatzgrenze im Gründungsjahr ist hier nicht geprüft."
+    },
+    {
+      "title": "Verzicht",
+      "body": "Der Verzicht bindet für mindestens fünf Kalenderjahre."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Umsatz des Vorjahres und des laufenden Jahres eingeben.",
+    "Angeben, ob Sie in diesem Jahr gegründet oder verzichtet haben.",
+    "Status und nächste Schritte ablesen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Zählt der Umsatz brutto oder netto?",
+      "answer": "Seit 2025 ohne Umsatzsteuer. Welche Umsätze genau zum Gesamtumsatz zählen, regelt § 19 Abs. 2 UStG."
+    },
+    {
+      "question": "Was ist mit Umsätzen in anderen EU-Staaten?",
+      "answer": "Die EU-weite Kleinunternehmerregelung ist hier nicht berechnet."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung."
+};
+const sources: [string, string][] = [
+  ["§ 19 UStG (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/ustg_1980/__19.html"],
+  ["IHK zu Schwerin: Kleinunternehmerregelung ab 2025", "https://www.ihk.de/schwerin/recht/steuern-und-finanzen/kleinunternehmerregelung-2025-6403002"],
+];
+---
+<DeToolPage slug="kleinunternehmer-grenze-rechner" c={c} sources={sources} checked="§ 19 UStG am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>

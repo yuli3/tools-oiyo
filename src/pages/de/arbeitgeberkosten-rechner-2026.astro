@@ -1,0 +1,59 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeEmployerCost as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts
+const c = {
+  "introTitle": "Was kostet ein Mitarbeiter über das Brutto hinaus?",
+  "intro": "Zum Bruttogehalt kommen die Arbeitgeberanteile zur Sozialversicherung. 2026 sind das die Hälfte von 14,6 % Krankenversicherung plus die Hälfte des Zusatzbeitrags Ihrer Kasse (im Durchschnitt 2,9 %), 1,8 % Pflegeversicherung, 9,3 % Rentenversicherung und 1,3 % Arbeitslosenversicherung, dazu 0,15 % Insolvenzgeldumlage. Die Beiträge werden nur bis zur Beitragsbemessungsgrenze erhoben: 5.812,50 € im Monat für Kranken- und Pflegeversicherung, 8.450 € für Renten- und Arbeitslosenversicherung.",
+  "formulaTitle": "Die verwendeten Werte",
+  "formulas": [
+    {
+      "title": "Kranken- und Pflegeversicherung",
+      "body": "(7,3 % + halber Zusatzbeitrag + 1,8 %) × Brutto, höchstens von 5.812,50 € im Monat."
+    },
+    {
+      "title": "Renten- und Arbeitslosenversicherung",
+      "body": "(9,3 % + 1,3 %) × Brutto, höchstens von 8.450 € im Monat."
+    },
+    {
+      "title": "Umlagen",
+      "body": "Insolvenzgeldumlage 0,15 %. U1 und U2 legt jede Krankenkasse selbst fest: Tragen Sie die Sätze Ihrer Kasse ein, sonst wird mit 0 % gerechnet."
+    },
+    {
+      "title": "Nicht berechnet",
+      "body": "Sachsen (anderer Arbeitgeberanteil zur Pflegeversicherung), Midijob bis 2.000 €, Unfallversicherung, betriebliche Altersvorsorge."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Bruttogehalt im Monat eingeben.",
+    "Zusatzbeitrag und Umlagesätze Ihrer Krankenkasse eintragen.",
+    "Gesamtkosten, Arbeitgeberanteile und den Aufschlag in Prozent ablesen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Gilt das auch für Minijobs?",
+      "answer": "Nein. Bis 603 € im Monat gelten Pauschalabgaben; nutzen Sie dafür den Minijob-Rechner."
+    },
+    {
+      "question": "Sind Urlaub und Lohnfortzahlung enthalten?",
+      "answer": "Nein. Die Seite rechnet nur die laufenden Arbeitgeberanteile auf ein Monatsgehalt."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuer- oder Rechtsberatung."
+};
+const sources: [string, string][] = [
+  ["Sozialversicherungsrechengrößen-Verordnung 2026 (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html"],
+  ["Bundesgesundheitsministerium: Beiträge der gesetzlichen Krankenversicherung", "https://www.bundesgesundheitsministerium.de/beitraege"],
+  ["Bundesregierung: Beitragsbemessungsgrenzen 2026", "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514"],
+  ["TK Firmenkunden: Rechengrößen zum Jahreswechsel", "https://jw-magazin.tk.de/jahreswechsel-2026-2027/sozialversicherung/minijobs-und-uebergangsbereich"],
+];
+---
+<DeToolPage slug="arbeitgeberkosten-rechner-2026" c={c} sources={sources} checked="SVBezGrV 2026, BMG und TK-Firmenkundenseiten am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>
