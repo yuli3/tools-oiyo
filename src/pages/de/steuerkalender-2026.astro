@@ -1,0 +1,57 @@
+---
+import DeToolPage from '../../components/DeToolPage.astro';
+import { DeTaxCalendar as T } from '../../components/tools/desg/DeBusiness';
+// Country gap batch 1, Germany (2026-12-02). Engine: lib/de-business-pack-2026.ts
+const c = {
+  "introTitle": "Welche Steuertermine gelten für mich?",
+  "intro": "Die meisten Anmeldungen sind am 10. des Folgemonats fällig: Umsatzsteuer-Voranmeldung und Lohnsteuer-Anmeldung. Vorauszahlungen zur Einkommen- und Körperschaftsteuer sind am 10. März, 10. Juni, 10. September und 10. Dezember fällig, Gewerbe- und Grundsteuer Mitte Februar, Mai, August und November. Fällt der Tag auf ein Wochenende oder einen Feiertag, gilt der nächste Werktag. Wählen Sie unten aus, was für Sie zutrifft: Die Seite zeigt dann nur Ihre Termine und hebt den nächsten hervor.",
+  "formulaTitle": "Die verwendeten Termine",
+  "formulas": [
+    {
+      "title": "Monatliche Anmeldungen",
+      "body": "12.01., 10.02., 10.03., 10.04., 11.05., 10.06., 10.07., 10.08., 10.09., 12.10., 10.11., 10.12.2026 (jeweils für den Vormonat)."
+    },
+    {
+      "title": "Vierteljährliche Umsatzsteuer-Voranmeldung",
+      "body": "12.01. (4. Quartal 2025), 10.04., 10.07. und 12.10.2026."
+    },
+    {
+      "title": "Vorauszahlungen",
+      "body": "Einkommen- und Körperschaftsteuer: 10.03., 10.06., 10.09., 10.12.2026. Gewerbe- und Grundsteuer: 16.02., 15.05., 17.08., 16.11.2026."
+    },
+    {
+      "title": "Einkommensteuererklärung 2025",
+      "body": "Ohne Berater bis 31.07.2026, mit Steuerberater oder Lohnsteuerhilfeverein bis 01.03.2027."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Auswählen, ob Sie die Umsatzsteuer monatlich oder vierteljährlich anmelden.",
+    "Lohnsteuer, Vorauszahlungen und Gewerbesteuer an- oder abwählen.",
+    "Den nächsten Termin und die Liste der kommenden Termine ablesen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was ist die Zahlungs-Schonfrist?",
+      "answer": "Bei Überweisung entsteht bis zu drei Tage nach Fälligkeit kein Säumniszuschlag. Das gilt nicht für Bar- oder Scheckzahlung, und die Erklärung selbst muss trotzdem pünktlich abgegeben werden."
+    },
+    {
+      "question": "Ist die Dauerfristverlängerung berücksichtigt?",
+      "answer": "Nein. Dauerfristverlängerung, Zusammenfassende Meldung und die Termine für 2027 sind nicht geprüft und nicht enthalten."
+    },
+    {
+      "question": "Werden meine Daten gespeichert?",
+      "answer": "Nein, die Berechnung läuft nur in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung. Regionale Feiertage können einzelne Termine verschieben."
+};
+const sources: [string, string][] = [
+  ["IHK Neubrandenburg: Steuertermine 2026 (PDF)", "https://www.neubrandenburg.ihk.de/fileadmin/user_upload/Recht_und_Steuern/IHK-Steuerinformationen/Steuertermine-2026.pdf"],
+  ["Finanzämter in Bayern: Termine und Fristen", "https://www.finanzamt.bayern.de/Informationen/Aktuelles/Termine_und_Fristen/default.php"],
+];
+---
+<DeToolPage slug="steuerkalender-2026" c={c} sources={sources} checked="IHK-Steuertermine 2026 und Fristen der Finanzämter in Bayern am 2026-12-02 geprüft">
+  <T client:load />
+</DeToolPage>
