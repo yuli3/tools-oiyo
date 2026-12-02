@@ -123,12 +123,12 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     ],
   },
   UK: {
-    tax: [{ href: "/en/uk-self-assessment-client-records-request/", title: "Self Assessment client records request", who: "pro" }, { href: "/en/uk-client-intake-checklist/", title: "UK client intake checklist for a first consultation", who: "pro" }, { href: "/en/uk-tax-adviser-registration-free-help/", title: "Who can deal with HMRC for you? Tax adviser registration and free tax help", who: "public" }],
+    tax: [{ href: "/en/uk-making-tax-digital-income-tax-check/", title: "Making Tax Digital for Income Tax: am I in, and from when?", who: "public" }, { href: "/en/uk-self-assessment-client-records-request/", title: "Self Assessment client records request", who: "pro" }, { href: "/en/uk-client-intake-checklist/", title: "UK client intake checklist for a first consultation", who: "pro" }, { href: "/en/uk-tax-adviser-registration-free-help/", title: "Who can deal with HMRC for you? Tax adviser registration and free tax help", who: "public" }],
     labor: [{ href: "/en/uk-annual-leave-planner-2027/", title: "Booking leave around 2027 bank holidays", who: "public" }],
     legal: [{ href: "/en/uk-debt-relief-options/", title: "UK debt options: DRO, IVA or bankruptcy (England & Wales)", who: "public" }],
   },
   US: {
-    tax: [{ href: "/en/us-tax-return-client-document-request/", title: "Client document request for a 1040", who: "pro" }, { href: "/en/us-client-intake-checklist/", title: "US client intake checklist for a first consultation", who: "pro" }],
+    tax: [{ href: "/en/us-sales-tax-economic-nexus-by-state/", title: "Sales tax economic nexus by state", who: "public" }, { href: "/en/us-tax-return-client-document-request/", title: "Client document request for a 1040", who: "pro" }, { href: "/en/us-client-intake-checklist/", title: "US client intake checklist for a first consultation", who: "pro" }],
     labor: [{ href: "/en/us-pto-planner-2027/", title: "Where to put PTO in 2027", who: "public" }],
     legal: [{ href: "/en/us-bankruptcy-income-worksheet/", title: "US bankruptcy income worksheet — six-month average", who: "public" }],
   },
