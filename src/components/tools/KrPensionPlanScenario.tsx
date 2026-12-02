@@ -31,14 +31,14 @@ export default function KrPensionPlanScenario() {
         ) },
         { title: "매달 연금 계좌에 얼마씩 넣나요?", keys: ["savingsMonthly", "irpMonthly", "balance"], body: (
           <div className="grid gap-3 sm:grid-cols-2">
-            <MoneyField label="연금저축(월)" value={input.savingsMonthly} onChange={(v) => edit({ savingsMonthly: v }, ["savingsMonthly"])} />
-            <MoneyField label="IRP(월)" value={input.irpMonthly} onChange={(v) => edit({ irpMonthly: v }, ["irpMonthly"])} />
-            <MoneyField label="지금까지 쌓인 돈(두 계좌 합)" value={input.balance} onChange={(v) => edit({ balance: v }, ["balance"])} />
+            <MoneyField label="연금저축(월)" value={input.savingsMonthly} onChange={(v) => edit({ savingsMonthly: v }, ["savingsMonthly"])} quick={[50_000, 100_000, 250_000]} />
+            <MoneyField label="IRP(월)" value={input.irpMonthly} onChange={(v) => edit({ irpMonthly: v }, ["irpMonthly"])} quick={[50_000, 100_000, 250_000]} />
+            <MoneyField label="지금까지 쌓인 돈(두 계좌 합)" value={input.balance} onChange={(v) => edit({ balance: v }, ["balance"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
           </div>
         ) },
         { title: "연봉과 국민연금 예상액은요?", keys: ["income", "national"], body: (
           <div className="grid gap-3 sm:grid-cols-2">
-            <MoneyField label="총급여(1년)" value={input.income} onChange={(v) => edit({ income: v }, ["income"])} />
+            <MoneyField label="총급여(1년)" value={input.income} onChange={(v) => edit({ income: v }, ["income"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
             <MoneyField label="국민연금 예상 월액" value={input.national} onChange={(v) => edit({ national: v }, ["national"])} hint="국민연금공단 '내 연금 알아보기'에서 확인해요" />
           </div>
         ) },

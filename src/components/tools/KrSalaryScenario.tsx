@@ -26,7 +26,7 @@ export default function KrSalaryScenario() {
           keys: ["monthly"],
           body: (
             <>
-              <MoneyField label="월급(세전)" value={input.monthly} onChange={(v) => edit({ monthly: v }, ["monthly"])} />
+              <MoneyField label="월급(세전)" value={input.monthly} onChange={(v) => edit({ monthly: v }, ["monthly"])} quick={[100_000, 500_000, 1_000_000]} />
               <p className="mt-2 text-xs text-muted-foreground">연봉만 알면 12로 나눠 넣어 주세요(연봉 {Math.round((input.monthly * 12) / 10_000).toLocaleString("ko-KR")}만 원).</p>
             </>
           ),
