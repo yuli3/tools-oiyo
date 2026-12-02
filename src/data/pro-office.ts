@@ -91,9 +91,14 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
     { href: "/en/australia-job-offer-comparison/", title: "Job offer comparison", who: "public" },
     { href: "/en/australia-annual-leave-accrual-calculator/", title: "Annual leave accrual", who: "public" },
+    { href: "/en/australia-help-debt-repayment-calculator-2026-27/", title: "HELP debt repayment 2026–27", who: "public" },
+    { href: "/en/australia-stamp-duty-calculator-nsw-qld/", title: "Stamp duty: NSW and Queensland", who: "public" },
+    { href: "/en/australia-redundancy-pay-calculator/", title: "Redundancy pay and notice", who: "public" },
+    { href: "/en/australia-gst-registration-threshold-check/", title: "GST registration: $75,000 threshold check", who: "public" },
+    { href: "/en/australia-rental-bond-maximum-check/", title: "Rental bond maximum: Queensland and Victoria", who: "public" },
   ],
 };
-const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
+const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
 const rel = (url: string) => url.replace("https://tools.oiyo.net", "");
 // 나라별 페이지 중 WORLD_TOOLS 목록에 빠져 어느 방에도 안 보이던 것(2026-11-23 점검, 21개). 새 계산 없음, 연결만 해요.
 const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "plan" | "trade">, OfficeTool[]>>>> = {
@@ -113,7 +118,11 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/ja/japan-overtime-calculator/", title: "日本の残業・深夜・法定休日手当を計算", who: "public" },
     { href: "/ja/japan-fixed-overtime-comparison/", title: "固定残業代と実際の時間外手当を比較", who: "public" },
   ] },
-  SG: { labor: [
+  SG: { tax: [
+    { href: "/en/singapore-tax-calendar-2026/", title: "Singapore tax calendar 2026: IRAS due dates", who: "pro" },
+    { href: "/en/singapore-gst-registration-threshold-check/", title: "GST registration: S$1 million threshold check", who: "public" },
+    { href: "/en/singapore-bsd-absd-stamp-duty-calculator/", title: "Stamp duty: BSD and ABSD", who: "public" },
+  ], admin: [{ href: "/en/singapore-tdsr-msr-calculator/", title: "TDSR and MSR: how much home loan fits", who: "public" }], labor: [
     { href: "/en/singapore-overtime-calculator/", title: "Singapore monthly-rated overtime pay breakdown", who: "public" },
     { href: "/en/singapore-rest-day-pay-calculator/", title: "Singapore rest-day pay: employer vs employee request", who: "public" },
     { href: "/en/singapore-incomplete-month-calculator/", title: "Singapore incomplete-month salary calculator", who: "public" },

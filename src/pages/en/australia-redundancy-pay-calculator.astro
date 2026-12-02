@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuRedundancy as T } from '../../components/tools/world/AuGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/au-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much redundancy pay am I owed?",
+  "intro": "Under the National Employment Standards, redundancy pay depends on your years of continuous service: 4 weeks after one year, rising to 16 weeks at nine years, then 12 weeks from ten years. It is paid at your base rate for ordinary hours. Most employees of a small business and most casuals do not get it. Notice of termination is separate and is added here.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Redundancy pay",
+      "body": "1 year: 4 weeks. 2: 6. 3: 7. 4: 8. 5: 10. 6: 11. 7: 13. 8: 14. 9: 16. 10 or more: 12."
+    },
+    {
+      "title": "Notice",
+      "body": "Up to 1 year: 1 week. Over 1 to 3 years: 2. Over 3 to 5: 3. Over 5: 4. One more week if you are over 45 with at least 2 years of service."
+    },
+    {
+      "title": "Rates",
+      "body": "Redundancy pay uses base pay. Notice paid out uses full pay, including loadings and allowances."
+    },
+    {
+      "title": "Small business",
+      "body": "Fewer than 15 employees when notice is given: usually no redundancy pay."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose your kind of job.",
+    "Type your years of service, age and weekly pay.",
+    "Read the redundancy pay and notice."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why does 10 years give less than 9?",
+      "answer": "The national scale drops from 16 to 12 weeks at ten years. The Fair Work Ombudsman links this to the 2004 Redundancy Case decision."
+    },
+    {
+      "question": "Can I get more?",
+      "answer": "Yes, if your award, enterprise agreement or contract says so."
+    },
+    {
+      "question": "Is redundancy pay taxed?",
+      "answer": "Tax treatment is not covered here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "National minimums. Your award or agreement may differ."
+};
+const sources: [string, string][] = [
+  [
+    "Fair Work Ombudsman: Notice of termination and redundancy pay",
+    "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/notice-of-termination-and-redundancy-pay"
+  ]
+];
+---
+<DebtReliefPage slug="australia-redundancy-pay-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="fairwork.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

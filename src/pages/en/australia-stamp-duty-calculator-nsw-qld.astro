@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuDuty as T } from '../../components/tools/world/AuGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/au-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much stamp duty will I pay in NSW or Queensland?",
+  "intro": "Transfer duty, still widely called stamp duty, is charged on a sliding scale of the property's value. This page uses the general rates published by Revenue NSW for 2026/2027 and by the Queensland Revenue Office. Concessions for first homes and owner-occupiers are not applied, so your bill may be lower.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "NSW",
+      "body": "$1.25 per $100 up to $18,000, stepping up to $52,237 plus $5.50 per $100 over $1,290,000. Minimum $20."
+    },
+    {
+      "title": "NSW premium property",
+      "body": "Residential land over $3,870,000: $194,137 plus $7.00 per $100 over $3,870,000."
+    },
+    {
+      "title": "Queensland",
+      "body": "Nil to $5,000; $1.50 per $100 to $75,000; $1,050 plus $3.50 to $540,000; $17,325 plus $4.50 to $1,000,000; then $38,025 plus $5.75 per $100."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the state.",
+    "Type the price or dutiable value.",
+    "Read the duty, then check whether a concession applies to you."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why only two states?",
+      "answer": "The other states' tables could not be verified from their official pages today, so they are not calculated."
+    },
+    {
+      "question": "I am a first home buyer.",
+      "answer": "Both states have concessions or exemptions that can cut this figure, sometimes to zero. They are not applied here."
+    },
+    {
+      "question": "I am a foreign buyer.",
+      "answer": "A surcharge applies on residential land: 9% in NSW and 8% in Queensland. It is not added here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "General rates only. The state revenue office assesses the actual duty."
+};
+const sources: [string, string][] = [
+  [
+    "Revenue NSW: How to calculate transfer duty",
+    "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty"
+  ],
+  [
+    "Queensland Revenue Office: Transfer duty rates",
+    "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/"
+  ]
+];
+---
+<DebtReliefPage slug="australia-stamp-duty-calculator-nsw-qld" c={c} sources={sources} sourcesTitle="Sources" checked="revenue.nsw.gov.au and qro.qld.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

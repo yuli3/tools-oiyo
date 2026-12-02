@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuHelp as T } from '../../components/tools/world/AuGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/au-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much of my HELP debt will I repay this year?",
+  "intro": "From 2025–26 compulsory repayments work like tax brackets: you repay a share only of the income above the threshold. For 2026–27 nothing is due up to $69,528. Above that it is 15 cents for each dollar, then 17 cents above $129,717. From $186,051 it becomes 10% of your whole repayment income.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Repayment income",
+      "body": "Taxable income + reportable fringe benefits + net investment losses + reportable super contributions + exempt foreign employment income."
+    },
+    {
+      "title": "2026–27",
+      "body": "Nil to $69,528; 15c per $1 to $129,717; $9,028 plus 17c per $1 to $186,050; then 10% of all repayment income."
+    },
+    {
+      "title": "2025–26",
+      "body": "Nil to $67,000; 15c per $1 to $125,000; $8,700 plus 17c per $1 to $179,285; then 10% of all repayment income."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the income year.",
+    "Type your taxable income and any of the add-on amounts.",
+    "Read the repayment for the year and per month."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Which loans does this cover?",
+      "answer": "The ATO table applies to study and training loans such as HELP, VET Student Loans and others."
+    },
+    {
+      "question": "Why does the amount jump at the top band?",
+      "answer": "Above the top threshold the rate applies to all of your repayment income, not just the part above a threshold."
+    },
+    {
+      "question": "Is this taken from my pay?",
+      "answer": "Your employer withholds extra during the year if you told them about the debt. The final figure is worked out on your tax return."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate from the ATO table. Indexation and voluntary repayments are not included."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Study and training loan repayment thresholds and rates",
+    "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds"
+  ]
+];
+---
+<DebtReliefPage slug="australia-help-debt-repayment-calculator-2026-27" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

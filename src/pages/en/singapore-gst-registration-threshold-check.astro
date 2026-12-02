@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgGst as T } from '../../components/tools/world/SgGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/world-small-business-vat-2026.ts
+const c = {
+  "introTitle": "Does my business have to register for GST in Singapore?",
+  "intro": "Registration is compulsory when taxable turnover passes S$1 million. IRAS tests this two ways: looking back at the calendar year that just ended, and looking forward at the next 12 months. Under the forward view you must apply within 30 days of the forecast, and you are registered two months after it.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Threshold",
+      "body": "S$1 million of taxable turnover."
+    },
+    {
+      "title": "Looking back",
+      "body": "Turnover of the last calendar year over S$1 million."
+    },
+    {
+      "title": "Looking forward",
+      "body": "Expected turnover of the next 12 months over S$1 million: apply within 30 days, registered 2 months from the forecast date."
+    },
+    {
+      "title": "After registering",
+      "body": "You charge GST at 9%."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type last calendar year's taxable turnover.",
+    "Type what you expect for the next 12 months and the date of that forecast.",
+    "Read whether you are liable and the dates."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What if I register late?",
+      "answer": "Registration is backdated and GST is due on past sales, with a fine of up to S$10,000 and a 10% penalty."
+    },
+    {
+      "question": "Can I register voluntarily?",
+      "answer": "Yes, under conditions that are not checked here."
+    },
+    {
+      "question": "What is the deadline under the looking-back test?",
+      "answer": "It is not computed here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check from IRAS guidance. IRAS decides your registration."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS TaxBytes: Are you liable to register for GST and what happens if you register late",
+    "https://www.iras.gov.sg/who-we-are/what-we-do/annual-reports-and-publications/taxbytes-iras/gst/running-a-business-are-you-liable-to-register-for-gst-and-what-happens-if-you-register-late"
+  ],
+  [
+    "IRAS: Current GST rates",
+    "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-gst-registration-threshold-check" c={c} sources={sources} sourcesTitle="Sources" checked="IRAS guidance read on 2026-11-22">
+  <T client:load />
+</DebtReliefPage>

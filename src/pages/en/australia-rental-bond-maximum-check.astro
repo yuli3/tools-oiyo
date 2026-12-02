@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuBond as T } from '../../components/tools/world/AuGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/au-gap-pack-2026.ts
+const c = {
+  "introTitle": "Is the rental bond I was asked for too high?",
+  "intro": "Each state caps the bond a landlord can take. In Queensland it is 4 weeks' rent, and that limit covers every bond together, including a pet bond. In Victoria it is usually one month's rent, unless the rent is more than $900 a week. Type your rent and the bond asked for to compare.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Queensland",
+      "body": "At most 4 weeks' rent for general tenancies and rooming accommodation. Lodged with the RTA within 10 days."
+    },
+    {
+      "title": "Victoria",
+      "body": "At most one month's rent when the weekly rent is $900 or less. Lodged with the RTBA within 14 days, not counting public holidays."
+    },
+    {
+      "title": "One month's rent",
+      "body": "Worked out as weekly rent × 52 ÷ 12."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the state.",
+    "Type the weekly rent and the bond you were asked for.",
+    "Read the maximum and any amount over it."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why is New South Wales missing?",
+      "answer": "The NSW pages could not be read today, so NSW is left out and not calculated."
+    },
+    {
+      "question": "Can a landlord take a separate pet bond?",
+      "answer": "In Queensland the 4-week limit covers all bonds, whatever they are called."
+    },
+    {
+      "question": "Where does my bond go?",
+      "answer": "To the state bond authority: the RTA in Queensland and the RTBA in Victoria."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check against the published maximums. The tenancy authority decides disputes."
+};
+const sources: [string, string][] = [
+  [
+    "RTA Queensland: Rental bond",
+    "https://www.rta.qld.gov.au/starting-a-tenancy/rental-bond"
+  ],
+  [
+    "Consumer Affairs Victoria: Bond amounts and payments",
+    "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-amounts-and-paying-a-bond"
+  ]
+];
+---
+<DebtReliefPage slug="australia-rental-bond-maximum-check" c={c} sources={sources} sourcesTitle="Sources" checked="rta.qld.gov.au and consumer.vic.gov.au read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

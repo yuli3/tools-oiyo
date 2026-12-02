@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgStampDuty as T } from '../../components/tools/world/SgGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/sg-gap-pack-2026.ts
+const c = {
+  "introTitle": "How much stamp duty will I pay when I buy property in Singapore?",
+  "intro": "Every buyer pays Buyer's Stamp Duty (BSD), which rises in steps from 1% to 6% of the price. Some buyers of residential property also pay Additional Buyer's Stamp Duty (ABSD): nothing for a Singapore Citizen's first home, 20% for a second, and 60% for a foreigner. Both are charged on the purchase price or the market value, whichever is higher.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "BSD",
+      "body": "1% on the first S$180,000, 2% on the next S$180,000, 3% on the next S$640,000, 4% on the next S$500,000, 5% on the next S$1,500,000, 6% on the rest (5% for non-residential)."
+    },
+    {
+      "title": "ABSD, citizens",
+      "body": "First home: none. Second: 20%. Third and later: 30%."
+    },
+    {
+      "title": "ABSD, permanent residents",
+      "body": "First home: 5%. Second: 30%. Third and later: 35%."
+    },
+    {
+      "title": "ABSD, others",
+      "body": "Foreigners: 60%. Entities: 65%."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the price or market value, whichever is higher.",
+    "Choose the buyer and how many homes they will own.",
+    "Read BSD, ABSD and the total."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "We are buying together with different statuses.",
+      "answer": "The profile with the highest ABSD rate applies to the whole purchase. Choose that buyer."
+    },
+    {
+      "question": "We are a married couple and one of us is a citizen.",
+      "answer": "A remission may apply. It is not modelled here, so check with IRAS."
+    },
+    {
+      "question": "When is it due?",
+      "answer": "ABSD is payable within 14 days of the purchase."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate from IRAS rate tables. Remissions and seller's stamp duty are not included."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS: Buyer's Stamp Duty (BSD)",
+    "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/buyer's-stamp-duty-(bsd)"
+  ],
+  [
+    "IRAS: Additional Buyer's Stamp Duty (ABSD)",
+    "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer's-stamp-duty-(absd)"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-bsd-absd-stamp-duty-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="iras.gov.sg read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>

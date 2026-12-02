@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgTdsr as T } from '../../components/tools/world/SgGap';
+// Country gap batch 2 (2026-12-02). Engine: lib/sg-gap-pack-2026.ts
+const c = {
+  "introTitle": "How big a home loan can I get under TDSR?",
+  "intro": "Banks may not lend if your total monthly debt repayments would pass 55% of your gross monthly income. This is the Total Debt Servicing Ratio. The new loan is tested at an interest rate of at least 4% (5% for non-residential property), even if your actual rate is lower. For an HDB flat, or an executive condominium still in its minimum occupation period, property loan repayments are also capped at 30% of income (MSR).",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "TDSR",
+      "body": "(all monthly debt repayments ÷ gross monthly income) × 100% must be 55% or less."
+    },
+    {
+      "title": "Test rate",
+      "body": "The higher of your rate and 4% for residential, 5% for non-residential property."
+    },
+    {
+      "title": "Income",
+      "body": "Variable income and rental income count at 70%."
+    },
+    {
+      "title": "MSR",
+      "body": "Property loan repayments at most 30% of income for HDB flats and executive condominiums within the minimum occupation period."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your fixed and variable monthly income and other debt repayments.",
+    "Type the loan, rate and tenure your bank offers.",
+    "Read the largest loan that fits and your own ratio."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why is the result lower than my bank's online estimate?",
+      "answer": "The test uses at least 4%, and variable income is cut by 30%."
+    },
+    {
+      "question": "What tenure should I type?",
+      "answer": "The one your bank offers. Tenure and loan-to-value limits are not checked here."
+    },
+    {
+      "question": "Do car loans count?",
+      "answer": "Yes. Car, student, renovation and credit card repayments all count."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate from MAS rules. Your bank's assessment decides."
+};
+const sources: [string, string][] = [
+  [
+    "MAS: Mortgage Servicing Ratio and Total Debt Servicing Ratio rules",
+    "https://www.mas.gov.sg/regulation/explainers/new-housing-loans/msr-and-tdsr-rules"
+  ],
+  [
+    "MAS: Calculating TDSR for property loans",
+    "https://www.mas.gov.sg/regulation/explainers/tdsr-for-property-loans/calculating-tdsr"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-tdsr-msr-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="mas.gov.sg read on 2026-12-02">
+  <T client:load />
+</DebtReliefPage>
