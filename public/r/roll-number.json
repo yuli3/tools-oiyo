@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "roll-number",
+  "title": "Roll number",
+  "description": "Result numbers roll digit by digit when the value changes. Screen readers get one plain line.",
+  "registryDependencies": [
+    "https://tools.oiyo.net/r/oiyo-motion.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/motion/RollNumber.tsx",
+      "content": "import type { CSSProperties } from \"react\";\n\nconst DIGITS = [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"];\n\n/**\n * 숫자 굴림(Word roll): 결과 숫자가 바뀌면 자리마다 0~9 띠가 굴러가 멈춰요.\n * designbookmark Motion \"Word roll\"의 동작만 참고해 새로 지었어요(원본 코드 없음).\n * 화면 낭독기는 숨긴 원문 한 줄만 읽고, 모션 감소 설정이면 바로 바뀌어요(global.css).\n */\nexport default function RollNumber({ value, className }: { value: string | number; className?: string }) {\n  const text = typeof value === \"number\" ? value.toLocaleString() : String(value);\n  const chars = [...text];\n  return (\n    <span className={className}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\" className=\"motion-roll\">\n        {chars.map((ch, i) => {\n          const d = DIGITS.indexOf(ch);\n          // 오른쪽부터 자리를 세어 key로 써요: 자릿수가 늘어도 일·십·백 자리 띠가 그대로 이어져요.\n          const pos = chars.length - i;\n          if (d < 0) return <span key={`c${pos}${ch}`}>{ch}</span>;\n          return (\n            <span key={`d${pos}`} className=\"motion-roll-digit\">\n              <span className=\"motion-roll-col\" style={{ \"--d\": d } as CSSProperties}>\n                {DIGITS.map((n) => (\n                  <span key={n}>{n}</span>\n                ))}\n              </span>\n            </span>\n          );\n        })}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "css": {
+    "@layer components": {
+      ".motion-roll": {
+        "white-space": "nowrap",
+        "font-variant-numeric": "tabular-nums"
+      },
+      ".motion-roll-digit": {
+        "display": "inline-block",
+        "height": "1lh",
+        "overflow": "hidden",
+        "vertical-align": "top"
+      },
+      ".motion-roll-col": {
+        "display": "flex",
+        "flex-direction": "column",
+        "transform": "translateY(calc(var(--d) * -10%))",
+        "transition": "transform var(--dur-settle) var(--ease-settle)"
+      }
+    }
+  },
+  "type": "registry:component"
+}
