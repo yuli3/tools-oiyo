@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "Presses in, then pops a check mark for two seconds after copying.",
+  "registryDependencies": [
+    "https://tools.oiyo.net/r/oiyo-motion.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/motion/CopyButton.tsx",
+      "content": "import { useEffect, useState } from \"react\";\n\n/**\n * 복사 버튼(Copy button): 누르면 살짝 눌렸다가 \"✓\"로 튀어요. 2초 뒤 원래 글자로 돌아와요.\n * designbookmark Motion \"Copy button\"의 동작만 참고해 새로 지었어요.\n */\nexport default function CopyButton({ text, label, done, className = \"\" }: { text: string | (() => string); label: string; done: string; className?: string }) {\n  const [ok, setOk] = useState(false);\n  useEffect(() => {\n    if (!ok) return;\n    const id = setTimeout(() => setOk(false), 2000);\n    return () => clearTimeout(id);\n  }, [ok]);\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(typeof text === \"function\" ? text() : text);\n      setOk(true);\n    } catch {\n      setOk(false);\n    }\n  };\n  return (\n    <button\n      type=\"button\"\n      onClick={copy}\n      className={\"motion-press inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-background px-3 text-sm font-semibold text-foreground hover:bg-muted \" + className}\n    >\n      {ok ? (\n        <span key=\"ok\" className=\"motion-pop text-success\" role=\"status\">\n          ✓ {done}\n        </span>\n      ) : (\n        <span key=\"idle\">{label}</span>\n      )}\n    </button>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

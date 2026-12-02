@@ -1,0 +1,105 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "oiyo",
+  "homepage": "https://tools.oiyo.net",
+  "items": [
+    {
+      "name": "oiyo-motion",
+      "type": "registry:style",
+      "title": "OIYO motion tokens",
+      "description": "Spring-like easing and duration tokens, the pop keyframe and a reduced-motion guard shared by OIYO motion parts.",
+      "cssVars": {
+        "theme": {
+          "ease-settle": "linear(0, 0.087, 0.259, 0.47, 0.666, 0.824, 0.931, 1.005, 1.045, 1.06, 1.06, 1.051, 1.039, 1.027, 1.016, 1.007, 1.002, 0.998, 0.997, 0.996, 0.997, 0.997, 0.998, 0.999, 1)",
+          "dur-settle": "628ms",
+          "ease-soft": "linear(0, 0.056, 0.19, 0.342, 0.494, 0.632, 0.756, 0.847, 0.915, 0.966, 0.997, 1.015, 1.025, 1.028, 1.027, 1.024, 1.019, 1.015, 1.011, 1.007, 1.005, 1.003, 1.001, 1, 1)",
+          "dur-soft": "532ms",
+          "ease-pop": "linear(0, 0.266, 0.76, 1.152, 1.303, 1.247, 1.1, 0.97, 0.91, 0.918, 0.961, 1.003, 1.026, 1.027, 1.015, 1.001, 0.993, 0.992, 0.995, 0.999, 1.002, 1.003, 1.002, 1.001, 1)",
+          "dur-pop": "840ms",
+          "ease-fade": "linear(0, 0.064, 0.2, 0.36, 0.503, 0.643, 0.758, 0.847, 0.912, 0.957, 0.984, 1.003, 1.013, 1.017, 1.017, 1.015, 1.013, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1)",
+          "dur-fade": "433ms",
+          "stagger": "45ms"
+        }
+      },
+      "css": {
+        "@keyframes motion-pop": {
+          "0%": {
+            "transform": "scale(0.92)"
+          },
+          "100%": {
+            "transform": "scale(1)"
+          }
+        },
+        "@layer components": {
+          ".motion-pop": {
+            "animation": "motion-pop var(--dur-pop) var(--ease-pop) both"
+          },
+          ".motion-press": {
+            "transition": "transform var(--dur-pop) var(--ease-pop), background-color 150ms, border-color 150ms, color 150ms"
+          },
+          ".motion-press:active": {
+            "transform": "scale(0.95)",
+            "transition-duration": "90ms"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            "animation-duration": "0.01ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.01ms !important"
+          }
+        }
+      }
+    },
+    {
+      "name": "roll-number",
+      "type": "registry:component",
+      "title": "Roll number",
+      "description": "Result numbers roll digit by digit when the value changes. Screen readers get one plain line.",
+      "registryDependencies": [
+        "https://tools.oiyo.net/r/oiyo-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/motion/RollNumber.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "css": {
+        "@layer components": {
+          ".motion-roll": {
+            "white-space": "nowrap",
+            "font-variant-numeric": "tabular-nums"
+          },
+          ".motion-roll-digit": {
+            "display": "inline-block",
+            "height": "1lh",
+            "overflow": "hidden",
+            "vertical-align": "top"
+          },
+          ".motion-roll-col": {
+            "display": "flex",
+            "flex-direction": "column",
+            "transform": "translateY(calc(var(--d) * -10%))",
+            "transition": "transform var(--dur-settle) var(--ease-settle)"
+          }
+        }
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy button",
+      "description": "Presses in, then pops a check mark for two seconds after copying.",
+      "registryDependencies": [
+        "https://tools.oiyo.net/r/oiyo-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/motion/CopyButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

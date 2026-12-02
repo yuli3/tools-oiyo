@@ -72,3 +72,5 @@
 ## 우리집 가구 배치 (2026-11-25)
 - `/ko/furniture-layout-planner/`(company-brain #216 적용 3번). 로직 `src/lib/furniture-layout.ts`(예시 평면 5종·가구 31종 cm·겹침/벽 넘음/60cm 통로 검사·방별 점유율·공유 주소 `#p=`), 화면 `components/tools/home/FurnitureLayout.tsx`.
 - 예시 평면은 흔한 구조의 단순화라 특정 단지 도면이 아니라고 화면에 밝혀요. 도면 이미지는 브라우저 objectURL로만 쓰고 업로드·주소 저장하지 않아요. SVG 색은 PNG 저장 때문에 `INK` 상수 값으로 둬요.
+
+- shadcn 레지스트리(2026-12-02): `registry.json` → `npm run registry:build` → `public/r/*.json`. 모션 부품(`src/components/motion/`)이나 global.css 모션 토큰을 고치면 다시 빌드해요. `scripts/registry-sync.test.mjs`가 어긋남을 잡아요. 다른 사이트는 `npx shadcn add https://tools.oiyo.net/r/roll-number.json`으로 가져가요.
