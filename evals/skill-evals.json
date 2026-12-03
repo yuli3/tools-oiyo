@@ -3997,6 +3997,157 @@
           "eq": 1700
         }
       ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-au-183-days",
+      "ask": "I spent 200 days in Australia this income year but I don't live there normally. Am I a tax resident?",
+      "run": [
+        "au-residency",
+        {
+          "resides": "no",
+          "daysInAustralia": 200
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.verdict",
+          "eq": "resident"
+        },
+        {
+          "path": "asOf",
+          "truthy": true
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-ca-deemed-resident",
+      "ask": "I have no home or family in Canada but stayed 190 days this year. What is my status?",
+      "run": [
+        "ca-residency",
+        {
+          "significantTies": false,
+          "daysInCanada": 190
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.status",
+          "eq": "deemed_resident"
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-us-feie-140-days",
+      "ask": "I qualified for 140 days of 2025 and earned $200,000 abroad. How much can I exclude?",
+      "run": [
+        "us-feie",
+        {
+          "year": 2025,
+          "earnedIncome": 200000,
+          "qualifyingDays": 140
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.exclusion",
+          "eq": 49863
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-jp-ftc-limit",
+      "ask": "所得税100万円、所得総額800万円のうち国外所得200万円、外国で40万円納めました。外国税額控除はいくらまで?",
+      "run": [
+        "jp-ftc",
+        {
+          "incomeTax": 1000000,
+          "totalIncome": 8000000,
+          "foreignSourceIncome": 2000000,
+          "foreignTax": 400000
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.incomeTaxLimit",
+          "eq": 250000
+        },
+        {
+          "path": "result.excessTax",
+          "eq": 69750
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-uk-pension-canada-frozen",
+      "ask": "I'm retiring to Canada with 12 UK qualifying years. Will my State Pension go up each year?",
+      "run": [
+        "uk-pension",
+        {
+          "country": "Canada",
+          "ukQualifyingYears": 12
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.increases",
+          "eq": false
+        },
+        {
+          "path": "result.eligible",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-ca-oas-20-years",
+      "ask": "I lived in Canada for 20 years as an adult and now live in Australia. Can I get OAS?",
+      "run": [
+        "ca-oas",
+        {
+          "yearsInCanadaAfter18": 20,
+          "country": "Australia"
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.eligible",
+          "eq": true
+        },
+        {
+          "path": "result.monthly",
+          "eq": 381.25
+        },
+        {
+          "path": "result.nonResidentTaxRate",
+          "eq": 15
+        }
+      ]
+    },
+    {
+      "skill": "oiyo-world-abroad-money-guide",
+      "id": "abroad-leaving-japan-no-agent",
+      "ask": "12月20日に日本を出国します。納税管理人は決めていません。確定申告はいつまで?",
+      "run": [
+        "leaving",
+        {
+          "country": "JP",
+          "departure": "2026-12-20"
+        }
+      ],
+      "expect": [
+        {
+          "path": "result.dates",
+          "has": {
+            "date": "2026-12-20"
+          }
+        }
+      ]
     }
   ],
   "boundaries": {
