@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaOasAbroad as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "Can I get OAS if I live outside Canada?",
+  "intro": "You need at least 20 years of residence in Canada after age 18 to be paid OAS abroad. With fewer than 40 years you get a partial pension, and non-resident tax may be taken off.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Minimum residence",
+      "body": "20 years after age 18 if you live outside Canada, 10 years if you live in Canada."
+    },
+    {
+      "title": "Partial pension",
+      "body": "Years lived in Canada after 18 ÷ 40 × the maximum."
+    },
+    {
+      "title": "Maximum",
+      "body": "$762.50 a month for ages 65 to 74 and $838.75 for 75 and over, as shown on the page on 2026-12-03."
+    },
+    {
+      "title": "Non-resident tax",
+      "body": "25% unless a tax treaty reduces or removes it. For example 0% for the United States and United Kingdom, 15% for Australia and Germany."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the years you lived in Canada after age 18.",
+    "Say whether you are 75 or older and where you live.",
+    "Read the monthly amount and the non-resident tax."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "I have fewer than 20 years. Is there another way?",
+      "answer": "Time lived and worked in a country with a social security agreement with Canada may count. That is not computed here."
+    },
+    {
+      "question": "My country is not in the list.",
+      "answer": "The tool shows only the rates read from the Canada.ca table. For other countries the rate is 25% unless a treaty lowers it."
+    },
+    {
+      "question": "Can I ask for less tax to be withheld?",
+      "answer": "In a country without a treaty, send Form NR5 by October 31. It applies from January and lasts 5 years."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "An estimate from Canada.ca guidance. Service Canada decides the amount, and the maximum is not guaranteed."
+};
+const sources: [string, string][] = [
+  [
+    "Canada.ca: Old Age Security: How much you could receive",
+    "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/benefit-amount.html"
+  ],
+  [
+    "Canada.ca: Lived or living outside Canada: Taxes",
+    "https://www.canada.ca/en/services/benefits/publicpensions/international/taxes.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-oas-pension-outside-canada-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>

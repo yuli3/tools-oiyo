@@ -1,0 +1,71 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UkStatePensionAbroad as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "Will my State Pension be frozen if I retire abroad?",
+  "intro": "You can claim the UK State Pension abroad, but it only goes up each year in some countries. Elsewhere it stays at the rate when you first get it.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Yearly increase",
+      "body": "Paid in the EEA, Gibraltar, Switzerland and countries with a social security agreement with the UK."
+    },
+    {
+      "title": "Canada and New Zealand",
+      "body": "The UK has agreements with both, but you cannot get yearly increases there."
+    },
+    {
+      "title": "Coming back",
+      "body": "If you return to live in the UK, your pension goes up to the current rate."
+    },
+    {
+      "title": "10 qualifying years",
+      "body": "Time in the EEA, Switzerland or an agreement country can be added to reach the minimum. The amount is based on UK years only."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the country you will live in.",
+    "Type your UK qualifying years and any years abroad.",
+    "Read whether the pension goes up and whether you meet the minimum."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "How much is the State Pension?",
+      "answer": "This check does not show the weekly rate. Get a forecast from GOV.UK."
+    },
+    {
+      "question": "When can I claim from abroad?",
+      "answer": "Within 4 months of your State Pension age, through the International Pension Centre."
+    },
+    {
+      "question": "Can I be paid in two countries?",
+      "answer": "No. The pension is paid in one country for the whole year."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check against GOV.UK guidance. The Pension Service decides your entitlement."
+};
+const sources: [string, string][] = [
+  [
+    "GOV.UK: State Pension if you retire abroad",
+    "https://www.gov.uk/state-pension-if-you-retire-abroad/rates-of-state-pension"
+  ],
+  [
+    "GOV.UK: Countries where we pay an annual increase in the State Pension",
+    "https://www.gov.uk/government/publications/state-pensions-annual-increases-if-you-live-abroad/countries-where-we-pay-an-annual-increase-in-the-state-pension"
+  ],
+  [
+    "GOV.UK: The new State Pension: living and working overseas",
+    "https://www.gov.uk/new-state-pension/living-and-working-overseas"
+  ]
+];
+---
+<DebtReliefPage slug="uk-state-pension-abroad-increase-check" c={c} sources={sources} sourcesTitle="Sources" checked="gov.uk read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>
