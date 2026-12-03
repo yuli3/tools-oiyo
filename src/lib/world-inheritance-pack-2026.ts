@@ -7,7 +7,10 @@
 // US estate tax rate table and state taxes, FR intérêts de retard and donation rules, TW 115年 免稅額/扣除額/級距 and 贈與稅 deadline.
 // China and Spain are not covered.
 
-export const INHERITANCE_AS_OF = "2026-11-22";
+import { clampWorldYear, pickWorldYear, type WorldYear } from "./world-year.ts";
+
+export const INHERITANCE_AS_OF = "2026-12-03";
+const usd0 = (n: number) => `$${n.toLocaleString("en-US")}`;
 export type Tone = "warn" | "info" | "good";
 export type IItem = { tone: Tone; text: string; cite: string };
 export type IDate = { id: string; label: string; date: string; cite: string };
@@ -91,24 +94,31 @@ export function ukInheritance(x: { estate: number; homeToDescendants?: boolean; 
 
 // ── United States (federal) ─────────────────────────────────────────
 export const US_EXCLUSION_2026 = 15_000_000, US_ANNUAL_GIFT_2026 = 19_000;
-export function usEstateGift(x: { estate?: number; death?: string; giftToOnePerson?: number; giftYear?: number }) {
+/** Basic exclusion (by year of death) and annual gift exclusion (by gift year). 2027: IR-2026-133, Rev. Proc. 2026-35 §3.44 and §3.46. */
+export const US_EXCLUSION: Record<WorldYear, number> = { 2026: US_EXCLUSION_2026, 2027: 15_480_000 };
+export const US_ANNUAL_GIFT: Record<WorldYear, number> = { 2026: US_ANNUAL_GIFT_2026, 2027: 20_000 };
+export function usEstateGift(x: { estate?: number; death?: string; giftToOnePerson?: number; giftYear?: number; year?: WorldYear }) {
   const items: IItem[] = [];
   const dates: IDate[] = [];
   const estate = pos(x.estate);
-  const over = Math.max(0, estate - US_EXCLUSION_2026);
-  if (x.estate !== undefined) items.push({ tone: over ? "warn" : "good", text: over ? `The estate is $${over.toLocaleString("en-US")} above the 2026 basic exclusion of $15,000,000; federal estate tax applies to that part (rates not calculated here).` : "The estate is within the 2026 basic exclusion of $15,000,000, so no federal estate tax is due. A return may still be filed to pass the unused exclusion to a spouse.", cite: "irs.gov What's new — estate and gift tax" });
+  const year = ok(x.death) ? clampWorldYear(x.death!.slice(0, 4)) : pickWorldYear(x.year);
+  const gYear = x.giftYear ? clampWorldYear(x.giftYear) : year;
+  const exclusion = US_EXCLUSION[year], annual = US_ANNUAL_GIFT[gYear];
+  const cite = year === 2027 ? "irs.gov IR-2026-133; Rev. Proc. 2026-35" : "irs.gov What's new — estate and gift tax";
+  const over = Math.max(0, estate - exclusion);
+  if (x.estate !== undefined) items.push({ tone: over ? "warn" : "good", text: over ? `The estate is ${usd0(over)} above the ${year} basic exclusion of ${usd0(exclusion)}; federal estate tax applies to that part (rates not calculated here).` : `The estate is within the ${year} basic exclusion of ${usd0(exclusion)}, so no federal estate tax is due. A return may still be filed to pass the unused exclusion to a spouse.`, cite });
   if (ok(x.death)) {
     dates.push({ id: "706", label: "Form 706 due (9 months after death)", date: addMonths(x.death!, 9), cite: "irs.gov Filing estate and gift tax returns" });
     dates.push({ id: "706-ext", label: "Extended filing date with Form 4768 (6 more months; tax is still due at 9 months)", date: addMonths(x.death!, 15), cite: "irs.gov estate tax FAQ" });
   }
   const gift = pos(x.giftToOnePerson);
   if (x.giftToOnePerson !== undefined) {
-    const g = Math.max(0, gift - US_ANNUAL_GIFT_2026);
-    items.push({ tone: g ? "warn" : "good", text: g ? `Gifts to one person above $19,000 in 2026 need Form 709. The $${g.toLocaleString("en-US")} above it uses up lifetime exclusion; tax is usually not owed until the $15,000,000 is used.` : "Gifts to one person of $19,000 or less in 2026 are within the annual exclusion; no gift tax return is needed for them.", cite: "irs.gov What's new — estate and gift tax" });
+    const g = Math.max(0, gift - annual);
+    items.push({ tone: g ? "warn" : "good", text: g ? `Gifts to one person above ${usd0(annual)} in ${gYear} need Form 709. The ${usd0(g)} above it uses up lifetime exclusion; tax is usually not owed until the ${usd0(US_EXCLUSION[gYear])} is used.` : `Gifts to one person of ${usd0(annual)} or less in ${gYear} are within the annual exclusion; no gift tax return is needed for them.`, cite: gYear === 2027 ? "irs.gov IR-2026-133; Rev. Proc. 2026-35 §3.46" : "irs.gov What's new — estate and gift tax" });
     if (g && x.giftYear) dates.push({ id: "709", label: "Form 709 due (April 15 after the gift year)", date: `${x.giftYear + 1}-04-15`, cite: "irs.gov Filing estate and gift tax returns" });
   }
   items.push({ tone: "info", text: "Some states have their own estate or inheritance tax; not covered here.", cite: "not verified" });
-  return { asOf: INHERITANCE_AS_OF, exclusion: US_EXCLUSION_2026, annualExclusion: US_ANNUAL_GIFT_2026, overExclusion: over, items, dates, help: "IRS, Low Income Taxpayer Clinics" };
+  return { asOf: INHERITANCE_AS_OF, year, giftYear: gYear, exclusion, annualExclusion: annual, overExclusion: over, items, dates, help: "IRS, Low Income Taxpayer Clinics" };
 }
 
 // ── France ───────────────────────────────────────────────────────────

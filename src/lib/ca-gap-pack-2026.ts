@@ -2,10 +2,13 @@
 // Read on 2026-12-02 from canada.ca: CRA "MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE" (modified 2026-12-01),
 // "Participating in your FHSAs" (2026-09-17), T4040 (2026-11-17), CPP and CPP2 rates and maximums (2026-11-09),
 // 2026 EI premium rate summary (2025-09-22), RC4022 (2026-01-07), "Termination, layoff or dismissal" (2026-07-23).
-// Not verified and therefore not computed: Quebec (QPP, QPIP), provincial employment standards, 2027 EI figures,
+// 2027 EI (read 2026-12-03): ESDC "Summary of the 2027 Actuarial Report on the EI Premium Rate" (2026-09-17) and the
+// 14 Sep 2026 news release: $1.64 per $100, MIE $70,800, maximums $1,161.12 and $1,625.57, self-employed minimum $9,515.
+// Not verified and therefore not computed: Quebec (QPP, QPIP), provincial employment standards,
 // the deduction and credit for self-employed CPP on the return, FHSA maximum participation period.
 import { CA_2026, type CaProvince } from "./world-tax-season-2027.ts";
-export const CA_GAP_AS_OF = "2026-12-02";
+import { pickWorldYear } from "./world-year.ts";
+export const CA_GAP_AS_OF = "2026-12-03";
 export const CA_GAP_NOTE = "General information and estimates from canada.ca pages. This is not tax or legal advice and nothing is filed for you. Your CRA notice of assessment and My Account show your actual limits. For your own situation, contact the CRA, the Labour Program or a free tax clinic.";
 export type CaItem = { tone: "good" | "info" | "warn"; text: string; cite: string };
 const pos = (n: unknown) => Math.max(0, Number(n) || 0);
@@ -66,15 +69,19 @@ export const CA_CPP: Record<2026 | 2027, { ympe: number; exemption: number; rate
   2027: { ympe: 76_700, exemption: 3_500, rate: 0.0575, max: 4_209, yampe: 87_400, rate2: 0.04, max2: 428 },
 };
 export const CA_EI_2026 = { mie: 68_900, rate: 0.0163, max: 1_123.07, employerMultiple: 1.4, employerMax: 1_572.3, selfEmployedMinEarnings: 9_254 } as const;
+export const CA_EI: Record<2026 | 2027, { mie: number; rate: number; max: number; employerMultiple: number; employerMax: number; selfEmployedMinEarnings: number }> = {
+  2026: CA_EI_2026,
+  2027: { mie: 70_800, rate: 0.0164, max: 1_161.12, employerMultiple: 1.4, employerMax: 1_625.57, selfEmployedMinEarnings: 9_515 },
+};
 export type CaWorker = "employee" | "self";
 export function caCppEi(x: { earnings: number; year?: 2026 | 2027; worker?: CaWorker; eiOptIn?: boolean }) {
-  const year = x.year === 2027 ? 2027 : 2026, c = CA_CPP[year], e = pos(x.earnings), self = x.worker === "self";
+  const year = pickWorldYear(x.year), c = CA_CPP[year], E = CA_EI[year], e = pos(x.earnings), self = x.worker === "self";
   const cpp = r2(Math.min(c.max, Math.max(0, Math.min(e, c.ympe) - c.exemption) * c.rate));
   const cpp2 = r2(Math.min(c.max2, Math.max(0, Math.min(e, c.yampe) - c.ympe) * c.rate2));
-  const eiKnown = year === 2026;
-  const eiApplies = eiKnown && (!self || !!x.eiOptIn);
-  const ei = eiApplies ? r2(Math.min(CA_EI_2026.max, Math.min(e, CA_EI_2026.mie) * CA_EI_2026.rate)) : 0;
-  const employerEi = !self && eiKnown ? r2(Math.min(CA_EI_2026.employerMax, ei * CA_EI_2026.employerMultiple)) : 0;
+  const eiApplies = !self || !!x.eiOptIn;
+  const ei = eiApplies ? r2(Math.min(E.max, Math.min(e, E.mie) * E.rate)) : 0;
+  const employerEi = !self ? r2(Math.min(E.employerMax, ei * E.employerMultiple)) : 0;
+  const eiCite = `ESDC, ${year} EI premium rate summary`, eiPct = `${(E.rate * 100).toFixed(2)}%`;
   const worker = r2((self ? 2 : 1) * (cpp + cpp2) + ei);
   const employer = self ? 0 : r2(cpp + cpp2 + employerEi);
   const items: CaItem[] = [
@@ -83,9 +90,8 @@ export function caCppEi(x: { earnings: number; year?: 2026 | 2027; worker?: CaWo
       ? { tone: "info", text: `Self-employed people pay both halves: at most ${cad2(c.max * 2)} CPP and ${cad(c.max2 * 2)} CPP2.`, cite: "CRA CPP and CPP2 tables, self-employed maximum" }
       : { tone: "info", text: "Your employer pays the same CPP and CPP2 amounts again.", cite: "CRA CPP and CPP2 tables" },
   ];
-  if (!eiKnown) items.push({ tone: "warn", text: "EI figures for 2027 were not read, so EI is left out for 2027.", cite: "Not verified: 2027 EI" });
-  else if (self) items.push({ tone: "info", text: x.eiOptIn ? `You opted in to EI special benefits: you pay the employee rate of 1.63% up to ${cad(CA_EI_2026.mie)} and no employer part. You need self-employed earnings of at least ${cad(CA_EI_2026.selfEmployedMinEarnings)} to qualify for benefits.` : "Self-employed people do not pay EI unless they opt in to special benefits.", cite: "ESDC, 2026 EI premium rate summary" });
-  else items.push({ tone: "info", text: `EI 2026: 1.63% up to ${cad(CA_EI_2026.mie)}, at most ${cad2(CA_EI_2026.max)}. The employer pays 1.4 times your premium, at most ${cad2(CA_EI_2026.employerMax)}.`, cite: "ESDC, 2026 EI premium rate summary" });
+  if (self) items.push({ tone: "info", text: x.eiOptIn ? `You opted in to EI special benefits: you pay the employee rate of ${eiPct} up to ${cad(E.mie)} and no employer part. You need self-employed earnings of at least ${cad(E.selfEmployedMinEarnings)} to qualify for benefits.` : "Self-employed people do not pay EI unless they opt in to special benefits.", cite: eiCite });
+  else items.push({ tone: "info", text: `EI ${year}: ${eiPct} up to ${cad(E.mie)}, at most ${cad2(E.max)}. The employer pays 1.4 times your premium, at most ${cad2(E.employerMax)}.`, cite: eiCite });
   items.push({ tone: "warn", text: "Quebec (QPP, QPIP and the lower EI rate) is not modelled.", cite: "Not modelled" });
   return { year, cpp, cpp2, ei, employerEi, worker, employer, total: r2(worker + employer), items };
 }

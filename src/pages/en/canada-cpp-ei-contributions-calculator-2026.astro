@@ -4,7 +4,7 @@ import { CaCppEi as T } from '../../components/tools/world/CaGap';
 // Country gap batch 2 (2026-12-02). Engine: lib/ca-gap-pack-2026.ts
 const c = {
   "introTitle": "How much CPP and EI comes off my pay?",
-  "intro": "In 2026 employees pay CPP of 5.95% on earnings between $3,500 and $74,600 (at most $4,230.45), a second contribution (CPP2) of 4% between $74,600 and $85,000 (at most $416), and EI of 1.63% up to $68,900 (at most $1,123.07). Employers match CPP and pay 1.4 times the EI premium. Self-employed people pay both halves of CPP and no EI unless they opt in.",
+  "intro": "The tool uses the figures of the current calendar year, so it moves to 2027 on 1 January 2027; you can pick either year. 2027: CPP 5.75% up to $76,700, CPP2 up to $87,400, EI 1.64% up to $70,800 (at most $1,161.12). In 2026 employees pay CPP of 5.95% on earnings between $3,500 and $74,600 (at most $4,230.45), a second contribution (CPP2) of 4% between $74,600 and $85,000 (at most $416), and EI of 1.63% up to $68,900 (at most $1,123.07). Employers match CPP and pay 1.4 times the EI premium. Self-employed people pay both halves of CPP and no EI unless they opt in.",
   "formulaTitle": "Rules used",
   "formulas": [
     {
@@ -16,8 +16,8 @@ const c = {
       "body": "4% of earnings between the first and second ceiling. 2026: $85,000. 2027: $87,400."
     },
     {
-      "title": "EI 2026",
-      "body": "1.63% up to $68,900. Employer: 1.4 times."
+      "title": "EI",
+      "body": "2026: 1.63% up to $68,900. 2027: 1.64% up to $70,800. Employer: 1.4 times."
     },
     {
       "title": "Self-employed",
@@ -49,6 +49,10 @@ const c = {
 };
 const sources: [string, string][] = [
   [
+    "ESDC: Summary of the 2027 Actuarial Report on the Employment Insurance Premium Rate",
+    "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html"
+  ],
+  [
     "CRA: CPP contribution rates, maximums and exemptions",
     "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"
   ],
@@ -62,6 +66,6 @@ const sources: [string, string][] = [
   ]
 ];
 ---
-<DebtReliefPage slug="canada-cpp-ei-contributions-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02">
+<DebtReliefPage slug="canada-cpp-ei-contributions-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-02; 2027 EI read on 2026-12-03">
   <T client:load />
 </DebtReliefPage>

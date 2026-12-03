@@ -98,12 +98,12 @@ export function CaResidency() {
 }
 
 export function UsFeie() {
-  const [x, upd] = use("us-foreign-earned-income-exclusion-calculator", { year: "2026" as "2025" | "2026", income: 110_000, days: 365 });
+  const [x, upd] = use("us-foreign-earned-income-exclusion-calculator", { year: "2026" as "2025" | "2026" | "2027", income: 110_000, days: 365 });
   const r = usForeignEarnedIncomeExclusion({ year: Number(x.year), earnedIncome: x.income, qualifyingDays: x.days });
   return (
     <div className="space-y-4">
       <Step n={1} title="Your year abroad">
-        <ChoiceChips<"2025" | "2026"> legend="Tax year" value={x.year} options={[{ value: "2025", label: "2025" }, { value: "2026", label: "2026" }]} onChange={(v) => upd({ year: v })} />
+        <ChoiceChips<"2025" | "2026" | "2027"> legend="Tax year" value={x.year} options={[{ value: "2025", label: "2025" }, { value: "2026", label: "2026" }, { value: "2027", label: "2027" }]} onChange={(v) => upd({ year: v })} />
         <NumberField label="Qualifying days in the tax year" value={x.days} onChange={(v) => upd({ days: Math.min(365, v) })} suffix="days" step={1} />
         <p className="text-xs text-muted-foreground">Count the days of the year that fall inside your 12-month period with 330 full days abroad, or inside your period of bona fide residence.</p>
       </Step>

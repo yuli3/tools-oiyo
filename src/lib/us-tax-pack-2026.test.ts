@@ -24,23 +24,23 @@ test("calendar: 2026 tax year dates and shifts", () => {
 });
 
 test("income tax brackets 2026", () => {
-  assert.equal(usIncomeTax(12_400, "single"), 1_240);
-  assert.equal(usIncomeTax(50_400, "single"), 1_240 + 4_560);
-  assert.equal(usIncomeTax(24_800, "mfj"), 2_480);
+  assert.equal(usIncomeTax(12_400, "single", 2026), 1_240);
+  assert.equal(usIncomeTax(50_400, "single", 2026), 1_240 + 4_560);
+  assert.equal(usIncomeTax(24_800, "mfj", 2026), 2_480);
 });
 
 test("self-employment: SE tax, half deduction, QBI", () => {
-  const r = usSelfEmployment({ net: 80_000 });
+  const r = usSelfEmployment({ net: 80_000, year: 2026 });
   assert.equal(r.seTax, Math.round(80_000 * 0.9235 * 0.153));
   assert.equal(r.halfSe, Math.round(r.seTax / 2));
   assert.equal(r.qbi, Math.round(Math.min((80_000 - r.halfSe) * 0.2, (r.agi - 16_100) * 0.2)));
-  assert.equal(usSelfEmployment({ net: 300 }).seTax, 0);
+  assert.equal(usSelfEmployment({ net: 300, year: 2026 }).seTax, 0);
   // SS part capped by wage base after W-2 wages
-  const w = usSelfEmployment({ net: 100_000, wages: 184_500 });
+  const w = usSelfEmployment({ net: 100_000, wages: 184_500, year: 2026 });
   assert.equal(w.seTax, Math.round(100_000 * 0.9235 * 0.029));
-  assert.equal(usSelfEmployment({ net: 400_000 }).qbi, null);
+  assert.equal(usSelfEmployment({ net: 400_000, year: 2026 }).qbi, null);
   // $400 minimum QBI
-  assert.equal(usSelfEmployment({ net: 1_500, otherIncome: 40_000 }).qbi, 400);
+  assert.equal(usSelfEmployment({ net: 1_500, otherIncome: 40_000, year: 2026 }).qbi, 400);
 });
 
 test("estimated tax safe harbor", () => {

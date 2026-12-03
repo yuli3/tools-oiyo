@@ -7,6 +7,7 @@ import { Items } from "../nts/Items";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
 import { track } from "../viz/track";
+import { useWorldYear } from "./YearChoice";
 
 type YN = "y" | "n";
 const YES_NO = [{ value: "n", label: "No" }, { value: "y", label: "Yes" }] as const;
@@ -35,8 +36,9 @@ const Note = () => <p className="text-xs leading-5 text-muted-foreground">{CA_GA
 
 type Plan = "rrsp" | "tfsa" | "fhsa";
 export function CaPlanRoom() {
-  const [x, upd] = use("canada-rrsp-tfsa-fhsa-contribution-room-calculator", { plan: "rrsp" as Plan, year: "2026" as "2026" | "2027", earned: 80_000, pa: 0, unused: 0, birth: 1990, contributed: 0, withdrawn: 0, fhsaYears: 1, fhsaPaid: 4_000 });
-  const year = Number(x.year) as 2026 | 2027;
+  const [x, upd] = use("canada-rrsp-tfsa-fhsa-contribution-room-calculator", { plan: "rrsp" as Plan, year: "" as "" | "2026" | "2027", earned: 80_000, pa: 0, unused: 0, birth: 1990, contributed: 0, withdrawn: 0, fhsaYears: 1, fhsaPaid: 4_000 });
+  const [auto] = useWorldYear();
+  const year = x.year ? (Number(x.year) as 2026 | 2027) : auto;
   const rrsp = caRrspRoom({ year, earnedIncomePrev: x.earned, pensionAdjustment: x.pa, unusedRoom: x.unused });
   const tfsa = caTfsaRoom({ birthYear: x.birth, year, contributed: x.contributed, withdrawnBeforeThisYear: x.withdrawn });
   const n = Math.max(0, Math.min(15, Math.floor(x.fhsaYears)));
@@ -44,7 +46,7 @@ export function CaPlanRoom() {
   return (
     <div className="space-y-4">
       <ChoiceChips<Plan> legend="Which account?" value={x.plan} options={[{ value: "rrsp", label: "RRSP" }, { value: "tfsa", label: "TFSA" }, { value: "fhsa", label: "FHSA" }]} onChange={(v) => upd({ plan: v })} />
-      {x.plan !== "fhsa" && <ChoiceChips<"2026" | "2027"> legend="Year" value={x.year} options={YEARS} onChange={(v) => upd({ year: v })} />}
+      {x.plan !== "fhsa" && <ChoiceChips<"2026" | "2027"> legend="Year" value={String(year) as "2026" | "2027"} options={YEARS} onChange={(v) => upd({ year: v })} />}
       {x.plan === "rrsp" && (
         <>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -92,12 +94,14 @@ export function CaPlanRoom() {
 }
 
 export function CaCppEi() {
-  const [x, upd] = use("canada-cpp-ei-contributions-calculator-2026", { earnings: 70_000, year: "2026" as "2026" | "2027", worker: "employee" as CaWorker, opt: "n" as YN });
-  const r = caCppEi({ earnings: x.earnings, year: Number(x.year) as 2026 | 2027, worker: x.worker, eiOptIn: x.opt === "y" });
+  const [x, upd] = use("canada-cpp-ei-contributions-calculator-2026", { earnings: 70_000, year: "" as "" | "2026" | "2027", worker: "employee" as CaWorker, opt: "n" as YN });
+  const [auto] = useWorldYear();
+  const year = x.year ? (Number(x.year) as 2026 | 2027) : auto;
+  const r = caCppEi({ earnings: x.earnings, year, worker: x.worker, eiOptIn: x.opt === "y" });
   return (
     <div className="space-y-4">
       <ChoiceChips<CaWorker> legend="How do you work?" value={x.worker} options={[{ value: "employee", label: "Employee" }, { value: "self", label: "Self-employed" }]} onChange={(v) => upd({ worker: v })} />
-      <ChoiceChips<"2026" | "2027"> legend="Year" value={x.year} options={YEARS} onChange={(v) => upd({ year: v })} />
+      <ChoiceChips<"2026" | "2027"> legend="Year" value={String(year) as "2026" | "2027"} options={YEARS} onChange={(v) => upd({ year: v })} />
       {x.worker === "self" && <ChoiceChips<YN> legend="Opted in to EI special benefits?" value={x.opt} options={YES_NO} onChange={(v) => upd({ opt: v })} />}
       <NumberField label={x.worker === "self" ? "Net self-employment income for the year" : "Pay for the year, before deductions"} value={x.earnings} onChange={(v) => upd({ earnings: v })} suffix="$" step={1_000} />
       <div className="grid gap-3 sm:grid-cols-2">

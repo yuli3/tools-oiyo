@@ -3150,7 +3150,8 @@
       "run": [
         "us",
         {
-          "annual": 60000
+          "annual": 60000,
+          "year": 2026
         }
       ],
       "expect": [
@@ -3629,7 +3630,8 @@
         {
           "age": 62,
           "magi": 160000,
-          "filing": "single"
+          "filing": "single",
+          "year": 2026
         }
       ],
       "expect": [
