@@ -45,6 +45,7 @@ export const COUNTRY_SKILLS = {
   desk: { dir: "oiyo-kr-life-desk", libs: ["kr-desks-2026", "expert-visit-2026", "demand-letter-2026", "household-checkup-2026", "consult-memo-2026"], zip: "oiyo-kr-life-desk-skill.zip" },
   local: { dir: "oiyo-world-local-rules-guide", libs: ["de-business-pack-2026", "cn-gap-pack-2026", "cn-tax-pack-2026", "tw-gap-pack-2026", "fr-gap-pack-2026", "acquisition-tax-countries", "es-gap-pack-2026", "es-tax-pack-2026", "en-gap-pack-2026", "ca-gap-pack-2026", "world-tax-season-2027", "us-tax-pack-2026", "japan-salary", "scenario", "au-gap-pack-2026", "sg-gap-pack-2026", "world-small-business-vat-2026"], zip: "oiyo-world-local-rules-guide-skill.zip" },
   immigration: { dir: "oiyo-world-immigration-points-guide", libs: ["world-immigration-points-2026"], zip: "oiyo-world-immigration-points-guide-skill.zip" },
+  abroad: { dir: "oiyo-world-abroad-money-guide", libs: ["world-abroad-money-2026"], zip: "oiyo-world-abroad-money-guide-skill.zip" },
   takehome: { dir: "oiyo-world-take-home-guide", libs: ["world-take-home-2026", "uk-tax-pack-2026", "us-tax-pack-2026", "japan-salary", "france-salary", "spain-salary", "scenario"], zip: "oiyo-world-take-home-guide-skill.zip" },
 };
 export const skillDir = (c) => resolve(root, "skills", COUNTRY_SKILLS[c].dir);

@@ -1,0 +1,63 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { JpForeignTaxCredit as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "How much foreign tax can I credit in Japan?",
+  "intro": "A resident of Japan who paid income tax abroad can credit it against Japanese tax, up to a limit. Tax over the limit moves to the reconstruction tax, then to local inhabitant tax, and the rest carries forward.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Income tax limit",
+      "body": "Income tax for the year × adjusted foreign-source income ÷ total income (所得税額 × 調整国外所得金額 ÷ 所得総額)."
+    },
+    {
+      "title": "Reconstruction tax limit",
+      "body": "Special reconstruction income tax (2.1% of income tax) × the same ratio."
+    },
+    {
+      "title": "Local tax limit",
+      "body": "30% of the income tax limit."
+    },
+    {
+      "title": "Carry forward",
+      "body": "Unused limit and foreign tax over the limit can each be carried for 3 years."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your income tax before the credit and your total income.",
+    "Type your adjusted foreign-source income and the foreign tax paid, in yen.",
+    "Read the credit for this year and what carries forward."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Which foreign taxes qualify?",
+      "answer": "Taxes on income charged by a foreign government under its law. Some are excluded; the tool does not check that."
+    },
+    {
+      "question": "What if the foreign tax is over the limit?",
+      "answer": "Use unused limit from the previous 3 years if you have it. Otherwise carry the excess forward for 3 years."
+    },
+    {
+      "question": "Is this for non-residents?",
+      "answer": "No. No.1240 covers residents of Japan."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A calculation from National Tax Agency guidance. Your return and the attached statement decide the final credit."
+};
+const sources: [string, string][] = [
+  [
+    "国税庁: No.1240 居住者に係る外国税額控除",
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1240.htm"
+  ]
+];
+---
+<DebtReliefPage slug="japan-foreign-tax-credit-limit-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="nta.go.jp No.1240 (law as of 1 April 2026) read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>

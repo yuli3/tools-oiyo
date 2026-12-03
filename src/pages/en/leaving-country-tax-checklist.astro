@@ -1,0 +1,83 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { LeavingChecklist as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "What do I do about tax in the year I move abroad?",
+  "intro": "Each country has its own steps when you leave. Some have a deadline tied to the day you go. Pick the country, type the date and read the list.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "United Kingdom",
+      "body": "Form P85, or the SA109 pages with a posted Self Assessment return (paper returns are due 31 October)."
+    },
+    {
+      "title": "Japan",
+      "body": "With a tax agent: file between 16 February and 15 March of the next year. Without one: file and pay by the day you leave."
+    },
+    {
+      "title": "Australia",
+      "body": "Part-year tax-free threshold: $13,464 + $4,736 × months as a resident ÷ 12. Assets are treated as sold at market value when you leave, unless you choose otherwise."
+    },
+    {
+      "title": "Canada",
+      "body": "You usually become a non-resident the day you leave or cut your ties. Form NR73 asks the CRA for an opinion."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the country you are leaving.",
+    "Type your departure date.",
+    "Answer one more question and read the steps and dates."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this cover the country I am moving to?",
+      "answer": "No. It covers the country you leave. Check the residency rules of the new country too."
+    },
+    {
+      "question": "What is missing for Canada?",
+      "answer": "The emigrant rules on deemed disposition of property and the filing deadline were not read, so they are not shown."
+    },
+    {
+      "question": "Does this cover local taxes in Japan?",
+      "answer": "No. Local inhabitant tax and the exit tax are not checked."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A checklist from official guidance. Each tax office decides your own case."
+};
+const sources: [string, string][] = [
+  [
+    "GOV.UK: Tax if you leave the UK to live abroad",
+    "https://www.gov.uk/tax-right-retire-abroad-return-to-uk"
+  ],
+  [
+    "国税庁: No.1926 海外勤務中に不動産所得などがある場合",
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1926.htm"
+  ],
+  [
+    "国税庁: 年の中途で海外支店等に転勤した場合",
+    "https://www.nta.go.jp/law/shitsugi/hotei/7/03.htm"
+  ],
+  [
+    "ATO: Your tax residency",
+    "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency"
+  ],
+  [
+    "ATO: How changing residency affects CGT",
+    "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/how-changing-residency-affects-cgt"
+  ],
+  [
+    "CRA: Determining your residency status",
+    "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html"
+  ]
+];
+---
+<DebtReliefPage slug="leaving-country-tax-checklist" c={c} sources={sources} sourcesTitle="Sources" checked="gov.uk, nta.go.jp, ato.gov.au and canada.ca read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>

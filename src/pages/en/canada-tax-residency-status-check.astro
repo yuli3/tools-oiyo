@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaResidency as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "What is my residency status for Canadian tax?",
+  "intro": "The CRA looks first at your residential ties, then at the days you stayed in Canada, then at tax treaties. Your status decides which income Canada taxes.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Factual resident",
+      "body": "You keep significant residential ties: a home in Canada, a spouse or common-law partner in Canada, or dependants in Canada."
+    },
+    {
+      "title": "Deemed resident",
+      "body": "No significant ties, but you stayed 183 days or more in the tax year and are not a resident of another country under a tax treaty. Some government employees abroad also qualify."
+    },
+    {
+      "title": "Deemed non-resident",
+      "body": "You have ties in Canada but are a resident of another country under its tax treaty with Canada."
+    },
+    {
+      "title": "Non-resident",
+      "body": "No significant ties, and you lived outside Canada all year or stayed fewer than 183 days."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Say whether you have a home, partner or dependants in Canada.",
+    "Type your days in Canada in the tax year.",
+    "Say whether a tax treaty makes you a resident elsewhere."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Which days count?",
+      "answer": "Every day or part of a day in Canada, including study, work and holidays. Days commuting to work from the United States are not counted."
+    },
+    {
+      "question": "What does a deemed resident pay?",
+      "answer": "Tax on world income for the whole year, with a federal surtax instead of provincial tax."
+    },
+    {
+      "question": "Can the CRA tell me my status?",
+      "answer": "Yes. Send Form NR74 if you are entering Canada or Form NR73 if you are leaving."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check against CRA guidance. The CRA decides residency on all the facts, including secondary ties."
+};
+const sources: [string, string][] = [
+  [
+    "CRA: Determining your residency status",
+    "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html"
+  ],
+  [
+    "CRA: Deemed residents of Canada",
+    "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/deemed-residents.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-tax-residency-status-check" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>

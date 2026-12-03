@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UsFeie as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "How much of my foreign pay can I exclude?",
+  "intro": "US citizens and resident aliens who live abroad can exclude foreign earned income up to a yearly maximum. If you qualify for only part of the year, the maximum is cut in proportion to your qualifying days.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Maximum",
+      "body": "$130,000 for tax year 2025 and $132,900 for tax year 2026, per qualifying person."
+    },
+    {
+      "title": "Part year",
+      "body": "Maximum × qualifying days in the year ÷ 365."
+    },
+    {
+      "title": "Physical presence test",
+      "body": "330 full days in a foreign country during any 12 consecutive months."
+    },
+    {
+      "title": "Housing",
+      "body": "The limit on housing expenses is generally 30% of the maximum: $39,000 for 2025 and $39,870 for 2026."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the tax year.",
+    "Type the qualifying days that fall in that year.",
+    "Type your foreign earned income and read the amount you can exclude."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Can I also claim the foreign tax credit?",
+      "answer": "Not on the same income. You cannot take a credit or deduction for foreign taxes paid on income you exclude."
+    },
+    {
+      "question": "Does this include the housing exclusion?",
+      "answer": "No. It shows the housing limit only. The housing exclusion has its own calculation."
+    },
+    {
+      "question": "What about the bona fide residence test?",
+      "answer": "It is the other way to qualify. This tool does not check it; type the days of your bona fide residence that fall in the year."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A calculation from IRS guidance. Form 2555 and its instructions decide the final figure."
+};
+const sources: [string, string][] = [
+  [
+    "IRS: Figuring the foreign earned income exclusion",
+    "https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion"
+  ],
+  [
+    "IRS: Publication 514, Foreign Tax Credit for Individuals",
+    "https://www.irs.gov/publications/p514"
+  ]
+];
+---
+<DebtReliefPage slug="us-foreign-earned-income-exclusion-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="irs.gov read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>

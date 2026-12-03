@@ -1,0 +1,67 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuResidency as T } from '../../components/tools/world/AbroadMoney';
+// Living-abroad money pack (2026-12-03). Engine: lib/world-abroad-money-2026.ts
+const c = {
+  "introTitle": "Am I an Australian resident for tax purposes?",
+  "intro": "Tax residency is not the same as your visa or citizenship. The ATO uses one main test and three statutory tests. Meeting any one of them makes you a resident for tax.",
+  "formulaTitle": "The four tests",
+  "formulas": [
+    {
+      "title": "Resides test",
+      "body": "You reside in Australia in the ordinary sense. The ATO looks at physical presence, intention, family, work ties, assets and living arrangements."
+    },
+    {
+      "title": "Domicile test",
+      "body": "Your domicile is in Australia, unless the ATO is satisfied that your permanent place of abode is outside Australia."
+    },
+    {
+      "title": "183-day test",
+      "body": "You are in Australia for more than half the income year, unless your usual place of abode is outside Australia and you do not intend to take up residence."
+    },
+    {
+      "title": "Commonwealth superannuation test",
+      "body": "Australian Government employees overseas who are in the CSS or PSS scheme, and their spouse and children under 16."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Say whether you live in Australia in the ordinary sense.",
+    "Type your days in Australia between 1 July and 30 June.",
+    "Answer the domicile and government questions and read the result."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does 183 days always make me a resident?",
+      "answer": "No. If your usual home is overseas and you do not intend to live in Australia, the 183-day test is not met."
+    },
+    {
+      "question": "I left Australia. Am I still a resident?",
+      "answer": "You can be. If your domicile is in Australia and you have no permanent place of abode overseas, the domicile test still applies."
+    },
+    {
+      "question": "What about working holiday makers and temporary residents?",
+      "answer": "They follow separate tax rules that this check does not cover."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser and nothing is sent to the server."
+    }
+  ],
+  "disclaimer": "A check against ATO guidance. The ATO decides residency on all the facts, and a tax treaty can change the result."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Your tax residency",
+    "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency"
+  ],
+  [
+    "ATO: Australian resident for tax purposes",
+    "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency/australian-resident-for-tax-purposes"
+  ]
+];
+---
+<DebtReliefPage slug="australia-tax-residency-tests-check" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-03">
+  <T client:load />
+</DebtReliefPage>
