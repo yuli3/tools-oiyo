@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { stripTypeScriptTypes } from "node:module";
 import { execFileSync } from "node:child_process";
 
-export const SKILL_LIBS = ["kr-vat-2026", "kr-payroll-2026", "kr-advisory-2026", "kr-business-day", "bookkeeping-bridge-2026", "kr-incorporation-2026", "kr-corp-tax-2026", "kr-tax-penalty-2026", "kr-accounting-schedules-2026", "kr-vat-credits-2026", "kr-audit-deferred-2026", "kr-nts-pack-2026", "kr-withholding-table-2026", "kr-payroll-month-2026", "kr-year-end-2026", "kr-midyear-leaver-2026"];
+export const SKILL_LIBS = ["kr-vat-2026", "kr-payroll-2026", "kr-advisory-2026", "kr-business-day", "bookkeeping-bridge-2026", "kr-month-close", "kr-incorporation-2026", "kr-corp-tax-2026", "kr-tax-penalty-2026", "kr-accounting-schedules-2026", "kr-vat-credits-2026", "kr-audit-deferred-2026", "kr-nts-pack-2026", "kr-withholding-table-2026", "kr-payroll-month-2026", "kr-year-end-2026", "kr-midyear-leaver-2026"];
 // Plain .mjs libs copied as they are (already JavaScript).
 export const SKILL_MJS = ["kr-rates-2026"];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
