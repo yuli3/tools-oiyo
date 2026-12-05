@@ -40,13 +40,17 @@ node scripts/month-close.mjs export approved-packet.json --csv > reviewed-journa
 
 `filing`을 넣으면 자료 체크리스트, 기존 신고 시즌 일정과 홈택스 연결을 제공합니다. 이 일정은 사용자가 표시한 업무의 준비용이고 세목·사업장별 실제 신고 대상, 과세기간, 연장 여부는 홈택스에서 확인하세요. 이 흐름의 결과는 확인할 자료와 전표입니다. 신고서 작성·제출과 납부는 사용자가 공식 화면에서 진행합니다. [국세청 부가가치세 신고 안내](https://s.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1352987)
 
+## 홈택스에서 매출·매입 자료 가져오기
+
+[홈택스 조회 경로와 공식 출처](hometax-download.json)를 참고하세요. 연결한 MCP에 `get_kr_hometax_download_guide`를 요청하면 원하는 자료 한 종류 또는 전체 메뉴를 안내합니다. 사업자 본인이 홈택스에 로그인하고 사업장과 기간을 선택합니다. 카드 매출과 카드 매입은 조회 경로가 다릅니다. 현금영수증 매출·매입 목록도 전체 현금 거래와 대조해야 합니다.
+
 ## AI 비서 연결
 
 장부 원본은 로컬 CLI에 입력하세요. 로컬 MCP도 도구 인자와 응답이 연결된 모델 서비스에 전달될 수 있으므로, 도구를 호출할 때는 이름·계좌번호·거래처 식별정보를 지운 예시나 최소한의 거래 정보를 사용하세요.
 
 | 실행 환경 | 사용할 방법 |
 | --- | --- |
-| Codex, Claude Code, Gemini CLI, Grok Build | `uv`와 Node.js를 설치하고 로컬 STDIO 도구를 등록합니다. `review_kr_month_close`로 대사 현황을 확인합니다. 전표 승인과 내보내기는 로컬 CLI에서 합니다. |
+| Codex, Claude Code, Gemini CLI, Grok Build | `uv`와 Node.js를 설치하고 로컬 STDIO 도구를 등록합니다. `get_kr_hometax_download_guide`로 홈택스 자료 받는 법을 찾고 `review_kr_month_close`로 대사 현황을 확인합니다. 전표 승인과 내보내기는 로컬 CLI에서 합니다. |
 | ChatGPT·Claude 웹 | 맞춤 원격 MCP 연결이 허용된 계정에서 기존 공개 OIYO 계산 MCP의 `get_kr_business_tax_calendar`로 신고 일정을 확인할 수 있습니다. 월마감 결과는 로컬에서 만든 뒤 필요한 집계만 공유하세요. |
 | Gemini 앱, Muse, Grok Bot, Pickle, Dot | 아래 요청문과 식별정보를 지운 요약으로 시작할 수 있습니다. 해당 앱 안에서 월마감 MCP 직접 연결은 실기 검증이 필요합니다. Grok Build 지원은 Grok Bot 검증과 별개입니다. |
 

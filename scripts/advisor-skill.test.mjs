@@ -69,3 +69,13 @@ test("월마감: 명세서 대사, 전표 검토, 원본 변경 검출과 머리
   assert.equal(unreconciled.status, "unreconciled");
   assert.equal(unreconciled.accounts[0].differenceOut, -1);
 });
+
+test("홈택스 안내는 매출·매입 유형과 공식 조회 출처를 함께 제공해요", () => {
+  const guide = JSON.parse(readFileSync(resolve(SKILL_DIR, "references/hometax-download.json"), "utf8"));
+  assert.equal(guide.portal, "https://hometax.go.kr/");
+  assert.deepEqual(Object.keys(guide.sections), ["card_sales", "cash_sales", "card_purchases", "cash_purchases", "tax_invoices"]);
+  for (const section of Object.values(guide.sections)) {
+    assert.ok(section.search && section.steps.length);
+    assert.ok(section.sources.every((url) => /(^|\.)(hometax|nts)\.go\.kr$/.test(new URL(url).hostname)));
+  }
+});
