@@ -65,3 +65,10 @@ test("신고 시즌: 마감일이 휴일이면 다음 영업일", () => {
   assert.equal(may[0].due, "2027-05-31");
   assert.equal(may[1].due, "2027-06-30");
 });
+
+test("존재하지 않는 날짜는 내보낼 거래에서 제외하고 원본 행을 알려요", () => {
+  const parsed = parseStatement("날짜,내용,금액\n2026-11-99,오류,100\n\n2028-02-29,윤일,100", "bank");
+  assert.deepEqual(parsed.rows.map(({ date }) => date), ["2028-02-29"]);
+  assert.deepEqual(parsed.rejectedLines, [2]);
+  assert.deepEqual(parsed.rowLines, [4]);
+});
