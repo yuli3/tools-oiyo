@@ -27,7 +27,7 @@ Pages: tools.oiyo.net/en/uk-take-home-pay-calculator-2026/, /en/us-take-home-pay
 | tool | JSON |
 |---|---|
 | `uk` | `{annual, scotland?: boolean, loans?: ["plan1"|"plan2"|"plan4"|"plan5"|"pg"]}` (£ a year, 2026-27) |
-| `us` | `{annual, filing?: "single"|"mfj"}` ($ a year, 2026, federal only) |
+| `us` | `{annual, filing?: "single"|"mfj", year?: 2026|2027}` ($ a year, federal only; the current calendar year when `year` is left out) |
 | `jp` | `{annual, age40?: boolean, healthRate?}` (円 a year; healthRate is the combined rate, default 0.0985) |
 | `fr` | `{annual, parts?}` (€ brut a year; parts = quotient familial) |
 | `es` | `{annual, children?, pagas?: 12|14}` (€ bruto a year) |

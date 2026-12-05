@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { rothIraLimit, tradVsRoth, us401kLimit, usIraLimit, US_2026, type UsFiling } from "../../lib/country-pension-4";
+import { rothIraLimit, tradVsRoth, us401kLimit, usIraLimit, US_LIMITS, type UsFiling } from "../../lib/country-pension-4";
+import YearChoice, { useWorldYear } from "./world/YearChoice";
 
 const field = "mt-1 min-h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base";
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -7,6 +8,8 @@ const RATES = [10, 12, 22, 24, 32, 35, 37];
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
 
 export default function UsRetirementLimits() {
+  const [year, setYear] = useWorldYear();
+  const U = US_LIMITS[year];
   const [age, setAge] = useState("40");
   const [filing, setFiling] = useState<UsFiling>("single");
   const [magi, setMagi] = useState("120000");
@@ -19,9 +22,9 @@ export default function UsRetirementLimits() {
   const a = num(age);
   const m = num(magi);
   const ok = Number.isInteger(a) && a >= 18 && a <= 100 && Number.isFinite(m) && m >= 0;
-  const k = ok ? us401kLimit(a) : null;
-  const ira = ok ? usIraLimit(a) : null;
-  const roth = ok ? rothIraLimit(a, m, filing) : null;
+  const k = ok ? us401kLimit(a, year) : null;
+  const ira = ok ? usIraLimit(a, year) : null;
+  const roth = ok ? rothIraLimit(a, m, filing, year) : null;
   const c = num(contribution);
   const y = num(years);
   const g = num(growth);
@@ -30,8 +33,9 @@ export default function UsRetirementLimits() {
 
   return (
     <div className="space-y-4">
+      <YearChoice year={year} onChange={setYear} legend="Tax year" />
       <section className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-3">
-        <label className="block text-sm">Age at the end of 2026<input inputMode="numeric" className={field} value={age} onChange={(e) => setAge(e.target.value)} /></label>
+        <label className="block text-sm">Age at the end of {year}<input inputMode="numeric" className={field} value={age} onChange={(e) => setAge(e.target.value)} /></label>
         <label className="block text-sm">Filing status
           <select className={field} value={filing} onChange={(e) => setFiling(e.target.value as UsFiling)}>
             <option value="single">Single / head of household</option>
@@ -46,16 +50,16 @@ export default function UsRetirementLimits() {
           <p>Enter an age from 18 to 100 and an income of 0 or more.</p>
         ) : (
           <>
-            <p className="text-xl font-bold">Your 2026 limits: {usd(k.total)} in a 401(k), {usd(ira.total)} in IRAs</p>
+            <p className="text-xl font-bold">Your {year} limits: {usd(k.total)} in a 401(k), {usd(ira.total)} in IRAs</p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>401(k), 403(b), TSP employee deferral: {usd(k.base)}{k.catchUp ? ` + ${usd(k.catchUp)} catch-up${a >= 60 && a <= 63 ? " (ages 60–63 super catch-up)" : ""}` : ""}.</li>
               <li>IRA (traditional and Roth combined): {usd(ira.base)}{ira.catchUp ? ` + ${usd(ira.catchUp)} catch-up` : ""}.</li>
               <li>
                 Roth IRA at your income: {roth === ira.total ? `the full ${usd(roth)}` : roth === 0 ? "not allowed directly (income above the phase-out); a backdoor Roth is the usual route" : `reduced to ${usd(roth)}`}
-                {" "}(phase-out {usd(US_2026.rothPhaseOut[filing][0])}–{usd(US_2026.rothPhaseOut[filing][1])}).
+                {" "}(phase-out {usd(U.rothPhaseOut[filing][0])}–{usd(U.rothPhaseOut[filing][1])}).
               </li>
               <li>
-                Traditional IRA deduction if you have a workplace plan: phases out from {usd(US_2026.tradIraDeductionPhaseOut[filing][0])} to {usd(US_2026.tradIraDeductionPhaseOut[filing][1])}. Without a workplace plan it is fully deductible.
+                Traditional IRA deduction if you have a workplace plan: phases out from {usd(U.tradIraDeductionPhaseOut[filing][0])} to {usd(U.tradIraDeductionPhaseOut[filing][1])}. Without a workplace plan it is fully deductible.
               </li>
             </ul>
           </>

@@ -28,7 +28,7 @@ export type AnnualValue = {
   until?: string;
 };
 
-export const ANNUAL_VALUES_AS_OF = "2026-11-21";
+export const ANNUAL_VALUES_AS_OF = "2026-12-03";
 
 export const ANNUAL_VALUES: AnnualValue[] = [
   { id: "holidays", label: "공휴일 표(기한 계산)", file: "src/lib/kr-business-day.ts", cycle: "jan", year: 2027, next: { year: 2028, status: "unknown", note: "2027까지 있음. 2028 월력요항은 2027년 6월쯤 발표" }, expectMonth: 6 },
@@ -60,6 +60,24 @@ export const ANNUAL_VALUES: AnnualValue[] = [
   { id: "housing-bond", label: "국민주택채권 매입률", file: "src/lib/kr-self-registration-2026.ts", cycle: "irregular", year: 2026, next: { year: 2027, status: "unknown", note: "주택도시기금법 시행령 별표" } },
   { id: "f27-points", label: "거주(F-2-7) 점수표", file: "src/lib/kr-f27-points-2026.ts", cycle: "irregular", year: 2025, next: { year: 2027, status: "no-change", note: "법무부 고시 제2025-408호" } },
   { id: "electricity", label: "주택용 전기요금·연료비조정", file: "src/lib/kr-electricity-2026.ts", cycle: "quarter", year: 2026, next: { year: 2027, status: "unknown", note: "분기마다 연료비조정단가 발표" } },
+  // 해외 도구(2026-12-03 추가). 1월에 바뀌는 미국·캐나다 값은 lib/world-year.ts가 날짜로 기본 연도를 골라요.
+  { id: "world-us-income-tax", label: "미국 연방 소득세 구간·표준공제·QBI", file: "src/lib/us-tax-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "IR-2026-133, Rev. Proc. 2026-35(2026-12-03 확인). US_YEAR에 2027 값, 1월 1일 기본값 전환(world-year.ts)" }, expectMonth: 11 },
+  { id: "world-us-wage-base", label: "미국 사회보장세 과세 상한", file: "src/lib/world-employer-cost-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "192,300달러(ssa.gov 2026-12-03 확인). 실수령·사업주 부담·자영업세가 함께 써요" }, expectMonth: 10 },
+  { id: "world-us-retirement", label: "미국 401(k)·IRA 한도", file: "src/lib/country-pension-4.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "IR-2026-136: 25,500 / 8,500 / 11,750달러, IRA 7,500달러 유지" }, expectMonth: 11 },
+  { id: "world-us-estate-gift", label: "미국 유산세 기본공제·연간 증여 공제", file: "src/lib/world-inheritance-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "15,480,000달러 / 20,000달러(Rev. Proc. 2026-35 §3.44·§3.46). 사망일·증여 연도를 따라가요" }, expectMonth: 11 },
+  { id: "world-us-feie", label: "미국 해외근로소득 제외 한도", file: "src/lib/world-abroad-money-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "137,300달러(Rev. Proc. 2026-35 §3.41). 주거비 한도 41,190달러는 30% 산식으로 계산한 값" }, expectMonth: 11 },
+  { id: "world-us-penalty-interest", label: "미국 이자율·최소 무신고 가산세", file: "src/lib/us-tax-pack-2026.ts", cycle: "quarter", year: 2026, next: { year: 2027, status: "unknown", note: "2027년 분기 이자율과 2028년 신고분 최소 가산세는 읽지 못했어요(Rev. Proc. 2026-35 §3.57 원문 미확인)" }, expectMonth: 12 },
+  { id: "world-ca-cpp-ei", label: "캐나다 CPP·CPP2·EI", file: "src/lib/ca-gap-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "CPP 5.75%·76,700달러(CRA 2026-11-09), EI 1.64%·70,800달러(ESDC 2026-09-17). 1월 1일 기본값 전환" }, expectMonth: 11 },
+  { id: "world-ca-plan-room", label: "캐나다 TFSA·RRSP 한도", file: "src/lib/ca-gap-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "TFSA 7,500달러(CRA 색인표 2026-11-26), RRSP 35,390달러" }, expectMonth: 11 },
+  { id: "world-ca-take-home", label: "캐나다 실수령(연방·주 소득세)", file: "src/lib/world-tax-season-2027.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "연방은 CRA 색인표로 확인(2.6%: 60,044 / 120,088 / 186,157 / 265,203달러, 기본공제 16,879~15,214, 고용공제 1,540). 온타리오·BC·앨버타 2027 값을 읽지 못해 계산은 2026 그대로예요" }, expectMonth: 12 },
+  { id: "world-ca-oas", label: "캐나다 OAS 월 최대액", file: "src/lib/world-abroad-money-2026.ts", cycle: "quarter", year: 2026, next: { year: 2027, status: "unknown", note: "분기마다 바뀌어요. 2027년 1~3월 금액 미확인(환수 기준 97,801달러는 CRA 색인표에서 확인, 도구에 쓰지 않음)" }, expectMonth: 12 },
+  { id: "world-de-tariff", label: "독일 소득세 기본공제·세율표", file: "src/lib/world-de-sg-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "proposal", note: "2027 Grundfreibetrag은 법안 단계로 보여요(검색 제목만 봄, 공식 원문 미확인). 최저임금 14.60유로·미니잡 633유로는 이미 날짜로 전환" }, expectMonth: 12 },
+  { id: "world-uk-rates", label: "영국 소득세·국민보험·학자금 기준", file: "src/lib/world-take-home-2026.ts", cycle: "irregular", year: 2026, next: { year: 2027, status: "unknown", note: "4월 6일에 바뀌어요. 2027-28 rates and thresholds(gov.uk) 미확인" }, expectMonth: 3 },
+  { id: "world-au-rates", label: "호주 세율·메디케어·연금 기여 한도", file: "src/lib/world-tax-season-2027.ts", cycle: "jul", year: 2026, next: { year: 2027, status: "unknown", note: "7월 1일에 바뀌어요. 2027-28 값 미확인" }, expectMonth: 6 },
+  { id: "world-jp-employer", label: "일본 사회보험·고용보험 요율", file: "src/lib/world-employer-cost-pack-2026.ts", cycle: "irregular", year: 2026, next: { year: 2027, status: "unknown", note: "3~4월에 바뀌어요. 令和9年度 요율 미확인. 令和9年度 税制改正大綱도 12월 중순 발표 전" }, expectMonth: 3 },
+  { id: "world-fr-rates", label: "프랑스 PASS·SMIC·세율표", file: "src/lib/fr-tax-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "2027 값 미확인(loi de finances 2027 통과 여부 포함)" }, expectMonth: 12 },
+  { id: "world-es-rates", label: "스페인 사회보험 기준·세율", file: "src/lib/es-tax-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "2027 bases de cotización 미확인" }, expectMonth: 1 },
+  { id: "world-sg-cpf", label: "싱가포르 CPF 요율·임금 상한", file: "src/lib/sg-gap-pack-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "2027 CPF 값 미확인(IRAS·CPF 페이지는 브라우저로 읽어야 해요)" }, expectMonth: 12 },
 ];
 
 /** 알림 목록: 다음 해 값이 확정되지 않았고 알릴 때가 된 항목, 6개월 안에 끝나는 한시 규정, 공휴일 표가 모자란 경우. */

@@ -47,7 +47,7 @@ Helps residents, freelancers and small employers with **35 local checks** across
 | `ca-rrsp` | `{year: 2026|2027, earnedIncomePrev, pensionAdjustment?, unusedRoom?}` |
 | `ca-tfsa` | `{birthYear, year: 2026|2027, contributed?, withdrawnBeforeThisYear?}` |
 | `ca-fhsa` | `{prior: [contributions per earlier year, oldest first]}` |
-| `ca-cpp-ei` | `{earnings, year?: 2026|2027, worker?: "employee"|"self", eiOptIn?}` |
+| `ca-cpp-ei` | `{earnings, year?: 2026|2027, worker?: "employee"|"self", eiOptIn?}` (the current calendar year when `year` is left out) |
 | `ca-self-employed` | `{netIncome, province?: "on"|"bc"|"ab", eiOptIn?}` |
 | `ca-gst` | `{quarters: [last four quarters, oldest first], publicServiceBody?, taxiOrRideShare?}` |
 | `ca-termination` | `{years, weeklyWage, months?, daysPerWeek?, justCause?, resigned?}` (federally regulated employers only) |

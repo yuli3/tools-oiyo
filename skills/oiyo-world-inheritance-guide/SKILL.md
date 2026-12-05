@@ -29,7 +29,7 @@ Dates are `YYYY-MM-DD`.
 | `jp` (相続税) | `{estate, heirs, shares?: number[], death?}` |
 | `jp-gift` | `{amount, special: boolean, year?}` |
 | `uk` | `{estate, homeToDescendants?, homeValue?, charity10?, death?}` |
-| `us` | `{estate?, death?, giftToOnePerson?, giftYear?}` |
+| `us` | `{estate?, death?, giftToOnePerson?, giftYear?, year?: 2026|2027}` (2026 and 2027 exclusions; the year of death and the gift year decide) |
 | `fr` | `{part, relation: "conjoint"|"enfant"|"frereSoeur"|"neveu"|"parent4"|"nonParent", handicap?, frereSoeurExonere?, death?, abroad?, actifBrut?}` |
 | `tw` | `{death?, extended?}` |
 

@@ -24,13 +24,13 @@ test("UK Scottish bands", () => {
 });
 
 test("US 2026 federal + FICA", () => {
-  const r = usTakeHome({ annual: 60_000 });
+  const r = usTakeHome({ annual: 60_000, year: 2026 });
   // taxable 43,900: 12,400*10% + 31,500*12% = 1,240 + 3,780
   assert.equal(r.federalTax, 5_020);
   assert.equal(r.socialSecurity, 3_720);
   assert.equal(r.medicare, 870);
   assert.equal(r.additionalMedicare, 0);
-  const big = usTakeHome({ annual: 250_000 });
+  const big = usTakeHome({ annual: 250_000, year: 2026 });
   assert.equal(big.socialSecurity, 184_500 * 0.062);
   assert.equal(big.additionalMedicare, 450);
 });

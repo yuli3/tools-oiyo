@@ -4,7 +4,7 @@ import T from '../../components/tools/takehome/UsTakeHome';
 // Take-home pay (2026-11-22, world audience gap A1). Engine: lib/world-take-home-2026.ts
 const c = {
   "introTitle": "How much of your wages do you take home in 2026?",
-  "intro": "This estimate takes federal income tax (with the 2026 standard deduction) and the employee share of FICA from your wages: Social Security 6.2% up to $184,500, Medicare 1.45%, and 0.9% Additional Medicare withheld above $200,000. State and local income tax are not included.",
+  "intro": "The tool uses the figures of the current calendar year, so it moves to 2027 on 1 January 2027; you can pick either year. 2027: standard deduction $16,600 single and $33,200 married filing jointly, Social Security up to $192,300. The 2026 figures follow. This estimate takes federal income tax (with the 2026 standard deduction) and the employee share of FICA from your wages: Social Security 6.2% up to $184,500, Medicare 1.45%, and 0.9% Additional Medicare withheld above $200,000. State and local income tax are not included.",
   "formulaTitle": "The rules used",
   "formulas": [
     {
@@ -45,6 +45,14 @@ const c = {
 };
 const sources: [string, string][] = [
   [
+    "SSA — Contribution and benefit base ($192,300 for 2027)",
+    "https://www.ssa.gov/OACT/cola/cbb.html"
+  ],
+  [
+    "IRS — IR-2026-133, tax inflation adjustments for 2027 (Rev. Proc. 2026-35)",
+    "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+  ],
+  [
     "IRS — Topic no. 751, Social Security and Medicare withholding rates",
     "https://www.irs.gov/taxtopics/tc751"
   ],
@@ -54,6 +62,6 @@ const sources: [string, string][] = [
   ]
 ];
 ---
-<DebtReliefPage slug="us-take-home-pay-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="IRS Topic 751 (updated 9 November 2026) and IR-2025-103 checked 2026-11-22">
+<DebtReliefPage slug="us-take-home-pay-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="IRS Topic 751 and IR-2025-103 checked 2026-11-22; IR-2026-133 and SSA wage base read 2026-12-03">
   <T client:load />
 </DebtReliefPage>

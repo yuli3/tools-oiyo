@@ -5,7 +5,8 @@
 // Not computed (not verified): UK pension or salary sacrifice, other tax codes, benefits in kind; US state and local tax,
 // pre-tax deductions, credits, W-4 withholding tables.
 import { UK_2026, ukIncomeTax } from "./uk-tax-pack-2026.mjs";
-import { STANDARD_DEDUCTION_2026, SS_WAGE_BASE_2026, usIncomeTax,             } from "./us-tax-pack-2026.mjs";
+import { US_YEAR, usIncomeTax,             } from "./us-tax-pack-2026.mjs";
+import { pickWorldYear,                } from "./world-year.mjs";
 import { jpSalary } from "./japan-salary.mjs";
 import { frSalary } from "./france-salary.mjs";
 import { esSalary } from "./spain-salary.mjs";
@@ -48,25 +49,26 @@ export function ukTakeHome(x                                                    
   return { asOf: TAKE_HOME_AS_OF, currency: "GBP", gross, incomeTax: it.tax, ni, loan, loanLines, net, monthlyNet: r2(net / 12), items };
 }
 
-// ── US 2026 federal (IRS Topic 751; IR-2025-103) ──
+// ── US federal, 2026 and 2027 (IRS Topic 751; IR-2025-103; IR-2026-133 and SSA wage base read 2026-12-03) ──
 export const US_FICA_2026 = { ss: 0.062, medicare: 0.0145, addl: 0.009, addlFrom: 200_000 }         ;
 
-export function usTakeHome(x                                     ) {
+export function usTakeHome(x                                                       ) {
   const gross = pos(x.annual);
+  const year = pickWorldYear(x.year), Y = US_YEAR[year];
   const filing         = x.filing === "mfj" ? "mfj" : "single";
-  const taxable = Math.max(0, gross - STANDARD_DEDUCTION_2026[filing]);
-  const fedTax = usIncomeTax(taxable, filing);
-  const ss = r2(Math.min(gross, SS_WAGE_BASE_2026) * US_FICA_2026.ss);
+  const taxable = Math.max(0, gross - Y.standard[filing]);
+  const fedTax = usIncomeTax(taxable, filing, year);
+  const ss = r2(Math.min(gross, Y.ssWageBase) * US_FICA_2026.ss);
   const medicare = r2(gross * US_FICA_2026.medicare);
   const addl = r2(Math.max(0, gross - US_FICA_2026.addlFrom) * US_FICA_2026.addl);
   const net = r2(gross - fedTax - ss - medicare - addl);
   const items          = [
-    { tone: "info", text: `Federal income tax 2026 with the standard deduction ($${STANDARD_DEDUCTION_2026[filing].toLocaleString("en-US")}, ${filing === "mfj" ? "married filing jointly" : "single"}): about $${fedTax.toLocaleString("en-US")}.`, cite: "IR-2025-103" },
-    { tone: "info", text: "Employee FICA: Social Security 6.2% up to $184,500, Medicare 1.45%, and 0.9% Additional Medicare withheld on wages over $200,000.", cite: "IRS Topic 751" },
+    { tone: "info", text: `Federal income tax ${year} with the standard deduction ($${Y.standard[filing].toLocaleString("en-US")}, ${filing === "mfj" ? "married filing jointly" : "single"}): about $${fedTax.toLocaleString("en-US")}.`, cite: `${Y.release}, ${Y.proc}` },
+    { tone: "info", text: `Employee FICA: Social Security 6.2% up to $${Y.ssWageBase.toLocaleString("en-US")} in ${year}, Medicare 1.45%, and 0.9% Additional Medicare withheld on wages over $200,000.`, cite: "IRS Topic 751; SSA contribution and benefit base" },
     { tone: "warn", text: "State and local income tax, 401(k) and other pre-tax deductions, credits and the W-4 withholding tables are not included. This is the year's tax, not what each paycheck withholds.", cite: "—" },
   ];
   if (filing === "mfj" && gross > US_FICA_2026.addlFrom) items.push({ tone: "warn", text: "Married filing jointly: the Additional Medicare withheld may differ from what you finally owe on your return.", cite: "IRS Topic 751" });
-  return { asOf: TAKE_HOME_AS_OF, currency: "USD", gross, filing, federalTax: fedTax, socialSecurity: ss, medicare, additionalMedicare: addl, net, monthlyNet: r2(net / 12), items };
+  return { asOf: TAKE_HOME_AS_OF, currency: "USD", year, gross, filing, federalTax: fedTax, socialSecurity: ss, medicare, additionalMedicare: addl, net, monthlyNet: r2(net / 12), items };
 }
 
 // ── JP / FR / ES: same code as the existing salary pages ──

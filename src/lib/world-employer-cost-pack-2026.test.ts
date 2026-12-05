@@ -30,9 +30,9 @@ test("uk: NICs, under-21 and allowance", () => {
   assert.equal(big.lines.find((l) => l.id === "levy")!.amount, 5_000);
 });
 test("us: FICA with wage base", () => {
-  assert.equal(usFicaEmployer(100_000), 7_650);
-  assert.equal(usFicaEmployer(200_000), 11_439 + 2_900);
-  assert.equal(usEmployerCost({ annual: 50_000 }).employer, 3_825);
+  assert.equal(usFicaEmployer(100_000, 2026), 7_650);
+  assert.equal(usFicaEmployer(200_000, 2026), 11_439 + 2_900);
+  assert.equal(usEmployerCost({ annual: 50_000, year: 2026 }).employer, 3_825);
 });
 test("es: base clamp", () => {
   assert.equal(esEmployerCost({ monthly: 2_000 }).employer, 472);

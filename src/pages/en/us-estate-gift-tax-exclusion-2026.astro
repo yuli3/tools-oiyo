@@ -4,7 +4,7 @@ import T from '../../components/tools/inheritance/UsEstateGift';
 // Inheritance and gift pack (2026-11-22, world pro-gap #3). Engine: lib/world-inheritance-pack-2026.ts
 const c = {
   "introTitle": "Federal estate and gift tax in 2026",
-  "intro": "In 2026 each person can leave or give up to $15,000,000 over their lifetime before federal estate or gift tax applies. Gifts of up to $19,000 per person per year don't count. An estate return (Form 706) is due 9 months after death; a gift tax return (Form 709) is due April 15 after the gift year.",
+  "intro": "For deaths in 2027 the basic exclusion is $15,480,000, and gifts in 2027 are excluded up to $20,000 per person. The tool follows the date of death and the gift year you enter. The 2026 figures follow. In 2026 each person can leave or give up to $15,000,000 over their lifetime before federal estate or gift tax applies. Gifts of up to $19,000 per person per year don't count. An estate return (Form 706) is due 9 months after death; a gift tax return (Form 709) is due April 15 after the gift year.",
   "formulaTitle": "The rules used",
   "formulas": [
     {
@@ -45,6 +45,10 @@ const c = {
 };
 const sources: [string, string][] = [
   [
+    "IRS — IR-2026-133, tax inflation adjustments for 2027 (Rev. Proc. 2026-35)",
+    "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+  ],
+  [
     "IRS — What's new: estate and gift tax",
     "https://www.irs.gov/businesses/small-businesses-self-employed/whats-new-estate-and-gift-tax"
   ],
@@ -58,6 +62,6 @@ const sources: [string, string][] = [
   ]
 ];
 ---
-<DebtReliefPage slug="us-estate-gift-tax-exclusion-2026" c={c} sources={sources} sourcesTitle="Sources" checked="irs.gov checked 2026-11-22">
+<DebtReliefPage slug="us-estate-gift-tax-exclusion-2026" c={c} sources={sources} sourcesTitle="Sources" checked="irs.gov checked 2026-11-22; 2027 figures read 2026-12-03">
   <T client:load />
 </DebtReliefPage>

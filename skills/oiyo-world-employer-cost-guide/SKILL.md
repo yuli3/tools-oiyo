@@ -27,7 +27,7 @@ Helps employers and people planning a hire see **the employer's social insurance
 |---|---|
 | `jp` | `{monthly, age?, industry?: "general"|"agri"|"construction", healthRate?}` (healthRate defaults to Tokyo 9.85) |
 | `uk` | `{annual, employees?, category?: "standard"|"under21"|"apprentice", allowance?: boolean}` |
-| `us` | `{annual}` |
+| `us` | `{annual, year?: 2026|2027}` (the current calendar year when `year` is left out) |
 | `es` | `{monthly, group?: 1|2|3|4}` (4 = grupos 4 a 7) |
 
 ## Sources

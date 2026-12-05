@@ -18,7 +18,7 @@ A question-first guide that checks each country's own scheme limits, tax relief 
 
 1. Ask what the money is for and when it is needed (retirement, home, education, emergency fund), the country, monthly income, spending and saving, current savings and debts (balance, rate, term), and the pension or tax-free accounts already held. Ask how big a fall they could live with only to frame the trade-off, never to pick products.
 2. Run `node scripts/calc.mjs <tool> '<json>'` (missing fields fall back to the example; `node scripts/calc.mjs help` lists all):
-   - US: `us-limits` (401(k), IRA, Roth phase-out by age, MAGI, filing), `us-trad-vs-roth`, `us-social-security` (claiming at 62–70), `us-pmi` (PMI removal dates)
+   - US: `us-limits` (401(k), IRA, Roth phase-out by age, MAGI, filing; `year` 2026 or 2027, the current calendar year when left out), `us-trad-vs-roth`, `us-social-security` (claiming at 62–70), `us-pmi` (PMI removal dates)
    - UK: `uk-marriage-allowance` (£1,260 transfer, up to £252), `uk-pension-relief` (SIPP/personal pension relief 2026/27), `uk-lisa` (Lifetime ISA bonus), `uk-student-loan` (Plan 2/5 repay or write-off)
    - Japan: `jp-furusato` (ふるさと納税 控除上限の目安), `jp-nisa` (新NISA 枠), `jp-ideco` (拠出限度額と節税額), `jp-housing-loan` (住宅ローン控除 0.7%)
    - China: `cn-pension` (个人养老金 12000元扣除), `cn-combo-loan` (公积金组合贷)
