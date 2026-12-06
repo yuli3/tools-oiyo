@@ -4,7 +4,9 @@
 // HMRC rates and thresholds 2026 to 2027, SSA contribution and benefit base, IRS Topic 751, BOE Orden PJC/297/2026).
 // Not computed because not verified: JP 子ども・子育て支援金 split, 健保 標準報酬 cap, 労災; US FUTA/SUTA; ES desempleo, FOGASA, FP, MEI, AT/EP; TW, FR, CN.
 
-export const EMPLOYER_AS_OF = "2026-11-22";
+import { pickWorldYear, type WorldYear } from "./world-year.ts";
+
+export const EMPLOYER_AS_OF = "2026-12-03";
 export type Tone = "warn" | "info" | "good";
 export type EItem = { tone: Tone; text: string; cite: string };
 export type ELine = { id: string; label: string; amount: number; rate: string; cite: string };
@@ -80,23 +82,26 @@ export function ukEmployerCost(x: { annual: number; employees?: number; category
 
 // ── US federal (annual, $) ──────────────────────────────────────────
 export const US_WAGE_BASE_2026 = 184_500;
+/** SSA contribution and benefit base. 2027 read from ssa.gov on 2026-12-03. */
+export const US_WAGE_BASE: Record<WorldYear, number> = { 2026: US_WAGE_BASE_2026, 2027: 192_300 };
 export const US_OASDI = 6.2;
 export const US_HI = 1.45;
-export const usFicaEmployer = (annual: number) => r2((Math.min(pos(annual), US_WAGE_BASE_2026) * US_OASDI) / 100 + (pos(annual) * US_HI) / 100);
+export const usFicaEmployer = (annual: number, year?: WorldYear) => r2((Math.min(pos(annual), US_WAGE_BASE[pickWorldYear(year)]) * US_OASDI) / 100 + (pos(annual) * US_HI) / 100);
 
-export function usEmployerCost(x: { annual: number }) {
+export function usEmployerCost(x: { annual: number; year?: WorldYear }) {
   const pay = pos(x.annual);
+  const year = pickWorldYear(x.year), base = US_WAGE_BASE[year];
   const lines: ELine[] = [
-    { id: "oasdi", label: `Social Security (up to $${US_WAGE_BASE_2026.toLocaleString("en-US")})`, amount: r2((Math.min(pay, US_WAGE_BASE_2026) * US_OASDI) / 100), rate: `${US_OASDI}%`, cite: "IRS Topic 751; SSA contribution and benefit base" },
+    { id: "oasdi", label: `Social Security (up to $${base.toLocaleString("en-US")})`, amount: r2((Math.min(pay, base) * US_OASDI) / 100), rate: `${US_OASDI}%`, cite: "IRS Topic 751; SSA contribution and benefit base" },
     { id: "hi", label: "Medicare (no cap)", amount: r2((pay * US_HI) / 100), rate: `${US_HI}%`, cite: "IRS Topic 751" },
   ];
   const employer = r2(sum(lines));
   const items: EItem[] = [
-    { tone: "info", text: pay > US_WAGE_BASE_2026 ? `Pay above $${US_WAGE_BASE_2026.toLocaleString("en-US")} has no more Social Security tax in 2026; Medicare continues.` : "Social Security is 6.2% and Medicare 1.45% of wages for the employer, matching the employee share.", cite: "IRS Topic 751" },
+    { tone: "info", text: pay > base ? `Pay above $${base.toLocaleString("en-US")} has no more Social Security tax in ${year}; Medicare continues.` : "Social Security is 6.2% and Medicare 1.45% of wages for the employer, matching the employee share.", cite: "IRS Topic 751" },
     { tone: "info", text: "Additional Medicare Tax (0.9% over $200,000) is withheld from the employee only. There is no employer match.", cite: "IRS Topic 751" },
     { tone: "warn", text: "Federal unemployment tax (FUTA), state unemployment insurance and workers' compensation are not included.", cite: "—" },
   ];
-  return { asOf: EMPLOYER_AS_OF, currency: "USD", pay, employer, total: r2(pay + employer), ratio: pay ? r2((employer / pay) * 100) : 0, lines, items };
+  return { asOf: EMPLOYER_AS_OF, currency: "USD", year, wageBase: base, pay, employer, total: r2(pay + employer), ratio: pay ? r2((employer / pay) * 100) : 0, lines, items };
 }
 
 // ── Spain (monthly, €) ──────────────────────────────────────────────

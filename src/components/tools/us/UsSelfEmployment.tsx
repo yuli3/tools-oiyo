@@ -6,14 +6,16 @@ import NumberField from "../payroll/NumberField";
 import { track } from "../viz/track";
 import { Items } from "../nts/Items";
 import CurveShell from "../viz/CurveShell";
+import YearChoice, { useWorldYear } from "../world/YearChoice";
 
 const TOOL_ID = "self-employment-tax-qbi-calculator";
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export default function UsSelfEmployment() {
   const [x, setX] = useState({ net: 80_000, filing: "single" as Filing, wages: 0, other: 0 });
+  const [year, setYear] = useWorldYear();
   const upd = (p: Partial<typeof x>) => { setX({ ...x, ...p }); track("tool_calculate", { tool_id: TOOL_ID }, true); };
-  const r = usSelfEmployment({ net: x.net, filing: x.filing, wages: x.wages, otherIncome: x.other });
+  const r = usSelfEmployment({ net: x.net, filing: x.filing, wages: x.wages, otherIncome: x.other, year });
   const parts = [{ label: "Self-employment tax", v: r.seTax }, { label: "Additional Medicare", v: r.addlMedicare }, { label: "Federal income tax", v: r.incomeTax }];
   const max = Math.max(1, ...parts.map((p) => p.v));
   return (
@@ -24,12 +26,13 @@ export default function UsSelfEmployment() {
       curve={{
         title: "Total federal tax by net self-employment earnings", caption: "Self-employment tax plus income tax, with the same filing status and other income.",
         xLabel: "Net earnings", yLabel: "Federal tax", min: 0, max: 300000, step: 5000, current: x.net,
-        f: (v) => usSelfEmployment({ net: v, filing: x.filing, wages: x.wages, otherIncome: x.other }).total, formatX: (n: number) => `$${Math.round(n).toLocaleString("en-US")}`, formatY: (n: number) => `$${Math.round(n).toLocaleString("en-US")}`,
+        f: (v) => usSelfEmployment({ net: v, filing: x.filing, wages: x.wages, otherIncome: x.other, year }).total, formatX: (n: number) => `$${Math.round(n).toLocaleString("en-US")}`, formatY: (n: number) => `$${Math.round(n).toLocaleString("en-US")}`,
         onPick: (v) => upd({ net: v }), marks: [],
       }}
     >
       {() => (
     <>
+      <YearChoice year={year} onChange={(y) => { setYear(y); track("tool_calculate", { tool_id: TOOL_ID }, true); }} legend="Tax year" />
       <div className="grid gap-3 sm:grid-cols-2">
         <NumberField label="Net self-employment profit (Schedule C)" value={x.net} onChange={(v) => upd({ net: v })} suffix="USD" step={1000} />
         <NumberField label="W-2 wages (if any)" value={x.wages} onChange={(v) => upd({ wages: v })} suffix="USD" step={1000} />

@@ -14,12 +14,12 @@ test("RRSP, TFSA, FHSA room", () => {
 });
 
 test("CPP, CPP2, EI", () => {
-  const e = caCppEi({ earnings: 100_000 });
+  const e = caCppEi({ earnings: 100_000, year: 2026 });
   assert.deepEqual([e.cpp, e.cpp2, e.ei, e.employerEi], [4_230.45, 416, 1_123.07, 1_572.3]);
-  const s = caCppEi({ earnings: 100_000, worker: "self" });
+  const s = caCppEi({ earnings: 100_000, worker: "self", year: 2026 });
   assert.equal(s.worker, 9_292.9);
   assert.equal(caCppEi({ earnings: 100_000, year: 2027 }).cpp, 4_209);
-  assert.equal(caCppEi({ earnings: 100_000, year: 2027 }).ei, 0);
+  assert.equal(caCppEi({ earnings: 100_000, year: 2027 }).ei, 1_161.12);
   assert.ok(caSelfEmployed({ netIncome: 60_000 }).setAside > 0);
 });
 

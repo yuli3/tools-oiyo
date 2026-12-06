@@ -4,20 +4,20 @@ import { rothIraLimit, tradVsRoth, ukIncomeTax, ukPensionRelief, us401kLimit, us
 
 test("pins IRS Notice 2025-67 limits", () => {
   assert.equal(US_2026.deferral, 24_500);
-  assert.deepEqual(us401kLimit(45), { base: 24_500, catchUp: 0, total: 24_500 });
-  assert.equal(us401kLimit(55).total, 32_500);
-  assert.equal(us401kLimit(61).total, 35_750);
-  assert.equal(us401kLimit(64).total, 32_500);
-  assert.equal(usIraLimit(49).total, 7_500);
-  assert.equal(usIraLimit(50).total, 8_600);
+  assert.deepEqual(us401kLimit(45, 2026), { base: 24_500, catchUp: 0, total: 24_500 });
+  assert.equal(us401kLimit(55, 2026).total, 32_500);
+  assert.equal(us401kLimit(61, 2026).total, 35_750);
+  assert.equal(us401kLimit(64, 2026).total, 32_500);
+  assert.equal(usIraLimit(49, 2026).total, 7_500);
+  assert.equal(usIraLimit(50, 2026).total, 8_600);
 });
 
 test("Roth IRA phase-out", () => {
-  assert.equal(rothIraLimit(40, 150_000, "single"), 7_500);
-  assert.equal(rothIraLimit(40, 160_500, "single"), 3_750);
-  assert.equal(rothIraLimit(40, 167_900, "single"), 200);
-  assert.equal(rothIraLimit(40, 170_000, "single"), 0);
-  assert.equal(rothIraLimit(40, 247_000, "joint"), 3_750);
+  assert.equal(rothIraLimit(40, 150_000, "single", 2026), 7_500);
+  assert.equal(rothIraLimit(40, 160_500, "single", 2026), 3_750);
+  assert.equal(rothIraLimit(40, 167_900, "single", 2026), 200);
+  assert.equal(rothIraLimit(40, 170_000, "single", 2026), 0);
+  assert.equal(rothIraLimit(40, 247_000, "joint", 2026), 3_750);
 });
 
 test("traditional vs Roth turns on the two tax rates", () => {

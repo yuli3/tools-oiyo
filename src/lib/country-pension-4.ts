@@ -14,7 +14,9 @@
 //   adjusted net income), basic rate band £37,700, additional rate from £125,140. Without earnings, relief is limited to
 //   £3,600 gross a year.
 
-export const COUNTRY_PENSION_4_AS_OF = "2026-11-02";
+import { pickWorldYear, type WorldYear } from "./world-year.ts";
+
+export const COUNTRY_PENSION_4_AS_OF = "2026-12-03";
 
 /* ---------- US ---------- */
 
@@ -28,33 +30,47 @@ export const US_2026 = {
   tradIraDeductionPhaseOut: { single: [81_000, 91_000], joint: [129_000, 149_000] },
 } as const;
 
+/** Tax year 2027: IRS news release IR-2026-136 (12 Nov 2026), Notice 2026-66. Read 2026-12-03. */
+export const US_2027 = {
+  deferral: 25_500,
+  catchUp50: 8_500,
+  catchUp60to63: 11_750,
+  ira: 7_500,
+  iraCatchUp50: 1_100,
+  rothPhaseOut: { single: [158_000, 173_000], joint: [250_000, 260_000] },
+  tradIraDeductionPhaseOut: { single: [83_000, 93_000], joint: [133_000, 153_000] },
+} as const;
+export const US_LIMITS = { 2026: US_2026, 2027: US_2027 } as const;
+
 export type UsFiling = "single" | "joint";
 
-export function us401kLimit(age: number) {
+export function us401kLimit(age: number, year?: WorldYear) {
+  const U = US_LIMITS[pickWorldYear(year)];
   if (!Number.isFinite(age) || age < 0) throw new RangeError("age");
-  const catchUp = age >= 60 && age <= 63 ? US_2026.catchUp60to63 : age >= 50 ? US_2026.catchUp50 : 0;
-  return { base: US_2026.deferral, catchUp, total: US_2026.deferral + catchUp };
+  const catchUp = age >= 60 && age <= 63 ? U.catchUp60to63 : age >= 50 ? U.catchUp50 : 0;
+  return { base: U.deferral, catchUp, total: U.deferral + catchUp };
 }
 
-export function usIraLimit(age: number) {
+export function usIraLimit(age: number, year?: WorldYear) {
+  const U = US_LIMITS[pickWorldYear(year)];
   if (!Number.isFinite(age) || age < 0) throw new RangeError("age");
-  const catchUp = age >= 50 ? US_2026.iraCatchUp50 : 0;
-  return { base: US_2026.ira, catchUp, total: US_2026.ira + catchUp };
+  const catchUp = age >= 50 ? U.iraCatchUp50 : 0;
+  return { base: U.ira, catchUp, total: U.ira + catchUp };
 }
 
 /** Share (0–1) of the full Roth IRA contribution allowed at this MAGI, before the IRS $10 rounding. */
-export function rothAllowedShare(magi: number, filing: UsFiling) {
+export function rothAllowedShare(magi: number, filing: UsFiling, year?: WorldYear) {
   if (!Number.isFinite(magi) || magi < 0) throw new RangeError("magi");
-  const [lo, hi] = US_2026.rothPhaseOut[filing];
+  const [lo, hi] = US_LIMITS[pickWorldYear(year)].rothPhaseOut[filing];
   if (magi <= lo) return 1;
   if (magi >= hi) return 0;
   return (hi - magi) / (hi - lo);
 }
 
 /** IRS rounds a reduced Roth limit up to the next $10 and allows at least $200 if not zero. */
-export function rothIraLimit(age: number, magi: number, filing: UsFiling) {
-  const full = usIraLimit(age).total;
-  const share = rothAllowedShare(magi, filing);
+export function rothIraLimit(age: number, magi: number, filing: UsFiling, year?: WorldYear) {
+  const full = usIraLimit(age, year).total;
+  const share = rothAllowedShare(magi, filing, year);
   if (share === 1) return full;
   if (share === 0) return 0;
   return Math.max(200, Math.ceil((full * share) / 10) * 10);

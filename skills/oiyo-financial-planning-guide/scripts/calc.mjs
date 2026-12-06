@@ -42,7 +42,7 @@ const ASOF = { us: COUNTRY_PENSION_4_AS_OF, f2: COUNTRY_FINANCE_2_VERIFIED_ON, f
 export function run(tool, input) {
   const x = { ...EXAMPLES[tool], ...input };
   switch (tool) {
-    case "us-limits": return { asOf: ASOF.us, k401: us401kLimit(x.age), ira: usIraLimit(x.age), roth: rothIraLimit(x.age, x.magi, x.filing) };
+    case "us-limits": return { asOf: ASOF.us, k401: us401kLimit(x.age, x.year), ira: usIraLimit(x.age, x.year), roth: rothIraLimit(x.age, x.magi, x.filing, x.year) };
     case "us-trad-vs-roth": return { asOf: ASOF.us, ...tradVsRoth(x) };
     case "us-social-security": return { asOf: ASOF.f2, result: socialSecurityTable(x.birthDate, S(x.pia), S(x.lifeAge)) };
     case "us-pmi": return { asOf: ASOF.f2, result: pmiDates(S(x.value), S(x.loan), S(x.rate), S(x.years), x.extra ? S(x.extra) : "") };

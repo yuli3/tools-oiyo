@@ -78,16 +78,17 @@ export function caTaxResidency(x: { significantTies: boolean; daysInCanada?: num
 }
 
 // ── United States: foreign earned income exclusion ─────────────────
-export const US_FEIE: Record<2025 | 2026, { max: number; housingLimit: number }> = { 2025: { max: 130_000, housingLimit: 39_000 }, 2026: { max: 132_900, housingLimit: 39_870 } };
+// 2027: $137,300 (IR-2026-133, Rev. Proc. 2026-35 §3.41, read 2026-12-03). Its housing limit is our own 30% arithmetic, as in the two earlier years.
+export const US_FEIE: Record<2025 | 2026 | 2027, { max: number; housingLimit: number }> = { 2025: { max: 130_000, housingLimit: 39_000 }, 2026: { max: 132_900, housingLimit: 39_870 }, 2027: { max: 137_300, housingLimit: 41_190 } };
 export function usForeignEarnedIncomeExclusion(x: { year?: number; earnedIncome: number; qualifyingDays?: number }) {
-  const year: 2025 | 2026 = x.year === 2025 ? 2025 : 2026;
+  const year: 2025 | 2026 | 2027 = x.year === 2025 ? 2025 : x.year === 2027 ? 2027 : 2026;
   const { max, housingLimit } = US_FEIE[year];
   const q = Math.min(365, x.qualifyingDays == null ? 365 : int(x.qualifyingDays));
   const income = pos(x.earnedIncome);
   const prorated = Math.round((max * q) / 365);
   const exclusion = Math.min(income, prorated);
   const stillTaxable = income - exclusion;
-  const cite = "IRS, Figuring the foreign earned income exclusion";
+  const cite = year === 2027 ? "IRS IR-2026-133; Rev. Proc. 2026-35 §3.41" : "IRS, Figuring the foreign earned income exclusion";
   const items: AbroadItem[] = [
     { tone: "info", text: q < 365 ? `Maximum for ${year}: ${usd(max)} × ${q} qualifying days ÷ 365 = ${usd(prorated)}.` : `Maximum for ${year}: ${usd(max)} per qualifying person for a full year.`, cite },
     { tone: exclusion >= income ? "good" : "info", text: exclusion >= income ? `All ${usd(income)} of foreign earned income can be excluded.` : `${usd(exclusion)} can be excluded. ${usd(stillTaxable)} of foreign earned income stays taxable.`, cite },

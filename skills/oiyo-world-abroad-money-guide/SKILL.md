@@ -1,6 +1,6 @@
 ---
 name: oiyo-world-abroad-money-guide
-description: Use when someone living abroad or about to move countries asks about money rules - whether they are a tax resident of Australia or Canada, how much US foreign earned income they can exclude (2025, 2026), the limit of Japan's foreign tax credit, whether a UK State Pension is frozen abroad, whether Canada's Old Age Security is paid outside Canada, or what tax steps to take in the year they leave the UK, Japan, Australia or Canada. Computes from official guidance read on 2026-12-03; no tax or pension advice, no filing.
+description: Use when someone living abroad or about to move countries asks about money rules - whether they are a tax resident of Australia or Canada, how much US foreign earned income they can exclude (2025 to 2027), the limit of Japan's foreign tax credit, whether a UK State Pension is frozen abroad, whether Canada's Old Age Security is paid outside Canada, or what tax steps to take in the year they leave the UK, Japan, Australia or Canada. Computes from official guidance read on 2026-12-03; no tax or pension advice, no filing.
 ---
 
 # Money when you live abroad (OIYO)
@@ -25,7 +25,7 @@ Every figure and verdict comes from `scripts/calc.mjs`; never answer a threshold
 2. Run `node scripts/calc.mjs <tool> '<json>'`.
    - `au-residency`: `{resides: "yes"|"no"|"unsure", daysInAustralia?, usualAbodeAbroadNoIntention?, domicileInAustralia?, permanentAbodeAbroad?, commonwealthSuper?}`
    - `ca-residency`: `{significantTies, daysInCanada?, treatyResidentElsewhere?, governmentAbroad?}`
-   - `us-feie`: `{year?: 2025|2026, earnedIncome, qualifyingDays?}`
+   - `us-feie`: `{year?: 2025|2026|2027, earnedIncome, qualifyingDays?}`
    - `jp-ftc`: `{incomeTax, totalIncome, foreignSourceIncome, foreignTax}` (yen)
    - `uk-pension`: `{country, ukQualifyingYears?, abroadYears?}` (country in English, for example "Spain", "USA", "Canada")
    - `ca-oas`: `{yearsInCanadaAfter18, age75OrOver?, livingOutsideCanada?, country?}`

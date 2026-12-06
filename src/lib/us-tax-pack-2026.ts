@@ -7,12 +7,17 @@
 // - Brackets, standard deduction, QBI thresholds and the $400 minimum QBI deduction: IR-2025-103, Rev. Proc. 2025-32.
 // - Estimated tax safe harbor: 2026 Form 1040-ES. Interest 2026 Q1-Q4 7/6/7/7%: irs.gov quarterly interest rates.
 // - Penalties: IRS failure-to-file / failure-to-pay pages, Rev. Proc. 2025-32 §3.52 ($535 minimum for returns filed in 2027).
+// - 2027 (read 2026-12-03): IR-2026-133 and Rev. Proc. 2026-35 §3.01 (brackets), §3.15 (standard deduction $16,600 / $33,200),
+//   §3.28 (QBI threshold $208,300 / $416,600, minimum $415 from $1,030 of QBI); SSA contribution and benefit base $192,300.
+//   The 2027 minimum late-filing penalty (returns due in 2028) and 2027 interest rates were not read and are not used.
 // - Appeals: Pub 556 (Tax Court 90/150 days), CDP FAQ (30 days), Topic 308 (refund claims 3 years / 2 years).
 // - Depreciation: Rev. Proc. 2025-32 §3.24 (Section 179 $2,560,000 / $4,090,000), Pub 946 (bonus 100% after 2025-01-19,
 //   MACRS Table A-1), 26 CFR 1.263(a)-1(f) (de minimis $2,500 / $5,000).
 // - Scope: 31 CFR 10.3, IRS AFSP page, VITA/TCE, TAS, LITC pages.
 
-export const US_TAX_AS_OF = "2026-11-21";
+import { pickWorldYear, type WorldYear } from "./world-year.ts";
+
+export const US_TAX_AS_OF = "2026-12-03";
 export const US_TAX_NOTE = "General information and estimates based on published IRS guidance and regulations. This is not tax advice and does not prepare or file returns. For your own situation, use IRS free help (VITA/TCE, Taxpayer Advocate Service, Low Income Taxpayer Clinics) or a CPA, enrolled agent or tax attorney.";
 
 export type Tone = "warn" | "info" | "good";
@@ -83,9 +88,24 @@ export const BRACKETS_2026: Record<Filing, [number, number][]> = {
 export const SS_WAGE_BASE_2026 = 184_500;
 export const QBI_2026 = { single: { threshold: 201_750, end: 276_750 }, mfj: { threshold: 403_500, end: 553_500 } } as const;
 
-export function usIncomeTax(taxable: number, filing: Filing): number {
+/** Federal figures that change each 1 January. 2027: IR-2026-133, Rev. Proc. 2026-35; SSA contribution and benefit base. */
+export const US_YEAR: Record<WorldYear, { standard: Record<Filing, number>; brackets: Record<Filing, [number, number][]>; ssWageBase: number; qbi: Record<Filing, { threshold: number; end: number }>; qbiMin: number; qbiFloor: number; proc: string; release: string }> = {
+  2026: { standard: STANDARD_DEDUCTION_2026, brackets: BRACKETS_2026, ssWageBase: SS_WAGE_BASE_2026, qbi: QBI_2026, qbiMin: 400, qbiFloor: 1_000, proc: "Rev. Proc. 2025-32", release: "IR-2025-103" },
+  2027: {
+    standard: { single: 16_600, mfj: 33_200 },
+    brackets: {
+      single: [[12_800, 0.1], [52_025, 0.12], [109_125, 0.22], [208_325, 0.24], [264_550, 0.32], [661_375, 0.35], [Infinity, 0.37]],
+      mfj: [[25_600, 0.1], [104_050, 0.12], [218_250, 0.22], [416_650, 0.24], [529_100, 0.32], [793_650, 0.35], [Infinity, 0.37]],
+    },
+    ssWageBase: 192_300,
+    qbi: { single: { threshold: 208_300, end: 283_300 }, mfj: { threshold: 416_600, end: 566_600 } },
+    qbiMin: 415, qbiFloor: 1_030, proc: "Rev. Proc. 2026-35", release: "IR-2026-133",
+  },
+};
+
+export function usIncomeTax(taxable: number, filing: Filing, year?: WorldYear): number {
   let tax = 0, lo = 0;
-  for (const [hi, r] of BRACKETS_2026[filing]) {
+  for (const [hi, r] of US_YEAR[pickWorldYear(year)].brackets[filing]) {
     if (taxable <= lo) break;
     tax += (Math.min(taxable, hi) - lo) * r;
     lo = hi;
@@ -93,41 +113,42 @@ export function usIncomeTax(taxable: number, filing: Filing): number {
   return Math.round(tax);
 }
 
-export type SeInput = { net: number; filing?: Filing; wages?: number; otherIncome?: number };
+export type SeInput = { net: number; filing?: Filing; wages?: number; otherIncome?: number; year?: WorldYear };
 
 export function usSelfEmployment(x: SeInput) {
   const filing = x.filing ?? "single";
+  const year = pickWorldYear(x.year), Y = US_YEAR[year];
   const wages = Math.max(0, x.wages ?? 0);
   const base = Math.max(0, x.net) * 0.9235;
   const items: UsItem[] = [];
-  const ss = x.net >= 400 ? Math.min(base, Math.max(0, SS_WAGE_BASE_2026 - wages)) * 0.124 : 0;
+  const ss = x.net >= 400 ? Math.min(base, Math.max(0, Y.ssWageBase - wages)) * 0.124 : 0;
   const medicare = x.net >= 400 ? base * 0.029 : 0;
   const seTax = Math.round(ss + medicare);
   const addlThreshold = filing === "mfj" ? 250_000 : 200_000;
   const addlMedicare = x.net >= 400 ? Math.round(Math.max(0, base + wages - Math.max(addlThreshold, wages)) * 0.009) : 0;
   const halfSe = Math.round(seTax / 2);
   const agi = Math.max(0, x.net - halfSe + wages + (x.otherIncome ?? 0));
-  const preQbiTaxable = Math.max(0, agi - STANDARD_DEDUCTION_2026[filing]);
+  const preQbiTaxable = Math.max(0, agi - Y.standard[filing]);
   const qbiBase = Math.max(0, x.net - halfSe);
-  const q = QBI_2026[filing];
+  const q = Y.qbi[filing];
   let qbi: number | null = 0;
   if (preQbiTaxable <= q.threshold) {
     qbi = Math.min(qbiBase * 0.2, preQbiTaxable * 0.2);
-    if (qbiBase >= 1_000) qbi = Math.max(qbi, Math.min(400, preQbiTaxable));
+    if (qbiBase >= Y.qbiFloor) qbi = Math.max(qbi, Math.min(Y.qbiMin, preQbiTaxable));
     qbi = Math.round(qbi);
   } else {
     qbi = null;
-    items.push({ tone: "warn", text: `Taxable income is above the ${usd(q.threshold)} QBI threshold, so the wage/property limit and the specified service business rule apply (fully at ${usd(q.end)}). The QBI deduction is not estimated here.`, cite: "IRC 199A, Rev. Proc. 2025-32" });
+    items.push({ tone: "warn", text: `Taxable income is above the ${usd(q.threshold)} QBI threshold, so the wage/property limit and the specified service business rule apply (fully at ${usd(q.end)}). The QBI deduction is not estimated here.`, cite: `IRC 199A, ${Y.proc}` });
   }
   const taxable = Math.max(0, preQbiTaxable - (qbi ?? 0));
-  const incomeTax = usIncomeTax(taxable, filing);
+  const incomeTax = usIncomeTax(taxable, filing, year);
   const total = seTax + addlMedicare + incomeTax;
   if (x.net > 0 && x.net < 400) items.push({ tone: "good", text: "Net self-employment earnings under $400 owe no SE tax.", cite: "IRS Topic 554" });
-  items.push({ tone: "info", text: `SE tax is 15.3% of 92.35% of net earnings; the 12.4% Social Security part stops at the ${usd(SS_WAGE_BASE_2026)} wage base (W-2 wages count first). Half of it (${usd(halfSe)}) is deducted from income.`, cite: "IRS Topic 554, 2026 Form 1040-ES" });
+  items.push({ tone: "info", text: `SE tax is 15.3% of 92.35% of net earnings; the 12.4% Social Security part stops at the ${usd(Y.ssWageBase)} wage base for ${year} (W-2 wages count first). Half of it (${usd(halfSe)}) is deducted from income.`, cite: "IRS Topic 554; SSA contribution and benefit base" });
   if (addlMedicare) items.push({ tone: "warn", text: `Additional Medicare Tax 0.9% above ${usd(addlThreshold)}: ${usd(addlMedicare)}.`, cite: "IRS Topic 560" });
-  if (qbi) items.push({ tone: "info", text: `QBI deduction about ${usd(qbi)} (20%, at least $400 when QBI is $1,000 or more, from 2026).`, cite: "IRC 199A, Rev. Proc. 2025-32 §2.12" });
-  items.push({ tone: "info", text: "Uses the 2026 standard deduction and brackets only. No credits, itemized deductions, retirement contributions, health insurance deduction or state tax.", cite: "IR-2025-103" });
-  return { seTax, addlMedicare, halfSe, agi, qbi, taxable, incomeTax, total, effective: x.net > 0 ? total / x.net : 0, items };
+  if (qbi) items.push({ tone: "info", text: `QBI deduction about ${usd(qbi)} (20%, at least ${usd(Y.qbiMin)} when QBI is ${usd(Y.qbiFloor)} or more).`, cite: `IRC 199A, ${Y.proc}` });
+  items.push({ tone: "info", text: `Uses the ${year} standard deduction and brackets only. No credits, itemized deductions, retirement contributions, health insurance deduction or state tax.`, cite: Y.release });
+  return { year, seTax, addlMedicare, halfSe, agi, qbi, taxable, incomeTax, total, effective: x.net > 0 ? total / x.net : 0, items };
 }
 
 // ── 3. Estimated tax safe harbor ──────────────────────────────────────
