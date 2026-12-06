@@ -46,9 +46,11 @@ const num = (s                    ) => {
 };
 
 function normDate(raw        )                {
-  const m = raw.trim().match(/^(\d{4})[-./년\s]*(\d{1,2})[-./월\s]*(\d{1,2})/);
+  const m = raw.trim().match(/^(\d{4})[-./년\s]*(\d{1,2})[-./월\s]*(\d{1,2})(?:일)?(?=$|[T\s])/);
   if (!m) return null;
-  return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  const utc = new Date(iso);
+  return Number.isFinite(utc.getTime()) && utc.toISOString().slice(0, 10) === iso ? iso : null;
 }
 
 function splitLine(line        )           {
@@ -58,11 +60,11 @@ function splitLine(line        )           {
 
 /** 은행·카드 내역(엑셀에서 복사, CSV)을 읽어요. 머리글로 열을 찾고, 없으면 날짜·내용·출금·입금 순서로 봐요. */
 export function parseStatement(text        , source         = "bank") {
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = text.split(/\r?\n/).map((text, index) => ({ text: text.trim(), line: index + 1 })).filter(({ text }) => text);
   let col                                             = {};
   let start = 0;
   for (let i = 0; i < Math.min(lines.length, 10); i++) {
-    const cells = splitLine(lines[i]);
+    const cells = splitLine(lines[i].text);
     if (normDate(cells[0] ?? "")) break;
     const found             = {};
     cells.forEach((c, j) => {
@@ -77,9 +79,12 @@ export function parseStatement(text        , source         = "bank") {
   const guessed = col.date === undefined;
   if (guessed) col = source === "card" ? { date: 0, desc: 1, out: 2 } : { date: 0, desc: 1, out: 2, in: 3 };
   const rows        = [];
+  const rowLines           = [];
+  const rejectedLines           = [];
+  const ambiguousDirectionLines           = [];
   let skipped = start;
-  for (const line of lines.slice(start)) {
-    const c = splitLine(line);
+  for (const { text, line } of lines.slice(start)) {
+    const c = splitLine(text);
     const date = normDate(c[col.date ] ?? "");
     let out = col.out !== undefined ? num(c[col.out]) : 0;
     let inn = col.in !== undefined ? num(c[col.in]) : 0;
@@ -91,12 +96,15 @@ export function parseStatement(text        , source         = "bank") {
     }
     if (!date || !Number.isFinite(out) || !Number.isFinite(inn) || out + inn === 0) {
       skipped++;
+      rejectedLines.push(line);
       continue;
     }
+    if ((source === "bank" && out < 0) || inn < 0) ambiguousDirectionLines.push(line);
     if (source === "card" && out < 0) {
       inn = -out;
       out = 0;
     }
+    rowLines.push(line);
     rows.push({
       date,
       desc: col.desc !== undefined ? (c[col.desc] ?? "") : "",
@@ -106,7 +114,7 @@ export function parseStatement(text        , source         = "bank") {
       approval: col.approval !== undefined ? c[col.approval] || undefined : undefined,
     });
   }
-  return { rows, skipped, guessed, columns: col };
+  return { rows, skipped, guessed, columns: col, rowLines, rejectedLines, ambiguousDirectionLines, preambleLines: lines.slice(0, Math.max(0, start - 1)).map(({ line }) => line) };
 }
 
 /* ---------- 계정 추천 ---------- */

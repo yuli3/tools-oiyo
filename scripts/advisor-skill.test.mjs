@@ -37,3 +37,45 @@ test("bridge: 통장 예시를 분개하고 시즌 일정을 내요", () => {
   const season = JSON.parse(execFileSync(process.execPath, [resolve(SKILL_DIR, "scripts/bridge.mjs"), "season", "2026-11-20", "employer"], { encoding: "utf8" }));
   assert.equal(season.tasks[0].due, "2026-12-10");
 });
+
+test("월마감: 명세서 대사, 전표 검토, 원본 변경 검출과 머리글 보존", () => {
+  const run = (command, packet) => execFileSync(process.execPath, [resolve(SKILL_DIR, "scripts/month-close.mjs"), command, "-"],
+    { input: JSON.stringify(packet), encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
+  const input = {
+    month: "2026-10",
+    statements: [{ id: "bank1", source: "bank",
+      csv: "날짜,내용,금액\n2026-10-02,=위험한메모,100\n2026-10-03,테스트,-30",
+      statementOut: 30, statementIn: 100 }],
+    filing: { today: "2026-11-20", vat: true, employer: false },
+  };
+  const review = JSON.parse(run("review", { input }));
+  assert.equal(review.status, "needs_review");
+  assert.deepEqual(review.rows.map((row) => row.id), ["bank1:2", "bank1:3"]);
+  assert.equal(review.filing.portal, "https://www.hometax.go.kr/");
+  assert.ok(review.filing.tasks.some((task) => task.label.includes("부가가치세")));
+  const packet = { input, reviewId: review.reviewId, header: "전표일자,차변,대변,합계금액,적요",
+    decisions: [
+      { id: "bank1:2", action: "include", debit: "보통예금", credit: "외상매출금" },
+      { id: "bank1:3", action: "exclude", reason: "개인 거래" },
+    ] };
+  const exported = JSON.parse(run("export", packet));
+  assert.equal(exported.included, 1);
+  assert.equal(exported.csv, "전표일자,차변,대변,합계금액,적요\n2026-10-02,보통예금,외상매출금,100,'=위험한메모");
+  assert.throws(() => run("export", { ...packet, input: { ...input, month: "2026-11" } }), /원본이 검토본과 달라졌습니다/);
+  assert.throws(() => run("export", { ...packet, decisions: packet.decisions.slice(0, 1) }), /각 거래/);
+  assert.throws(() => run("export", { ...packet, header: `${packet.header},계정코드` }), /일반전표 머리글/);
+  const unreconciled = JSON.parse(run("review", { input: { ...input,
+    statements: [{ ...input.statements[0], statementOut: 31 }] } }));
+  assert.equal(unreconciled.status, "unreconciled");
+  assert.equal(unreconciled.accounts[0].differenceOut, -1);
+});
+
+test("홈택스 안내는 매출·매입 유형과 공식 조회 출처를 함께 제공해요", () => {
+  const guide = JSON.parse(readFileSync(resolve(SKILL_DIR, "references/hometax-download.json"), "utf8"));
+  assert.equal(guide.portal, "https://hometax.go.kr/");
+  assert.deepEqual(Object.keys(guide.sections), ["card_sales", "cash_sales", "card_purchases", "cash_purchases", "tax_invoices"]);
+  for (const section of Object.values(guide.sections)) {
+    assert.ok(section.search && section.steps.length);
+    assert.ok(section.sources.every((url) => /(^|\.)(hometax|nts)\.go\.kr$/.test(new URL(url).hostname)));
+  }
+});
