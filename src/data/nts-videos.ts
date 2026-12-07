@@ -8,6 +8,7 @@ const yearEnd: OfficialVideoRef[] = [
   { id: 'uU7I8GFTZ6Y', title: '연말정산 환급금, 미리 확인할 수 있다고?! 홈택스 연말정산 미리보기!' },
   { id: 'fbAB2xuza38', title: '연말정산 미리보기로 세금 절약하기!' },
   { id: 'zowXyUe887k', title: '기부금 세액공제, 5가지 유형과 이월공제의 비밀! [국세매거진]' },
+  { id: '_GRH8_78czQ', title: '올해 연말정산, 달라진 공제 혜택 놓치지 마세요! 미리보기로 환급액 확인하기!' },
 ];
 const gift: OfficialVideoRef[] = [
   { id: 'P5dcYumxZRE', title: '부모님 카드 썼는데 증여세? 상속·증여 제대로 알아보기' },
@@ -40,10 +41,20 @@ export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
   'comprehensive-real-estate-tax-calculator': [
     { id: 'UHFC2oY9giI', title: '종부세, 납부 전 필수 체크부터 부부 공동명의 절세법까지 [국세매거진]' },
     { id: '2hDL7V2krls', title: '종부세 합산배제, 나도 해당될까? 달라지는 종부세까지 총정리' },
+    { id: 'wSEqd7V1hD0', title: '내 집은 그대로인데 세금은 매년? 부부 공동명의가 유리할까?[택스시그널]' },
   ],
-  'capital-gains-tax-calculator': [{ id: 'aA6jF0JxH1I', title: '내 집 팔 때 세금, 얼마나 내야 할까? 양도소득세' }],
+  // 2026-12-07 주간 싱크탱크: 12월 보유세·첫 집·갈아타기 영상(국세청 12-03~12-05)을 맞는 도구에 붙임.
+  'property-tax-calculator': [{ id: 'TWjQqsL8zBM', title: '내 집은 그대로인데 세금은 매년 낸다고?! 재산세와 종부세, 보유세의 모든 것!' }],
+  'first-home-tax-calculator': [{ id: 's6K1J1Kzgrk', title: '집값만 준비하면 끝? 첫 내 집 마련 전 챙겨야 할 취득세[택스시그널]' }],
+  'capital-gains-tax-calculator': [
+    { id: 'aA6jF0JxH1I', title: '내 집 팔 때 세금, 얼마나 내야 할까? 양도소득세' },
+    { id: '5w1SoAba-N8', title: '새집부터 샀다가 세금이? 집 갈아타기 전 확인할 양도소득세[택스시그널]' },
+  ],
   'tax-penalty-calculator': [{ id: 'CJiMAOd9DFk', title: '세금 늦게 내면 불이익? 납부지연가산세 개정 내용 총정리!' }],
-  'student-loan-repayment-calculator': [{ id: '7hfYo6AH4KA', title: '(국세매거진) 취업 후 학자금 의무상환, 나에게 맞는 상환 방법은?' }],
+  'student-loan-repayment-calculator': [
+    { id: '7hfYo6AH4KA', title: '(국세매거진) 취업 후 학자금 의무상환, 나에게 맞는 상환 방법은?' },
+    { id: 'M8OuJPPmeDQ', title: '취업 후 상환 학자금대출, 이자 면제 대상과 기간이 확대됐다고?!' },
+  ],
   'work-child-incentive-calculator': [{ id: 'F1gn-AclNZI', title: '2026년 상반기분 근로장려금 신청하세요!' }],
   'housing-rental-income-tax-calculator': [{ id: 'wJQY93blKJw', title: '주택임대 분리과세 홈택스 신고' }],
 };
