@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+// 「오이요 1분 도구」 세로 쇼츠(1080x1920, 20~30초). 실제 도구 화면을 그대로 찍는다 — 가짜 화면을 만들지 않는다 (2026-12-07, 마케팅팀).
+//
+// 릴스 기준선(11/11~12/2: 조회 ~100, 평균 시청 2~3초)에서 배운 것:
+//   1) 0초부터 실제 도구 화면 위에 질문을 크게 띄운다(어두운 글자 카드로 시작하지 않는다).
+//   2) 화면이 1초 안팎마다 바뀐다(입력이 쳐지는 모습 → 결과로 스크롤).
+//   3) 위쪽 자막 띠로 "지금 뭘 하는지"를 한 줄씩 보여 준다. 소리 없이 봐도 이해된다.
+//   4) 직접 합성한 배경음(music-bed.py)을 깐다. 저작권 걱정 없음.
+// 숫자는 도구가 계산한 결과를 화면에서 읽은 그대로다. 대본에 금액을 미리 적지 않는다.
+//
+//   npm run dev                      # 다른 창에서 (기본 http://localhost:4321)
+//   node scripts/shorts/render-one-minute-tool.mjs card [rent jobless] [--base http://localhost:4321] [--out dir]
+//
+// 결과: <out>/<id>.mp4 (기본 .tmp/shorts/one-minute-tool/). 게시는 하지 않는다.
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "../..");
+const font = `data:font/woff2;base64,${readFileSync(join(root, "public/fonts/GowunBatang-ks-400.woff2")).toString("base64")}`;
+const ACCENT = "#0f766e"; // tools 사이트 색(teal)
+
+// 장면 순서: hook → fills(라벨로 칸을 찾아 사람 속도로 입력) → shows(화면 글자를 찾아 가운데로) → outro.
+// 자막은 짧게(한 줄 16자 안팎). shows[].read 를 주면 그 요소 글자를 자막에 넣는다({read}).
+export const DEMOS = {
+  card: {
+    no: 1,
+    path: "/ko/card-income-deduction-calculator/",
+    name: "카드 소득공제 계산기",
+    hook: ["연말정산 카드 공제,", "체크카드로 바꾸면", "<b>얼마나 더 돌려받을까?</b>"],
+    fills: [
+      { label: "1년 연봉(비과세 빼고)", text: "4000만", caption: "연봉 4천만 원" },
+      { label: "신용카드", text: "1200만", caption: "신용카드 1,200만 원" },
+      { label: "체크카드·현금영수증", text: "300만", caption: "체크카드 300만 원" },
+    ],
+    shows: [
+      { text: "공제 문턱(총급여 25%)", caption: "연봉의 25%를 넘게 쓴 돈부터 공제", hold: 2.6 },
+      { text: "줄어드는 세금(지방세 포함)", caption: "실제로 줄어드는 세금은?", hold: 2.8 },
+      { text: "체크카드·현금영수증으로 냈다면", caption: "체크카드였다면 더 줄어요", hold: 3.2 },
+    ],
+  },
+  rent: {
+    no: 2,
+    path: "/ko/monthly-rent-tax-credit-calculator/",
+    name: "월세 세액공제 계산기",
+    hook: ["월세 사는 직장인,", "연말정산에서", "<b>월세 돌려받는 거 아세요?</b>"],
+    fills: [
+      { label: "1년 연봉(비과세 빼고)", text: "3600만", caption: "연봉 3,600만 원" },
+      { label: "한 달 월세(관리비 빼고)", text: "50만", caption: "월세 50만 원" },
+      { label: "올해 월세를 낸 달", text: "12", caption: "12달 냈어요" },
+    ],
+    shows: [
+      { text: "1년 낸 월세", caption: "1년 낸 월세에", hold: 2.4 },
+      { text: "공제율", exact: true, caption: "공제율을 곱하면", hold: 2.4 },
+      { text: "줄어드는 세금(지방세 포함)", caption: "이만큼 세금이 줄어요", hold: 3.4 },
+    ],
+  },
+  jobless: {
+    no: 3,
+    path: "/ko/unemployment-benefits-calculator/",
+    name: "실업급여 계산기",
+    hook: ["회사를 그만두면", "실업급여는", "<b>총 얼마 받을까?</b>"],
+    fills: [
+      { label: "세전 월평균(기본급·수당·상여 포함)", text: "280만", caption: "월급 280만 원" },
+    ],
+    shows: [
+      { text: "하루 지급액", caption: "하루에 받는 돈", hold: 2.6 },
+      { text: "받는 날수", caption: "나이·가입 기간으로 정해지는 날수", hold: 2.6 },
+      { text: "총 받는 돈", caption: "합치면 총 이만큼", hold: 3.4 },
+    ],
+  },
+};
+
+const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
+astro-dev-toolbar{display:none!important}
+#oiyo-cap{position:fixed;left:12px;right:12px;top:58px;z-index:99999;background:${ACCENT};color:#fff;font-family:OiyoShort,serif;
+  font-size:25px;line-height:1.3;padding:12px 16px;border-radius:14px;box-shadow:0 6px 20px #0005;text-align:center;word-break:keep-all}
+#oiyo-cap small{display:block;font-size:13px;opacity:.85;margin-bottom:2px;letter-spacing:1px}
+#oiyo-full{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;
+  padding:0 26px;text-align:center;font-family:OiyoShort,serif;color:#fff;background:#0b2f2bd9;backdrop-filter:blur(3px)}
+#oiyo-full h1{font-size:36px;line-height:1.35;font-weight:400;margin:0;word-break:keep-all;text-shadow:0 3px 12px #000a}
+#oiyo-full h1 b{font-weight:400;background:#f2c94c;color:#14301f;padding:0 8px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#oiyo-full .tag{font-size:15px;background:#fff2;padding:6px 14px;border-radius:20px;letter-spacing:1px}
+#oiyo-full .url{font-size:24px;background:${ACCENT};padding:12px 18px;border-radius:12px;border:2px solid #fff6}
+#oiyo-full p{font-size:18px;margin:0;opacity:.92;line-height:1.5}`;
+
+async function setOverlay(page, { caption, full }) {
+  await page.evaluate(({ caption, full, css }) => {
+    if (!document.getElementById("oiyo-style")) {
+      const s = document.createElement("style");
+      s.id = "oiyo-style";
+      s.textContent = css;
+      document.head.append(s);
+    }
+    for (const id of ["oiyo-cap", "oiyo-full"]) document.getElementById(id)?.remove();
+    if (caption) {
+      const d = document.createElement("div");
+      d.id = "oiyo-cap";
+      d.innerHTML = caption;
+      document.body.append(d);
+    }
+    if (full) {
+      const d = document.createElement("div");
+      d.id = "oiyo-full";
+      d.innerHTML = full;
+      document.body.append(d);
+    }
+  }, { caption, full, css: overlayCss });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+const center = (loc) => loc.evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  // 자막 띠(위 ~150px)를 피해 화면 가운데보다 조금 아래에 둔다.
+  window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 300), behavior: "instant" });
+});
+
+async function render(id, demo, { base, outDir, chromium }) {
+  const dir = join(outDir, id);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const frames = [];
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, locale: "ko-KR" });
+  const snap = async (sec) => {
+    const file = join(dir, `f${String(frames.length).padStart(3, "0")}.png`);
+    await page.screenshot({ path: file });
+    frames.push([file, sec]);
+  };
+  const tag = `오이요 1분 도구 #${demo.no}`;
+
+  await page.goto(base + demo.path, { waitUntil: "networkidle", timeout: 120000 });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: "networkidle", timeout: 120000 });
+  // 0초: 실제 도구 화면 위에 질문
+  await setOverlay(page, { full: `<div class="tag">${tag}</div><h1>${demo.hook.join("<br>")}</h1>` });
+  await snap(2.4);
+
+  for (const f of demo.fills) {
+    const box = page.getByLabel(f.label, { exact: true }).first();
+    await center(box);
+    await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` });
+    await snap(0.5);
+    await box.click();
+    await box.fill("");
+    for (let i = 1; i <= f.text.length; i++) {
+      await box.fill(f.text.slice(0, i));
+      await snap(0.14);
+    }
+    await box.evaluate((el) => el.blur()); // Tab은 다음 칸에 초점 테두리를 남겨 헷갈린다
+    await page.waitForTimeout(250);
+    await snap(0.7);
+  }
+
+  for (const s of demo.shows) {
+    const el = page.getByText(s.text, { exact: !!s.exact }).first();
+    await center(el);
+    await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
+    await page.waitForTimeout(250);
+    await snap(s.hold);
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await setOverlay(page, {
+    full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료</p>`,
+  });
+  await snap(3.0);
+  await browser.close();
+
+  const list = frames.flatMap(([f, s]) => [`file '${f}'`, `duration ${s}`]);
+  list.push(`file '${frames.at(-1)[0]}'`); // concat demuxer는 마지막 장면을 한 번 더 적어야 길이를 지킨다.
+  writeFileSync(join(dir, "frames.txt"), list.join("\n"));
+  const total = frames.reduce((a, [, s]) => a + s, 0);
+  const wav = join(dir, "bed.wav");
+  execFileSync("python3", [join(here, "music-bed.py"), wav, "--seconds", total.toFixed(2), "--seed", String(demo.no + 10)], { stdio: "ignore" });
+  const out = join(outDir, `${id}.mp4`);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "frames.txt"), "-i", wav,
+    "-vf", "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", total.toFixed(2), out]);
+  console.log(out, `${total.toFixed(1)}s`);
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+  const base = opt("--base", "http://localhost:4321");
+  const outDir = resolve(opt("--out", join(root, ".tmp/shorts/one-minute-tool")));
+  const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
+  const { chromium } = createRequire(import.meta.url)("playwright");
+  mkdirSync(outDir, { recursive: true });
+  for (const id of ids.length ? ids : Object.keys(DEMOS)) {
+    if (!DEMOS[id]) throw new Error(`모르는 데모: ${id} (${Object.keys(DEMOS).join(", ")})`);
+    await render(id, DEMOS[id], { base, outDir, chromium });
+  }
+}
+
+await main();
