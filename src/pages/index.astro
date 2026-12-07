@@ -154,6 +154,14 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
   description="입력값을 브라우저에서 바로 계산하는 생활·복지·행정 계산기 모음이에요. 실업급여·육아휴직·지역 건보료·일시적 2주택 처분기한·자동차 공채·도시가스 요금·전역일 계산기를 제공해요."
   canonicalURL="https://tools.oiyo.net/"
 >
+  <!-- 2026-12-08 SEO 점검: 홈에 구조화 데이터가 없었다. 사이트 이름(WebSite)과 운영자(Organization)만 둔다. -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": "https://tools.oiyo.net/#website", "url": "https://tools.oiyo.net/", "name": "OIYO tools", "inLanguage": "ko", "publisher": { "@id": "https://oiyo.net/#organization" } },
+      { "@type": "Organization", "@id": "https://oiyo.net/#organization", "name": "OIYO", "url": "https://oiyo.net/", "logo": "https://tools.oiyo.net/icon-512.png" }
+    ]
+  })} />
   <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
     <div class="mb-5 text-center sm:text-left">
       <div class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary mb-3">
