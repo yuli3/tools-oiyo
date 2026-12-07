@@ -6,7 +6,11 @@ interface Props { title: string; description?: string; wide?: boolean; [key: `da
 const { title, description, wide = false, ...attrs } = Astro.props;
 import { toolIcon, toolSlugFromPath } from '../data/tool-art';
 import OfficialVideos from './OfficialVideos.astro';
+import { guideFor } from '../data/tool-guides';
 const icon = toolIcon(toolSlugFromPath(Astro.url.pathname));
+// 쉬운 설명 하위 페이지가 있으면 제목 아래에 한 줄로 안내한다(2026-12-07).
+const pathParts = Astro.url.pathname.split('/').filter(Boolean);
+const guide = pathParts.length === 2 && pathParts[0] === 'ko' ? guideFor(pathParts[1]) : undefined;
 ---
 <article {...attrs} data-tool-shell class:list={["mx-auto space-y-6 px-4 py-6 sm:py-8", wide ? "max-w-4xl" : "max-w-3xl"]}>
   <header class="space-y-2">
@@ -15,6 +19,9 @@ const icon = toolIcon(toolSlugFromPath(Astro.url.pathname));
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
     </div>
     {description && <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p>}
+    {guide && (
+      <p data-tool-guide-link class="text-sm"><a class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" href={`/ko/${guide.tool}/guide/`}>처음이라면 쉬운 설명부터 읽어 보세요 (국세청 영상 포함)</a></p>
+    )}
     <slot name="meta" />
   </header>
   <slot />
