@@ -1,0 +1,95 @@
+---
+// 도구별 쉬운 설명 하위 페이지(세운 2026-12-07). 내용은 src/data/tool-guides.ts.
+// 계산기 화면은 가볍게 두고, 처음 보는 사람을 위한 설명과 국세청 영상은 여기 모은다.
+// ToolShell을 쓰지 않는 까닭: ToolShell의 접이식 영상 칸이 같은 영상을 한 번 더 보여 주기 때문.
+import Layout from '../../../components/Layout.astro';
+import RelatedLinkList from '../../../components/RelatedLinkList.astro';
+import { TOOL_GUIDES, type ToolGuide } from '../../../data/tool-guides';
+
+export function getStaticPaths() {
+  return TOOL_GUIDES.map((g) => ({ params: { tool: g.tool }, props: { g } }));
+}
+interface Props { g: ToolGuide }
+const { g } = Astro.props;
+const url = `https://tools.oiyo.net/ko/${g.tool}/guide/`;
+const toolHref = `/ko/${g.tool}/`;
+const hasVideo = g.sections.some((s) => s.video);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.description,
+  inLanguage: 'ko',
+  dateModified: g.checkedOn,
+  url,
+  author: { '@type': 'Organization', name: 'Oiyo' },
+  publisher: { '@type': 'Organization', name: 'Oiyo' },
+};
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: g.toolLabel, item: `https://tools.oiyo.net${toolHref}` },
+    { '@type': 'ListItem', position: 2, name: '쉬운 설명', item: url },
+  ],
+};
+---
+<Layout title={g.title} description={g.description} locale="ko" availableLocales={['ko']} canonicalURL={url}>
+  <article data-tool-guide={g.tool} class="mx-auto max-w-3xl space-y-8 px-4 py-6 sm:py-8">
+    <header class="space-y-3">
+      <nav aria-label="위치" class="text-sm text-muted-foreground">
+        <a class="underline underline-offset-4" href={toolHref}>{g.toolLabel}</a> · 쉬운 설명
+      </nav>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{g.title}</h1>
+      <p class="leading-7 text-foreground">{g.lead}</p>
+      <a href={toolHref} class="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">내 숫자로 바로 계산하기</a>
+      <p class="text-sm leading-6 text-muted-foreground">
+        숫자는 법령과 이 계산기가 쓰는 조문 확인값으로 정리했어요(확인일 {g.checkedOn}). 예시는 판단 순서를 보여 드리는 것이고 실제 고지·신고 결과를 보장하지 않아요.
+        {hasVideo && ' 영상은 국세청 공식 채널 영상을 그대로 보여 드려요. Oiyo는 국세청과 관계가 없어요.'}
+      </p>
+    </header>
+
+    {g.sections.map((s) => (
+      <section class="space-y-3 border-t border-border pt-6">
+        <h2 class="text-xl font-bold">{s.heading}</h2>
+        {s.video && (
+          <figure class="space-y-2">
+            <div class="aspect-video w-full overflow-hidden rounded-md bg-muted">
+              <iframe class="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${s.video.id}`} title={s.video.title} loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <figcaption class="text-sm leading-relaxed text-muted-foreground">
+              <a class="underline underline-offset-2" href={`https://www.youtube.com/watch?v=${s.video.id}`} target="_blank" rel="noopener noreferrer">{s.video.title}</a> · 출처: 국세청 유튜브. {s.video.note}
+            </figcaption>
+          </figure>
+        )}
+        {s.paragraphs?.map((p) => <p class="leading-7">{p}</p>)}
+        {s.table && (
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-72 border-collapse text-sm">
+              <thead><tr>{s.table.head.map((h) => <th scope="col" class="border-b border-border px-2 py-2 text-left font-semibold">{h}</th>)}</tr></thead>
+              <tbody>{s.table.rows.map((r) => <tr>{r.map((c) => <td class="border-b border-border px-2 py-2 align-top leading-6">{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {s.bullets && <ul class="list-disc space-y-1 pl-5 leading-7">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+      </section>
+    ))}
+
+    <section class="space-y-3 border-t border-border pt-6">
+      <h2 class="text-xl font-bold">계산 전에 확인할 것</h2>
+      <ul class="space-y-2">{g.checklist.map((c) => <li class="flex gap-2 leading-7"><span aria-hidden="true">☐</span><span>{c}</span></li>)}</ul>
+      <a href={toolHref} class="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">{g.toolLabel}로 계산하기</a>
+    </section>
+
+    <section class="space-y-2 border-t border-border pt-6">
+      <h2 class="text-base font-semibold">출처</h2>
+      <ul class="space-y-1 text-sm leading-6 text-muted-foreground">
+        {g.sources.map((s) => <li><a class="break-all underline underline-offset-2" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+      </ul>
+    </section>
+
+    <RelatedLinkList title="함께 보면 좋은 도구" links={g.related} locale="ko" />
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify([ld, crumbs])} />
+</Layout>
