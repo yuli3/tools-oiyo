@@ -36,7 +36,10 @@ const googleAdsenseId = "ca-pub-9541920090543312";
 // 이전 값은 wiki.oiyo.net 토큰을 복사한 것이라 tools 소유 확인이 되지 않아서 지웠어요(public/naverfeb….html도 함께 삭제).
 const naverVerification: string | undefined = undefined;
 const ogLocales = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN', fr: 'fr_FR', es: 'es_ES' };
-const alternateSlug = Astro.url.pathname.split('/').filter(Boolean)[1];
+// 2026-12-08 SEO 점검: 안쪽 페이지(/en/weight-converter/146-kg-in-pounds/ 등)의 hreflang이 상위 도구를 가리켜
+// 자기 참조가 깨졌다. 로캘 뒤의 전체 경로를 쓴다(각 페이지는 실제로 있는 로캘만 availableLocales로 넘긴다).
+const alternateSlug = Astro.url.pathname.split('/').filter(Boolean).slice(1).join('/');
+const alternateHref = (lang: string) => `https://tools.oiyo.net/${lang}/${alternateSlug ? `${alternateSlug}/` : ''}`;
 ---
 
 <!-- Global Metadata -->
@@ -65,8 +68,8 @@ const alternateSlug = Astro.url.pathname.split('/').filter(Boolean)[1];
 
 <!-- Canonical URL (404에는 넣지 않아요: 없는 주소가 홈/다른 URL로 합쳐지지 않게) -->
 {!noindex && <link rel="canonical" href={canonicalURL} />}
-{!noindex && availableLocales.map(lang => <link rel="alternate" hreflang={lang} href={`https://tools.oiyo.net/${lang}/${alternateSlug}/`} />)}
-{!noindex && availableLocales.includes('en') && <link rel="alternate" hreflang="x-default" href={`https://tools.oiyo.net/en/${alternateSlug}/`} />}
+{!noindex && availableLocales.map(lang => <link rel="alternate" hreflang={lang} href={alternateHref(lang)} />)}
+{!noindex && availableLocales.includes('en') && <link rel="alternate" hreflang="x-default" href={alternateHref('en')} />}
 
 <!-- Primary Meta Tags -->
 <title>{siteTitle}</title>
