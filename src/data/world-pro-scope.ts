@@ -1,0 +1,184 @@
+// 주요 나라 전문가 업무 범위 지도 (2026-12-08). 세운 요청: "주요 나라의 전문가들의 업무 범위 지도".
+// 줄은 직업이 아니라 "일" 15개, 칸은 나라 12곳. 칸마다 누가 할 수 있는지, 근거, 읽은 곳을 적어요.
+// 규칙: 직접 읽은 법령·공식 안내만 적어요. 읽지 못한 칸은 넣지 않아요(= 미확인). 기억으로 채우지 않아요.
+// 표 쪽(/ko/world-pro-scope-map/), 나라별 쪽(/ko/pro-scope-<나라>/), 스킬·MCP가 이 파일 하나를 읽어요.
+// 검증: src/data/world-pro-scope.test.ts.
+
+export const SCOPE_AS_OF = "2026-12-08";
+
+export type CountryId = "kr" | "jp" | "us" | "uk" | "de" | "fr" | "es" | "cn" | "tw" | "sg" | "ca" | "au";
+export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs";
+/** licensed 자격·등록자만 / partial 조건부·일부만 / open 자격 없이 가능 / half 범위만 확인(독점 여부는 못 읽음) */
+export type Status = "licensed" | "partial" | "open" | "half";
+/** new 2026-12-08에 원문·공식 안내를 읽음 / pack 나라별 세무 자료(이미 검증해 쓰는 값) / kr 한국 법령 길잡이 자료 */
+export type ReadFrom = "new" | "pack" | "kr";
+
+export const COUNTRIES: { id: CountryId; name: string; flag: string }[] = [
+  { id: "kr", name: "한국", flag: "🇰🇷" },
+  { id: "jp", name: "일본", flag: "🇯🇵" },
+  { id: "us", name: "미국", flag: "🇺🇸" },
+  { id: "uk", name: "영국", flag: "🇬🇧" },
+  { id: "de", name: "독일", flag: "🇩🇪" },
+  { id: "fr", name: "프랑스", flag: "🇫🇷" },
+  { id: "es", name: "스페인", flag: "🇪🇸" },
+  { id: "cn", name: "중국", flag: "🇨🇳" },
+  { id: "tw", name: "대만", flag: "🇹🇼" },
+  { id: "sg", name: "싱가포르", flag: "🇸🇬" },
+  { id: "ca", name: "캐나다", flag: "🇨🇦" },
+  { id: "au", name: "호주", flag: "🇦🇺" },
+];
+
+export const TASKS: { id: TaskId; name: string; group: "세무·회계" | "노무" | "법무" | "행정·체류" | "재산·보험"; desc: string }[] = [
+  { id: "taxFiling", name: "세금 신고 대리", group: "세무·회계", desc: "남의 세금 신고서를 대신 만들거나 세무서에 대신 나서는 일" },
+  { id: "taxAdvice", name: "세무 상담", group: "세무·회계", desc: "남의 구체적인 세금 문제에 답하고 의견을 주는 일" },
+  { id: "audit", name: "법정 감사", group: "세무·회계", desc: "법이 요구하는 재무제표 감사와 감사 의견" },
+  { id: "bookkeeping", name: "장부 작성", group: "세무·회계", desc: "남의 장부를 대신 적고 결산하는 일" },
+  { id: "payroll", name: "급여·사회보험 신고", group: "노무", desc: "급여 계산과 원천세·사회보험 신고를 대신하는 일" },
+  { id: "labor", name: "노동 분쟁 대리", group: "노무", desc: "노동위원회·노동청 같은 기관에서 근로자나 사업주를 대리하는 일" },
+  { id: "litigation", name: "소송 대리", group: "법무", desc: "법원에서 남을 대리해 소송을 하는 일" },
+  { id: "registry", name: "등기", group: "법무", desc: "부동산·법인 등기 신청을 대신하는 일" },
+  { id: "visa", name: "체류·비자 신청", group: "행정·체류", desc: "돈을 받고 체류·이민 신청을 돕거나 대리하는 일" },
+  { id: "adminDocs", name: "행정 서류 대행", group: "행정·체류", desc: "행정기관에 내는 서류를 대신 만들고 내는 일" },
+  { id: "patent", name: "특허 출원", group: "재산·보험", desc: "특허·상표 출원을 대리하는 일" },
+  { id: "customs", name: "통관", group: "재산·보험", desc: "수출입 통관 신고를 대리하는 일" },
+  { id: "realty", name: "부동산 중개", group: "재산·보험", desc: "매매·임대차를 중개하는 일" },
+  { id: "appraisal", name: "감정평가", group: "재산·보험", desc: "토지·건물 값을 공식으로 평가하는 일" },
+  { id: "adjusting", name: "보험 손해사정", group: "재산·보험", desc: "보험 사고의 손해액과 보험금을 사정하는 일" },
+];
+
+export const STATUS_LABEL: Record<Status | "none", string> = {
+  licensed: "자격·등록자만",
+  partial: "조건부·일부만",
+  open: "자격 없이 가능",
+  half: "범위만 확인",
+  none: "미확인",
+};
+
+export type Cell = {
+  s: Status;
+  /** 그 나라 말로 쓴 자격·등록 이름 */
+  who: string[];
+  /** 쉬운 말 요약 */
+  ko: string;
+  /** 근거 조문 또는 공식 안내 이름 */
+  cite: string;
+  from: ReadFrom;
+  /** 읽지 못해 남긴 부분 */
+  gap?: string;
+};
+
+type Row = Partial<Record<TaskId, Cell>>;
+
+const kr = (who: string[], ko: string, cite: string, s: Status = "licensed"): Cell => ({ s, who, ko, cite, from: "kr" });
+
+export const CELLS: Record<CountryId, Row> = {
+  kr: {
+    taxFiling: kr(["세무사", "공인회계사(등록)", "변호사(등록)"], "세금 신고·불복 대리는 세무대리 등록을 한 사람만 해요.", "세무사법 제2조·제20조"),
+    taxAdvice: kr(["세무사", "공인회계사(등록)"], "조세에 관한 상담·자문도 세무대리 업무에 들어가요.", "세무사법 제2조·제20조"),
+    audit: kr(["공인회계사", "회계법인"], "회계에 관한 감사·증명과 외부감사는 공인회계사의 직무예요.", "공인회계사법 제2조, 외부감사법 제9조"),
+    bookkeeping: kr(["세무사", "공인회계사(등록)"], "세금 신고를 위한 장부 작성 대행은 세무대리 업무예요.", "세무사법 제2조 제3호·제20조"),
+    payroll: kr(["공인노무사", "세무사(원천세)"], "노동·사회보험 기관에 하는 신고·신청 대행은 공인노무사, 원천세 신고는 세무대리 영역이에요.", "공인노무사법 제2조 제1항, 세무사법 제2조", "partial"),
+    labor: kr(["공인노무사", "변호사"], "노동위원회 구제신청 같은 노동 사건 대리는 공인노무사와 변호사가 해요.", "공인노무사법 제2조·제27조"),
+    litigation: kr(["변호사"], "법정 소송 대리는 변호사만 해요.", "변호사법 제3조·제109조"),
+    registry: kr(["법무사", "변호사"], "등기·공탁 신청 대리와 법원 제출 서류 작성은 법무사와 변호사가 해요.", "법무사법 제2조·제3조"),
+    visa: kr(["행정사", "변호사"], "행정기관에 내는 체류 민원 서류의 작성·제출 대행은 행정사 업무예요.", "행정사법 제2조 제1항"),
+    adminDocs: kr(["행정사"], "행정기관 제출 서류 작성·제출 대행은 행정사 업무예요.", "행정사법 제2조 제1항·제3조"),
+    patent: kr(["변리사", "변호사(일부)"], "특허·상표 출원과 특허청 절차 대리는 변리사가 해요.", "변리사법 제2조·제21조"),
+    customs: kr(["관세사", "변호사(일부)"], "수출입 통관 신고와 관세 불복 대리는 관세사가 해요.", "관세사법 제2조·제3조"),
+    realty: kr(["개업공인중개사"], "등록한 중개사무소만 매매·임대차를 중개해요.", "공인중개사법 제9조"),
+    appraisal: kr(["감정평가사"], "보상·소송·담보를 위한 감정평가는 감정평가사가 해요.", "감정평가법 제10조·제21조"),
+    adjusting: kr(["손해사정사"], "손해액·보험금 사정은 손해사정사가 해요. 피해자를 대리한 합의·소송은 변호사 영역이에요.", "보험업법 제185조·제188조, 변호사법 제109조"),
+  },
+  jp: {
+    taxFiling: { s: "licensed", who: ["税理士", "税理士法人"], ko: "세무 대리와 세무 서류 작성은 税理士만 해요. 돈을 받지 않아도 반복하면 금지에 걸려요.", cite: "税理士法第2条第1項・第52条, 基本通達2-1", from: "pack" },
+    taxAdvice: { s: "licensed", who: ["税理士", "税理士法人"], ko: "구체적인 질문에 답하고 의견을 주는 세무 상담도 税理士 업무예요. 일반적인 제도 설명은 여기에 들지 않아요.", cite: "税理士法第2条第1項・第52条, 基本通達2-6", from: "pack" },
+  },
+  us: {
+    taxFiling: { s: "partial", who: ["PTIN holder", "Enrolled Agent", "CPA", "Attorney"], ko: "돈을 받고 연방 신고서를 만들려면 PTIN만 있으면 되고 자격증은 요구하지 않아요. IRS 앞에서 제한 없이 대리하는 것은 변호사·CPA·Enrolled Agent뿐이에요.", cite: "IRS PTIN requirements for tax return preparers (2026-10-29), 31 CFR 10.3 (Circular 230)", from: "new", gap: "주마다 따로 두는 신고 대행인 등록 제도는 읽지 못했어요." },
+  },
+  uk: {
+    taxFiling: { s: "partial", who: ["tax adviser (HMRC agent services account)"], ko: "자격증 요건은 안내에 없어요. 다만 돈을 받고 남의 세금으로 HMRC와 일하면 HMRC에 등록해야 해요. 가족·친구를 무료로 돕는 것은 빠져요.", cite: "gov.uk Check if and when you need to register as a tax adviser with HMRC (2026-11-17)", from: "pack" },
+    audit: { s: "licensed", who: ["statutory auditor (recognised supervisory body member)"], ko: "법정 감사인은 인정된 감독 단체의 회원이고 그 단체 규칙으로 자격이 있어야 해요.", cite: "Companies Act 2006 s.1212(1)", from: "new" },
+    bookkeeping: { s: "partial", who: ["accountancy service provider"], ko: "자격증 요건은 안내에 없어요. 장부 작성·결산 서비스를 하면 자금세탁방지 감독을 받아야 해서 HMRC나 전문 단체에 등록해요.", cite: "gov.uk Money laundering regulations: accountancy service provider registration", from: "new" },
+    payroll: { s: "partial", who: ["payroll agent"], ko: "회계 서비스나 세무 조언을 함께 하는 급여 대행은 자금세탁방지 감독 등록 대상이에요.", cite: "gov.uk Money laundering regulations: accountancy service provider registration", from: "new", gap: "급여 대행만 할 때의 규칙은 일부 예외만 읽었어요." },
+    litigation: { s: "licensed", who: ["authorised person (solicitor, barrister 등)"], ko: "소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 4", from: "new", gap: "누가 할 수 있는지 정한 s.13과 벌칙 s.14는 읽지 못했어요." },
+    registry: { s: "licensed", who: ["authorised person"], ko: "토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 5", from: "new", gap: "누가 할 수 있는지 정한 s.13은 읽지 못했어요." },
+    visa: { s: "licensed", who: ["IAA registered adviser", "solicitor", "barrister"], ko: "이민 상담을 하는 사람은 모두 IAA에 등록했거나 승인된 전문 단체 회원이어야 해요.", cite: "gov.uk Find an immigration adviser", from: "new" },
+  },
+  de: {
+    taxFiling: { s: "licensed", who: ["Steuerberater", "Rechtsanwalt", "Wirtschaftsprüfer", "vereidigter Buchprüfer"], ko: "업으로 세무를 돕는 일은 법이 허락한 사람만 해요. 돈을 받지 않는 도움은 예외지만, 가족이 아닌 사람을 도울 때는 자격자의 지도가 있어야 해요.", cite: "StBerG § 2 Abs. 1, § 3, § 6 Abs. 1 Nr. 2, Abs. 2", from: "new" },
+    taxAdvice: { s: "licensed", who: ["Steuerberater", "Rechtsanwalt", "Wirtschaftsprüfer"], ko: "세무 상담도 '세무 도움'에 들어가 같은 사람만 해요.", cite: "StBerG § 2 Abs. 1, § 3", from: "new" },
+    bookkeeping: { s: "partial", who: ["Buchhalter (kaufmännische Ausbildung + 3 Jahre)"], ko: "계정과목표 만들기와 일상 거래 기장은 상업 직업교육 시험을 통과하고 3년 넘게(주 16시간 이상) 부기 일을 한 사람이 책임지면 할 수 있어요. 결산과 세금 신고는 여기에 없어요.", cite: "StBerG § 6 Abs. 1 Nr. 1", from: "new" },
+    payroll: { s: "partial", who: ["Buchhalter (kaufmännische Ausbildung + 3 Jahre)"], ko: "일상 급여 계산과 급여세 신고서 작성도 같은 조건으로 할 수 있어요.", cite: "StBerG § 6 Abs. 1 Nr. 1", from: "new" },
+  },
+  fr: {
+    taxAdvice: { s: "partial", who: ["avocat", "expert-comptable (accessoire)"], ko: "돈을 받고 계속해서 법률·세무 자문을 하는 것은 허락된 직업만 해요. 자료 성격의 정보 제공은 자유예요.", cite: "Loi n° 71-1130, art. 54, 56, 59, 60, 66-1 ; ordonnance n° 45-2138, art. 22", from: "pack" },
+    audit: { s: "licensed", who: ["commissaire aux comptes (liste H2A)"], ko: "감사인 일을 하려면 H2A(감사 고등 기관)가 만든 명부에 먼저 등록해야 해요.", cite: "Code de commerce art. L821-53 et s. (Bpifrance Création 안내, 2026-09-04)", from: "new", gap: "법전 원문이 아니라 공공기관 안내 쪽에서 읽었어요." },
+    bookkeeping: { s: "licensed", who: ["expert-comptable"], ko: "고용 관계가 없는 회사의 장부를 적고 결산하는 일은 명부에 오른 expert-comptable만 해요.", cite: "Ordonnance n° 45-2138, art. 2", from: "pack" },
+  },
+  es: {
+    taxFiling: { s: "half", who: ["representante (asesor fiscal)"], ko: "납세자는 대리인을 세울 수 있고 세무 자문가도 될 수 있어요. 직능 단체는 국세청과 협약을 맺고 전자 신고를 대신할 수 있어요.", cite: "LGT art. 46, art. 92", from: "pack", gap: "어떤 일이 특정 직업에만 허락되는지는 읽지 못했어요." },
+  },
+  cn: {
+    taxFiling: { s: "partial", who: ["税务师事务所", "会计师事务所", "律师事务所", "代理记账机构", "税务代理公司"], ko: "납세자는 세무 대리인에게 맡길 수 있고, 신고 대행은 여러 종류의 기관이 해요. 税务师은 실력 평가형 자격이에요.", cite: "税收征收管理法第89条, 国家税务总局令第58号, 人社部发〔2015〕90号", from: "pack" },
+    taxAdvice: { s: "partial", who: ["涉税专业服务机构"], ko: "일반 세무 상담과 전문 세무 고문도 같은 기관들이 하는 '세무 전문 서비스'에 들어가요.", cite: "国家税务总局令第58号", from: "pack" },
+  },
+  tw: {
+    taxFiling: { s: "half", who: ["記帳士", "會計師"], ko: "記帳士는 등록 지역에서 세금 신고를 대리해요(소득세 감사 인증 신고와 불복은 빠져요). 會計師는 세무 사건 대리와 불복까지 해요.", cite: "記帳士法第13條, 會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+    taxAdvice: { s: "half", who: ["記帳士", "會計師"], ko: "세무 상담은 두 자격의 업무 범위에 모두 들어 있어요.", cite: "記帳士法第13條, 會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+    audit: { s: "half", who: ["會計師"], ko: "재무 보고서 인증은 會計師 업무예요.", cite: "會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+    bookkeeping: { s: "half", who: ["記帳士", "會計師"], ko: "상업 회계 사무 처리는 記帳士 업무 범위에 들어 있어요.", cite: "記帳士法第13條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+  },
+  sg: {
+    taxFiling: { s: "half", who: [], ko: "세금 신고 준비와 조언은 공인회계사(PA) 등록이 필요 없는 일이라고 ACRA가 안내해요.", cite: "ACRA Public accountant requirements & eligibility (2026-01-29)", from: "new", gap: "국세청(IRAS) 쪽 세무 대리인 규칙은 읽지 못했어요." },
+    audit: { s: "licensed", who: ["public accountant (ACRA)"], ko: "재무제표 감사와 보고는 ACRA에 등록한 공인회계사(PA)만 해요. 등록 없이 하면 벌금 5,000달러 이하나 12개월 이하 징역(첫 위반)이에요.", cite: "Accountants Act (ACRA 안내, 2026-01-29)", from: "new", gap: "법 조문 번호는 안내에 없었어요." },
+    bookkeeping: { s: "open", who: [], ko: "일반 회계 일과 장부 작성은 PA 등록이 필요 없어요.", cite: "ACRA Public accountant requirements & eligibility (2026-01-29)", from: "new" },
+  },
+  ca: {
+    taxFiling: { s: "open", who: ["representative"], ko: "국세청 대리인은 회계사·장부 담당자·가족·친구 누구든 될 수 있고 자격 요건은 안내에 없어요. 전자 신고(EFILE)를 쓰려면 적합성 심사를 받아요. 돈을 받고 한 해 5건 넘게 만들면 전자 신고가 의무예요.", cite: "canada.ca Representative authorization (2026-06-30), EFILE eligibility (2026-10-30)", from: "new", gap: "퀘벡주 규칙은 읽지 못했어요." },
+    visa: { s: "licensed", who: ["lawyer", "paralegal (law society)", "notaire (Québec)", "RCIC (College of Immigration and Citizenship Consultants)"], ko: "돈을 받는 대리인은 법률가 단체 회원, 퀘벡 공증인, 이민 컨설턴트 협회 회원이어야 해요. 무자격 유료 대리인을 쓰면 신청서가 반려되거나 거절될 수 있어요. 가족·친구의 무료 도움은 괜찮아요.", cite: "canada.ca Learn about representatives (2026-12-03)", from: "new" },
+  },
+  au: {
+    taxFiling: { s: "licensed", who: ["registered tax agent (TPB)"], ko: "돈을 받고 세무 대리 서비스를 하려면 세무사 위원회(TPB)에 등록해야 해요. 등록 없이 하면 민사 벌금이 개인 91만 호주달러까지예요.", cite: "Tax Agent Services Act 2009 (tpb.gov.au 안내, 2026-11-12)", from: "new", gap: "법 조문 번호는 안내에 없었어요." },
+    taxAdvice: { s: "licensed", who: ["registered tax agent (TPB)"], ko: "세법상 의무·권리를 계산하거나 조언하는 일도 '세무 대리 서비스'라 등록이 필요해요.", cite: "Tax Agent Services Act 2009 (tpb.gov.au 안내, 2026-11-12)", from: "new" },
+    audit: { s: "licensed", who: ["registered company auditor", "authorised audit company"], ko: "회사 감사인은 ASIC에 등록한 감사인이나 인가 감사 회사여야 해요.", cite: "Corporations Act 2001 Pt 2D.6, s 1280 (ASIC 안내, 2026-09-15)", from: "new" },
+    bookkeeping: { s: "partial", who: ["registered BAS agent (TPB)"], ko: "돈을 받고 BAS(사업 활동 신고) 서비스를 하려면 BAS 대리인으로 등록해야 해요.", cite: "Tax Agent Services Act 2009 (tpb.gov.au 안내, 2026-11-12)", from: "new", gap: "BAS와 상관없는 일반 장부 작성 규칙은 읽지 못했어요." },
+    visa: { s: "licensed", who: ["registered migration agent", "Australian legal practitioner"], ko: "이민 지원은 등록 이민 대리인, 면제 대상자, 호주 법률가만 적법하게 해요.", cite: "Migration Act 1958 Part 3 (Home Affairs fact sheet)", from: "new", gap: "면제 대상자 범위와 벌칙은 읽지 못했어요." },
+  },
+};
+
+/** 나라별로 이어 볼 우리 도구(쪽 주소). 테스트가 쪽이 있는지 확인해요. */
+export const COUNTRY_LINKS: Record<CountryId, { href: string; label: string }[]> = {
+  kr: [
+    { href: "/ko/law-guide/", label: "법령 길잡이" },
+    { href: "/ko/pro-competency-map/", label: "전문 직업 역량 지도" },
+    { href: "/ko/tax-law-guide/", label: "세무 법령 길잡이" },
+  ],
+  jp: [
+    { href: "/ja/zeirishi-law-scope/", label: "税理士法と業務範囲" },
+    { href: "/en/japan-highly-skilled-professional-points-calculator/", label: "일본 고도전문직 점수" },
+  ],
+  us: [{ href: "/en/irs-representation-scope/", label: "IRS 대리 범위와 무료 도움" }],
+  uk: [
+    { href: "/en/uk-tax-adviser-registration-free-help/", label: "영국 세무 자문 등록과 무료 도움" },
+    { href: "/en/uk-skilled-worker-visa-salary-check/", label: "영국 Skilled Worker 급여 기준" },
+  ],
+  de: [{ href: "/de/steuerkalender-2026/", label: "독일 세금 달력 2026" }],
+  fr: [{ href: "/fr/conseil-fiscal-qui-peut/", label: "프랑스 세무 자문은 누가" }],
+  es: [{ href: "/es/quien-puede-asesorar-impuestos/", label: "스페인 세무 자문은 누가" }],
+  cn: [{ href: "/zh/china-tax-agent-scope/", label: "중국 세무 대리 범위" }],
+  tw: [{ href: "/zh/taiwan-tax-agent-scope/", label: "대만 세무 대리 범위" }],
+  sg: [],
+  ca: [{ href: "/en/canada-express-entry-crs-calculator/", label: "캐나다 Express Entry CRS 점수" }],
+  au: [{ href: "/en/australia-skilled-visa-points-calculator/", label: "호주 기술이민 점수" }],
+};
+
+export const cell = (c: CountryId, t: TaskId): Cell | undefined => CELLS[c][t];
+export const statusOf = (c: CountryId, t: TaskId): Status | "none" => CELLS[c][t]?.s ?? "none";
+export const filledCount = (c?: CountryId) => (c ? Object.keys(CELLS[c]).length : COUNTRIES.reduce((n, x) => n + Object.keys(CELLS[x.id]).length, 0));
+export const totalCells = COUNTRIES.length * TASKS.length;
+export const FROM_LABEL: Record<ReadFrom, string> = {
+  new: `${SCOPE_AS_OF}에 원문·공식 안내를 읽음`,
+  pack: "나라별 세무 자료에서 검증해 쓰는 값",
+  kr: "한국 법령 길잡이 자료",
+};
