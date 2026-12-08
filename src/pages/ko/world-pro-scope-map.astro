@@ -1,0 +1,44 @@
+---
+// 주요 나라 전문가 업무 범위 지도 (2026-12-08). 세운 요청. 줄은 직업이 아니라 "일", 칸은 나라예요.
+// 직접 읽은 법령·공식 안내만 적고, 읽지 못한 칸은 "미확인"으로 둬요. 데이터: src/data/world-pro-scope.ts
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import WorldScopeMap from "../../components/tools/lawguide/WorldScopeMap";
+import { COUNTRIES, SCOPE_AS_OF, TASKS, filledCount, totalCells } from "../../data/world-pro-scope";
+
+const filled = filledCount();
+const title = `주요 나라 전문가 업무 범위 지도 — ${COUNTRIES.length}개 나라, 일 ${TASKS.length}가지`;
+const description = `세금 신고 대리, 세무 상담, 법정 감사, 장부 작성, 소송 대리, 등기, 체류·비자 신청 같은 일 ${TASKS.length}가지를 ${COUNTRIES.map((c) => c.name).join("·")}에서 누가 할 수 있는지 법령 근거와 함께 정리했어요. 직접 읽은 칸 ${filled}개만 채웠고 나머지는 미확인으로 뒀어요.`;
+const faqs = [
+  { q: "왜 직업이 아니라 '일'로 나눴나요?", a: "나라마다 자격 이름과 경계가 달라서 직업 이름끼리는 맞대어 볼 수 없어요. 세금 신고 대리처럼 같은 일을 놓고 그 나라에서 누가 할 수 있는지를 보면 비교가 돼요." },
+  { q: "'미확인' 칸은 무엇인가요?", a: "아직 그 나라 법령 원문이나 공식 안내를 읽지 못한 칸이에요. 기억이나 짐작으로 채우지 않아요. 읽는 대로 채워요." },
+  { q: "'범위만 확인'은 무엇인가요?", a: "그 자격이 그 일을 할 수 있다는 조문은 읽었지만, 자격이 없는 사람에게 금지하는 조문까지는 읽지 못한 칸이에요." },
+  { q: "이 지도로 대리인을 고를 수 있나요?", a: "아니에요. 법령 정보일 뿐이고 특정 사무소를 소개하지 않아요. 실제로 맡길 때는 그 나라의 등록 명부에서 상대의 등록 여부를 직접 확인하세요." },
+];
+---
+<KrFinancePage slug="world-pro-scope-map" locale="ko" title={title} description={description} faqs={faqs} koOnly>
+  <section>
+    <h2 class="text-lg font-bold text-foreground">같은 일을 나라마다 누가 할 수 있나요</h2>
+    <p class="mt-2 text-sm leading-6 text-muted-foreground">칸 {totalCells}개 가운데 {filled}개를 채웠어요. 나라를 고르면 그 나라의 일 {TASKS.length}가지가 세로로 나오고, 넓은 화면에서는 표의 칸을 눌러 근거 조문을 볼 수 있어요.</p>
+    <div class="mt-4"><WorldScopeMap client:load /></div>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">일 {TASKS.length}가지</h2>
+    <dl class="mt-3 space-y-2">
+      {TASKS.map((t) => (
+        <div><dt class="inline text-sm font-semibold text-foreground">{t.name}</dt> <dd class="inline text-sm text-muted-foreground">— {t.desc}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">나라별 쪽</h2>
+    <ul class="mt-3 grid gap-2 sm:grid-cols-3">
+      {COUNTRIES.map((c) => (
+        <li><a href={`/ko/pro-scope-${c.id}/`} class="flex min-h-11 items-center justify-between rounded-md border border-border bg-background px-3 text-sm font-semibold text-foreground hover:bg-muted">{c.name} <span class="text-xs font-normal text-muted-foreground">{filledCount(c.id)}/{TASKS.length}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="mt-8 text-xs text-muted-foreground">기준일 {SCOPE_AS_OF}. 법령 정보이며 대리·자문이 아니에요. 법은 바뀌니 맡기기 전에 원문과 등록 명부를 확인하세요. 한국 직업별 역량은 <a class="underline" href="/ko/pro-competency-map/">전문 직업 역량 지도</a>에 있어요.</p>
+</KrFinancePage>
