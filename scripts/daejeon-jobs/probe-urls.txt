@@ -1,20 +1,6 @@
-dj-other https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563
-dj-gosi https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_06&menuSeq=2564
-dj-jobinfo https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7648
-dj-pubinst https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=6531
-dg-list https://www.donggu.go.kr/dg/kor/article/recruitAnnounce
-dg-view https://www.donggu.go.kr/dg/kor/article/recruitAnnounce/144277
-jg-list https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do
-jg-other https://www.djjunggu.go.kr/bbs/BBSMSTR_000000001001/list.do
-sg-list https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do
-sg-jobs https://www.seogu.go.kr/prog/empmnPblanc/kor/sub06_08_03_01/list.do
-ys-kor http://www.yuseong.go.kr/kor/
-dd-list https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do
-dd-view https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&pageIndex=1&ntatcSeq=1109951000
-nts-notice https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122
-nts-dj https://www.nts.go.kr/dj/main.do
-djnec-notice https://dj.nec.go.kr/dj/bbs/B0000270/list.do?menuNo=700010
-mods-recruit https://mods.go.kr/menu.es?mid=b30200000000
-alio-dj https://job.alio.go.kr/recruit.do pageNo=1&location=R3012&ing=2&pageSet=50
-korea-dj https://www.korea.kr/archive/recruitInfoList.do?srchKeyword=%EB%8C%80%EC%A0%84
-gojobs-list https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=
+gojobs-post https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo= menuNo=401&selMenuNo=400&searchJobsecode=020&prgl=apmList&serachAreaClassCd=30000&searchWorkareacode=30000&pageIndex=1
+korea-p2 https://www.korea.kr/archive/recruitInfoList.do?pageIndex=2
+jg-view https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/view.do?notAncmtMgtNo=48979
+eminwon-sg http://eminwon.seogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?subCheck=Y&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=53077
+alio-view https://job.alio.go.kr/recruitview.do?idx=307930
+nts-p2 https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122&currPage=2
