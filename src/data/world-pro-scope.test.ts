@@ -25,7 +25,8 @@ test("업무 범위 지도: 채운 칸은 요약·근거가 있고, 범위만 �
 });
 
 test("업무 범위 지도: 읽지 못한 칸은 미확인이고 전체 수가 맞아요", () => {
-  assert.equal(statusOf("jp", "audit"), "none");
+  assert.equal(statusOf("jp", "audit"), "half");
+  assert.equal(statusOf("jp", "patent"), "none");
   assert.equal(statusOf("uk", "audit"), "licensed");
   assert.equal(filledCount("kr"), 17);
   assert.equal(filledCount(), COUNTRIES.reduce((n, c) => n + filledCount(c.id), 0));
