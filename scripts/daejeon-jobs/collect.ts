@@ -23,6 +23,7 @@ import {
   parseDjCity,
   parseGojobs,
   parseKoreaKr,
+  stageOf,
   parseMpmApi,
   parseNts,
   parseSaeolBoard,
@@ -199,7 +200,15 @@ const PLANS: Plan[] = [
           if (code && code !== "00")
             throw new Error(`인사혁신처 API 오류 ${code}`);
           const got = parseMpmApi(xml);
-          out.push(...got);
+          // 45일 안에 등록됐어도 마감이 7일 넘게 지났거나 합격자 발표면 뺀다(화면은 지난 7일 마감까지만 보여 준다).
+          const keepFrom = day(7);
+          out.push(
+            ...got.filter(
+              (r) =>
+                (!r.applyEnd || r.applyEnd >= keepFrom) &&
+                stageOf(r.title) !== "결과",
+            ),
+          );
           if (got.length < 500) break;
           await sleep(500);
         }
