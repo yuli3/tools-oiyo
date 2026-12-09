@@ -1,0 +1,12 @@
+name: World jobs probe (temporary)
+on:
+  push:
+    branches: [claude/world-jobs-probe]
+    paths: [scripts/world-jobs/probe.sh, .github/workflows/world-jobs-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/world-jobs/probe.sh
