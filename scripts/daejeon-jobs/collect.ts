@@ -112,26 +112,17 @@ const PLANS: Plan[] = [
   },
   {
     id: "gojobs",
-    // 나라일터는 세션 쿠키가 있어야 검색 POST를 받는다. 목록을 한 번 열어 쿠키·폼 주소를 받은 뒤 채용지역 대전(30000)으로 검색한다.
+    // 나라일터 검색(POST)은 브라우저 세션이 있어야 받아 줘서(400) 최근 공고 목록을 쪽마다 읽고 기관·제목에 대전이 있는 것만 남긴다.
+    // TODO: 인사혁신처 공공채용정보 API(data.go.kr 15151560) 키가 생기면 근무지 필터로 바꾼다.
     run: async () => {
-      const base = "https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=";
-      if (!(await allowed(base))) throw new Error("robots.txt가 막음");
-      const first = await fetch(base, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(25000) });
-      const cookie = (first.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
-      const html = await first.text();
-      const action = html.match(/<form id="listForm"[^>]*action="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&") ?? "/apmList.do?menuNo=401";
-      const csrf = html.match(/name="_csrf"\s+value="([^"]*)"/)?.[1];
       const out: Raw[] = [];
-      for (const p of pages(4)) {
-        await sleep(1000);
-        const body = new URLSearchParams({ menuNo: "401", selMenuNo: "400", mngrMenuYn: "N", searchJobsecode: "020", prgl: "apmList", serachAreaClassCd: "30000", searchWorkareacode: "30000", pageIndex: String(p), ...(csrf ? { _csrf: csrf } : {}) }).toString();
-        const res = await fetch(new URL(action, "https://www.gojobs.go.kr/").toString(), { method: "POST", body, headers: { "user-agent": UA, cookie, referer: base, "content-type": "application/x-www-form-urlencoded" }, signal: AbortSignal.timeout(25000) });
-        if (!res.ok) throw new Error(`HTTP ${res.status} 나라일터 검색`);
-        const got = parseGojobs(await res.text());
-        // 검색이 무시되고 전국 목록이 오면 기관 이름에 대전이 있는 것만 남긴다.
-        const dj = got.filter((r) => /대전/.test(`${r.org} ${r.title}`));
-        out.push(...(dj.length === got.length ? got : dj));
-        if (got.length < 10) break;
+      const seen = new Set<string>();
+      for (const p of pages(5)) {
+        const got = parseGojobs(await get(`https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=&pageIndex=${p}`));
+        const fresh = got.filter((r) => !seen.has(r.idKey));
+        if (!fresh.length) break;
+        for (const r of fresh) seen.add(r.idKey);
+        out.push(...fresh.filter((r) => /대전|대덕|유성/.test(`${r.org} ${r.title}`)));
       }
       return out;
     },
