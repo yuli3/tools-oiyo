@@ -1,6 +1,2 @@
-gojobs-post https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo= menuNo=401&selMenuNo=400&searchJobsecode=020&prgl=apmList&serachAreaClassCd=30000&searchWorkareacode=30000&pageIndex=1
-korea-p2 https://www.korea.kr/archive/recruitInfoList.do?pageIndex=2
-jg-view https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/view.do?notAncmtMgtNo=48979
-eminwon-sg http://eminwon.seogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?subCheck=Y&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=53077
-alio-view https://job.alio.go.kr/recruitview.do?idx=307930
-nts-p2 https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122&currPage=2
+gojobs-get https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=&searchJobsecode=020&serachAreaClassCd=30000&searchWorkareacode=30000&pageIndex=1
+gojobs-get2 https://www.gojobs.go.kr/apmList.do?searchJobsecode=020&serachAreaClassCd=30000&pageIndex=1

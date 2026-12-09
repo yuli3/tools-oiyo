@@ -88,9 +88,12 @@ export function stageOf(title: string): Stage {
   return RESULT_WORDS.test(title) ? "결과" : "모집";
 }
 
+/** 노인일자리·공공근로 사업을 "운영하는 직원"을 뽑는 공고(참여자 모집이 아님) */
+const STAFF = /(담당자|전담\s*인력|코디네이터|매니저|사회복지사|관리자|수행\s*인력)/;
+
 export function bucketOf(title: string, org: string): Bucket {
   const t = `${title} ${org}`;
-  if (/(공공근로|지역공동체\s*일자리|노인\s*일자리|시니어|어르신\s*일자리|자활\s*(근로|사업|센터)|장애인\s*일자리|희망\s*일자리|행정\s*체험\s*연수|대학생\s*(아르바이트|행정))/.test(t)) return "C";
+  if (!STAFF.test(title) && /(공공근로|지역공동체\s*일자리|노인\s*일자리|시니어|어르신\s*일자리|자활\s*(근로|사업|센터)|장애인\s*일자리|희망\s*일자리|행정\s*체험\s*연수|대학생\s*(아르바이트|행정))/.test(t)) return "C";
   if (/(교육청|교육지원청|학교|교육공무직|기간제\s*교사|강사|유치원)/.test(t)) return "D";
   if (/(기간제|공무직|대체\s*인력|대체|인턴|계약직|단기|비정규|일용|무기계약|시간제\s*근로|조사원|요원|모니터)/.test(title)) return "B";
   return "A";
@@ -110,7 +113,7 @@ export function targetsOf(title: string, org: string): Target[] {
   const t = `${title} ${org}`;
   const out: Target[] = [];
   if (/(청년|인턴|대학생|39세|34세|만\s*18세\s*이상\s*39세)/.test(t)) out.push("청년");
-  if (/(노인|시니어|어르신|65세|60세\s*이상|장년)/.test(t)) out.push("어르신");
+  if (!STAFF.test(title) && /(노인|시니어|어르신|65세|60세\s*이상|장년)/.test(t)) out.push("어르신");
   if (/(공공근로|지역공동체|자활\s*(근로|사업|센터)|저소득|취약계층|기초생활)/.test(t)) out.push("저소득");
   if (/장애인/.test(t)) out.push("장애인");
   return out.length ? out : ["누구나"];

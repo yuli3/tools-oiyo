@@ -1,6 +1,0 @@
-gojobs-post | 400 2409
-korea-p2 | 200 136840
-jg-view | 200 174883
-eminwon-sg | 200 11510
-alio-view | 200 27514
-nts-p2 | 200 182794
