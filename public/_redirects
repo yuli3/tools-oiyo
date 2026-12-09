@@ -10,3 +10,6 @@
 # fallback with the home canonical. Send it to the real home.
 /ko /  301
 /ko/ / 301
+# 2026-12-09: 대전 공공일자리를 전국 트래커 하나로 합침(세운: "대전 일자리와 전국 일자리 구분하지 않고"). 대전을 고른 채로 연다.
+/ko/daejeon-public-jobs /ko/public-jobs/?sido=daejeon 301
+/ko/daejeon-public-jobs/ /ko/public-jobs/?sido=daejeon 301

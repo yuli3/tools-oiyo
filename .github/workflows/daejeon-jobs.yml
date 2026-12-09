@@ -1,6 +1,6 @@
 name: Daejeon public jobs
 
-# 대전 공공일자리 한눈에 (/ko/daejeon-public-jobs/) 수집. 하루 4번(07:10·11:10·15:10·19:10 KST).
+# 공공일자리 (/ko/public-jobs/, 대전은 /ko/daejeon-public-jobs/) 수집. 전국 시도별 파일. 하루 4번(07:10·11:10·15:10·19:10 KST).
 # 정부 누리집을 클라우드 개발 환경에서는 못 읽어 Actions에서 돈다. 바뀐 게 있을 때만 커밋한다.
 on:
   schedule:
@@ -17,23 +17,23 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Collect
-        run: node --experimental-strip-types scripts/daejeon-jobs/collect.ts --out public/data/daejeon-jobs.json
+        run: node --experimental-strip-types scripts/daejeon-jobs/collect.ts --out public/data/public-jobs
       - name: Commit if changed
         run: |
-          git add public/data/daejeon-jobs.json
+          git add public/data/public-jobs
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore(daejeon-jobs): 공고 갱신 $(date -u +%FT%H:%MZ)"
+          git commit -m "chore(public-jobs): 공고 갱신 $(date -u +%FT%H:%MZ)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

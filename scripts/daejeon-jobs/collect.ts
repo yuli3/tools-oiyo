@@ -1,19 +1,43 @@
-// 대전 공공일자리 수집기 (2026-12-09). GitHub Actions에서 하루 4번 돈다(.github/workflows/daejeon-jobs.yml).
+// 공공일자리 수집기 (2026-12-09). GitHub Actions에서 하루 4번 돈다(.github/workflows/daejeon-jobs.yml).
+// 처음엔 대전만, 같은 날 전국으로 넓혔다: 잡알리오·나라일터·정책브리핑은 전국을 읽어 근무 시도별로 나누고, 대전은 구청 게시판까지 더 읽는다.
+// 결과: public/data/public-jobs/<시도코드>.json (+ etc.json = 근무지를 모르는 전국 공고, index.json = 시도별 건수)
 // 클라우드 개발 환경에서는 정부 누리집이 막혀 있어 Actions(미국 IP)에서 돌린다. 0단계 시험에서 아래 출처는 열렸다.
 // - robots.txt의 "*" 규칙을 지킨다. 출처마다 1~6쪽만, 요청 사이 1초 쉰다.
 // - 한 출처가 실패하면 그 출처의 지난 공고를 그대로 두고 나머지만 갱신한다.
-// 실행: node --experimental-strip-types scripts/daejeon-jobs/collect.ts [--fixtures 폴더] [--out public/data/daejeon-jobs.json]
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-import { SOURCE_NAMES, classify, isJobTitle, mergeJobs, parseAlio, parseDaedeok, parseDjCity, parseGojobs, parseKoreaKr, parseNts, parseSaeolBoard, type Feed, type Job, type SourceId } from "../../src/lib/daejeon-jobs.ts";
+// 실행: node --experimental-strip-types scripts/daejeon-jobs/collect.ts [--out public/data/public-jobs]
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { SIDO } from "../../src/lib/kr-regions.ts";
+import {
+  SOURCE_NAMES,
+  classify,
+  isJobTitle,
+  mergeJobs,
+  parseAlio,
+  parseDaedeok,
+  parseDjCity,
+  parseGojobs,
+  parseKoreaKr,
+  parseNts,
+  parseSaeolBoard,
+  type Feed,
+  type Job,
+  type SourceId,
+} from "../../src/lib/daejeon-jobs.ts";
 
 const args = process.argv.slice(2);
 const opt = (k: string) => {
   const i = args.indexOf(k);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const OUT = opt("--out") ?? "public/data/daejeon-jobs.json";
-const UA = "Mozilla/5.0 (compatible; OiyoJobsBot/1.0; +https://tools.oiyo.net/ko/daejeon-public-jobs/)";
+const OUT = opt("--out") ?? "public/data/public-jobs";
+const UA =
+  "Mozilla/5.0 (compatible; OiyoJobsBot/1.0; +https://tools.oiyo.net/ko/public-jobs/)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const robotsCache = new Map<string, string[]>();
@@ -23,9 +47,17 @@ async function allowed(url: string): Promise<boolean> {
   if (!robotsCache.has(u.origin)) {
     let rules: string[] = [];
     try {
-      const res = await fetch(`${u.origin}/robots.txt`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(10000) });
-      if (res.ok && (res.headers.get("content-type") ?? "").includes("text/plain")) {
-        const lines = (await res.text()).split(/\r?\n/).map((l) => l.replace(/#.*/, "").trim());
+      const res = await fetch(`${u.origin}/robots.txt`, {
+        headers: { "user-agent": UA },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (
+        res.ok &&
+        (res.headers.get("content-type") ?? "").includes("text/plain")
+      ) {
+        const lines = (await res.text())
+          .split(/\r?\n/)
+          .map((l) => l.replace(/#.*/, "").trim());
         let inStar = false;
         let lastWasAgent = false;
         for (const l of lines) {
@@ -39,7 +71,8 @@ async function allowed(url: string): Promise<boolean> {
             continue;
           }
           lastWasAgent = false;
-          if (inStar && (key === "disallow" || key === "allow") && m[2]) rules.push(`${key === "allow" ? "+" : "-"}${m[2].trim()}`);
+          if (inStar && (key === "disallow" || key === "allow") && m[2])
+            rules.push(`${key === "allow" ? "+" : "-"}${m[2].trim()}`);
         }
       }
     } catch {
@@ -54,24 +87,38 @@ async function allowed(url: string): Promise<boolean> {
     const exactEnd = p.endsWith("$");
     const pp = exactEnd ? p.slice(0, -1) : p;
     const hit = exactEnd ? path === pp : path.startsWith(pp);
-    if (hit && pp.length > best.len) best = { len: pp.length, allow: r[0] === "+" };
+    if (hit && pp.length > best.len)
+      best = { len: pp.length, allow: r[0] === "+" };
   }
   return best.allow;
 }
 
-async function get(url: string, init: { method?: string; body?: string } = {}): Promise<string> {
+async function get(
+  url: string,
+  init: { method?: string; body?: string } = {},
+): Promise<string> {
   if (!(await allowed(url))) throw new Error(`robots.txt가 막음: ${url}`);
   const res = await fetch(url, {
     method: init.method ?? "GET",
     body: init.body,
-    headers: { "user-agent": UA, "accept-language": "ko-KR,ko;q=0.9", ...(init.body ? { "content-type": "application/x-www-form-urlencoded" } : {}) },
+    headers: {
+      "user-agent": UA,
+      "accept-language": "ko-KR,ko;q=0.9",
+      ...(init.body
+        ? { "content-type": "application/x-www-form-urlencoded" }
+        : {}),
+    },
     redirect: "follow",
     signal: AbortSignal.timeout(25000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   const buf = new Uint8Array(await res.arrayBuffer());
   const head = new TextDecoder("latin1").decode(buf.slice(0, 2000));
-  const enc = /charset=["']?(euc-kr|ks_c_5601)/i.test((res.headers.get("content-type") ?? "") + head) ? "euc-kr" : "utf-8";
+  const enc = /charset=["']?(euc-kr|ks_c_5601)/i.test(
+    (res.headers.get("content-type") ?? "") + head,
+  )
+    ? "euc-kr"
+    : "utf-8";
   await sleep(1000);
   return new TextDecoder(enc).decode(buf);
 }
@@ -83,7 +130,11 @@ interface Plan {
 }
 
 const pages = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
-async function many(urls: string[], parse: (h: string) => Raw[], init?: (u: string) => { method?: string; body?: string }): Promise<Raw[]> {
+async function many(
+  urls: string[],
+  parse: (h: string) => Raw[],
+  init?: (u: string) => { method?: string; body?: string },
+): Promise<Raw[]> {
   const out: Raw[] = [];
   for (const u of urls) {
     const got = parse(await get(u, init?.(u)));
@@ -96,14 +147,27 @@ async function many(urls: string[], parse: (h: string) => Raw[], init?: (u: stri
 const PLANS: Plan[] = [
   {
     id: "djcity",
-    run: () => many(pages(6).map((p) => `https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563&pageIndex=${p}`), parseDjCity),
+    run: () =>
+      many(
+        pages(6).map(
+          (p) =>
+            `https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563&pageIndex=${p}`,
+        ),
+        parseDjCity,
+      ),
   },
   {
     id: "alio",
     run: async () => {
       const out: Raw[] = [];
-      for (const p of pages(3)) {
-        const got = parseAlio(await get("https://job.alio.go.kr/recruit.do", { method: "POST", body: `pageNo=${p}&location=R3012&ing=2&pageSet=50` }));
+      // 근무지 칸이 있어 지역을 걸지 않고 진행 중 공고를 모두 읽는다(쪽당 50건, 많아야 40쪽).
+      for (const p of pages(40)) {
+        const got = parseAlio(
+          await get("https://job.alio.go.kr/recruit.do", {
+            method: "POST",
+            body: `pageNo=${p}&ing=2&pageSet=50`,
+          }),
+        );
         out.push(...got);
         if (got.length < 50) break;
       }
@@ -112,50 +176,116 @@ const PLANS: Plan[] = [
   },
   {
     id: "gojobs",
-    // 나라일터 검색(POST)은 브라우저 세션이 있어야 받아 줘서(400) 최근 공고 목록을 쪽마다 읽고 기관·제목에 대전이 있는 것만 남긴다.
+    // 나라일터 검색(POST)은 브라우저 세션이 있어야 받아 줘서(400) 최근 공고 목록을 쪽마다 읽고 기관·제목으로 시도를 고른다.
     // TODO: 인사혁신처 공공채용정보 API(data.go.kr 15151560) 키가 생기면 근무지 필터로 바꾼다.
     run: async () => {
       const out: Raw[] = [];
       const seen = new Set<string>();
-      for (const p of pages(5)) {
-        const got = parseGojobs(await get(`https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=&pageIndex=${p}`));
+      for (const p of pages(10)) {
+        const got = parseGojobs(
+          await get(
+            `https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=&pageIndex=${p}`,
+          ),
+        );
         const fresh = got.filter((r) => !seen.has(r.idKey));
         if (!fresh.length) break;
         for (const r of fresh) seen.add(r.idKey);
-        out.push(...fresh.filter((r) => /대전|대덕|유성/.test(`${r.org} ${r.title}`)));
+        out.push(...fresh);
       }
       return out;
     },
   },
   {
     id: "koreakr",
-    // 지역 필터가 없어 최근 10쪽(약 200건)에서 기관·제목에 대전이 있는 것만 남긴다.
+    // 지역 필터가 없어 최근 30쪽을 읽고 기관·제목으로 시도를 고른다.
     run: async () => {
       const out: Raw[] = [];
-      for (const p of pages(10)) out.push(...parseKoreaKr(await get(`https://www.korea.kr/archive/recruitInfoList.do?pageIndex=${p}`)));
+      for (const p of pages(30))
+        out.push(
+          ...parseKoreaKr(
+            await get(
+              `https://www.korea.kr/archive/recruitInfoList.do?pageIndex=${p}`,
+            ),
+          ),
+        );
       return out;
     },
   },
   {
     id: "junggu",
-    run: () => many(pages(2).map((p) => `https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do?pageIndex=${p}`), (h) => parseSaeolBoard(h, "junggu", "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do")),
+    run: () =>
+      many(
+        pages(2).map(
+          (p) =>
+            `https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do?pageIndex=${p}`,
+        ),
+        (h) =>
+          parseSaeolBoard(
+            h,
+            "junggu",
+            "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do",
+          ),
+      ),
   },
   {
     id: "seogu",
-    run: () => many(pages(2).map((p) => `https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do?pageIndex=${p}`), (h) => parseSaeolBoard(h, "seogu", "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do")),
+    run: () =>
+      many(
+        pages(2).map(
+          (p) =>
+            `https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do?pageIndex=${p}`,
+        ),
+        (h) =>
+          parseSaeolBoard(
+            h,
+            "seogu",
+            "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do",
+          ),
+      ),
   },
   {
     id: "daedeok",
-    run: () => many(pages(2).map((p) => `https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do?pageIndex=${p}`), parseDaedeok),
+    run: () =>
+      many(
+        pages(2).map(
+          (p) =>
+            `https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do?pageIndex=${p}`,
+        ),
+        parseDaedeok,
+      ),
   },
   {
     id: "nts",
-    run: () => many(pages(2).map((p) => `https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122&currPage=${p}`), parseNts),
+    run: () =>
+      many(
+        pages(2).map(
+          (p) =>
+            `https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122&currPage=${p}`,
+        ),
+        parseNts,
+      ),
   },
 ];
 
+/** 지난번에 쓴 시도별 파일을 모두 읽어 한 목록으로(출처가 실패하면 그 출처의 지난 공고를 쓴다). */
+function previous(): Job[] {
+  if (!existsSync(OUT)) return [];
+  const seen = new Map<string, Job>();
+  for (const f of readdirSync(OUT)) {
+    if (!f.endsWith(".json") || f === "index.json") continue;
+    try {
+      const feed = JSON.parse(readFileSync(`${OUT}/${f}`, "utf8")) as Feed;
+      for (const j of feed.jobs)
+        seen.set(j.id, { ...j, sidos: j.sidos ?? ["daejeon"] });
+    } catch {
+      /* 깨진 파일은 건너뜀 */
+    }
+  }
+  return [...seen.values()];
+}
+
 async function main() {
-  const prev: Feed | undefined = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : undefined;
+  const prev = previous();
   const sources: Feed["sources"] = [];
   const all: Job[] = [];
   for (const plan of PLANS) {
@@ -164,23 +294,83 @@ async function main() {
       const raws = await plan.run();
       const jobs = raws.filter((r) => isJobTitle(r.title)).map(classify);
       all.push(...jobs);
-      sources.push({ id: plan.id, name: meta.name, url: meta.home, ok: true, count: jobs.length });
+      sources.push({
+        id: plan.id,
+        name: meta.name,
+        url: meta.home,
+        ok: true,
+        count: jobs.length,
+      });
       console.log(`${plan.id}: ${raws.length}줄 → 일자리 ${jobs.length}건`);
     } catch (e) {
-      const kept = prev?.jobs.filter((j) => j.source === plan.id) ?? [];
+      const kept = prev.filter((j) => j.source === plan.id);
       all.push(...kept);
       const error = String((e as Error).message ?? e).slice(0, 200);
-      sources.push({ id: plan.id, name: meta.name, url: meta.home, ok: false, count: kept.length, error });
-      console.log(`${plan.id}: 실패 (${error}) — 지난 공고 ${kept.length}건 유지`);
+      sources.push({
+        id: plan.id,
+        name: meta.name,
+        url: meta.home,
+        ok: false,
+        count: kept.length,
+        error,
+      });
+      console.log(
+        `${plan.id}: 실패 (${error}) — 지난 공고 ${kept.length}건 유지`,
+      );
     }
   }
   // 60일보다 오래된 공고는 버린다(마감 지난 공고는 화면에서 7일만 보인다).
-  const cutoff = new Date(Date.now() - 60 * 86400000).toISOString().slice(0, 10);
-  const jobs = mergeJobs(all.filter((j) => (j.applyEnd ?? j.postedAt) >= cutoff));
-  const feed: Feed = { updatedAt: new Date().toISOString(), sources, jobs };
-  mkdirSync(dirname(OUT), { recursive: true });
-  writeFileSync(OUT, `${JSON.stringify(feed, null, 1)}\n`);
-  console.log(`합계 ${jobs.length}건 → ${OUT}`);
+  const cutoff = new Date(Date.now() - 60 * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const jobs = mergeJobs(
+    all.filter((j) => (j.applyEnd ?? j.postedAt) >= cutoff),
+  );
+  const updatedAt = new Date().toISOString();
+  mkdirSync(OUT, { recursive: true });
+  const counts: Record<string, number> = {};
+  for (const region of [
+    ...SIDO.map((s) => s.code),
+    "etc" as const,
+    "all" as const,
+  ]) {
+    const mine = jobs.filter((j) =>
+      region === "all"
+        ? true
+        : region === "etc"
+          ? j.sidos.length === 0
+          : j.sidos.includes(region),
+    );
+    // 출처 건수는 이 시도 파일 안에서 센다(대전 구청 게시판은 대전 파일에만 나온다).
+    const srcs = sources
+      .map((s) => ({
+        ...s,
+        count: mine.filter((j) => j.source === s.id).length,
+      }))
+      .filter(
+        (s) =>
+          s.count > 0 ||
+          region === "daejeon" ||
+          region === "all" ||
+          ![
+            "djcity",
+            "junggu",
+            "seogu",
+            "daedeok",
+            "donggu",
+            "nts",
+            "djnec",
+          ].includes(s.id),
+      );
+    const feed: Feed = { updatedAt, region, sources: srcs, jobs: mine };
+    writeFileSync(`${OUT}/${region}.json`, `${JSON.stringify(feed)}\n`);
+    counts[region] = mine.length;
+  }
+  writeFileSync(
+    `${OUT}/index.json`,
+    `${JSON.stringify({ updatedAt, counts, sources }, null, 1)}\n`,
+  );
+  console.log(`합계 ${jobs.length}건 → ${OUT}`, counts);
   if (!sources.some((s) => s.ok && s.count > 0)) process.exitCode = 1;
 }
 
