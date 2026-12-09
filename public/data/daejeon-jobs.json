@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T06:26:28.350Z",
+ "updatedAt": "2026-12-09T06:28:51.201Z",
  "sources": [
   {
    "id": "djcity",
@@ -19,9 +19,8 @@
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 채용지역 대전)",
    "url": "https://www.gojobs.go.kr/apmList.do",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 400 나라일터 검색"
+   "ok": true,
+   "count": 0
   },
   {
    "id": "koreakr",
