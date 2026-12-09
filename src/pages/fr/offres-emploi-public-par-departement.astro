@@ -1,0 +1,61 @@
+---
+// Offres d'emploi public par département (2026-12-09, 세운 "다른 나라도 바로 가능한 것은 진행"). 한국판 /ko/public-jobs/의 프랑스판.
+// 목록은 GitHub Actions가 하루 1번 Choisir le Service Public 공개 CSV(data.gouv.fr, 주 1회 갱신)에서 모은 /data/world-jobs/fr/<데파르트망>.json.
+import Layout from "../../components/Layout.astro";
+import ToolShell from "../../components/ToolShell.astro";
+import UtilityArticle from "../../components/UtilityArticle.astro";
+import RelatedLinkList from "../../components/RelatedLinkList.astro";
+import WorldPublicJobs from "../../components/tools/jobs/WorldPublicJobs";
+import { utilityJsonLd } from "../../lib/utility-jsonld";
+
+const title = "Offres d'emploi public par département — État, territoriale et hospitalière";
+const description = "Choisissez un département et voyez les offres des trois fonctions publiques encore en ligne sur Choisir le Service Public, classées par date de fin de publication. Gardez celles qui vous intéressent, masquez les autres. Gratuit, sans inscription.";
+const url = "https://tools.oiyo.net/fr/offres-emploi-public-par-departement/";
+const c = {
+  introTitle: "Toutes les offres publiques de votre département, au même endroit",
+  intro: "Choisir le Service Public publie chaque semaine en données ouvertes la liste des offres diffusées par les employeurs publics. Cette page garde les offres dont la publication n'est pas terminée et les range par département du poste, de la plus proche de sa fin de publication à la plus lointaine.",
+  formulaTitle: "Ce que vous obtenez",
+  formulas: [
+    { title: "101 départements", body: "Métropole et outre-mer, plus un groupe pour les offres sans lieu précisé." },
+    { title: "Trois versants", body: "Fonction publique de l'État, territoriale et hospitalière, avec la catégorie (A, B, C) quand elle est indiquée." },
+    { title: "Fin de publication d'abord", body: "Les offres qui se terminent dans les 3 jours sont mises en évidence." },
+  ],
+  howToTitle: "Mode d'emploi",
+  steps: [
+    "Choisissez votre département ; il est gardé sur cet appareil.",
+    "Tapez un mot (infirmier, secrétaire, Lyon…) pour réduire la liste.",
+    "Gardez les offres qui vous intéressent et masquez les autres.",
+    "Ouvrez l'offre sur Choisir le Service Public pour lire le détail et postuler.",
+  ],
+  faqTitle: "Questions fréquentes",
+  faqs: [
+    { question: "D'où viennent les offres ?", answer: "Du jeu de données « Les offres diffusées sur Choisir le Service Public » publié sur data.gouv.fr sous Licence Ouverte 2.0. Il est mis à jour environ une fois par semaine : une offre mise en ligne depuis peut manquer ici." },
+    { question: "La date affichée est-elle la date limite de candidature ?", answer: "C'est la date de fin de publication par défaut. La date limite de candidature est dans l'offre et peut être plus tôt." },
+    { question: "Mes offres gardées sont-elles envoyées quelque part ?", answer: "Non. Elles restent dans ce navigateur." },
+  ],
+  disclaimer: "L'offre publiée sur Choisir le Service Public fait foi. Ce site n'est pas un service de la DGAFP et ne reçoit pas de candidatures.",
+};
+const schema = utilityJsonLd({ name: title, description, url, locale: "fr", steps: c.steps, faqs: c.faqs });
+const related = [
+  { href: "/fr/allocation-chomage-are-calcul/", label: "Allocation chômage (ARE) : calcul" },
+  { href: "/fr/france-resignation-notice-guide/", label: "Démission : préavis" },
+  { href: "/en/us-federal-jobs-by-state/", label: "États-Unis : federal jobs by state" },
+  { href: "/ko/public-jobs/", label: "Corée : emplois publics par région (coréen)" },
+];
+---
+<Layout title={title} description={description} locale="fr" languageTag="fr-FR" ogLocale="fr_FR" canonicalURL={url}>
+  <ToolShell title={title} description={description} wide>
+    <p slot="meta" class="text-sm font-semibold">🇫🇷 France · emploi public</p>
+    <WorldPublicJobs client:load country="fr" pagePath="/fr/offres-emploi-public-par-departement/" />
+    <UtilityArticle c={c} />
+    <section class="space-y-2 border-t border-border pt-6">
+      <h2 class="text-lg font-bold">Sources</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm">
+        <li><a href="https://www.data.gouv.fr/datasets/les-offres-diffusees-sur-choisir-le-service-public" class="text-primary underline underline-offset-4" rel="noopener">data.gouv.fr — Les offres diffusées sur Choisir le Service Public (Licence Ouverte 2.0)</a></li>
+        <li><a href="https://choisirleservicepublic.gouv.fr/nos-offres/" class="text-primary underline underline-offset-4" rel="noopener">Choisir le Service Public</a></li>
+      </ul>
+    </section>
+    <RelatedLinkList title="Voir aussi" links={related} locale="fr" />
+  </ToolShell>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>
