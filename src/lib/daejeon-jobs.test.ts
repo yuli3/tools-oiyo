@@ -1,0 +1,97 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { bucketOf, classify, daysLeft, decodePicks, encodePicks, isJobTitle, isOpen, jobIcs, mergeJobs, mightFit, parseAlio, parseDaedeok, parseDjCity, parseSaeolBoard, stageOf, targetsOf, ymd } from "./daejeon-jobs.ts";
+
+const DJ = `<table class="board_table_list"><tbody><tr>
+<td class="num2 t_end">3065</td><td class="org">[중구]</td><td class="division3">채용정보</td>
+<td class="al_left subject"><a href="#" onClick="popupCenterNew('djjunggu','48979')">2027년도 대전광역시 중구보건소 국가암관리사업 기간제근로자 채용 공고</a></td>
+<td class="date">2026-12-09</td></tr>
+<tr><td>3064</td><td>[서구]</td><td>채용정보</td><td><a href="#" onClick="popupCenterNew('seogu','53053')">월평3동 주민자치회 사무국장 자원봉사자 모집 공고</a></td><td>2026-12-09</td></tr></tbody></table>`;
+
+const ALIO = `<table><tbody><tr><td><input value="307930"/></td><td>45</td><td class="left"><a href="/recruitview.do?idx=307930" target="_blank"/>[한국수자원공사] 대청댐지사 단기계약근로자(물문화관 운영지원) 채용 공고(장애인 제한채용)</a></td>
+<td>한국수자원공사</td><td> 대전 </td><td> 비정규직 </td><td>2026.12.09</td><td> 26.12.16</br> <span>D-6</span></td><td>진행중</td></tr></tbody></table>`;
+
+const JG = `<table><tbody><tr><td>1412</td><td>대전광역시 중구 보건소 공고 제2026-37호</td>
+<td><a href="#view" onclick="javascript: fn_search_detail('48979'); return false;">2027년도 중구보건소 국가암관리사업 기간제근로자 채용 공고</a> 새글</td>
+<td>건강증진과</td><td>2026-12-09</td><td>2026-12-09 ~ 2026-12-16</td></tr></tbody></table>`;
+
+const DD = `<table><tbody><tr><td>2368</td><td>지역경제 취업·구인</td><td class="title"><a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109951000"><p class="mobile_con">2026-12-09 | 박영욱 | 2027년 국가금연지원서비스사업 기간제근로자 채용공고</p> 2027년 국가금연지원서비스사업 기간제근로자 채용공고 </a></td>
+<td>박영욱</td><td>2026-12-15</td><td>첨부</td><td>2026-12-09</td><td>51</td></tr></tbody></table>`;
+
+test("대전시 타기관 채용정보: 자치구 글은 새올 원문으로", () => {
+  const r = parseDjCity(DJ);
+  assert.equal(r.length, 2);
+  assert.equal(r[0].org, "대전 중구청");
+  assert.match(r[0].url, /eminwon\.djjunggu\.go\.kr\/.*not_ancmt_mgt_no=48979$/);
+  assert.equal(r[0].postedAt, "2026-12-09");
+  assert.equal(isJobTitle(r[1].title), false, "자원봉사 모집은 일자리가 아님");
+});
+
+test("잡알리오: 근무지·마감일", () => {
+  const [a] = parseAlio(ALIO);
+  assert.equal(a.org, "한국수자원공사");
+  assert.equal(a.applyEnd, "2026-12-16");
+  const j = classify(a);
+  assert.equal(j.bucket, "B");
+  assert.deepEqual(j.targets, ["장애인"]);
+});
+
+test("중구 새올 게시판: 게재기간을 접수 기간으로", () => {
+  const [a] = parseSaeolBoard(JG, "junggu", "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do");
+  assert.equal(a.applyEnd, "2026-12-16");
+  assert.match(a.url, /view\.do\?notAncmtMgtNo=48979$/);
+  assert.equal(classify(a).district, "중구");
+});
+
+test("대덕구: 모바일용 글을 빼고 제목만", () => {
+  const [a] = parseDaedeok(DD);
+  assert.equal(a.title, "2027년 국가금연지원서비스사업 기간제근로자 채용공고");
+  assert.equal(a.applyEnd, "2026-12-15");
+  assert.equal(a.postedAt, "2026-12-09");
+});
+
+test("분류: 묶음·대상·결과 공고", () => {
+  assert.equal(bucketOf("2027년 상반기 공공근로사업 참여자 모집", "대전 동구청"), "C");
+  assert.equal(bucketOf("박사후연구원(분자활성 촉매반응 연구단) 채용", "기초과학연구원"), "A", "분자활성의 '자활'은 자활근로가 아님");
+  assert.equal(bucketOf("교육공무직원 채용", "대전광역시교육청"), "D");
+  assert.equal(stageOf("기간제근로자 서류전형 합격자 및 면접일정 공고"), "결과");
+  assert.equal(stageOf("기간제근로자 채용 공고"), "모집");
+  assert.deepEqual(targetsOf("2027 노인일자리 참여자 모집", "시니어클럽"), ["어르신"]);
+  assert.equal(ymd("26.12.24"), "2026-12-24");
+});
+
+test("마감·접수 중·할 수 있는", () => {
+  const j = classify({ source: "djcity", url: "u", org: "대전 서구청", title: "노인일자리 공익활동 참여자 모집", postedAt: "2026-12-01", applyEnd: "2026-12-10", idKey: "1" });
+  assert.equal(daysLeft(j, "2026-12-09"), 1);
+  assert.equal(isOpen(j, "2026-12-11"), false);
+  assert.equal(mightFit(j, { age: 45 }), false);
+  assert.equal(mightFit(j, { age: 70, basicPension: true }), true);
+  assert.equal(mightFit(j, { age: 70, gu: "유성구" }), false, "구 단위 재정지원 일자리는 그 구 주민");
+  const noEnd = { ...j, applyEnd: undefined };
+  assert.equal(isOpen(noEnd, "2026-12-20"), true);
+  assert.equal(isOpen(noEnd, "2026-12-30"), false);
+});
+
+test("같은 공고는 하나로, 마감일 있는 쪽을 남김", () => {
+  const a = classify({ source: "djcity", url: "http://eminwon.x/1", org: "[중구]", title: "민원접견실 기간제근로자 채용 공고", postedAt: "2026-12-08", idKey: "1" });
+  const b = classify({ source: "junggu", url: "https://www.djjunggu.go.kr/list.do", org: "대전 중구청 행정지원과", title: "민원접견실 기간제근로자 채용 공고", postedAt: "2026-12-08", applyEnd: "2026-12-15", idKey: "2" });
+  const m = mergeJobs([a, b]);
+  assert.equal(m.length, 1);
+  assert.equal(m[0].applyEnd, "2026-12-15");
+  assert.equal(m[0].url, "http://eminwon.x/1", "목록 주소보다 원문 주소");
+});
+
+test("고른 기록 옮기기 링크와 달력", () => {
+  const p = { want: ["djcity:a"], can: [], cannot: [], hideKinds: ["대덕구 · 기간제"], hideIds: [] };
+  assert.deepEqual(decodePicks(encodePicks(p)), p);
+  assert.equal(decodePicks("!!!"), undefined);
+  const j = classify({ source: "alio", url: "https://job.alio.go.kr/recruitview.do?idx=1", org: "한국수자원공사", title: "채용, 공고; 테스트", postedAt: "2026-12-09", applyEnd: "2026-12-16", idKey: "1" });
+  const ics = jobIcs(j, "2026-12-09T06:00:00.000Z");
+  assert.match(ics, /DTSTART;VALUE=DATE:20261216/);
+  assert.ok(ics.includes("채용\\, 공고\\; 테스트"));
+});
+
+test("노인일자리 '담당자' 채용은 참여자 모집이 아님", () => {
+  assert.equal(bucketOf("2027년 노인일자리 담당자(구 전담인력) 채용 공고", "대전 중구청 은행선화동"), "A");
+  assert.deepEqual(targetsOf("2027년 노인일자리 담당자(구 전담인력) 채용 공고", "대전 중구청"), ["누구나"]);
+});
