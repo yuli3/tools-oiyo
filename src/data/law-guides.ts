@@ -78,7 +78,7 @@ export const lawGuides: { slug: string; domain?: DomainId; title: string; descri
   { slug: "insurance-explanation-record", title: "보험 설명·적합성 기록 도우미", description: "금소법 적합성 5가지·설명 7가지를 체크하고 청약철회 기한과 10년 보관일이 들어간 기록 문서를 만들어요." },
   { slug: "ifrs17-csm-simulator", title: "IFRS 17 보험계약마진(CSM) 원리", description: "이행현금흐름·위험조정으로 최초 CSM 또는 손실요소를 계산하고 해마다 풀리는 이익을 보여 줘요." },
   { slug: "kics-solvency-ratio-calculator", title: "지급여력비율(K-ICS) 원리", description: "위험액을 상관계수로 합친 요구자본과 지급여력비율, 적기시정조치 구간을 계산해요." },
-  { slug: "second-brain-setup", title: "제2의 뇌 세팅 꾸러미", description: "개인·1인 사업자·해외에 사는 사람 가운데 고르고 옵시디언·노션·구글 시트 중 하나를 고르면 할 일·기록·고정지출·서류 만료일·거래처·신고 일정·체류일 표와 AI에게 줄 지침을 한 묶음으로 만들어 줘요. 어느 AI에나 붙여 쓸 수 있고 무료예요." },
+  { slug: "second-brain-setup", title: "제2의 뇌 세팅 꾸러미", description: "개인·1인 사업자·해외에 사는 사람 가운데 고르고 옵시디언·노션·구글 시트 중 하나를 고르면 할 일·기록·고정지출·서류 만료일·거래처·신고 일정·체류일 표와 AI에게 줄 지침을 한 묶음으로 만들어 줘요. 피클·오픈워커·오픈닷츠 같은 AI 비서용 세팅도 함께 주고 무료예요." },
   { slug: "my-books-desk", title: "내 사업 자료 작업대", description: "통장·카드 거래내역 파일(CSV·엑셀)을 여러 개 올리면 계정과목을 자동 추천하고, 달별 들어온 돈·나간 돈·쓴 곳, 과세기간별 카드 매입세액 공제 후보와 증빙 확인, 연도별 경비 합계를 정리해요. 무료이고 파일은 브라우저 밖으로 나가지 않아요." },
   { slug: "bookkeeping-data-bridge", title: "장부 입력 자료 정리기", description: "통장·카드 내역을 붙여 넣으면 계정과목 추천, 차변·대변 분개, 카드 매입세액과 불공제, 3만 원 초과 증빙 확인을 하고 세무 프로그램 엑셀 업로드 순서로 CSV를 만들어요." },
   { slug: "journal-entry-analytics", title: "전표 데이터 분석기", description: "벤포드 분포, 주말 입력, 중복, 결재 한도 바로 아래 금액을 찾아 먼저 볼 전표를 정리해요. 데이터는 브라우저 밖으로 나가지 않아요." },

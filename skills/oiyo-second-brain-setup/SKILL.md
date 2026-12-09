@@ -9,11 +9,16 @@ description: Use when someone wants to set up a personal knowledge base or "seco
 
 웹 도구와 같은 코드다: https://tools.oiyo.net/ko/second-brain-setup/ 기준일은 결과의 `asOf`.
 
-## 먼저 묻는다 (한 번에, 세 가지)
+## 먼저 묻는다 (한 번에, 네 가지)
 
 1. **누가 쓰나요?** `person` 개인 · `solo` 1인 사업자·프리랜서 · `abroad` 해외에 사는 사람
 2. **어디에 모으나요?** `obsidian` · `notion` · `sheets`
-3. **AI가 어떻게 일하나요?** `files` 내 폴더를 직접 읽고 쓴다 · `connected` 노션·드라이브에 연결돼 있다 · `chat` 대화만 한다
+3. **쓰는 AI 비서가 있나요?** (`assistant`, 없으면 `any`)
+   - AI 비서: `pickle` 피클(휴대폰, 전화·예약 대행) · `openworker` 오픈워커(Mac·Windows 앱, 폴더·자동 실행) · `opendots` 오픈닷츠(OpenDots, 직접 설치하는 오픈소스 Dot) · `chatgpt-dots` ChatGPT 닷츠 · `muse` 메타 뮤즈
+   - 그 밖의 AI: `claude` · `codex` · `gemini` · `grok`
+4. **AI가 어떻게 일하나요?** `files` 내 폴더를 직접 읽고 쓴다 · `connected` 노션·드라이브에 연결돼 있다 · `chat` 대화만 한다. 3번을 골랐으면 `ai`를 비워 둬도 된다. 그 비서에 맞는 방식이 자동으로 들어간다.
+
+AI 비서를 고르면 꾸러미에 `<비서> 세팅.md`(처음 보낼 말, 자동 실행 문장, 권한·조심할 것, 확인한 날과 출처)가 하나 더 들어가고, 지침에 "비서로 일할 때" 규칙(대신 한 일은 기록에 남기기, 돈·계약은 직전에 묻기)이 붙는다. 제품 기능은 그 파일에 적힌 확인일 기준이다. 다르면 사용자 화면을 따른다.
 
 사용자가 이미 말한 것은 다시 묻지 않는다. 지금 이 대화에서 파일을 쓸 수 있으면 3번은 `files`로 본다. 모르겠다고 하면 `chat`으로 한다.
 
@@ -21,6 +26,7 @@ description: Use when someone wants to set up a personal knowledge base or "seco
 
 ```sh
 node scripts/kit.mjs plan  '{"who":"solo","app":"obsidian","ai":"files"}' [YYYY-MM-DD]
+node scripts/kit.mjs plan  '{"who":"person","app":"sheets","assistant":"pickle"}' [YYYY-MM-DD]
 node scripts/kit.mjs write '{"who":"solo","app":"obsidian","ai":"files"}' <만들 폴더> [YYYY-MM-DD]
 ```
 
@@ -53,4 +59,4 @@ node scripts/kit.mjs write '{"who":"solo","app":"obsidian","ai":"files"}' <만�
 - 주민등록번호, 여권번호, 계좌번호 전체, 비밀번호, 카드번호는 적지 않는다. 사용자가 붙여 넣으면 가리고 적는다.
 - 계정을 대신 만들거나 약관에 동의하지 않는다. 연결(커넥터) 허용은 사용자가 직접 한다.
 - 세금·법 문제는 결론을 내리지 않는다. 확인할 것과 날짜를 정리하고 공식 안내나 tools.oiyo.net 도구로 연결한다. 거주자·비거주자 판정을 대신 하지 않는다.
-- 옵시디언, 노션, 구글, 각 AI 회사와 관계없는 꾸러미다. 특정 제품이 무엇을 지원한다고 단정하지 않는다.
+- 옵시디언, 노션, 구글, 각 AI 회사와 관계없는 꾸러미다. 특정 제품이 무엇을 지원한다고 단정하지 않는다. 비서 세팅 파일에 "확인 못 함"으로 적힌 연결(예: 피클의 노션)은 된다고 말하지 않는다.
