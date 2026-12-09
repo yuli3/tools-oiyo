@@ -112,3 +112,18 @@ test("전국: 근무지 칸·기관 이름으로 시도·시군구를 고른다"
   const d = classify({ source: "junggu", url: "u", org: "대전 중구청", title: "문화동 행정복지센터 기간제 채용", postedAt: "2026-12-09", idKey: "6" });
   assert.deepEqual([d.sidos, d.district], [["daejeon"], "중구"]);
 });
+
+test("인사혁신처 API: 시군구 코드로 시도를 고른다", async () => {
+  const { parseMpmApi } = await import("./daejeon-jobs.ts");
+  const xml = `<response><body><items>
+<item><areacode>47230</areacode><begindate>20261210</begindate><enddate>20261217</enddate><idx>401252</idx><insttname>경상북도 영천시 보건소</insttname><regdate>20261207</regdate><title>2027년도 영천시보건소 기간제근로자(의사) 채용 재공고</title></item>
+<item><areacode>11110,36110</areacode><begindate>20261211</begindate><enddate>20261217</enddate><idx>401309</idx><insttname>인구전략위원회 사무처</insttname><regdate>20261207</regdate><title>인구전략위원회 전문임기제공무원 경력경쟁채용시험 공고</title></item>
+<item><areacode>00000</areacode><begindate> </begindate><enddate>20270104</enddate><idx>401311</idx><insttname>통일부 국립평화통일민주교육원</insttname><regdate>20261207</regdate><title>[공고] 국립평화통일민주교육원 공무직근로자(전기) 채용공고</title></item>
+</items></body></response>`;
+  const jobs = parseMpmApi(xml).map(classify);
+  assert.equal(jobs.length, 3);
+  assert.deepEqual([jobs[0].sidos, jobs[0].district, jobs[0].applyEnd], [["gyeongbuk"], "영천시", "2026-12-17"]);
+  assert.deepEqual(jobs[1].sidos, ["seoul", "sejong"]);
+  assert.deepEqual([jobs[2].sidos, jobs[2].applyStart], [[], undefined]);
+  assert.match(jobs[0].url, /empmnsn=401252$/);
+});

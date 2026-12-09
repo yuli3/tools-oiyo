@@ -503,3 +503,36 @@ export function sidosOfPlace(place: string): SidoCode[] {
   }
   return [...out];
 }
+
+/** 행정표준코드(시군구 5자리)의 앞 두 자리 → 시도. 인사혁신처 공공취업정보 API의 areacode에 쓴다.
+ *  강원(42→51)·전북(45→52)은 특별자치도 출범 뒤 바뀐 코드도 함께 받는다. 전남광주는 옛 광주(29)·전남(46) 코드를 읽는다. */
+const AREA_PREFIX: Record<string, SidoCode> = {
+  "11": "seoul",
+  "26": "busan",
+  "27": "daegu",
+  "28": "incheon",
+  "29": "gwangju-jeonnam",
+  "30": "daejeon",
+  "31": "ulsan",
+  "36": "sejong",
+  "41": "gyeonggi",
+  "42": "gangwon",
+  "51": "gangwon",
+  "43": "chungbuk",
+  "44": "chungnam",
+  "45": "jeonbuk",
+  "52": "jeonbuk",
+  "46": "gwangju-jeonnam",
+  "47": "gyeongbuk",
+  "48": "gyeongnam",
+  "50": "jeju",
+};
+/** "11110,36110" → ["seoul","sejong"]. "00000"(전국·미지정)이나 모르는 코드는 뺀다. */
+export function sidosOfAreaCodes(codes: string): SidoCode[] {
+  const out = new Set<SidoCode>();
+  for (const c of codes.split(/[,\s]+/)) {
+    const s = AREA_PREFIX[c.slice(0, 2)];
+    if (s) out.add(s);
+  }
+  return [...out];
+}
