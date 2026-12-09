@@ -1,0 +1,12 @@
+name: Daejeon jobs probe
+on:
+  push:
+    branches: [claude/project-thread-pji1hs]
+    paths: ['scripts/daejeon-jobs/**', '.github/workflows/daejeon-jobs-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -s https://ipinfo.io/country || true
+      - run: bash scripts/daejeon-jobs/probe.sh
