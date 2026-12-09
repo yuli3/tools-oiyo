@@ -1,9 +1,9 @@
-// 법령 길잡이 17분야 (2026-11-16, 11-17 관세·특허·감정평가·중개, 11-20 건축·보건·가사·복지급여 추가). 엔진: src/lib/kr-expert-guide-2026.ts.
+// 법령 길잡이 18분야 (2026-11-16, 11-17 관세·특허·감정평가·중개, 11-20 건축·보건·가사·복지급여 추가). 엔진: src/lib/kr-expert-guide-2026.ts.
 // 자격 명칭(세무사·노무사 등)을 이름에 쓰지 않아요(각 자격법의 유사명칭 금지, 개정 세무사법 제20조 제3항).
 import type { DomainId } from "../lib/kr-expert-guide-2026";
 
 export const lawGuides: { slug: string; domain?: DomainId; title: string; description: string }[] = [
-  { slug: "law-guide", title: "법령 길잡이 17분야", description: "세금·회계·노동·행정·등기·보험·관세·특허·감정평가·부동산 중개·건축·의료·이혼·복지급여·소비자 환불 문제를 고르면 먼저 필요한 질문을 하고, 근거 조문과 신고·신청 기한(D-day), 계산기, 무료 공공 창구를 정리해 줘요." },
+  { slug: "law-guide", title: "법령 길잡이 18분야", description: "세금·회계·노동·행정·등기·보험·관세·특허·감정평가·부동산 중개·건축·의료·이혼·복지급여·소비자 환불·금융 문제를 고르면 먼저 필요한 질문을 하고, 근거 조문과 신고·신청 기한(D-day), 계산기, 무료 공공 창구를 정리해 줘요." },
   { slug: "tax-law-guide", domain: "tax", title: "세금 법령 길잡이", description: "고지서 불복, 신고 누락·수정신고, 상속·증여, 집 팔 때 양도세의 기한과 근거 조문, 가산세 감면 구간을 질문 몇 개로 정리해요." },
   { slug: "accounting-law-guide", domain: "accounting", title: "회계·장부 법령 길잡이", description: "복식부기·간편장부·성실신고 대상, 외부감사 대상인지, 법인세 신고와 배당 한도를 기준표와 조문으로 판정해요." },
   { slug: "labor-law-guide", domain: "labor", title: "노동법 길잡이", description: "해고·임금체불·직장 내 괴롭힘·산재에서 5인 미만 여부, 구제신청 3개월 같은 기한, 근거 조문과 무료 상담 창구를 알려 줘요." },
@@ -20,6 +20,7 @@ export const lawGuides: { slug: string; domain?: DomainId; title: string; descri
   { slug: "welfare-benefit-law-guide", domain: "welfare", title: "복지급여 길잡이", description: "기초생활수급 신청과 결정 30일, 탈락·중지 이의신청 90일, 갑자기 생계가 막막할 때 긴급복지(129) 요청 순서와 가져갈 서류를 정리해요." },
   { slug: "consumer-refund-law-guide", domain: "consumer", title: "소비자·온라인 구매 법령 길잡이", description: "온라인 구매 청약철회 7일(광고와 다르면 3개월·안 날부터 30일), 방문·전화판매 14일, 할부 7일과 항변권, 헬스장·학습지 중도 해지를 날짜로 정리해요." },
   { slug: "traffic-accident-law-guide", domain: "traffic", title: "교통사고 법령 길잡이", description: "사고 직후 할 일, 12대 중과실·도주·중상해처럼 종합보험이 있어도 형사처벌되는 경우, 상대 보험사 직접 청구·가불금, 뺑소니·무보험 정부보장사업, 손해배상 3년 기한을 정리해요." },
+  { slug: "finance-law-guide", domain: "finance", title: "금융·자산 법령 길잡이", description: "투자 조언·리딩방·상품 권유가 등록·신고된 곳인지, 대출 중개 수수료와 미등록 대부, 원금 보장 투자 권유(유사수신), 채무조정·개인회생 신청 요건을 질문으로 가려요. 자본시장법·금융소비자보호법·대부업법·유사수신행위법·채무자회생법 조문과 금융감독원 1332 같은 무료 창구를 알려 줘요." },
   { slug: "privacy-law-guide", domain: "privacy", title: "개인정보 법령 길잡이", description: "고객 정보 유출 72시간 통지·신고 기준(1천 명·민감정보·해킹), 내 정보가 유출됐을 때 할 일과 300만 원 법정손해배상, 처리방침 필수 항목을 질문으로 정리해요." },
   { slug: "inheritance-share-calculator", title: "법정상속분·유류분 계산기", description: "배우자·자녀·부모 구성으로 법정상속분(배우자 1.5배)과 유류분(자녀·배우자 1/2, 부모 1/3) 부족액을 계산해요. 2026 민법 개정(형제자매 유류분 삭제, 부양·기여 대가 증여 제외, 가액반환)과 청구 기한 1년·10년을 반영했어요." },
   { slug: "auction-distribution-calculator", title: "경매 배당·최우선변제 계산기", description: "근저당 설정일 기준 소액임차인 표와 매각대금 1/2 한도로 최우선변제를 따지고, 임금·당해세·근저당·확정일자 순서로 내 보증금이 얼마나 돌아오는지 어림해요." },
@@ -49,7 +50,7 @@ export const lawGuides: { slug: string; domain?: DomainId; title: string; descri
   { slug: "midyear-leaver-year-end-settlement", title: "중도퇴사자 연말정산 계산기", description: "퇴사할 때 회사가 한 연말정산과 다음 해 5월 종합소득세 신고로 부양가족·카드·의료비·월세를 더했을 때 환급액을 비교해요." },
   { slug: "client-deadline-board", title: "고객별 신고 마감 보드", description: "맡은 고객의 사업자 유형·부가세·직원 여부만 넣으면 부가세·종합소득세·법인세·원천세·지급명세서 마감을 날짜별로 모아 D-day, 인쇄, 달력 파일(.ics)로. 고객 목록은 브라우저에만." },
   { slug: "pro-office", title: "실무 오피스(나라별 세무·노무·행정·법무 방)", description: "안내 데스크에서 나라를 고르고 세무실·노무실·행정·생활실·법무실·재무설계실(한국 본관은 보험실·부동산실·창업·경영실·복지·의료실까지)에 들어가 접수 질문, 계산 도구, Claude 스킬·MCP, 상담 결과지 인쇄까지. 한국 본관과 해외 11개국." },
-  { slug: "pro-competency-map", title: "전문 직업 역량 지도", description: "세무·회계·노무·행정·등기·보험·관세·특허·감정평가·중개·건축·의료·가사·복지·경영·가맹·공동주택관리·산업안전 20개 직업의 역량 179개를 7가지로 분류하고, 역량마다 계산 도구·Claude 스킬·MCP를 연결했어요. 일반인도 쓰는 역량만 골라 볼 수 있어요." },
+  { slug: "pro-competency-map", title: "전문 직업 역량 지도", description: "세무·회계·노무·행정·등기·보험·관세·특허·감정평가·중개·건축·의료·가사·복지·경영·가맹·공동주택관리·산업안전·금융 21개 직업의 역량 188개를 7가지로 분류하고, 역량마다 계산 도구·Claude 스킬·MCP를 연결했어요. 일반인도 쓰는 역량만 골라 볼 수 있어요." },
   { slug: "world-pro-scope-map", title: "주요 나라 전문가 업무 범위 지도", description: "세금 신고 대리·세무 상담·법정 감사·장부 작성·소송 대리·등기·체류 신청 같은 일 15가지를 12개 나라에서 누가 할 수 있는지 법령 근거와 함께 정리했어요. 읽지 못한 칸은 미확인으로 뒀어요." },
   { slug: "fine-reduction-calculator", title: "과태료 감경·가산금 계산기", description: "의견제출 기한 안 자진납부 20% 감경, 사회적 약자 50% 감경, 늦게 내면 가산금 3%와 매월 1.2%(최대 75%)를 계산해요." },
   { slug: "permit-document-checklist", title: "영업신고·허가 준비 서류 점검표", description: "음식점·통신판매업·미용업 신고 서류와 건축물 용도 같은 미리 확인할 점을 체크하고 사업자등록 기한을 계산해요." },

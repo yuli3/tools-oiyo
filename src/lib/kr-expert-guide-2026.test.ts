@@ -159,7 +159,7 @@ test("보험 주제: 질문·기한·확인할 점", () => {
 });
 
 test("분야 팩: 관세·특허·감정평가·중개가 붙고 기한이 맞아요", () => {
-  assert.equal(Object.keys(PROFESSIONS).length, 17);
+  assert.equal(Object.keys(PROFESSIONS).length, 18);
   for (const d of ["customs", "ip", "appraisal", "realty"] as const) {
     assert.ok(TOPICS.filter((t) => t.domain === d).length >= 2, d);
     assert.ok(STATUTES.some((x) => x.domain === d), d);
@@ -275,4 +275,24 @@ test("분야 팩 11-20: 교통사고 17분야, 12대 중과실·보험 특례", 
   assert.equal(v[0].due, "2029-11-20");
   assert.equal(suggestTopics("교통사고 가해자 12대 중과실 신호위반")[0].id, "traffic-driver");
   assert.equal(findStatutes("가불금")[0].id, "capa-11");
+});
+
+test("분야 팩 12-09: 금융·자산 18분야, 등록·수수료·개인회생 기준", () => {
+  assert.equal(TOPICS.filter((t) => t.domain === "finance").length, 4);
+  assert.ok(STATUTES.filter((x) => x.domain === "finance").length >= 16);
+  assert.ok(SCOPE_MATRIX.some((m) => m.who.finance === "yes"));
+  const fee = intake("fin-loan-check", { registered: "yes", fee: "yes" });
+  assert.ok(fee.flags.some((f) => f.tone === "warn" && f.cite === "대부업법 제11조의2"));
+  const over = intake("fin-debt-relief", { income: "yes", unsecured: 1_200_000_000 });
+  assert.ok(over.flags.some((f) => f.tone === "warn" && f.cite?.includes("제579조")));
+  const ok = intake("fin-debt-relief", { income: "yes", unsecured: 50_000_000, secured: 200_000_000 });
+  assert.ok(ok.flags.some((f) => f.tone === "good"));
+  assert.ok(!ok.flags.some((f) => f.tone === "warn"));
+  const pool = intake("fin-advice-check", { kind: "pool", guarantee: "yes", sent: "yes" });
+  assert.ok(pool.flags.filter((f) => f.tone === "warn").length >= 2);
+  assert.ok(pool.handOff);
+  assert.equal(suggestTopics("리딩방에서 원금 보장한다고 해요")[0].id, "fin-advice-check");
+  assert.equal(suggestTopics("빚을 못 갚아서 개인회생 알아봐요")[0].id, "fin-debt-relief");
+  assert.equal(intake("fin-pro-scope", { work: "coach" }).handOff, null);
+  assert.equal(intake("fin-pro-scope", { work: "personal" }).flags[0].cite, "자본시장법 제17조");
 });

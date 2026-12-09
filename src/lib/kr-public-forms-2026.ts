@@ -7,7 +7,7 @@ export const FORMS_AS_OF = "2026-11-20";
 export type PortalId =
   | "gov" | "hometax" | "wetax" | "moel" | "nlrc" | "comwel" | "work24" | "insure4" | "ecfs" | "scourt" | "iros" | "efamily"
   | "simpan" | "tt" | "epeople" | "open" | "privacy" | "ccn" | "hikorea" | "unipass" | "patent" | "bokjiro" | "kmedi"
-  | "fcsc" | "eais" | "rtms" | "klac" | "efine";
+  | "fcsc" | "eais" | "rtms" | "klac" | "efine" | "fss" | "ccrs";
 
 export const PORTALS: Record<PortalId, { name: string; url: string }> = {
   gov: { name: "정부24", url: "https://www.gov.kr/" },
@@ -38,6 +38,8 @@ export const PORTALS: Record<PortalId, { name: string; url: string }> = {
   rtms: { name: "부동산거래관리시스템", url: "https://rtms.molit.go.kr/" },
   klac: { name: "대한법률구조공단", url: "https://www.klac.or.kr/" },
   efine: { name: "교통민원24(이파인)", url: "https://www.efine.go.kr/" },
+  fss: { name: "금융감독원", url: "https://www.fss.or.kr/" },
+  ccrs: { name: "신용회복위원회", url: "https://www.ccrs.or.kr/" },
 };
 
 export interface FormLink {
@@ -99,6 +101,10 @@ export const TOPIC_FORMS: Record<string, FormLink[]> = {
   "privacy-policy": [f("처리방침 작성 지침", "privacy", "검색: 처리방침 작성 지침")],
   "traffic-victim": [f("교통사고 사실 확인원", "efine", "검색: 교통사고 사실 확인원"), f("손해배상 소장", "ecfs", "검색: 손해배상 소장"), f("무료 법률 상담", "klac", "검색: 무료 법률 상담")],
   "traffic-driver": [f("교통사고 사실 확인원", "efine", "검색: 교통사고 사실 확인원"), f("범칙금·벌점 조회", "efine", "검색: 범칙금·벌점 조회")],
+  "fin-advice-check": [f("제도권 금융회사 조회", "fss", "검색: 제도권 금융회사 조회"), f("유사투자자문업자 신고 현황", "fss", "검색: 유사투자자문업자 신고 현황"), f("불법 금융 신고", "fss", "검색: 불법금융신고센터")],
+  "fin-loan-check": [f("등록 대부업체 조회", "fss", "검색: 등록대부업체 통합조회"), f("불법사금융 신고", "fss", "검색: 불법사금융 신고")],
+  "fin-debt-relief": [f("채무조정 신청", "ccrs", "검색: 채무조정 신청"), f("개인회생 신청서 양식", "scourt", "검색: 개인회생 신청서"), f("무료 법률 상담", "klac", "검색: 무료 법률 상담")],
+  "fin-pro-scope": [f("유사투자자문업 신고 안내", "fss", "검색: 유사투자자문업 신고")],
 };
 
 /** 주제의 서식·신청 화면 목록(주소 포함) */

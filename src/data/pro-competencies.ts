@@ -7,7 +7,7 @@
 import type { DomainId } from "../lib/kr-expert-guide-2026";
 
 export type CategoryId = "law" | "calc" | "deadline" | "docs" | "consult" | "ethics" | "digital";
-export type JobId = "tax" | "cpa" | "labor" | "admin" | "court" | "actuary" | "adjuster" | "agent" | "customs" | "patent" | "appraiser" | "broker" | "architect" | "medic" | "family" | "social" | "mgmt" | "franchise" | "housing" | "safety";
+export type JobId = "tax" | "cpa" | "labor" | "admin" | "court" | "actuary" | "adjuster" | "agent" | "customs" | "patent" | "appraiser" | "broker" | "architect" | "medic" | "family" | "social" | "mgmt" | "franchise" | "housing" | "safety" | "fin";
 export type Audience = "pro" | "public";
 
 export const COMPETENCY_AS_OF = "2026-11-21";
@@ -43,6 +43,7 @@ export const JOBS: { id: JobId; name: string; domain?: DomainId; act: string; su
   { id: "mgmt", name: "경영지도사", act: "중소기업진흥에 관한 법률(지도사)", summary: "중소기업 경영 진단·지도: 전략·마케팅·재무·인사·생산 관리 자문(독점 업무는 아님)" },
   { id: "franchise", name: "가맹거래사", act: "가맹사업거래의 공정화에 관한 법률 제28조", summary: "가맹사업 사업성 검토, 정보공개서·가맹계약서 작성·수정 자문, 분쟁조정 신청 대행" },
   { id: "safety", name: "산업안전·보건 실무자", act: "산업안전보건법, 중대재해 처벌 등에 관한 법률", summary: "사업장 안전보건관리체계, 위험성평가, 안전보건교육, 재해 보고와 재발 방지(안전관리자·보건관리자·지도사 영역)" },
+  { id: "fin", name: "금융상품 자문·판매 종사자", domain: "finance", act: "자본시장법 제17조·제101조, 금융소비자보호법 제11조·제12조, 대부업법 제3조", summary: "등록한 투자자문·일임, 신고한 유사투자자문, 금융상품 판매 대리·중개, 대출 모집, 대부중개: 적합성 확인과 설명, 금지 행위 준수" },
   { id: "housing", name: "주택관리사", act: "공동주택관리법 제64조·제67조", summary: "의무관리대상 공동주택의 관리사무소장: 시설·회계·장기수선·하자 관리와 입주자대표회의 지원" },
 ];
 
@@ -290,6 +291,16 @@ export const COMPETENCIES: Competency[] = [
   c("hm-docs", "housing", "docs", "관리비 공개와 회계 서류", "관리비 등을 다음 달 말일까지 공개하고, 장부와 증빙을 보관해요.", { tools: ["pro-document-reading-guide"] }),
   c("hm-kapt", "housing", "digital", "공동주택관리정보시스템 공개", "관리비·입찰 정보를 공동주택관리정보시스템에 올리고 다른 단지와 비교해요.", {}),
   c("hm-scope", "housing", "ethics", "관리사무소장 배치와 책임", "의무관리대상은 주택관리사(보)를 관리사무소장으로 둬야 하고, 손해배상 책임을 보장하는 보증을 들어야 해요(공동주택관리법 제64조·제66조).", { tools: ["apartment-management-check"], skills: [LAW] }),
+  // 금융상품 자문·판매 종사자 (2026-12-09 돈·자산 묶음). 상품·종목·대출을 추천하지 않아요.
+  c("fin-law", "fin", "law", "자본시장법·금융소비자보호법·대부업법 읽기", "투자자문·일임 등록, 유사투자자문 신고, 판매업자 등록, 대부업 등록 조문을 찾아 읽어요.", { tools: ["finance-law-guide"], skills: [LAW], mcp: ["search_kr_statutes"], audience: ["pro", "public"] }),
+  c("fin-suit", "fin", "consult", "적합성 확인과 설명", "권하기 전에 재산·소득·목적을 파악하고 중요한 사항을 이해할 수 있게 설명해요(금융소비자보호법 제17조·제19조).", { tools: ["finance-law-guide", "household-money-checkup"], skills: [LAW], mcp: ["start_kr_law_intake"], audience: ["pro", "public"] }),
+  c("fin-pension", "fin", "calc", "은퇴·연금 계산", "국민연금 예상액과 조기·연기 수령, 퇴직연금 DB·DC, 사적연금 과세 방식을 숫자로 비교해요.", { tools: ["national-pension-estimate-calculator", "national-pension-early-deferred-calculator", "retirement-pension-db-dc-calculator", "private-pension-separate-tax-calculator"], mcp: ["compare_kr_private_pension_tax"], audience: ["pro", "public"] }),
+  c("fin-save", "fin", "calc", "저축·절세 계좌 비교", "예·적금 이자, 복리, ISA와 연금저축의 세금 차이를 계산해요.", { tools: ["savings-comparison-calculator", "compound-interest-calculator", "isa-calculator", "isa-vs-pension-calculator"], mcp: ["calculate_compound_interest"], audience: ["pro", "public"] }),
+  c("fin-loan", "fin", "calc", "대출 한도와 수수료 점검", "DSR로 한도를 보고, 대부중개업자가 빌리는 사람에게 수수료를 받는지 점검해요(대부업법 제11조의2).", { tools: ["dsr-calculator", "finance-law-guide"], skills: [LAW], audience: ["pro", "public"] }),
+  c("fin-debt", "fin", "consult", "빚 조정 길 찾기", "신용회복위원회 채무조정과 개인회생 신청 요건(담보 15억·무담보 10억 이하)을 질문으로 가려요(서민금융법 제71조, 채무자회생법 제579조).", { tools: ["debt-crisis-consult-prep", "finance-law-guide"], skills: [LAW], mcp: ["start_kr_law_intake"], audience: ["pro", "public"] }),
+  c("fin-undo", "fin", "deadline", "청약철회·위법계약해지 기한", "금융상품 청약철회와 위법계약해지를 쓸 수 있는 기간을 조문으로 확인해요(금융소비자보호법 제46조·제47조).", { tools: ["insurance-law-guide"], skills: [LAW], audience: ["pro", "public"] }),
+  c("fin-docs", "fin", "docs", "설명서와 상담 기록", "설명한 내용과 건넨 설명서를 기록으로 남겨요. 설명의무를 어기면 손해배상 책임이 생겨요(금융소비자보호법 제19조·제44조).", { tools: ["finance-law-guide"], skills: [LAW] }),
+  c("fin-scope", "fin", "ethics", "등록·신고 범위와 금지 행위", "등록 없이 투자자문·일임을 못 하고, 유사투자자문은 신고가 필요하며 개별 상담은 할 수 없어요. 원금 보장을 약속하며 돈을 모으면 유사수신이에요(자본시장법 제17조·제101조, 유사수신행위법 제3조).", { tools: ["finance-law-guide"], skills: [LAW], mcp: ["get_kr_professional_scope"], exclusive: true }),
 ];
 
 /** 링크한 도구의 짧은 한국어 이름. 테스트가 COMPETENCIES에 쓰인 slug와 1:1로 맞는지 봐요. */
@@ -358,7 +369,16 @@ export const TOOL_NAMES: Record<string, string> = {
   "general-vs-simplified-vat-calculator": "간이 vs 일반과세",
   "incorporation-conversion-calculator": "법인전환 계산기",
   "tax-savings-roadmap": "절세 로드맵",
-  "law-guide": "법령 길잡이 17분야",
+  "law-guide": "법령 길잡이 18분야",
+  "finance-law-guide": "금융·자산 법령 길잡이",
+  "household-money-checkup": "가계 재무 건강검진",
+  "national-pension-estimate-calculator": "국민연금 예상액 계산기",
+  "national-pension-early-deferred-calculator": "국민연금 조기·연기 수령 비교",
+  "retirement-pension-db-dc-calculator": "퇴직연금 DB·DC 비교",
+  "savings-comparison-calculator": "예·적금 비교 계산기",
+  "isa-calculator": "ISA 절세 계산기",
+  "dsr-calculator": "스트레스 DSR 한도 계산기",
+  "debt-crisis-consult-prep": "빚·생활위기 상담 준비서",
   "financial-ratio-trend": "재무비율 추세",
   "cost-accounting-simulator": "원가계산 시뮬레이터",
   "dcf-valuation-calculator": "DCF 기업가치",
@@ -458,7 +478,7 @@ export const TOOL_NAMES: Record<string, string> = {
 
 /** 링크할 수 있는 스킬. 소스는 tools-oiyo skills/, 공개 배포는 github.com/yuli3/oiyo-skills. */
 export const SKILLS: Record<string, { name: string; zip: string }> = {
-  "oiyo-kr-law-guide": { name: "법령 길잡이 17분야", zip: "/downloads/oiyo-kr-law-guide-skill.zip" },
+  "oiyo-kr-law-guide": { name: "법령 길잡이 18분야", zip: "/downloads/oiyo-kr-law-guide-skill.zip" },
   "kr-tax-advisor": { name: "세무·회계 실무 보조", zip: "/downloads/oiyo-kr-tax-advisor-skill.zip" },
   "oiyo-kr-benefits-navigator": { name: "생활 지원금·노동권 길잡이", zip: "/downloads/oiyo-kr-benefits-navigator-skill.zip" },
   "oiyo-business-strategist": { name: "경영 전략 참모", zip: "/downloads/oiyo-business-strategist-skill.zip" },

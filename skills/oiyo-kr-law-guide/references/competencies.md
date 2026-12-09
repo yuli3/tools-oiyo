@@ -79,7 +79,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `analyze_journal_entries`
   - 스킬: kr-tax-advisor
 - **세무대리 범위와 성실의무** [업무 범위·윤리]: 세무대리는 세무사 업무예요(세무사법 제2조). 개정 제20조 제3항(2026-06-24 시행)은 무자격자의 세무대리 암시 광고도 금지해요.
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 - **홈택스 전자신고·자료 조회** [전자 업무·데이터]: 간소화 자료, 전자세금계산서, 신고서 제출 화면을 다루는 실무 역량이에요.
@@ -123,7 +123,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `calculate_unit_economics_runway`
   - 스킬: oiyo-business-strategist
 - **독립성과 감사 업무 범위** [업무 범위·윤리] (자격사 업무와 맞닿음: 정보만): 회계감사는 공인회계사 업무예요(공인회계사법 제2조). 이해관계가 있는 회사의 감사는 제한돼요(제21조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 - **감사 데이터 분석** [전자 업무·데이터]: 전표 전수 분석, 이상 거래 탐지 같은 데이터 기반 감사 기법이에요.
@@ -170,7 +170,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `calculate_kr_injury_leave_pay`, `calculate_unemployment_benefits`, `check_kr_voluntary_quit_unemployment`
   - 스킬: oiyo-kr-benefits-navigator
 - **대리·서류 작성의 독점 범위** [업무 범위·윤리]: 노동 상담은 누구나 할 수 있지만, 사건 대리·서류 작성·노무관리진단은 공인노무사 업무예요(공인노무사법 제2조·제27조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 - **고용24·노동포털 전자 신고** [전자 업무·데이터]: 4대보험 취득·상실 신고, 진정 접수 같은 전자 창구 실무예요.
@@ -216,7 +216,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `start_kr_law_intake`
   - 스킬: oiyo-kr-law-guide
 - **행정사 업무 범위** [업무 범위·윤리]: 행정기관 제출 서류 작성·제출 대행은 행정사 업무예요(행정사법 제2조·제3조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
@@ -260,7 +260,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
 - **채무 조정 선택지** [상담·설계] (일반인도 씀): 개인회생 변제액과 기간을 계산해 선택지를 비교해요.
   - 도구: 개인회생 계산기 https://tools.oiyo.net/ko/personal-rehabilitation-calculator/
 - **법무사 업무 범위** [업무 범위·윤리]: 등기·공탁 신청 대리와 법원 제출 서류 작성은 법무사 업무예요(법무사법 제2조). 소송 대리는 변호사 업무예요(변호사법 제109조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 - **인터넷등기소·전자소송** [전자 업무·데이터]: 등기부 열람, 전자소송 제출 같은 전자 창구 실무예요.
@@ -398,7 +398,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **통관업 범위와 명칭 제한** [업무 범위·윤리]: 관세사·관세법인·통관취급법인만 남의 의뢰로 통관업을 하고(관세사법 제3조), 유사명칭을 쓸 수 없어요(제25조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
@@ -434,7 +434,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **변리 업무 범위와 명칭 제한** [업무 범위·윤리]: 변리사가 아니면 특허 등 대리를 업으로 할 수 없고(변리사법 제21조), 유사명칭을 쓸 수 없어요(제22조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
@@ -469,7 +469,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **감정평가 업무 범위와 명칭 제한** [업무 범위·윤리]: 감정평가는 사무소·법인 소속 감정평가사가 하고(감정평가법 제21조·제29조), 유사명칭을 쓸 수 없어요(제22조).
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
@@ -639,11 +639,11 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 도구: 사업자 필수 체크리스트 https://tools.oiyo.net/ko/business-must-do-checklist/ · 경영 도구 모음 https://tools.oiyo.net/ko/business-toolkit/
   - 스킬: oiyo-business-strategist
 - **경영 문제의 법령 연결** [법령 해석] (일반인도 씀): 운영 문제가 세금·노무·행정·보험 중 어디에 걸리는지 찾아 해당 길잡이로 넘겨요.
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `start_kr_law_intake`
   - 스킬: oiyo-kr-law-guide, oiyo-business-strategist
 - **자문 범위** [업무 범위·윤리]: 경영 지도는 독점 업무가 아니지만, 세무대리·노무 대리·법률 사무는 해당 자격사에게 넘겨요.
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
@@ -669,7 +669,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 스킬: oiyo-kr-law-guide
 - **정보공개서 열람과 등록** [전자 업무·데이터] (준비 중): 공정위 가맹사업거래 누리집에서 등록된 정보공개서를 비교해요.
 - **가맹거래사 업무 범위** [업무 범위·윤리]: 사업성 검토, 정보공개서·계약서 자문, 분쟁조정 신청 대행이 업무예요(가맹사업법 제28조). 소송 대리는 변호사예요.
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - 스킬: oiyo-kr-law-guide
 
 ## 산업안전·보건 실무자 (산업안전보건법, 중대재해 처벌 등에 관한 법률)
@@ -701,7 +701,43 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `calculate_kr_injury_leave_pay`, `calculate_kr_injury_disability_benefit`
   - 스킬: oiyo-kr-law-guide
 - **자문 범위** [업무 범위·윤리]: 법령 정보와 계산까지만 해요. 수사·재판 대응은 변호사, 산재 보상 청구는 근로복지공단·노무사, 보고·신고는 사업주가 직접 해요.
-  - 도구: 법령 길잡이 17분야 https://tools.oiyo.net/ko/law-guide/
+  - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
+  - MCP: `get_kr_professional_scope`
+  - 스킬: oiyo-kr-law-guide
+
+## 금융상품 자문·판매 종사자 (자본시장법 제17조·제101조, 금융소비자보호법 제11조·제12조, 대부업법 제3조)
+
+등록한 투자자문·일임, 신고한 유사투자자문, 금융상품 판매 대리·중개, 대출 모집, 대부중개: 적합성 확인과 설명, 금지 행위 준수
+
+- **자본시장법·금융소비자보호법·대부업법 읽기** [법령 해석] (일반인도 씀): 투자자문·일임 등록, 유사투자자문 신고, 판매업자 등록, 대부업 등록 조문을 찾아 읽어요.
+  - 도구: 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/
+  - MCP: `search_kr_statutes`
+  - 스킬: oiyo-kr-law-guide
+- **적합성 확인과 설명** [상담·설계] (일반인도 씀): 권하기 전에 재산·소득·목적을 파악하고 중요한 사항을 이해할 수 있게 설명해요(금융소비자보호법 제17조·제19조).
+  - 도구: 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/ · 가계 재무 건강검진 https://tools.oiyo.net/ko/household-money-checkup/
+  - MCP: `start_kr_law_intake`
+  - 스킬: oiyo-kr-law-guide
+- **은퇴·연금 계산** [계산·평가] (일반인도 씀): 국민연금 예상액과 조기·연기 수령, 퇴직연금 DB·DC, 사적연금 과세 방식을 숫자로 비교해요.
+  - 도구: 국민연금 예상액 계산기 https://tools.oiyo.net/ko/national-pension-estimate-calculator/ · 국민연금 조기·연기 수령 비교 https://tools.oiyo.net/ko/national-pension-early-deferred-calculator/ · 퇴직연금 DB·DC 비교 https://tools.oiyo.net/ko/retirement-pension-db-dc-calculator/ · 사적연금 분리 vs 종합과세 계산기 https://tools.oiyo.net/ko/private-pension-separate-tax-calculator/
+  - MCP: `compare_kr_private_pension_tax`
+- **저축·절세 계좌 비교** [계산·평가] (일반인도 씀): 예·적금 이자, 복리, ISA와 연금저축의 세금 차이를 계산해요.
+  - 도구: 예·적금 비교 계산기 https://tools.oiyo.net/ko/savings-comparison-calculator/ · 복리 계산기 https://tools.oiyo.net/ko/compound-interest-calculator/ · ISA 절세 계산기 https://tools.oiyo.net/ko/isa-calculator/ · ISA vs 연금저축 https://tools.oiyo.net/ko/isa-vs-pension-calculator/
+  - MCP: `calculate_compound_interest`
+- **대출 한도와 수수료 점검** [계산·평가] (일반인도 씀): DSR로 한도를 보고, 대부중개업자가 빌리는 사람에게 수수료를 받는지 점검해요(대부업법 제11조의2).
+  - 도구: 스트레스 DSR 한도 계산기 https://tools.oiyo.net/ko/dsr-calculator/ · 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/
+  - 스킬: oiyo-kr-law-guide
+- **빚 조정 길 찾기** [상담·설계] (일반인도 씀): 신용회복위원회 채무조정과 개인회생 신청 요건(담보 15억·무담보 10억 이하)을 질문으로 가려요(서민금융법 제71조, 채무자회생법 제579조).
+  - 도구: 빚·생활위기 상담 준비서 https://tools.oiyo.net/ko/debt-crisis-consult-prep/ · 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/
+  - MCP: `start_kr_law_intake`
+  - 스킬: oiyo-kr-law-guide
+- **청약철회·위법계약해지 기한** [기한·절차] (일반인도 씀): 금융상품 청약철회와 위법계약해지를 쓸 수 있는 기간을 조문으로 확인해요(금융소비자보호법 제46조·제47조).
+  - 도구: 보험 법령 길잡이 https://tools.oiyo.net/ko/insurance-law-guide/
+  - 스킬: oiyo-kr-law-guide
+- **설명서와 상담 기록** [서류·증빙]: 설명한 내용과 건넨 설명서를 기록으로 남겨요. 설명의무를 어기면 손해배상 책임이 생겨요(금융소비자보호법 제19조·제44조).
+  - 도구: 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/
+  - 스킬: oiyo-kr-law-guide
+- **등록·신고 범위와 금지 행위** [업무 범위·윤리] (자격사 업무와 맞닿음: 정보만): 등록 없이 투자자문·일임을 못 하고, 유사투자자문은 신고가 필요하며 개별 상담은 할 수 없어요. 원금 보장을 약속하며 돈을 모으면 유사수신이에요(자본시장법 제17조·제101조, 유사수신행위법 제3조).
+  - 도구: 금융·자산 법령 길잡이 https://tools.oiyo.net/ko/finance-law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 
