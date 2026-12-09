@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T06:24:50.667Z",
+ "updatedAt": "2026-12-09T06:26:28.350Z",
  "sources": [
   {
    "id": "djcity",
@@ -21,7 +21,7 @@
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": false,
    "count": 0,
-   "error": "HTTP 400 https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo="
+   "error": "HTTP 400 나라일터 검색"
   },
   {
    "id": "koreakr",
