@@ -1,5 +1,0 @@
-User-agent: * 
-Disallow: /
-Disallow: /search/
-Allow: /main.do
-Allow: /eduhealingnew/main.do
