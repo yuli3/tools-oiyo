@@ -49,7 +49,7 @@ export interface Job {
 
 export interface Feed {
   updatedAt: string; // ISO
-  region?: SidoCode | "etc"; // 시도별 파일이면 그 시도, "etc"는 근무지를 모르는 공고
+  region?: SidoCode | "etc" | "all"; // 시도별 파일이면 그 시도, "etc"는 근무지를 모르는 공고, "all"은 전부
   sources: {
     id: SourceId;
     name: string;

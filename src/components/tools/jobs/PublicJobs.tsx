@@ -43,19 +43,22 @@ const btn = "min-h-11 rounded-md border px-2 text-sm font-semibold";
 const pickBtn =
   "min-h-11 rounded-md border px-1 text-xs font-semibold whitespace-nowrap sm:text-sm";
 
+/** "all" = 전국 전체(세운: "공공일자리 전부 모으고 지역별로 선택 가능하게") */
+type View = SidoCode | "all";
 const isSido = (v: unknown): v is SidoCode =>
   typeof v === "string" && v in SIDO_BY_CODE;
+const isView = (v: unknown): v is View => v === "all" || isSido(v);
 
 function load(): {
   picks: Picks;
   profile: Profile;
   big: boolean;
-  sido?: SidoCode;
+  sido?: View;
 } {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     // 대전 전용이던 때 저장한 기록은 대전으로 본다.
-    const sido = isSido(v.sido)
+    const sido = isView(v.sido)
       ? v.sido
       : v.picks || v.profile
         ? "daejeon"
@@ -86,7 +89,7 @@ interface Props {
 }
 
 export default function PublicJobs({ defaultSido, pagePath }: Props) {
-  const [sido, setSido] = useState<SidoCode | undefined>(defaultSido);
+  const [sido, setSido] = useState<View>(defaultSido ?? "all");
   const [counts0, setCounts0] = useState<Record<string, number>>({});
   // 세운: "대전 일자리와 전국 일자리 구분하지 않고" → 근무지 모르는 전국 공고를 기본으로 같이 보여 준다.
   const [national, setNational] = useState(true);
@@ -117,7 +120,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     setBig(s.big);
     // 고르는 순서: 주소의 ?sido= → 이 기기에 저장한 시도 → 이 쪽의 기본 시도
     const fromUrl = new URLSearchParams(location.search).get("sido");
-    setSido(isSido(fromUrl) ? fromUrl : (s.sido ?? defaultSido));
+    setSido(isView(fromUrl) ? fromUrl : (s.sido ?? defaultSido ?? "all"));
     setReady(true);
     if (fromLink)
       history.replaceState(null, "", location.pathname + location.search);
@@ -130,7 +133,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
   }, []);
 
   useEffect(() => {
-    if (!ready || !sido) return;
+    if (!ready) return;
     setFeed(null);
     setErr("");
     const one = (name: string) =>
@@ -142,7 +145,9 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
       );
     Promise.all([
       one(sido),
-      national ? one("etc").catch(() => null) : Promise.resolve(null),
+      national && sido !== "all"
+        ? one("etc").catch(() => null)
+        : Promise.resolve(null),
     ])
       .then(([f, etc]) =>
         setFeed(
@@ -163,18 +168,19 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
       );
   }, [sido, national, ready]);
 
-  const sidoInfo = sido ? SIDO_BY_CODE[sido] : undefined;
+  const sidoInfo = sido !== "all" ? SIDO_BY_CODE[sido] : undefined;
+  /** 전국 전체일 때 지역 거르기는 시도(코드), 시도를 골랐을 때는 시군구 이름 */
   const districts = useMemo(() => {
-    if (!sidoInfo) return [] as string[];
+    if (!sidoInfo) return [...SIDO.map((x) => x.code as string), "none"];
     const extra = [...new Set((feed?.jobs ?? []).map((j) => j.district))]
       .filter((d) => !sidoInfo.sigungu.includes(d))
       .sort();
     return [...sidoInfo.sigungu, ...extra];
   }, [sidoInfo, feed]);
 
-  const chooseSido = (code: SidoCode | "") => {
-    const next = code || undefined;
-    setSido(next);
+  const chooseSido = (code: View) => {
+    const next = code === "all" ? undefined : code;
+    setSido(code);
     setDistrict("all");
     setProfile((p) => ({
       ...p,
@@ -234,7 +240,15 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
       )
       .filter((j) => showHidden || tab === "want" || !hidden(j))
       .filter((j) => bucket === "all" || j.bucket === bucket)
-      .filter((j) => district === "all" || j.district === district)
+      .filter((j) =>
+        district === "all"
+          ? true
+          : sido === "all"
+            ? district === "none"
+              ? j.sidos.length === 0
+              : j.sidos.includes(district as SidoCode)
+            : j.district === district,
+      )
       .filter((j) => target === "all" || j.targets.includes(target))
       .filter(
         (j) =>
@@ -289,7 +303,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
 
   const share = async (j: Job) => {
     const d = daysLeft(j, today);
-    const body = `[${sidoInfo?.short ?? ""} 공공일자리] ${j.org}\n${j.title}\n${d === undefined ? "마감일은 공고에서 확인" : `마감 ${j.applyEnd} (${ddayLabel(d)})`}\n원문: ${j.url}\n\n모아 보기: https://tools.oiyo.net${pagePath}${sido ? `?sido=${sido}` : ""}`;
+    const body = `[${sidoInfo?.short ?? "전국"} 공공일자리] ${j.org}\n${j.title}\n${d === undefined ? "마감일은 공고에서 확인" : `마감 ${j.applyEnd} (${ddayLabel(d)})`}\n원문: ${j.url}\n\n모아 보기: https://tools.oiyo.net${pagePath}${sido ? `?sido=${sido}` : ""}`;
     track("daejeon_jobs_action", { action: "share" });
     try {
       if (navigator.share) {
@@ -330,11 +344,14 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
         <label className="block text-sm font-semibold text-foreground">
           어느 지역 공고를 볼까요?
           <select
-            value={sido ?? ""}
-            onChange={(e) => chooseSido(e.target.value as SidoCode | "")}
+            value={sido}
+            onChange={(e) => chooseSido(e.target.value as View)}
             className="mt-1 min-h-11 w-full rounded-md border border-border bg-background px-2 text-base text-foreground"
           >
-            <option value="">시·도 고르기</option>
+            <option value="all">
+              전국 전체
+              {counts0.all ? ` (${counts0.all}건)` : ""}
+            </option>
             {SIDO.map((s) => (
               <option key={s.code} value={s.code}>
                 {s.name}
@@ -343,7 +360,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
             ))}
           </select>
         </label>
-        {sido && (
+        {sido !== "all" && (
           <label className="mt-2 flex min-h-11 items-center gap-2 text-sm text-foreground">
             <input
               type="checkbox"
@@ -359,20 +376,13 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
           <p className="mt-1 text-xs text-muted-foreground">
             대전은 시청·구청 게시판까지 따로 읽어 더 촘촘해요.
           </p>
-        ) : sido ? (
+        ) : sido !== "all" ? (
           <p className="mt-1 text-xs text-muted-foreground">
             지금은 공공기관(잡알리오)·나라일터·정책브리핑 공고를 근무지로 나눠
             보여 줘요. 시·군·구청 게시판은 차례로 늘려요.
           </p>
         ) : null}
       </div>
-
-      {!sido && (
-        <p className="rounded-md border border-border bg-background p-4 text-sm text-foreground">
-          위에서 시·도를 고르면 그 지역 공공 일자리 공고가 마감 가까운 순으로
-          나와요. 고른 지역은 이 기기에 저장돼요.
-        </p>
-      )}
 
       {sido && (
         <>
@@ -521,7 +531,13 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
                 >
                   {["all", ...districts].map((d) => (
                     <option key={d} value={d}>
-                      {d === "all" ? "전체" : d}
+                      {d === "all"
+                        ? "전체"
+                        : d === "none"
+                          ? "근무지 안 적힘"
+                          : isSido(d)
+                            ? SIDO_BY_CODE[d].short
+                            : d}
                     </option>
                   ))}
                 </select>

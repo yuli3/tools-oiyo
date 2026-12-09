@@ -329,9 +329,17 @@ async function main() {
   const updatedAt = new Date().toISOString();
   mkdirSync(OUT, { recursive: true });
   const counts: Record<string, number> = {};
-  for (const region of [...SIDO.map((s) => s.code), "etc" as const]) {
+  for (const region of [
+    ...SIDO.map((s) => s.code),
+    "etc" as const,
+    "all" as const,
+  ]) {
     const mine = jobs.filter((j) =>
-      region === "etc" ? j.sidos.length === 0 : j.sidos.includes(region),
+      region === "all"
+        ? true
+        : region === "etc"
+          ? j.sidos.length === 0
+          : j.sidos.includes(region),
     );
     // 출처 건수는 이 시도 파일 안에서 센다(대전 구청 게시판은 대전 파일에만 나온다).
     const srcs = sources
@@ -343,6 +351,7 @@ async function main() {
         (s) =>
           s.count > 0 ||
           region === "daejeon" ||
+          region === "all" ||
           ![
             "djcity",
             "junggu",
