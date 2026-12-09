@@ -1,8 +1,8 @@
 ---
 // 대전 공공일자리 한눈에 (2026-12-09). 세운: "공공일자리 트래커. 일단 대전 특화." PRD: company-brain projects/oiyo-ecosystem/prd-daejeon-public-jobs-tracker-2026-12-09.md
-// 목록은 GitHub Actions가 하루 4번 모은 /data/daejeon-jobs.json (scripts/daejeon-jobs/collect.ts, 계산·분류는 lib/daejeon-jobs.ts).
+// 목록은 GitHub Actions가 하루 4번 모은 /data/public-jobs/daejeon.json (전국판은 /ko/public-jobs/) (scripts/daejeon-jobs/collect.ts, 계산·분류는 lib/daejeon-jobs.ts).
 import KrFinancePage from "../../components/KrFinancePage.astro";
-import DaejeonJobs from "../../components/tools/jobs/DaejeonJobs";
+import PublicJobs from "../../components/tools/jobs/PublicJobs";
 
 const title = "대전 공공일자리 한눈에 — 시청·구청·공공기관·국가기관 채용과 공공근로를 마감순으로";
 const description = "대전시청, 동구·중구·서구·유성구·대덕구청, 대전 공사·공단, 대전교육청, 대전에 있는 공공기관·연구기관·국가기관의 채용 공고를 하루 네 번 모아 마감 가까운 순으로 보여 줘요. 하고 싶은·할 수 있는·관심 없는 공고를 골라 두고, 달력에 넣거나 가족에게 보낼 수 있어요. 무료, 가입 없음.";
@@ -33,6 +33,6 @@ const faqs = [
 ];
 ---
 <KrFinancePage slug="daejeon-public-jobs" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly group="everyday">
-  <DaejeonJobs client:load />
-  <p class="mt-4 text-xs text-muted-foreground">함께 보기: <a class="underline" href="/ko/unemployment-benefits-calculator/">실업급여 계산기</a> · <a class="underline" href="/ko/benefit-rights-toolkit/">지원금·노동권 도구 모음</a> · <a class="underline" href="https://www.seniorro.or.kr/" rel="noopener" target="_blank">노인일자리 여기</a> · <a class="underline" href="https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563" rel="noopener" target="_blank">대전시 타기관 채용정보</a></p>
+  <PublicJobs client:load defaultSido="daejeon" pagePath="/ko/daejeon-public-jobs/" />
+  <p class="mt-4 text-xs text-muted-foreground">함께 보기: <a class="underline" href="/ko/public-jobs/">다른 지역 공공일자리</a> · <a class="underline" href="/ko/unemployment-benefits-calculator/">실업급여 계산기</a> · <a class="underline" href="/ko/benefit-rights-toolkit/">지원금·노동권 도구 모음</a> · <a class="underline" href="https://www.seniorro.or.kr/" rel="noopener" target="_blank">노인일자리 여기</a> · <a class="underline" href="https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563" rel="noopener" target="_blank">대전시 타기관 채용정보</a></p>
 </KrFinancePage>

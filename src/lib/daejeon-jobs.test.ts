@@ -95,3 +95,20 @@ test("노인일자리 '담당자' 채용은 참여자 모집이 아님", () => {
   assert.equal(bucketOf("2027년 노인일자리 담당자(구 전담인력) 채용 공고", "대전 중구청 은행선화동"), "A");
   assert.deepEqual(targetsOf("2027년 노인일자리 담당자(구 전담인력) 채용 공고", "대전 중구청"), ["누구나"]);
 });
+
+test("전국: 근무지 칸·기관 이름으로 시도·시군구를 고른다", async () => {
+  const { regionOf } = await import("./kr-regions.ts");
+  assert.deepEqual(regionOf("경기도 광주시 공무직"), { sido: "gyeonggi", sigungu: "광주시" });
+  assert.deepEqual(regionOf("광주광역시 북구 공공근로"), { sido: "gwangju-jeonnam", sigungu: "북구" });
+  assert.deepEqual(regionOf("강남구청 기간제"), { sido: "seoul", sigungu: "강남구" });
+  assert.equal(regionOf("고성군 기간제").sido, undefined); // 강원·경남 둘 다 있어 시도 없이는 못 고름
+  const a = classify({ source: "alio", url: "u", org: "한국수자원공사", title: "2026년 하반기 체험형 인턴 채용 공고", postedAt: "2026-12-09", idKey: "9", place: "서울,경기" });
+  assert.deepEqual(a.sidos, ["seoul", "gyeonggi"]);
+  assert.equal(a.district, "여러 지역");
+  const k = classify({ source: "koreakr", url: "u", org: "수원시", title: "기간제근로자 채용 공고", postedAt: "2026-12-09", idKey: "8" });
+  assert.deepEqual([k.sidos, k.district], [["gyeonggi"], "수원시"]);
+  const n = classify({ source: "koreakr", url: "u", org: "인사혁신처", title: "2027년도 국가공무원 공개경쟁채용시험 계획 공고", postedAt: "2026-12-09", idKey: "7" });
+  assert.deepEqual([n.sidos, n.district], [[], "전국"]);
+  const d = classify({ source: "junggu", url: "u", org: "대전 중구청", title: "문화동 행정복지센터 기간제 채용", postedAt: "2026-12-09", idKey: "6" });
+  assert.deepEqual([d.sidos, d.district], [["daejeon"], "중구"]);
+});

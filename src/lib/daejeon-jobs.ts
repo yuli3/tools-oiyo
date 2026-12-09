@@ -1,13 +1,33 @@
 // 대전 공공일자리 한눈에 (2026-12-09). 세운: "공공일자리 트래커. 일단 대전 특화."
+// 같은 날 세운: "이제 사용자가 선택한 주소로 확대." → 전국 시도·시군구로 넓혔다(kr-regions.ts). 대전은 구청·동 게시판까지 더 깊게 본다.
 // 수집기(scripts/daejeon-jobs/collect.ts)와 화면(components/tools/jobs/DaejeonJobs.tsx)이 같이 쓰는 순수 함수.
 // - 출처별 HTML 목록을 읽어 공고 줄로 바꾸고(parse*), 제목·기관으로 묶음·대상·자치구를 고른다(classify).
 // - 공고문이 우선이다. 여기서 고른 값은 화면에서 거르기 위한 추정이고, 자격은 "공고 확인"을 기본으로 둔다.
 
 export type Bucket = "A" | "B" | "C" | "D";
 export type Target = "청년" | "어르신" | "저소득" | "장애인" | "누구나";
-export type District = "동구" | "중구" | "서구" | "유성구" | "대덕구" | "대전 전역";
+import {
+  SIDO_BY_CODE,
+  regionOf,
+  sidosOfPlace,
+  type SidoCode,
+} from "./kr-regions.ts";
+export type { SidoCode } from "./kr-regions.ts";
+
+/** 시군구 이름(예: "유성구", "수원시"), 시도 전체면 "대전 전역", 여러 시도면 "여러 지역", 근무지가 없으면 "전국" */
+export type District = string;
 export type Stage = "모집" | "결과";
-export type SourceId = "djcity" | "alio" | "gojobs" | "koreakr" | "junggu" | "seogu" | "daedeok" | "donggu" | "nts" | "djnec";
+export type SourceId =
+  | "djcity"
+  | "alio"
+  | "gojobs"
+  | "koreakr"
+  | "junggu"
+  | "seogu"
+  | "daedeok"
+  | "donggu"
+  | "nts"
+  | "djnec";
 
 export interface Job {
   id: string;
@@ -23,39 +43,92 @@ export interface Job {
   employment: string; // 정규·임기제·기간제·공무직·인턴·재정지원·기타
   targets: Target[];
   district: District;
+  sidos: SidoCode[]; // 근무 시도. 비어 있으면 근무지를 모르는 전국 공고
   stage: Stage;
 }
 
 export interface Feed {
   updatedAt: string; // ISO
-  sources: { id: SourceId; name: string; url: string; ok: boolean; count: number; error?: string }[];
+  region?: SidoCode | "etc"; // 시도별 파일이면 그 시도, "etc"는 근무지를 모르는 공고
+  sources: {
+    id: SourceId;
+    name: string;
+    url: string;
+    ok: boolean;
+    count: number;
+    error?: string;
+  }[];
   jobs: Job[];
 }
 
 export const SOURCE_NAMES: Record<SourceId, { name: string; home: string }> = {
-  djcity: { name: "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)", home: "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563" },
-  alio: { name: "잡알리오 (공공기관, 근무지 대전)", home: "https://job.alio.go.kr/recruit.do" },
-  gojobs: { name: "나라일터 (국가기관·지자체·교육청·공공기관, 채용지역 대전)", home: "https://www.gojobs.go.kr/apmList.do" },
-  koreakr: { name: "정책브리핑 채용정보 (대전 기관만)", home: "https://www.korea.kr/archive/recruitInfoList.do" },
-  junggu: { name: "중구청 채용공고", home: "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do" },
-  seogu: { name: "서구청 채용공고", home: "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do" },
-  daedeok: { name: "대덕구청 채용공고", home: "https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do" },
-  donggu: { name: "동구청 채용공고", home: "https://www.donggu.go.kr/dg/kor/article/recruitAnnounce" },
-  nts: { name: "국세청 공고 (대전청·대전 세무서)", home: "https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122" },
-  djnec: { name: "대전시 선거관리위원회 공고", home: "https://dj.nec.go.kr/dj/bbs/B0000270/list.do?menuNo=700010" },
+  djcity: {
+    name: "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)",
+    home: "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563",
+  },
+  alio: {
+    name: "잡알리오 (공공기관·연구기관, 근무지별)",
+    home: "https://job.alio.go.kr/recruit.do",
+  },
+  gojobs: {
+    name: "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
+    home: "https://www.gojobs.go.kr/apmList.do",
+  },
+  koreakr: {
+    name: "정책브리핑 채용정보 (중앙부처·지자체·공공기관)",
+    home: "https://www.korea.kr/archive/recruitInfoList.do",
+  },
+  junggu: {
+    name: "중구청 채용공고",
+    home: "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do",
+  },
+  seogu: {
+    name: "서구청 채용공고",
+    home: "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do",
+  },
+  daedeok: {
+    name: "대덕구청 채용공고",
+    home: "https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do",
+  },
+  donggu: {
+    name: "동구청 채용공고",
+    home: "https://www.donggu.go.kr/dg/kor/article/recruitAnnounce",
+  },
+  nts: {
+    name: "국세청 공고 (대전청·대전 세무서)",
+    home: "https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122",
+  },
+  djnec: {
+    name: "대전시 선거관리위원회 공고",
+    home: "https://dj.nec.go.kr/dj/bbs/B0000270/list.do?menuNo=700010",
+  },
 };
 
 // ---------- 글자 다듬기 ----------
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·" };
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  middot: "·",
+};
 export function unescapeHtml(s: string): string {
   return s
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
+      String.fromCodePoint(parseInt(n, 16)),
+    )
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
 }
 export function text(html: string): string {
-  return unescapeHtml(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  return unescapeHtml(
+    html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " "),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
 }
 /** 2026.12.09 · 2026-12-09 · 26.12.24 → 2026-12-09 */
 export function ymd(s: string | undefined): string | undefined {
@@ -66,7 +139,8 @@ export function ymd(s: string | undefined): string | undefined {
   return `${y}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
 }
 function rows(html: string): string[] {
-  const body = html.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/gi)?.join("") ?? html;
+  const body =
+    html.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/gi)?.join("") ?? html;
   return body.match(/<tr\b[\s\S]*?<\/tr>/gi) ?? [];
 }
 function cells(tr: string): string[] {
@@ -75,9 +149,12 @@ function cells(tr: string): string[] {
 
 // ---------- 분류 ----------
 
-const RESULT_WORDS = /(합격자|결과\s*(공고|발표|알림)|선발\s*결과|선정\s*결과|최종\s*결과|면접\s*(시험\s*)?(계획|일정|대상)|서류\s*전형\s*(합격|결과)|필기\s*시험\s*(합격|장소)|응시자\s*(명단|안내)|시험\s*장소|취소\s*공고)/;
-const NOT_JOB = /(자원봉사|위원\s*(모집|위촉|공모)|위탁\s*(관리|운영)?\s*(참여|기관|단체|사업자)|입찰|공시송달|분묘|매각|임대|사업자\s*모집|참여\s*(기업|업체|단체)\s*모집|셀러|수강생|교육생\s*모집|프로그램\s*참가|기자단|서포터즈|모니터단|명예\s|청년\s*네트워크|평가위원|자문위원|심의위원)/;
-const JOB_WORDS = /(채용|모집|임용|선발|구인|근로자|공무직|임기제|기간제|인턴|일자리|공공근로|채용시험|직원|연구원|강사|조사원|요원|상담사|지킴이|도우미|사무원|관리원)/;
+const RESULT_WORDS =
+  /(합격자|결과\s*(공고|발표|알림)|선발\s*결과|선정\s*결과|최종\s*결과|면접\s*(시험\s*)?(계획|일정|대상)|서류\s*전형\s*(합격|결과)|필기\s*시험\s*(합격|장소)|응시자\s*(명단|안내)|시험\s*장소|취소\s*공고)/;
+const NOT_JOB =
+  /(자원봉사|위원\s*(모집|위촉|공모)|위탁\s*(관리|운영)?\s*(참여|기관|단체|사업자)|입찰|공시송달|분묘|매각|임대|사업자\s*모집|참여\s*(기업|업체|단체)\s*모집|셀러|수강생|교육생\s*모집|프로그램\s*참가|기자단|서포터즈|모니터단|명예\s|청년\s*네트워크|평가위원|자문위원|심의위원)/;
+const JOB_WORDS =
+  /(채용|모집|임용|선발|구인|근로자|공무직|임기제|기간제|인턴|일자리|공공근로|채용시험|직원|연구원|강사|조사원|요원|상담사|지킴이|도우미|사무원|관리원)/;
 
 export function isJobTitle(title: string): boolean {
   if (NOT_JOB.test(title)) return false;
@@ -89,13 +166,26 @@ export function stageOf(title: string): Stage {
 }
 
 /** 노인일자리·공공근로 사업을 "운영하는 직원"을 뽑는 공고(참여자 모집이 아님) */
-const STAFF = /(담당자|전담\s*인력|코디네이터|매니저|사회복지사|관리자|수행\s*인력)/;
+const STAFF =
+  /(담당자|전담\s*인력|코디네이터|매니저|사회복지사|관리자|수행\s*인력)/;
 
 export function bucketOf(title: string, org: string): Bucket {
   const t = `${title} ${org}`;
-  if (!STAFF.test(title) && /(공공근로|지역공동체\s*일자리|노인\s*일자리|시니어|어르신\s*일자리|자활\s*(근로|사업|센터)|장애인\s*일자리|희망\s*일자리|행정\s*체험\s*연수|대학생\s*(아르바이트|행정))/.test(t)) return "C";
-  if (/(교육청|교육지원청|학교|교육공무직|기간제\s*교사|강사|유치원)/.test(t)) return "D";
-  if (/(기간제|공무직|대체\s*인력|대체|인턴|계약직|단기|비정규|일용|무기계약|시간제\s*근로|조사원|요원|모니터)/.test(title)) return "B";
+  if (
+    !STAFF.test(title) &&
+    /(공공근로|지역공동체\s*일자리|노인\s*일자리|시니어|어르신\s*일자리|자활\s*(근로|사업|센터)|장애인\s*일자리|희망\s*일자리|행정\s*체험\s*연수|대학생\s*(아르바이트|행정))/.test(
+      t,
+    )
+  )
+    return "C";
+  if (/(교육청|교육지원청|학교|교육공무직|기간제\s*교사|강사|유치원)/.test(t))
+    return "D";
+  if (
+    /(기간제|공무직|대체\s*인력|대체|인턴|계약직|단기|비정규|일용|무기계약|시간제\s*근로|조사원|요원|모니터)/.test(
+      title,
+    )
+  )
+    return "B";
   return "A";
 }
 
@@ -105,44 +195,205 @@ export function employmentOf(title: string, bucket: Bucket): string {
   if (/공무직|무기계약/.test(title)) return "공무직";
   if (/인턴/.test(title)) return "인턴";
   if (/기간제|계약직|단기|대체|일용|조사원|비정규/.test(title)) return "기간제";
-  if (/(공개경쟁|경력경쟁|임용시험|신규\s*(직원|채용)|정규직|공무원)/.test(title)) return "정규";
+  if (
+    /(공개경쟁|경력경쟁|임용시험|신규\s*(직원|채용)|정규직|공무원)/.test(title)
+  )
+    return "정규";
   return "기타";
 }
 
 export function targetsOf(title: string, org: string): Target[] {
   const t = `${title} ${org}`;
   const out: Target[] = [];
-  if (/(청년|인턴|대학생|39세|34세|만\s*18세\s*이상\s*39세)/.test(t)) out.push("청년");
-  if (!STAFF.test(title) && /(노인|시니어|어르신|65세|60세\s*이상|장년)/.test(t)) out.push("어르신");
-  if (/(공공근로|지역공동체|자활\s*(근로|사업|센터)|저소득|취약계층|기초생활)/.test(t)) out.push("저소득");
+  if (/(청년|인턴|대학생|39세|34세|만\s*18세\s*이상\s*39세)/.test(t))
+    out.push("청년");
+  if (
+    !STAFF.test(title) &&
+    /(노인|시니어|어르신|65세|60세\s*이상|장년)/.test(t)
+  )
+    out.push("어르신");
+  if (
+    /(공공근로|지역공동체|자활\s*(근로|사업|센터)|저소득|취약계층|기초생활)/.test(
+      t,
+    )
+  )
+    out.push("저소득");
   if (/장애인/.test(t)) out.push("장애인");
   return out.length ? out : ["누구나"];
 }
 
 const DONG_TO_GU: Record<string, District> = {};
 const DONGS: Record<Exclude<District, "대전 전역">, string[]> = {
-  동구: ["중앙동", "신인동", "효동", "판암1동", "판암2동", "용운동", "대동", "자양동", "가양1동", "가양2동", "용전동", "성남동", "홍도동", "삼성동", "대청동", "산내동"],
-  중구: ["은행선화동", "목동", "중촌동", "대흥동", "문창동", "석교동", "대사동", "부사동", "용두동", "오류동", "태평1동", "태평2동", "유천1동", "유천2동", "문화1동", "문화2동", "산성동"],
-  서구: ["복수동", "도마1동", "도마2동", "정림동", "변동", "용문동", "탄방동", "둔산1동", "둔산2동", "둔산3동", "괴정동", "가장동", "내동", "갈마1동", "갈마2동", "월평1동", "월평2동", "월평3동", "만년동", "가수원동", "도안동", "관저1동", "관저2동", "기성동"],
-  유성구: ["진잠동", "학하동", "상대동", "원신흥동", "온천1동", "온천2동", "노은1동", "노은2동", "노은3동", "신성동", "전민동", "구즉동", "관평동"],
-  대덕구: ["오정동", "대화동", "회덕동", "비래동", "송촌동", "중리동", "법1동", "법2동", "신탄진동", "석봉동", "덕암동", "목상동"],
+  동구: [
+    "중앙동",
+    "신인동",
+    "효동",
+    "판암1동",
+    "판암2동",
+    "용운동",
+    "대동",
+    "자양동",
+    "가양1동",
+    "가양2동",
+    "용전동",
+    "성남동",
+    "홍도동",
+    "삼성동",
+    "대청동",
+    "산내동",
+  ],
+  중구: [
+    "은행선화동",
+    "목동",
+    "중촌동",
+    "대흥동",
+    "문창동",
+    "석교동",
+    "대사동",
+    "부사동",
+    "용두동",
+    "오류동",
+    "태평1동",
+    "태평2동",
+    "유천1동",
+    "유천2동",
+    "문화1동",
+    "문화2동",
+    "산성동",
+  ],
+  서구: [
+    "복수동",
+    "도마1동",
+    "도마2동",
+    "정림동",
+    "변동",
+    "용문동",
+    "탄방동",
+    "둔산1동",
+    "둔산2동",
+    "둔산3동",
+    "괴정동",
+    "가장동",
+    "내동",
+    "갈마1동",
+    "갈마2동",
+    "월평1동",
+    "월평2동",
+    "월평3동",
+    "만년동",
+    "가수원동",
+    "도안동",
+    "관저1동",
+    "관저2동",
+    "기성동",
+  ],
+  유성구: [
+    "진잠동",
+    "학하동",
+    "상대동",
+    "원신흥동",
+    "온천1동",
+    "온천2동",
+    "노은1동",
+    "노은2동",
+    "노은3동",
+    "신성동",
+    "전민동",
+    "구즉동",
+    "관평동",
+  ],
+  대덕구: [
+    "오정동",
+    "대화동",
+    "회덕동",
+    "비래동",
+    "송촌동",
+    "중리동",
+    "법1동",
+    "법2동",
+    "신탄진동",
+    "석봉동",
+    "덕암동",
+    "목상동",
+  ],
 };
-for (const [gu, list] of Object.entries(DONGS)) for (const d of list) DONG_TO_GU[d] = gu as District;
+for (const [gu, list] of Object.entries(DONGS))
+  for (const d of list) DONG_TO_GU[d] = gu as District;
 
 export function districtOf(title: string, org: string): District {
   const t = `${org} ${title}`;
   const m = t.match(/(대덕구|유성구|동구|중구|서구)/);
   if (m) return m[1] as District;
-  for (const [dong, gu] of Object.entries(DONG_TO_GU)) if (t.includes(dong)) return gu;
+  for (const [dong, gu] of Object.entries(DONG_TO_GU))
+    if (t.includes(dong)) return gu;
   return "대전 전역";
 }
 
-export function classify(raw: { source: SourceId; url: string; org: string; title: string; postedAt: string; applyStart?: string; applyEnd?: string; idKey: string }): Job {
+/** 대전에서만 읽는 출처(시청 통합 게시판·구청 게시판·대전 세무서 등) */
+const DAEJEON_ONLY = new Set<SourceId>([
+  "djcity",
+  "junggu",
+  "seogu",
+  "daedeok",
+  "donggu",
+  "nts",
+  "djnec",
+]);
+
+/** 근무 시도와 시군구. place는 잡알리오 근무지 칸처럼 출처가 따로 준 근무지 글. */
+export function placeOf(
+  source: SourceId,
+  org: string,
+  title: string,
+  place?: string,
+): { sidos: SidoCode[]; district: District } {
+  let sidos: SidoCode[];
+  if (DAEJEON_ONLY.has(source)) sidos = ["daejeon"];
+  else if (place) sidos = sidosOfPlace(place);
+  else {
+    const r = regionOf(org, title).sido;
+    sidos = r ? [r] : [];
+  }
+  if (!sidos.length && place) {
+    const r = regionOf(org, title).sido;
+    if (r) sidos = [r];
+  }
+  if (sidos.length > 1) return { sidos, district: "여러 지역" };
+  if (!sidos.length) return { sidos, district: "전국" };
+  if (sidos[0] === "daejeon")
+    return { sidos, district: districtOf(title, org) };
+  const r = regionOf(org, title, place);
+  return {
+    sidos,
+    district:
+      r.sido === sidos[0] && r.sigungu
+        ? r.sigungu
+        : `${SIDO_BY_CODE[sidos[0]].short} 전역`,
+  };
+}
+
+export function classify(raw: {
+  source: SourceId;
+  url: string;
+  org: string;
+  title: string;
+  postedAt: string;
+  applyStart?: string;
+  applyEnd?: string;
+  idKey: string;
+  place?: string;
+}): Job {
   const org = raw.org.replace(/^\[|\]$/g, "").trim();
   const bucket = bucketOf(raw.title, org);
   const employment = employmentOf(raw.title, bucket);
-  const district = districtOf(raw.title, org);
-  const orgShort = org.replace(/^대전광역시\s*/, "").replace(/청$/, "") || org;
+  const { sidos, district } = placeOf(raw.source, org, raw.title, raw.place);
+  const orgShort =
+    org
+      .replace(
+        /^(서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|충청북도|충청남도|전북특별자치도|전라남도|경상북도|경상남도|제주특별자치도|전남광주통합특별시)\s*/,
+        "",
+      )
+      .replace(/청$/, "") || org;
   return {
     id: `${raw.source}:${raw.idKey}`,
     source: raw.source,
@@ -157,6 +408,7 @@ export function classify(raw: { source: SourceId; url: string; org: string; titl
     employment,
     targets: targetsOf(raw.title, org),
     district,
+    sidos,
     stage: stageOf(raw.title),
   };
 }
@@ -165,8 +417,21 @@ type Raw = Parameters<typeof classify>[0];
 
 // ---------- 출처별 목록 읽기 ----------
 
-const DJ_ORG: Record<string, string> = { "[대전시]": "대전광역시", "[동구]": "대전 동구청", "[중구]": "대전 중구청", "[서구]": "대전 서구청", "[유성구]": "대전 유성구청", "[대덕구]": "대전 대덕구청" };
-const EMINWON: Record<string, string> = { seogu: "http://eminwon.seogu.go.kr/", yuseonggu: "http://eminwon.yuseong.go.kr/", djjunggu: "http://eminwon.djjunggu.go.kr/", donggu: "http://eminwon.donggu.go.kr/", daedeokgu: "http://eminwon.daedeok.go.kr/" };
+const DJ_ORG: Record<string, string> = {
+  "[대전시]": "대전광역시",
+  "[동구]": "대전 동구청",
+  "[중구]": "대전 중구청",
+  "[서구]": "대전 서구청",
+  "[유성구]": "대전 유성구청",
+  "[대덕구]": "대전 대덕구청",
+};
+const EMINWON: Record<string, string> = {
+  seogu: "http://eminwon.seogu.go.kr/",
+  yuseonggu: "http://eminwon.yuseong.go.kr/",
+  djjunggu: "http://eminwon.djjunggu.go.kr/",
+  donggu: "http://eminwon.donggu.go.kr/",
+  daedeokgu: "http://eminwon.daedeok.go.kr/",
+};
 export function eminwonUrl(orgCd: string, no: string): string | undefined {
   const base = EMINWON[orgCd];
   if (!base) return undefined;
@@ -185,7 +450,8 @@ export function parseDjCity(html: string): Raw[] {
     const postedAt = ymd(text(td[4]));
     if (!/^\d+$/.test(num) || !title || !postedAt) continue;
     const pop = td[3].match(/popupCenterNew\('([^']+)'\s*,\s*'([^']+)'\)/);
-    const med = td[3].match(/fn_detail\(\s*'?(\d+)'?/) ?? td[3].match(/medSeq=(\d+)/);
+    const med =
+      td[3].match(/fn_detail\(\s*'?(\d+)'?/) ?? td[3].match(/medSeq=(\d+)/);
     let url = SOURCE_NAMES.djcity.home;
     let idKey = num;
     if (pop) {
@@ -198,7 +464,14 @@ export function parseDjCity(html: string): Raw[] {
       const href = td[3].match(/href="(https?:[^"]+)"/);
       if (href) url = unescapeHtml(href[1]);
     }
-    out.push({ source: "djcity", url, org: DJ_ORG[org] ?? org.replace(/^\[|\]$/g, ""), title, postedAt, idKey });
+    out.push({
+      source: "djcity",
+      url,
+      org: DJ_ORG[org] ?? org.replace(/^\[|\]$/g, ""),
+      title,
+      postedAt,
+      idKey,
+    });
   }
   return out;
 }
@@ -210,16 +483,26 @@ export function parseAlio(html: string): Raw[] {
     const idx = tr.match(/recruitview\.do\?idx=(\d+)/);
     if (!idx) continue;
     const td = cells(tr).map(text);
-    const ti = td.findIndex((c, i) => i > 0 && c.length > 8 && !/^\d+$/.test(c));
+    const ti = td.findIndex(
+      (c, i) => i > 0 && c.length > 8 && !/^\d+$/.test(c),
+    );
     if (ti < 0) continue;
     const title = td[ti];
     const org = td[ti + 1] ?? "";
     const place = td[ti + 2] ?? "";
-    if (place && !/대전/.test(place)) continue;
     const postedAt = ymd(td[ti + 4]);
     const applyEnd = ymd(td[ti + 5]);
     if (!postedAt) continue;
-    out.push({ source: "alio", url: `https://job.alio.go.kr/recruitview.do?idx=${idx[1]}`, org, title, postedAt, applyEnd, idKey: idx[1] });
+    out.push({
+      source: "alio",
+      url: `https://job.alio.go.kr/recruitview.do?idx=${idx[1]}`,
+      org,
+      title,
+      postedAt,
+      applyEnd,
+      idKey: idx[1],
+      place: place || "전국",
+    });
   }
   return out;
 }
@@ -237,12 +520,20 @@ export function parseGojobs(html: string): Raw[] {
     const postedAt = ymd(td[3]);
     const applyEnd = ymd(td[4]);
     if (!postedAt) continue;
-    out.push({ source: "gojobs", url: `https://www.gojobs.go.kr/apmView.do?empmnsn=${v[2]}`, org, title, postedAt, applyEnd, idKey: v[2] });
+    out.push({
+      source: "gojobs",
+      url: `https://www.gojobs.go.kr/apmView.do?empmnsn=${v[2]}`,
+      org,
+      title,
+      postedAt,
+      applyEnd,
+      idKey: v[2],
+    });
   }
   return out;
 }
 
-/** 정책브리핑 채용정보: 공고명 | 기관명 | 게시일 | 마감일. 기관명이나 제목에 대전이 있는 것만. */
+/** 정책브리핑 채용정보: 공고명 | 기관명 | 게시일 | 마감일. 근무지는 기관명·제목에서 고른다. */
 export function parseKoreaKr(html: string): Raw[] {
   const out: Raw[] = [];
   for (const tr of rows(html)) {
@@ -251,16 +542,27 @@ export function parseKoreaKr(html: string): Raw[] {
     const td = cells(tr).map(text);
     if (td.length < 4) continue;
     const [title, org, posted, end] = td;
-    if (!/대전|대덕연구|정부대전청사/.test(`${org} ${title}`)) continue;
     const postedAt = ymd(posted);
     if (!postedAt) continue;
-    out.push({ source: "koreakr", url: `https://www.korea.kr/archive/recruitInfoView.do?dataId=${id[1]}`, org, title, postedAt, applyEnd: ymd(end), idKey: id[1] });
+    out.push({
+      source: "koreakr",
+      url: `https://www.korea.kr/archive/recruitInfoView.do?dataId=${id[1]}`,
+      org,
+      title,
+      postedAt,
+      applyEnd: ymd(end),
+      idKey: id[1],
+    });
   }
   return out;
 }
 
 /** 중구·서구 새올 게시판: 번호 | 공고번호 | 제목 | 담당부서 | 등록일 | 게재기간(시작 ~ 끝) */
-export function parseSaeolBoard(html: string, source: "junggu" | "seogu", base: string): Raw[] {
+export function parseSaeolBoard(
+  html: string,
+  source: "junggu" | "seogu",
+  base: string,
+): Raw[] {
   const out: Raw[] = [];
   const gu = source === "junggu" ? "대전 중구청" : "대전 서구청";
   for (const tr of rows(html)) {
@@ -273,10 +575,23 @@ export function parseSaeolBoard(html: string, source: "junggu" | "seogu", base: 
     const postedAt = ymd(text(td[4]));
     const period = text(td[5]).split("~");
     // 중구는 fn_search_detail('번호'), 서구는 data-key-no="번호". 둘 다 새올 공고 관리번호다.
-    const det = td[2].match(/fn_search_detail\(\s*'?([\w-]+)'?/)?.[1] ?? td[2].match(/data-key-no="([\w-]+)"/)?.[1];
+    const det =
+      td[2].match(/fn_search_detail\(\s*'?([\w-]+)'?/)?.[1] ??
+      td[2].match(/data-key-no="([\w-]+)"/)?.[1];
     if (!postedAt) continue;
-    const url = det ? new URL(`view.do?notAncmtMgtNo=${det}`, base).toString() : base;
-    out.push({ source, url, org: `${gu} ${dept}`.trim(), title, postedAt, applyStart: ymd(period[0]), applyEnd: ymd(period[1]), idKey: det ?? num });
+    const url = det
+      ? new URL(`view.do?notAncmtMgtNo=${det}`, base).toString()
+      : base;
+    out.push({
+      source,
+      url,
+      org: `${gu} ${dept}`.trim(),
+      title,
+      postedAt,
+      applyStart: ymd(period[0]),
+      applyEnd: ymd(period[1]),
+      idKey: det ?? num,
+    });
   }
   return out;
 }
@@ -285,7 +600,9 @@ export function parseSaeolBoard(html: string, source: "junggu" | "seogu", base: 
 export function parseDaedeok(html: string): Raw[] {
   const out: Raw[] = [];
   for (const tr of rows(html)) {
-    const href = tr.match(/href="(\/dpt\/dpt04\/DPT040202_cmmBoardView\.do\?[^"]+)"/);
+    const href = tr.match(
+      /href="(\/dpt\/dpt04\/DPT040202_cmmBoardView\.do\?[^"]+)"/,
+    );
     if (!href) continue;
     const seq = href[1].match(/ntatcSeq=(\d+)/)?.[1] ?? href[1];
     const a = tr.match(/<a[^>]*DPT040202_cmmBoardView[^>]*>([\s\S]*?)<\/a>/);
@@ -298,7 +615,15 @@ export function parseDaedeok(html: string): Raw[] {
     const applyEnd = ymd(td[4]);
     const postedAt = ymd(td[6]) ?? ymd(td[2]);
     if (!title || !postedAt) continue;
-    out.push({ source: "daedeok", url: `https://www.daedeok.go.kr${unescapeHtml(href[1])}`, org: "대전 대덕구청", title, postedAt, applyEnd, idKey: seq });
+    out.push({
+      source: "daedeok",
+      url: `https://www.daedeok.go.kr${unescapeHtml(href[1])}`,
+      org: "대전 대덕구청",
+      title,
+      postedAt,
+      applyEnd,
+      idKey: seq,
+    });
   }
   return out;
 }
@@ -316,38 +641,82 @@ export function parseNts(html: string): Raw[] {
     const id = sn?.[1] ?? sn?.[2] ?? td[0];
     const postedAt = ymd(td[4]) ?? ymd(td.join(" "));
     if (!postedAt) continue;
-    out.push({ source: "nts", url: sn ? `https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2206&nttSn=${id}` : SOURCE_NAMES.nts.home, org: dept.includes("대전") ? dept : "국세청", title, postedAt, idKey: id });
+    out.push({
+      source: "nts",
+      url: sn
+        ? `https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2206&nttSn=${id}`
+        : SOURCE_NAMES.nts.home,
+      org: dept.includes("대전") ? dept : "국세청",
+      title,
+      postedAt,
+      idKey: id,
+    });
   }
   return out;
 }
 
 // ---------- 합치기 ----------
 
-const norm = (s: string) => s.replace(/[\s()[\]「」『』〔〕·,.\-_]/g, "").replace(/(재공고|추가모집|공고)$/g, "");
+const norm = (s: string) =>
+  s
+    .replace(/[\s()[\]「」『』〔〕·,.\-_]/g, "")
+    .replace(/(재공고|추가모집|공고)$/g, "");
 
 /** 같은 공고가 여러 출처에 있으면 하나로 합친다. 마감일이 있는 쪽, 그다음 원문(구청·기관)에 가까운 쪽을 남긴다. */
 export function mergeJobs(list: Job[]): Job[] {
-  const rank: Record<SourceId, number> = { daedeok: 0, junggu: 0, seogu: 0, donggu: 0, alio: 1, gojobs: 1, nts: 1, djnec: 1, djcity: 2, koreakr: 3 };
+  const rank: Record<SourceId, number> = {
+    daedeok: 0,
+    junggu: 0,
+    seogu: 0,
+    donggu: 0,
+    alio: 1,
+    gojobs: 1,
+    nts: 1,
+    djnec: 1,
+    djcity: 2,
+    koreakr: 3,
+  };
   const byKey = new Map<string, Job>();
   for (const j of list) {
-    const key = norm(j.title);
+    // 전국으로 넓히면서 "기간제 근로자 채용" 같은 짧은 제목이 다른 기관끼리 겹친다. 긴 제목만 같은 시도 안에서 합친다.
+    const t = norm(j.title);
+    const key = t.length >= 10 ? `${j.sidos.join(",")}|${t}` : j.id;
     const prev = byKey.get(key);
     if (!prev) {
       byKey.set(key, j);
       continue;
     }
-    const better = (j.applyEnd ? 0 : 1) * 10 + rank[j.source] < (prev.applyEnd ? 0 : 1) * 10 + rank[prev.source] ? j : prev;
+    const better =
+      (j.applyEnd ? 0 : 1) * 10 + rank[j.source] <
+      (prev.applyEnd ? 0 : 1) * 10 + rank[prev.source]
+        ? j
+        : prev;
     const other = better === j ? prev : j;
-    const listPage = (u: string) => /list\.do|MediaList|apmList|recruit\.do$/.test(u);
-    byKey.set(key, { ...better, url: listPage(better.url) && !listPage(other.url) ? other.url : better.url, applyEnd: better.applyEnd ?? other.applyEnd, applyStart: better.applyStart ?? other.applyStart, district: better.district === "대전 전역" ? other.district : better.district });
+    const listPage = (u: string) =>
+      /list\.do|MediaList|apmList|recruit\.do$/.test(u);
+    byKey.set(key, {
+      ...better,
+      url:
+        listPage(better.url) && !listPage(other.url) ? other.url : better.url,
+      applyEnd: better.applyEnd ?? other.applyEnd,
+      applyStart: better.applyStart ?? other.applyStart,
+      district: / 전역$|^전국$/.test(better.district)
+        ? other.district
+        : better.district,
+    });
   }
-  return [...byKey.values()].sort((a, b) => (b.postedAt < a.postedAt ? -1 : b.postedAt > a.postedAt ? 1 : 0));
+  return [...byKey.values()].sort((a, b) =>
+    b.postedAt < a.postedAt ? -1 : b.postedAt > a.postedAt ? 1 : 0,
+  );
 }
 
 // ---------- 화면에서 쓰는 계산 ----------
 
 /** 마감까지 남은 날 (오늘 마감 = 0). 마감일이 없으면 undefined. */
-export function daysLeft(job: Pick<Job, "applyEnd">, today: string): number | undefined {
+export function daysLeft(
+  job: Pick<Job, "applyEnd">,
+  today: string,
+): number | undefined {
   if (!job.applyEnd) return undefined;
   const a = Date.parse(`${today}T00:00:00Z`);
   const b = Date.parse(`${job.applyEnd}T00:00:00Z`);
@@ -355,11 +724,17 @@ export function daysLeft(job: Pick<Job, "applyEnd">, today: string): number | un
 }
 
 /** 접수 중으로 볼지: 마감일이 오늘 이후이거나, 마감일을 모르면 등록 후 21일 안. */
-export function isOpen(job: Pick<Job, "applyEnd" | "postedAt" | "stage">, today: string): boolean {
+export function isOpen(
+  job: Pick<Job, "applyEnd" | "postedAt" | "stage">,
+  today: string,
+): boolean {
   if (job.stage === "결과") return false;
   const d = daysLeft(job, today);
   if (d !== undefined) return d >= 0;
-  const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${job.postedAt}T00:00:00Z`)) / 86400000;
+  const age =
+    (Date.parse(`${today}T00:00:00Z`) -
+      Date.parse(`${job.postedAt}T00:00:00Z`)) /
+    86400000;
   return age <= 21;
 }
 
@@ -373,13 +748,31 @@ export interface Profile {
 export function mightFit(job: Job, p: Profile): boolean | undefined {
   if (p.age === undefined && !p.gu) return undefined;
   if (p.age !== undefined) {
-    if (job.targets.includes("어르신") && !job.targets.includes("누구나") && p.age < 60) return false;
-    if (job.targets.includes("청년") && job.targets.length === 1 && (p.age < 15 || p.age > 39)) return false;
+    if (
+      job.targets.includes("어르신") &&
+      !job.targets.includes("누구나") &&
+      p.age < 60
+    )
+      return false;
+    if (
+      job.targets.includes("청년") &&
+      job.targets.length === 1 &&
+      (p.age < 15 || p.age > 39)
+    )
+      return false;
     if (/노인\s*일자리|시니어/.test(job.title) && p.age < 60) return false;
-    if (/공익활동/.test(job.title) && (p.age < 65 || p.basicPension === false)) return false;
+    if (/공익활동/.test(job.title) && (p.age < 65 || p.basicPension === false))
+      return false;
     if (p.age < 18 && job.bucket !== "C") return false;
   }
-  if (p.gu && p.gu !== "대전 전역" && job.bucket === "C" && job.district !== "대전 전역" && job.district !== p.gu) return false;
+  // 공공근로·노인일자리는 사는 시군구에서만 신청할 수 있다. 시군구를 모르는 공고(○○ 전역)는 남긴다.
+  if (
+    p.gu &&
+    job.bucket === "C" &&
+    !/ 전역$|^전국$|^여러 지역$/.test(job.district) &&
+    job.district !== p.gu
+  )
+    return false;
   return true;
 }
 
@@ -391,7 +784,13 @@ export interface Picks {
   hideKinds: string[]; // kind 이름
   hideIds: string[];
 }
-export const EMPTY_PICKS: Picks = { want: [], can: [], cannot: [], hideKinds: [], hideIds: [] };
+export const EMPTY_PICKS: Picks = {
+  want: [],
+  can: [],
+  cannot: [],
+  hideKinds: [],
+  hideIds: [],
+};
 
 export function encodePicks(p: Picks): string {
   const json = JSON.stringify(p);
@@ -406,8 +805,17 @@ export function decodePicks(s: string): Picks | undefined {
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
     const v = JSON.parse(new TextDecoder().decode(bytes));
     if (!v || typeof v !== "object") return undefined;
-    const arr = (x: unknown) => (Array.isArray(x) ? x.filter((y) => typeof y === "string").slice(0, 500) : []);
-    return { want: arr(v.want), can: arr(v.can), cannot: arr(v.cannot), hideKinds: arr(v.hideKinds), hideIds: arr(v.hideIds) };
+    const arr = (x: unknown) =>
+      Array.isArray(x)
+        ? x.filter((y) => typeof y === "string").slice(0, 500)
+        : [];
+    return {
+      want: arr(v.want),
+      can: arr(v.can),
+      cannot: arr(v.cannot),
+      hideKinds: arr(v.hideKinds),
+      hideIds: arr(v.hideIds),
+    };
   } catch {
     return undefined;
   }
@@ -416,7 +824,8 @@ export function decodePicks(s: string): Picks | undefined {
 /** 공고 하나를 캘린더(.ics)로 */
 export function jobIcs(job: Job, now: string): string {
   const day = (job.applyEnd ?? job.postedAt).replace(/-/g, "");
-  const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
+  const esc = (s: string) =>
+    s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
