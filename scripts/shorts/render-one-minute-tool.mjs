@@ -72,6 +72,50 @@ export const DEMOS = {
       { text: "총 받는 돈", caption: "합치면 총 이만큼", hold: 3.4 },
     ],
   },
+  medical: {
+    no: 4,
+    path: "/ko/medical-expense-tax-credit-calculator/",
+    name: "의료비 세액공제 계산기",
+    hook: ["올해 병원비 많이 썼다면,", "연말정산에서", "<b>얼마나 돌려받을까?</b>"],
+    fills: [
+      { label: "연봉(비과세 빼고)", text: "4500만", caption: "연봉 4,500만 원" },
+    ],
+    shows: [
+      { text: "공제 문턱(연봉 3%)", caption: "연봉의 3%를 넘는 병원비부터", hold: 2.6 },
+      { text: "공제 대상 금액", caption: "넘은 만큼이 공제 대상", hold: 2.6 },
+      { text: "줄어드는 세금", exact: true, caption: "이만큼 세금이 줄어요", hold: 3.4 },
+    ],
+  },
+  midyear: {
+    no: 5,
+    path: "/ko/midyear-leaver-year-end-settlement/",
+    name: "중도퇴사 연말정산",
+    hook: ["올해 중간에 회사를", "그만뒀다면,", "<b>5월에 더 받을 수 있어요</b>"],
+    fills: [
+      { label: "1월~퇴사월 총급여(비과세 제외)", text: "24000000", caption: "퇴사 전까지 2,400만 원" },
+      { label: "떼인 근로소득세(지방소득세 제외)", text: "600000", caption: "떼인 세금 60만 원" },
+      { label: "신용카드 사용액", text: "12000000", caption: "카드 1,200만 원" },
+      { label: "의료비(부양가족 일반)", text: "2000000", caption: "병원비 200만 원" },
+    ],
+    shows: [
+      { text: "퇴사할 때 회사 정산", caption: "회사가 퇴사 때 해 준 정산", hold: 2.6 },
+      { text: "5월 종합소득세 신고로 다시 하면", caption: "5월에 직접 신고하면", hold: 2.6 },
+      { text: "신고하면 더 받는 돈", caption: "이만큼 더 돌려받아요", hold: 3.4 },
+    ],
+  },
+  weekly: {
+    no: 6,
+    path: "/ko/weekly-holiday-pay-calculator/",
+    name: "주휴수당 계산기",
+    hook: ["알바 주 15시간 넘으면", "주휴수당,", "<b>한 달에 얼마일까?</b>"],
+    fills: [
+      { label: "시급", text: "10320", caption: "2026년 최저시급 10,320원" },
+    ],
+    shows: [
+      { text: "주휴수당(주)", caption: "한 주에 붙는 주휴수당", hold: 2.6 },
+      { text: "한 달(4.345주)", caption: "한 달이면 이만큼", hold: 3.4 },
+    ],
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
@@ -179,6 +223,8 @@ async function render(id, demo, { base, outDir, chromium }) {
   const out = join(outDir, `${id}.mp4`);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "frames.txt"), "-i", wav,
     "-vf", "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    // 쇼츠 권장 크기(-14 LUFS)로 맞춘다. 끝 0.8초는 소리를 줄여 뚝 끊기지 않게.
+    "-af", `afade=t=out:st=${Math.max(0, total - 0.8).toFixed(2)}:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=11`, "-ar", "44100",
     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", total.toFixed(2), out]);
   console.log(out, `${total.toFixed(1)}s`);
 }
