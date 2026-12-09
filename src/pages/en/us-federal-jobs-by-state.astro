@@ -1,0 +1,62 @@
+---
+// 미국 연방 공공일자리 (2026-12-09, 세운 "다른 나라도 바로 가능한 것은 진행"). 한국판 /ko/public-jobs/의 미국판.
+// 목록은 GitHub Actions가 하루 1번 USAJOBS Historic JOA API(키 없음)에서 모은 /data/world-jobs/us/<주>.json (scripts/world-jobs/collect.ts, lib/world-public-jobs.ts).
+import Layout from "../../components/Layout.astro";
+import ToolShell from "../../components/ToolShell.astro";
+import UtilityArticle from "../../components/UtilityArticle.astro";
+import RelatedLinkList from "../../components/RelatedLinkList.astro";
+import WorldPublicJobs from "../../components/tools/jobs/WorldPublicJobs";
+import { utilityJsonLd } from "../../lib/utility-jsonld";
+
+const title = "Federal jobs by state — open USAJOBS postings sorted by closing date";
+const description = "Pick a state and see every open U.S. federal job posted on USAJOBS that lists a duty station there, soonest closing first. Filter to jobs open to the public, save the ones you like and hide the rest. Free, no sign-up. Updated daily.";
+const url = "https://tools.oiyo.net/en/us-federal-jobs-by-state/";
+const c = {
+  introTitle: "Every open federal job in your state, in one list",
+  intro: "USAJOBS search works by keyword, so it is easy to miss jobs near you. This page reads the official USAJOBS open data every day, keeps the announcements that are still accepting applications, and files them by the state of each duty station. A job with several duty stations appears under each of those states; remote jobs have their own group.",
+  formulaTitle: "What you get",
+  formulas: [
+    { title: "All 50 states + DC", body: "Plus Puerto Rico, Guam and other territories, remote jobs and jobs abroad." },
+    { title: "Soonest closing first", body: "A badge shows how many days are left; jobs closing within 3 days are highlighted." },
+    { title: "Open to the public", body: "Tick one box to hide jobs only open to current federal employees, veterans or other special groups." },
+  ],
+  howToTitle: "How to use it",
+  steps: [
+    "Pick your state. The page remembers it on this device.",
+    "Type a word (for example nurse, IT, Denver) to narrow the list.",
+    "Tick ‘Only jobs open to the public’ if you are not a current federal employee.",
+    "Save the jobs you like; open each one on USAJOBS to read the full announcement and apply there.",
+  ],
+  faqTitle: "Common questions",
+  faqs: [
+    { question: "Where do these jobs come from?", answer: "From the USAJOBS Historic JOA API, the public data feed of job opportunity announcements published on USAJOBS. It needs no key. We keep only announcements whose closing date is today or later." },
+    { question: "Are state and city government jobs here?", answer: "No. USAJOBS covers federal agencies. State, county and city governments post on their own sites." },
+    { question: "Why does a job show in several states?", answer: "Many announcements list several duty stations. The job appears under each state that has one." },
+    { question: "Is my list saved anywhere?", answer: "Saved and hidden jobs stay in this browser only. Nothing is sent to us." },
+  ],
+  disclaimer: "The announcement on USAJOBS is what counts. Closing dates, eligibility and pay can change or close early when an agency reaches an application cap. This page is not affiliated with OPM or USAJOBS and does not take applications.",
+};
+const schema = utilityJsonLd({ name: title, description, url, locale: "en", steps: c.steps, faqs: c.faqs });
+const related = [
+  { href: "/en/us-take-home-pay-calculator-2026/", label: "U.S. take-home pay calculator" },
+  { href: "/en/us-pto-planner-2027/", label: "2027 PTO planner" },
+  { href: "/fr/offres-emploi-public-par-departement/", label: "France: offres d'emploi public par département" },
+  { href: "/ko/public-jobs/", label: "Korea: public jobs by region (Korean)" },
+];
+---
+<Layout title={title} description={description} locale="en" languageTag="en-US" ogLocale="en_US" canonicalURL={url}>
+  <ToolShell title={title} description={description} wide>
+    <p slot="meta" class="text-sm font-semibold">🇺🇸 United States · federal government jobs</p>
+    <WorldPublicJobs client:load country="us" pagePath="/en/us-federal-jobs-by-state/" />
+    <UtilityArticle c={c} />
+    <section class="space-y-2 border-t border-border pt-6">
+      <h2 class="text-lg font-bold">Sources</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm">
+        <li><a href="https://developer.usajobs.gov/api-reference/get-api-historicjoa" class="text-primary underline underline-offset-4" rel="noopener">USAJOBS Historic JOA API</a></li>
+        <li><a href="https://www.usajobs.gov/" class="text-primary underline underline-offset-4" rel="noopener">USAJOBS</a></li>
+      </ul>
+    </section>
+    <RelatedLinkList title="Related" links={related} locale="en" />
+  </ToolShell>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>
