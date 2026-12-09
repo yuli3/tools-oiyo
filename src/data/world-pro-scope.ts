@@ -1,13 +1,13 @@
 // 주요 나라 전문가 업무 범위 지도 (2026-12-08). 세운 요청: "주요 나라의 전문가들의 업무 범위 지도".
-// 줄은 직업이 아니라 "일" 15개, 칸은 나라 12곳. 칸마다 누가 할 수 있는지, 근거, 읽은 곳을 적어요.
+// 줄은 직업이 아니라 "일" 17개, 칸은 나라 12곳. 칸마다 누가 할 수 있는지, 근거, 읽은 곳을 적어요.
 // 규칙: 직접 읽은 법령·공식 안내만 적어요. 읽지 못한 칸은 넣지 않아요(= 미확인). 기억으로 채우지 않아요.
 // 표 쪽(/ko/world-pro-scope-map/), 나라별 쪽(/ko/pro-scope-<나라>/), 스킬·MCP가 이 파일 하나를 읽어요.
 // 검증: src/data/world-pro-scope.test.ts.
 
-export const SCOPE_AS_OF = "2026-12-08";
+export const SCOPE_AS_OF = "2026-12-09";
 
 export type CountryId = "kr" | "jp" | "us" | "uk" | "de" | "fr" | "es" | "cn" | "tw" | "sg" | "ca" | "au";
-export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs";
+export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs" | "finAdvice" | "insSales";
 /** licensed 자격·등록자만 / partial 조건부·일부만 / open 자격 없이 가능 / half 범위만 확인(독점 여부는 못 읽음) */
 export type Status = "licensed" | "partial" | "open" | "half";
 /** new 2026-12-08에 원문·공식 안내를 읽음 / pack 나라별 세무 자료(이미 검증해 쓰는 값) / kr 한국 법령 길잡이 자료 */
@@ -44,6 +44,8 @@ export const TASKS: { id: TaskId; name: string; group: "세무·회계" | "노�
   { id: "realty", name: "부동산 중개", group: "재산·보험", desc: "매매·임대차를 중개하는 일" },
   { id: "appraisal", name: "감정평가", group: "재산·보험", desc: "토지·건물 값을 공식으로 평가하는 일" },
   { id: "adjusting", name: "보험 손해사정", group: "재산·보험", desc: "보험 사고의 손해액과 보험금을 사정하는 일" },
+  { id: "finAdvice", name: "투자·금융상품 자문", group: "재산·보험", desc: "돈을 받고 남에게 맞춘 투자나 금융상품 선택을 조언하는 일" },
+  { id: "insSales", name: "보험 모집", group: "재산·보험", desc: "보험 계약 체결을 중개하거나 대리하는 일" },
 ];
 
 export const STATUS_LABEL: Record<Status | "none", string> = {
@@ -88,6 +90,8 @@ export const CELLS: Record<CountryId, Row> = {
     realty: kr(["개업공인중개사"], "등록한 중개사무소만 매매·임대차를 중개해요.", "공인중개사법 제9조"),
     appraisal: kr(["감정평가사"], "보상·소송·담보를 위한 감정평가는 감정평가사가 해요.", "감정평가법 제10조·제21조"),
     adjusting: kr(["손해사정사"], "손해액·보험금 사정은 손해사정사가 해요. 피해자를 대리한 합의·소송은 변호사 영역이에요.", "보험업법 제185조·제188조, 변호사법 제109조"),
+    finAdvice: kr(["투자자문업자(등록)", "금융상품자문업자(등록)", "유사투자자문업자(신고)"], "개별 고객에게 맞춘 투자 자문은 등록, 여러 사람에게 파는 유료 조언은 신고가 필요해요. 가계 정리와 제도 설명에 머무르면 자문업 정의에 들지 않아요.", "자본시장법 제17조·제101조, 금융소비자보호법 제2조·제12조", "partial"),
+    insSales: kr(["보험설계사", "보험대리점", "보험중개사", "보험회사 임직원"], "보험 모집은 등록한 설계사·대리점·중개사와 보험회사 임직원만 해요.", "보험업법 제83조·제84조"),
   },
   jp: {
     taxFiling: { s: "licensed", who: ["税理士", "税理士法人"], ko: "세무 대리와 세무 서류 작성은 税理士만 해요. 돈을 받지 않아도 반복하면 금지에 걸려요.", cite: "税理士法第2条第1項・第52条, 基本通達2-1", from: "pack" },
