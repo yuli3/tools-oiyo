@@ -1,38 +1,54 @@
 #!/usr/bin/env bash
-# 다른 나라 공공 채용 출처 탐색(임시). 결과만 로그에 찍는다.
 UA="Mozilla/5.0 (compatible; oiyo-public-jobs/1.0; +https://tools.oiyo.net)"
 hr(){ echo; echo "==================== $1"; }
-hr "FR data.gouv dataset"
-curl -sL -A "$UA" "https://www.data.gouv.fr/api/1/datasets/les-offres-diffusees-sur-choisir-le-service-public/" | python3 -c "
-import json,sys;d=json.load(sys.stdin)
-print(d.get('frequency'),d.get('last_update'))
-for r in d['resources'][:9]: print(r['title'],r['format'],r.get('last_modified'),r['url'])" | tee /tmp/fr.txt
-U=$(grep -m1 -o 'https://[^ ]*\.csv' /tmp/fr.txt)
-echo "head of $U"; curl -sL -A "$UA" -r 0-40000 "$U" | head -c 6000; echo
-hr "FR CSP site"
-curl -sL -A "$UA" -o /tmp/csp.html -w '%{http_code} %{size_download}\n' "https://choisirleservicepublic.gouv.fr/nos-offres/"
-grep -o 'https\?://[^"'"'"' ]*\(api\|json\|feed\|rss\)[^"'"'"' ]*' /tmp/csp.html | sort -u | head -20
-grep -o '<a [^>]*href="[^"]*offre[^"]*"' /tmp/csp.html | head -5
-curl -sL -A "$UA" -w '\n%{http_code}\n' "https://choisirleservicepublic.gouv.fr/feed/" | head -c 1500
-curl -sL -A "$UA" -w '\n%{http_code}\n' "https://choisirleservicepublic.gouv.fr/wp-json/wp/v2/types" | head -c 1500
-hr "DE service.bund.de RSS"
-curl -sL -A "$UA" -w '\n%{http_code}\n' "https://www.service.bund.de/Content/Globals/Functions/RSSFeed/RSSGenerator_Stellen.xml" | head -c 3000
-hr "DE interamt"
-curl -sL -A "$UA" -o /tmp/ia.html -w '%{http_code} %{size_download}\n' "https://interamt.de/koop/app/trefferliste"
-grep -o '[^"]*\(rss\|xml\|api\)[^"]*' /tmp/ia.html | sort -u | head
-hr "DE arbeitsagentur"
-curl -s -A "$UA" -H 'X-API-Key: jobboerse-jobsuche' -w '\n%{http_code}\n' "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Verwaltung&wo=Berlin&size=2" | head -c 2500
-hr "US historicjoa (no key)"
-curl -s -A "$UA" -w '\n%{http_code}\n' "https://data.usajobs.gov/api/historicjoa?StartPositionOpenDate=12-01-2026&EndPositionOpenDate=12-08-2026" | head -c 3000
-hr "TW DGPA 事求人"
-curl -sL -A "$UA" -w '\n%{http_code}\n' "https://web3.dgpa.gov.tw/WANT03FRONT/AP/WANTF00003.aspx?GETJOB=Y" | head -c 3000
-hr "UK civil service jobs"
-curl -sL -A "$UA" -o /tmp/uk.html -w '%{http_code} %{size_download}\n' "https://www.civilservicejobs.service.gov.uk/csr/index.cgi"
-grep -io '[^"]*\(rss\|feed\|xml\)[^"]*' /tmp/uk.html | sort -u | head
-hr "AU APSjobs"
-curl -sL -A "$UA" -o /tmp/au.html -w '%{http_code} %{size_download}\n' "https://www.apsjobs.gov.au/s/job-search"
-hr "CA jobs.gc.ca"
-curl -sL -A "$UA" -o /tmp/ca.html -w '%{http_code} %{size_download}\n' "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?fromMenu=true&toggleLanguage=en"
-grep -io '[^"]*\(rss\|feed\|xml\)[^"]*' /tmp/ca.html | sort -u | head
-hr "JP 人事院 国家公務員 採用情報"
-curl -sL -A "$UA" -o /tmp/jp.html -w '%{http_code} %{size_download}\n' "https://www.jinji.go.jp/saiyo/saiyo.html"
+hr "US historicjoa sample"
+curl -s -A "$UA" "https://data.usajobs.gov/api/historicjoa?StartPositionOpenDate=12-07-2026&EndPositionOpenDate=12-08-2026" | python3 -c "
+import json,sys;d=json.load(sys.stdin);print(d['paging']['metadata']);x=d['data'][0];print(json.dumps(x,indent=0)[:3500])
+import collections;print(collections.Counter(len(z.get('PositionLocations') or z.get('positionLocations') or []) for z in d['data']).most_common(5))"
+hr "US historicjoa open now (close>=today, opened last 60d) count"
+curl -s -A "$UA" "https://data.usajobs.gov/api/historicjoa?StartPositionCloseDate=12-09-2026&EndPositionCloseDate=12-31-2027" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['paging']['metadata'])"
+hr "FR CSV full header"
+U=https://static.data.gouv.fr/resources/les-offres-diffusees-sur-choisir-le-service-public/20261123-070111/offres-datagouv-20261122.csv
+curl -sL -A "$UA" -r 0-3000 "$U" | head -1 | tr ';' '\n' | nl
+curl -sL -A "$UA" -o /tmp/fr.csv "$U"; ls -la /tmp/fr.csv
+python3 - <<'PY'
+import csv,datetime,collections
+rows=list(csv.DictReader(open('/tmp/fr.csv',encoding='utf-8-sig'),delimiter=';'))
+print('rows',len(rows))
+k='Date de fin de publication par défaut'
+def d(s):
+  try: return datetime.datetime.strptime(s,'%d/%m/%Y').date()
+  except: return None
+t=datetime.date(2026,12,9)
+open_=[r for r in rows if d(r.get(k,'')) and d(r[k])>=t]
+print('open',len(open_))
+print(collections.Counter(r['Versant'] for r in open_).most_common())
+print(collections.Counter(r['Localisation du poste'] for r in open_).most_common(15))
+print(sum(1 for r in open_ if not r['Localisation du poste']))
+print(collections.Counter(d(r['Date de première publication']).isoformat()[:7] if d(r['Date de première publication']) else '' for r in rows).most_common(14))
+r=open_[0]; print({a:(b or '')[:120] for a,b in r.items()})
+PY
+hr "FR talent-soft RSS list"
+curl -sL -A "$UA" "https://place-ep-recrute.talent-soft.com//offre-de-emploi/tous-les-flux-rss.aspx" -o /tmp/rss.html -w '%{http_code} %{size_download}\n'
+grep -o 'href="[^"]*rss[^"]*"' /tmp/rss.html | sort -u | head -20
+F=$(grep -o 'href="[^"]*\.xml[^"]*"\|href="[^"]*rss\.aspx[^"]*"' /tmp/rss.html | head -1 | sed 's/href="//;s/"$//'); echo "FEED $F"
+hr "FR CSP list page item"
+curl -sL -A "$UA" "https://choisirleservicepublic.gouv.fr/nos-offres/page/2/" -o /tmp/p2.html -w '%{http_code} %{size_download}\n'
+grep -o 'href="https://choisirleservicepublic.gouv.fr/offre-emploi/[^"]*"' /tmp/p2.html | sort -u | wc -l
+grep -o 'fr-pagination__link[^>]*href="[^"]*page/[0-9]*/"' /tmp/p2.html | tail -2
+python3 - <<'PY'
+import re;s=open('/tmp/p2.html',encoding='utf-8',errors='ignore').read()
+i=s.find('/offre-emploi/');print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',s[i-1500:i+2500]))[:2500])
+PY
+hr "DE service.bund.de job search html"
+curl -sL -A "$UA" "https://service.bund.de/Content/DE/Stellen/Suche/Formular.html?nn=4642046&resultsPerPage=100" -o /tmp/de.html -w '%{http_code} %{size_download}\n'
+python3 - <<'PY'
+import re;s=open('/tmp/de.html',encoding='utf-8',errors='ignore').read()
+i=s.find('stellenangebote-detail');print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',s[i-300:i+2500]))[:2000])
+print(re.findall(r'Treffer[^<]{0,80}',s)[:3])
+PY
+curl -sL -A "$UA" "https://service.bund.de/stellenangebote/stellenangebote-detail/mitarbeit-zollzahlstelle" -o /tmp/dd.html -w '%{http_code} %{size_download}\n'
+python3 - <<'PY'
+import re;s=open('/tmp/dd.html',encoding='utf-8',errors='ignore').read()
+t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',s));i=t.find('Arbeitsort');print(t[i-800:i+1200] if i>0 else t[:1500])
+PY
