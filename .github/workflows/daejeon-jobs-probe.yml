@@ -3,14 +3,18 @@ on:
   push:
     branches: [claude/project-thread-pji1hs]
     paths: ['scripts/daejeon-jobs/**', '.github/workflows/daejeon-jobs-probe.yml']
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/daejeon-jobs/probe.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe-out
-          path: probe-out/
-          retention-days: 3
+      - name: Save probe output to this branch (temporary, removed before merge)
+        run: |
+          git add -f probe-out
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "probe output (temporary)" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
