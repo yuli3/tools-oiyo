@@ -1,2 +1,0 @@
-gojobs-get https://www.gojobs.go.kr/apmList.do?menuNo=401&mngrMenuYn=N&selMenuNo=400&upperMenuNo=&searchJobsecode=020&serachAreaClassCd=30000&searchWorkareacode=30000&pageIndex=1
-gojobs-get2 https://www.gojobs.go.kr/apmList.do?searchJobsecode=020&serachAreaClassCd=30000&pageIndex=1
