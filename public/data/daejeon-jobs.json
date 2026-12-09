@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T06:19:21.646Z",
+ "updatedAt": "2026-12-09T06:24:50.667Z",
  "sources": [
   {
    "id": "djcity",
@@ -701,11 +701,11 @@
    "postedAt": "2026-12-04",
    "applyStart": "2026-12-04",
    "applyEnd": "2026-12-09",
-   "bucket": "C",
-   "kind": "대전 중구청 은행선화동 · 재정지원",
-   "employment": "재정지원",
+   "bucket": "A",
+   "kind": "대전 중구청 은행선화동 · 기타",
+   "employment": "기타",
    "targets": [
-    "어르신"
+    "누구나"
    ],
    "district": "중구",
    "stage": "모집"
@@ -972,7 +972,7 @@
    "kind": "대전 동구 · 기간제",
    "employment": "기간제",
    "targets": [
-    "어르신"
+    "누구나"
    ],
    "district": "동구",
    "stage": "모집"
