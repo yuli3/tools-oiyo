@@ -73,3 +73,41 @@ test("꾸러미: CSV는 쉼표·따옴표를 감싸요", () => {
   assert.equal(tableCsv({ id: "x", name: "x", purpose: "", columns: ["가", "나"], rows: [["1,000", '그 "것"']] }), '가,나\n"1,000","그 ""것"""\n');
   assert.throws(() => buildKit({ who: "nobody" as Who, app: "notion", ai: "chat", today }));
 });
+
+test("AI 비서: 모든 비서 × 앱 × 누구 조합이 기본 방식으로 만들어지고, 비서 세팅 파일은 AI 비서에만 하나", async () => {
+  const { ASSISTANTS, assistantMode } = await import("./second-brain-kit.ts");
+  for (const assistant of Object.keys(ASSISTANTS) as (keyof typeof ASSISTANTS)[]) {
+    for (const who of Object.keys(WHO) as Who[]) {
+      for (const app of Object.keys(APPS) as App[]) {
+        const kit = buildKit({ who, app, ai: assistantMode(assistant, app), assistant, today });
+        const paths = kit.files.map((f) => f.path);
+        assert.equal(new Set(paths).size, paths.length);
+        const extra = paths.filter((p) => p.endsWith("세팅.md"));
+        assert.equal(extra.length, ASSISTANTS[assistant].group === "AI 비서" ? 1 : 0, `${assistant} ${app}`);
+        if (ASSISTANTS[assistant].group === "AI 비서") {
+          assert.ok(ASSISTANTS[assistant].source, assistant);
+          assert.ok(kit.instructions.includes("## 비서로 일할 때"));
+          assert.ok(kit.files.find((f) => f.path === extra[0])!.content.includes("확인: 2026-12-09"));
+        }
+        assert.ok(kit.steps.length >= 4, `${assistant} ${app}`);
+      }
+    }
+  }
+});
+
+test("AI 비서: 비서별로 맞는 방식과 안내", () => {
+  const ow = buildKit({ who: "solo", app: "obsidian", ai: "files", assistant: "openworker", today });
+  assert.ok(ow.files.some((f) => f.path === "AGENTS.md"));
+  const owFile = ow.files.find((f) => f.path === "오픈워커 세팅.md")!.content;
+  assert.ok(owFile.includes("매주 월요일") && owFile.includes("신고 일정"));
+  const pk = buildKit({ who: "person", app: "sheets", ai: "connected", assistant: "pickle", today });
+  assert.ok(pk.steps.some((s) => s.includes("구글 계정")));
+  assert.ok(pk.instructions.includes("주민등록번호·카드번호는 말하지 마"));
+  const od = buildKit({ who: "abroad", app: "notion", ai: "chat", assistant: "opendots", today });
+  assert.ok(od.files.find((f) => f.path === "오픈닷츠 세팅.md")!.content.includes("셸 끄기"));
+  // 비서를 안 고르면 예전 꾸러미와 같아요.
+  const plain = buildKit({ who: "person", app: "notion", ai: "chat", today });
+  assert.deepEqual(plain, buildKit({ who: "person", app: "notion", ai: "chat", assistant: "any", today }));
+  assert.ok(!plain.instructions.includes("비서로 일할 때"));
+  assert.throws(() => buildKit({ who: "person", app: "notion", ai: "chat", assistant: "nope" as never, today }));
+});

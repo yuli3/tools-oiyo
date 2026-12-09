@@ -1,8 +1,9 @@
 // 제2의 뇌 세팅 꾸러미 (2026-12-09). 세운: "옵시디언·노션·구글 시트 세팅을 도와주는 스킬과 도구. 어느 AI에서나 바로."
+// 12-09 추가: 쓰는 AI 비서(피클·오픈워커·오픈닷츠 등)를 고르면 방식을 미리 골라 주고 그 비서용 세팅 파일을 더해요.
 // 세 번 고르면(누구 · 어디에 · AI 방식) 파일 묶음과 AI 지침, 세팅 순서를 만들어 줘요.
 // 내용: lib/second-brain-kit.ts (스킬 oiyo-second-brain-setup과 같은 코드). 고른 것은 서버로 보내지 않아요.
 import { useMemo, useState } from "react";
-import { AI_MODES, APPS, KIT_AS_OF, WHO, buildKit, type AiMode, type App, type Who } from "../../../lib/second-brain-kit";
+import { AI_MODES, APPS, ASSISTANTS, KIT_AS_OF, WHO, assistantMode, buildKit, type AiMode, type App, type Assistant, type Who } from "../../../lib/second-brain-kit";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
 
@@ -16,9 +17,18 @@ export default function SecondBrainSetup() {
   const [who, setWho] = useState<Who>("person");
   const [app, setApp] = useState<App>("obsidian");
   const [ai, setAi] = useState<AiMode>("chat");
+  const [assistant, setAssistant] = useState<Assistant>("any");
+  const pickAssistant = (a: Assistant) => {
+    setAssistant(a);
+    if (a !== "any") setAi(assistantMode(a, app));
+  };
+  const pickApp = (next: App) => {
+    setApp(next);
+    if (assistant !== "any") setAi(assistantMode(assistant, next));
+  };
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  const kit = useMemo(() => buildKit({ who, app, ai, today: today() }), [who, app, ai]);
+  const kit = useMemo(() => buildKit({ who, app, ai, assistant, today: today() }), [who, app, ai, assistant]);
 
   const download = async () => {
     const { strToU8, zipSync } = await import("fflate");
@@ -31,14 +41,14 @@ export default function SecondBrainSetup() {
     a.download = `second-brain-${who}-${app}.zip`;
     a.click();
     URL.revokeObjectURL(a.href);
-    track("second_brain_download", { tool_id: "second-brain-setup", who, app, ai }, true);
+    track("second_brain_download", { tool_id: "second-brain-setup", who, app, ai, assistant }, true);
   };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(kit.instructions);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-      track("second_brain_copy", { tool_id: "second-brain-setup", who, app, ai }, true);
+      track("second_brain_copy", { tool_id: "second-brain-setup", who, app, ai, assistant }, true);
     } catch {
       setCopied(false);
     }
@@ -48,18 +58,34 @@ export default function SecondBrainSetup() {
   return (
     <div className="space-y-6">
       <section aria-labelledby="sb-pick" className="space-y-4">
-        <h3 id="sb-pick" className="text-base font-semibold text-foreground">1. 세 가지만 고르세요</h3>
+        <h3 id="sb-pick" className="text-base font-semibold text-foreground">1. 고르세요</h3>
         <div>
           <ChoiceChips legend="누가 쓰나요?" value={who} options={options(WHO)} onChange={setWho} />
           <p className="mt-1 text-xs text-muted-foreground">{WHO[who].hint}</p>
         </div>
         <div>
-          <ChoiceChips legend="어디에 모으나요?" value={app} options={options(APPS)} onChange={setApp} />
+          <ChoiceChips legend="어디에 모으나요?" value={app} options={options(APPS)} onChange={pickApp} />
           <p className="mt-1 text-xs text-muted-foreground">{APPS[app].hint}</p>
         </div>
         <div>
-          <ChoiceChips legend="쓰는 AI는 어떻게 일하나요?" value={ai} options={options(AI_MODES)} onChange={setAi} />
-          <p className="mt-1 text-xs text-muted-foreground">{AI_MODES[ai].hint}. 잘 모르면 "대화만 하는 AI"를 고르세요. 어느 AI에서나 돼요.</p>
+          <ChoiceChips
+            legend="쓰는 AI 비서가 있나요? (없으면 그대로 두세요)"
+            value={assistant}
+            options={(Object.keys(ASSISTANTS) as Assistant[]).map((value) => ({ value, label: ASSISTANTS[value].label }))}
+            onChange={pickAssistant}
+          />
+          <p className="mt-1 text-xs text-muted-foreground">
+            {ASSISTANTS[assistant].hint}
+            {ASSISTANTS[assistant].source && (
+              <>
+                {" "}· <a className="underline" href={ASSISTANTS[assistant].source} target="_blank" rel="noopener noreferrer">확인한 곳</a> ({KIT_AS_OF})
+              </>
+            )}
+          </p>
+        </div>
+        <div>
+          <ChoiceChips legend="그 AI는 어떻게 일하나요?" value={ai} options={options(AI_MODES)} onChange={setAi} />
+          <p className="mt-1 text-xs text-muted-foreground">{AI_MODES[ai].hint}. {assistant === "any" ? '잘 모르면 "대화만 하는 AI"를 고르세요. 어느 AI에서나 돼요.' : `${ASSISTANTS[assistant].label}에 맞게 미리 골랐어요. 바꿔도 돼요.`}</p>
         </div>
       </section>
 
