@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '10 22,2,6,10 * * *'
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-pji1hs]
-    paths: ['scripts/daejeon-jobs/collect.ts', 'src/lib/daejeon-jobs.ts', '.github/workflows/daejeon-jobs.yml']
 
 permissions:
   contents: write
