@@ -1,0 +1,2973 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=2.0,user-scalable=yes, target-densitydpi=device-dpi" />
+
+
+<link rel="stylesheet" type="text/css" href="/css/dpt/style.css?ver=2026120903">
+<link rel="stylesheet" type="text/css" href="/css/dpt_2022/style_new.css?ver=20261126">
+<link rel="stylesheet" type="text/css" href="/css/dpt_2022/passport.css">
+
+
+
+<script type="text/javascript" src="/js/itm/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/js/dpt/common.js"></script>
+<script type="text/javascript" src="/js/dpt/action.js"></script>
+<script type="text/javascript" src="/js/dpt/action.PIE.js"></script>
+<!-- <script type="text/javascript" src="/js/cmm/system_util.js" ></script> -->
+
+<script type="text/javascript" src="/js/itm/comm.js"></script>
+
+<script type="text/javascript" src='/js/cmm/jquery/jquery.maskedinput-1.3.min.js'></script>
+<script type="text/javascript" src='/js/cmm/jquery/jquery-ui.1.8.24.min.js'></script>
+<script type="text/javascript" src='/js/cmm/jquery/jquery.popupWindow.js'></script>
+<script type="text/javascript" src='/js/cmm/jquery/jquery.numeric.js'></script>
+<script type="text/javascript" src='/js/cmm/jquery/jquery.my-1.0.0.js'></script>
+<script type="text/javascript" src='/js/cmm/jquery/jquery.paging.js'></script>
+
+<script type="text/javascript" src="/js/cmm/system_board.js" ></script>
+<script type="text/javascript" src='/js/cmm/stringUtil.js'></script>
+<script type="text/javascript" src='/js/cmm/commonUtil.js'></script>
+<script type="text/javascript" src="/js/cmm/system_util.js" ></script>
+<script type="text/javascript" src="/js/iscroll.js" ></script>
+<script type="text/javascript" src="/js/dpt/topmenu.js"></script>
+
+
+<!-- 2022 신규 : gnb메뉴관련 -->
+<!-- <script type="text/javascript" src="/js/dpt/2022/jquery-1.12.4.min.js"></script> -->
+<script type="text/javascript" src="/js/dpt/2022/plugins.js"></script>
+<script type="text/javascript" src="/js/dpt/2022/layout.js"></script>
+<script type="text/javascript" src="/js/dpt/2022/common.js"></script>
+<script type="text/javascript" src="/js/dpt/topmenu.js"></script>
+<script type="text/javascript" src="/js/dpt/script.js"></script>
+<script type="text/javascript" src="/js/dpt/gnb.js"></script>
+<!-- //2022 신규 : gnb메뉴관련 -->
+
+<!-- 2022 신규 : 메인 -->
+<script type="text/javascript" src="/js/dpt/2022/main.js"></script>
+<script type="text/javascript" src="/js/dpt/2022/main02.js"></script>
+<!-- 2022 신규 : 메인 -->
+
+<!-- 2022 신규 : 배너 -->
+<script type="text/javascript" src="/js/dpt/2022/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/js/dpt/2022/common-scroll.js"></script>
+<!-- //2022 신규 : 배너 -->
+
+<script type="text/javascript">
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-40323971-1', 'daedeok.go.kr');
+  ga('send', 'pageview');
+</script>
+
+<!--네이버 애널리스트 추가 - 웹분석 추가 - 2014.08.27-->
+<script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+	if(!wcs_add) var wcs_add = {};
+	wcs_add["wa"] = "195e68b391e66c";
+	wcs_do();
+</script>
+
+<title>채용공고 | 고시공고 | 구정소식 | 대전광역시 대덕구청</title>
+</head>
+<body class="sub tForm">
+
+
+<div id="skiptoContent">
+  <ul>
+    <li><a href="#contents">본문 바로가기</a></li>
+    <li><a href="#gmenu">대메뉴 바로가기</a></li>
+    <li><a href="#lnb">하위메뉴 바로가기</a></li>
+    <li><a href="#footer">사이트 정보</a></li>
+  </ul>
+</div>
+
+
+
+<div id="wrap">
+  
+
+
+
+
+
+
+
+ 
+
+
+
+
+<script type="text/javascript">
+/**
+ * 세션 남은시간 셋팅
+ */
+function fncClearTime() {
+    iSecond = '600';
+}
+ 
+function Lpad(str, len) {
+    str = str + "";
+    while (str.length < len) {
+        str = "0" + str;
+    }
+    return str;
+}
+ 
+/*
+ * 세션 시간 초기화
+ */
+function initTimer() {
+	
+    var timer = document.getElementById("timer");
+    
+    if (typeof timer !== "undefined") {
+    	rHour = parseInt(iSecond / 3600);
+    	rHour = rHour % 60;
+    	
+    	rMinute = parseInt(iSecond / 60);
+    	rMinute = rMinute % 60;
+    	
+    	rSecond = iSecond % 60;
+    	
+    	if (iSecond > 0) {
+    		clearTimeout(timerchecker); //timerchecker 리셋
+    		
+    		timer.innerHTML = "&nbsp;" + Lpad(rMinute, 2) + ":" + Lpad(rSecond, 2);
+//     		timer.innerHTML = "&nbsp;" + Lpad(rMinute, 2) + "분 " + Lpad(rSecond, 2) + "초 ";
+    		iSecond--;
+    		
+   			timerchecker = setTimeout("initTimer()", 1000); // 1초 간격으로 체크
+    	}else {
+    		logoutUser();
+    	}
+    }
+}
+
+/**
+ * 세션 시간 연장
+ */
+function refreshTimer() {
+    fncClearTime();
+    initTimer();
+}
+/**
+ * 로그아웃
+ */
+function logoutUser() {
+	var siteCode = 'DPT';
+	if(siteCode == null || siteCode == ''){
+		siteCode = 'DPT';
+	}
+	var xhr = initAjax();
+    xhr.open("POST", "/cmm/logout.do?siteCode="+siteCode, false);
+    xhr.send();
+    location.reload();
+}
+
+/**
+ * 브라우저에 따른 AjaxObject 인스턴스 분기 처리
+ */
+function initAjax() {
+    var xmlhttp;
+    if (window.XMLHttpRequest) {// code for IE7+, Firefox, Chrome, Opera, Safari
+        xmlhttp = new XMLHttpRequest();
+    } else {// code for IE6, IE5
+        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+    return xmlhttp;
+}
+</script>
+
+<script type="text/javascript">
+	function searchEngine() {
+		if ($.trim(searchForm.qt.value) == '') {
+			alert('검색어를 입력하십시오.');
+			searchForm.qt.focus();
+			return false;
+		}
+		return true;
+	}
+
+	function searchEngineMobile() {
+		if ($.trim(searchFormMobile.qt.value) == '') {
+			alert('검색어를 입력하십시오.');
+			searchFormMobile.qt.focus();
+			return false;
+		}
+		return true;
+	}
+
+	is_show_search_mobile = false;
+	function fn_show_search() {
+		if (is_show_search_mobile) {
+			is_show_search_mobile = false;
+			$("#topsearch").hide();
+			$("#open_sc").removeClass("ov");
+		} else {
+			is_show_search_mobile = true;
+			$("#topsearch").show();
+			$("#open_sc").addClass("ov");
+		}
+	}
+	$(function() {
+		function fn_setKeyword(){
+			$("#mo_findWrt").val($("#interestKeyword").text());
+			$("#interestKeyword").remove();
+		}
+		fn_setKeyword();
+		
+		$("#a_language").click(function() {
+			$(".language").show();
+		});
+		$(".language").mouseleave(function() {
+			$(this).hide();
+		});
+
+		//웹접근성관련 수정 외국어 사이트 서브네비게이션 영역 포커스 아웃 시 사라지게
+		$(".language > dd").focusout(function() {
+			var el_class = $(this).attr('class');
+			if (el_class == 'lang_last') {
+				$(".language").hide();
+			}
+		});
+	});
+
+	/* 
+	2023-07-15 start
+	// 행정복지센터, 주요사이트 확장 메뉴  숨김, 보임 처리 
+	function fn_depndmnViewer(val) {
+		if ($('#hjMorelk0' + val).is(":visible")) { 
+			document.getElementById("hjMorelk0" + val).style.display = 'none';
+		} else {
+			document.getElementById("hjMorelk0" + val).style.display = 'block';
+		}
+	}
+	2023-07-15 end
+	*/
+</script>
+
+<!-- 2023-07-15 start -->
+<style>
+dl.menu01 ul.expndSermng { display:none; }
+dl.menu01 ul > li:hover > ul.expndSermng, 
+dl.menu01 ul > li:focus-within > ul.expndSermng { display:block; }
+</style>
+<!-- 2023-07-15 end -->
+
+<!-- 공식 전자정부 누리집 배너:S -->
+<div class="gov_banner" id="govBanner">
+	<div class="gov_banner_inner">
+		<svg class="gov_banner_flag" viewBox="-36 -24 72 48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+			<path d="M-36-24h72v48h-72z" fill="#fff"/>
+			<g transform="rotate(-56.3099325)">
+				<g id="govFlagB2"><path id="govFlagB" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2"/><use xlink:href="#govFlagB" href="#govFlagB" y="44"/></g>
+				<path stroke="#fff" stroke-width="1" d="M0,17v10"/>
+				<circle fill="#cd2e3a" r="12"/>
+				<path fill="#0047a0" d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z"/>
+			</g>
+			<g transform="rotate(-123.6900675)">
+				<use xlink:href="#govFlagB2" href="#govFlagB2"/>
+				<path stroke="#fff" stroke-width="1" d="M0-23.5v3M0,17v3.5M0,24.5v3"/>
+			</g>
+		</svg>
+		<p class="gov_banner_txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+	</div>
+</div>
+<!-- 공식 전자정부 누리집 배너:E -->
+
+<!-- utile 메뉴:S -->
+<div id="lnb_hmWrap">
+	<div class="util_hm">
+		<dl class="menu01">
+			<dt class="skip">관련사이트</dt>
+			<dd>
+				<ul>
+					<li><a title="대덕구청 메인" class="on" href="/dpt/index.do">대덕구청</a></li>
+					<li><a title="평생학습 사이트  새 창 열림" href="https://lll.daedeok.go.kr" target="_blank">평생학습</a></li>
+					<li><a title="보건소 사이트  새 창 열림" href="/chc/chc/CHC.do" target="_blank">보건소</a></li>
+					<li><a title="대덕구의회 사이트  새 창 열림" href="/cnc/index.do" target="_blank">의회</a></li>
+					<li><a title="도서관 사이트  새 창 열림" href="https://lib.daedeok.go.kr" target="_blank">도서관</a></li>
+					<li><a href="#hjMorelk01">행정복지센터</a>
+						<ul class="expndSermng" id="hjMorelk01">
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_01&amp;menuId=DPT0501040201"><span>오정동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_02&amp;menuId=DPT0501040202"><span>대화동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_03&amp;menuId=DPT0501040203"><span>회덕동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_04&amp;menuId=DPT0501040204"><span>비래동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_05&amp;menuId=DPT0501040205"><span>송촌동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_06&amp;menuId=DPT0501040206"><span>중리동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_07&amp;menuId=DPT0501040207"><span>법1동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_08&amp;menuId=DPT0501040208"><span>법2동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_09&amp;menuId=DPT0501040209"><span>신탄진동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_10&amp;menuId=DPT0501040210"><span>석봉동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_11&amp;menuId=DPT0501040211"><span>덕암동행정복지센터</span></a></li>
+							<li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010402_12&amp;menuId=DPT0501040212"><span>목상동행정복지센터</span></a></li>
+						</ul>
+					</li>
+					<li><a href="#hjMorelk02">누리집</a>
+						<ul class="expndSermng" id="hjMorelk02">
+							<li><a title="새 창 열림" href="http://bigdata.daedeok.go.kr/bigdata" target="_blank"><span>대덕구 빅데이터포털</span></a></li>
+							<li><a title="새 창 열림" href="/tour/index.do" target="_blank"><span>바로여기! 즐거운 대덕여행</span></a></li>
+							<li><a title="새 창 열림" href="/ppp/PPP.do" target="_blank"><span>주민참여포털</span></a></li>
+							<li><a title="새 창 열림" href="/uap/UAP.do" target="_blank"><span>도시농업</span></a></li>
+							<li><a title="새 창 열림" href="/upt/UPT.do" target="_blank"><span>도시포털</span></a></li>
+							<li><a title="새 창 열림" href="http://www.ddyouth.net/" target="_blank"><span>청년벙커</span></a></li>
+							<li><a title="새 창 열림" href="/ftp/FTP.do" target="_blank"><span>재정세무포털</span></a></li>
+							<li><a title="새 창 열림" href="/ftp/ftp01/FTP0103_cmmBoardList.do" target="_blank"><span>지방재정공시</span></a></li>
+							<li><a title="새 창 열림" href="https://www.daedeok.go.kr/finance" target="_blank"><span>대덕구 재정정보공개</span></a></li>
+							<li><a title="새 창 열림" href="https://www.daedeok.go.kr/gyeyak" target="_blank"><span>계약정보공개시스템</span></a></li>
+							<li><a title="새 창 열림" href="/dsa/DSA.do" target="_blank"><span>재난안전대책본부</span></a></li>
+							<li><a title="새 창 열림" href="https://www.daedeok.go.kr/ebook/site/home/index.php" target="_blank"><span>대덕구행정전자도서관</span></a></li>
+							<li><a title="새 창 열림" href="/wrk/WRK.do" target="_blank"><span>노동자권리보호증진센터</span></a></li>
+							<li><a title="새 창 열림" href="/iec/IEC.do" target="_blank"><span>대덕혁신교육지원센터</span></a></li>
+							<li><a title="새 창 열림" href="https://www.ddcenter.kr" target="_blank"><span>대덕구공동체지원센터</span></a></li>
+							<li><a title="새 창 열림" href="https://daedeokculture.co.kr" target="_blank"><span>대덕문화관광재단</span></a></li>
+                            <li><a title="새 창 열림" href="http://dif.or.kr/main.do" target="_blank"><span>(재)대덕경제재단</span></a></li>
+							<li><a title="새 창 열림" href="https://mom.daedeok.go.kr" target="_blank"><span>대덕구 육아복합마더센터</span></a></li>
+                            <li><a title="새 창 열림" href="https://edu.daedeok.go.kr/" target="_blank"><span>주민자치센터 프로그램</span></a></li>
+						</ul>
+					</li>
+				</ul>
+			</dd>
+		</dl>
+
+		<ul class="util_sns">
+          <li><a href="https://www.facebook.com/fun.daedeok" target="_blank" title="새창열림"><img src="/images/dpt_2022/common/m_sns01.png" alt="대덕구 페이스북"></a></li>
+          <li><a href="https://blog.naver.com/daedeokgu" target="_blank" title="새창열림"><img src="/images/dpt_2022/common/m_sns02.png" alt="대덕구 블로그"></a></li>
+          <li><a href="https://www.youtube.com/channel/UCT1FXohZnfmvP5Ewk8FJYTQ" target="_blank" title="새창열림"><img src="/images/dpt_2022/common/m_sns03.png" alt="대덕구 유튜브"></a></li>
+          <li><a href="https://www.instagram.com/daedeokgu/" target="_blank" title="새창열림"><img src="/images/dpt_2022/common/m_sns04.png" alt="대덕구 인스타그램"></a></li>
+          <li><a href="https://pf.kakao.com/_xfiUnT" target="_blank" title="새창열림"><img src="/images/dpt_2022/common/m_sns05.png" alt="대덕구 카카오채널"></a></li>
+      </ul>
+
+
+		<ul class="util">
+			
+				
+				
+					<li><a href="/cmm/login.do?siteCode=DPT" class="on">로그인</a></li>
+				
+			
+		</ul>
+	</div>
+</div>
+<!-- utile 메뉴:E -->
+
+
+<!--header:S-->
+<header id="header">
+	<!-- ########### 로고,검색,날씨 및 미세먼지 ########### -->
+	<div class="wrap">
+	
+		<!-- 로고:S -->
+		<div class="logo">
+			<h1><a href="/dpt/index.do"><img src="/images/dpt_2022/common/logo2.png" alt="대전광역시 대덕구"></a></h1>
+			<p class="flag">
+				<a title="국가상징(태극기) 알아보기" href="https://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do" target="_blank"> 
+					<img alt="국가상징(태극기) 알아보기" src="/images/dpt/common/top_taegeukgi.jpg">
+				</a>
+			</p>
+		</div>
+		<!-- 로고:E -->
+
+		<!-- 모바일 로그인:S -->
+		
+			
+			
+				<a class="m_login" href="/cmm/login.do?siteCode=DPT">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+					로그인
+				</a>
+			
+		
+		<!-- 모바일 로그인:E -->
+		
+		<!-- 검색:S -->
+		<div class="search_box">
+			<div class="align_box">
+				<form name="s_type" title="검색페이지로 이동합니다" action="https://search.daedeok.go.kr/RSA/front_new/Search.jsp" method="post" target="_blank">
+					<fieldset>
+						<legend>통합검색</legend>
+						<label class="skip" for="search_input_m">통합 검색어를 입력하세요</label> 
+						<input name="s_type" type="hidden" value="all"> 
+						<input name="qt" id="search_input_m" style="-ms-ime-mode: active;" type="text" placeholder="검색어를 입력하세요">
+						<button class="btn_submit">검색</button>
+					</fieldset>
+				</form>
+				<div id="keyword">
+					<em>인기검색어</em>
+                   <div class="grap">
+                   		<div class="obj"></div>
+                    </div>
+                  
+                  
+					<div class="control">
+						<button class="prev" type="button" data-control="prev">이전</button>
+						<button class="stop" type="button" data-control="stop">정지</button>
+						<button class="play" style="display: none;" type="button" data-control="play">재생</button>
+						<button class="next" type="button" data-control="next">다음</button>
+					</div>
+				</div>
+				<script src="/js/dpt/2022/slick.js?ver=20230718"></script>
+				<script>
+					function readPupularSearchWord(){
+						$.ajax({
+							type: "GET",
+							url: "/search_week_xml2.jsp",
+							crossDomain: true,
+							success: function(data){
+								var html = "";
+								$(data).find('li').each(function(idx, row){
+									html += '<div class="item"><a href="#" target="_blank" title="새 창 열림">' + $(row).text() + '</a></div>';
+								})
+								$('#keyword > .grap > .obj').html(html);
+								var $keyword = $("#keyword");
+								var $keywordslider = $keyword.find('.obj');
+								
+								$keywordslider.slick({
+									draggable: true,
+									arrows: true,
+									dots: false,
+									fade:false,
+									infinite: true,
+									autoplay: true,
+									autoplaySpeed: 2000,
+									speed: 700,
+									mobileFirst: true,
+									prevArrow : $keyword.find(".prev"),
+									nextArrow : $keyword.find(".next"),
+									pauseOnDotsHover: true,
+									slidesToShow: 5,
+									slidesToScroll: 1,
+									variableWidth:true
+								});
+
+								$keywordslider_pause = $keyword.find(".stop");
+								$keywordslider_play = $keyword.find(".play");
+								$keywordslider_play.hide();
+								$keywordslider_pause.on('click', function() {
+									$keywordslider_pause.hide();
+									$keywordslider_play.show().focus();
+									$keywordslider.slick('slickPause').slick('slickSetOption', true);
+								});
+								$keywordslider_play.on('click', function() {
+									$keywordslider_pause.show().focus();
+									$keywordslider_play.hide();
+									$keywordslider.slick('slickPlay').slick('slickSetOption', true);
+								});
+
+								$(window).on('resize orientationchange', function() {
+									$keywordslider.slick('resize');
+								});
+								
+								$("#keyword a").click(function() {
+									var $form = $("form[name=s_type]");
+									var keyword = $(this).text();
+									$form.find("[name=qt]").val(keyword);
+									$form.submit();
+									return false;
+								});
+
+							},
+							error:function(e){
+								console.log(e);
+							}
+						});
+					}
+					readPupularSearchWord();
+				</script>
+			</div>
+		</div>
+		<!-- 검색:E -->
+	
+		<!-- 날씨 및 미세먼지:S -->
+		<div class="weather_area">
+			<div class="weather_box">
+				<ul>
+					<li>
+						
+					</li>
+					<li>
+						
+					</li>
+				</ul>
+				<div class="weatherWarning" id="weatherWarning">
+					<div>
+						<p>
+							<!-- 미세먼지 저감조치 -->
+							<span id="empreAlert"></span> 
+							<span class="weatherSpan"></span>
+							<!-- 미세먼지,초미세먼지,오존주의보 -->
+							<span id="totalAlert"></span>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 날씨 및 미세먼지:E -->
+	</div>
+	<!-- //########### 로고,검색,날씨 및 미세먼지 ########### -->
+
+	<!--모바일검색:S-->
+	<div id="topsearch" class="basic_search" style="display: none">
+		<span class="bul"></span>
+		<form id="searchFind" name="searchFormMobile" title="대전광역시 대덕구 통합검색 서비스페이지가 새창으로 열립니다." method="post" action="https://search.daedeok.go.kr/RSA/front_new/Search.jsp" target="_blank">
+			<fieldset>
+				<legend>통합검색 서비스</legend>
+				<label class="hidden" for="mo_findWrt">통합검색</label> 
+				<input name="qt" id="mo_findWrt" style="ime-mode: active;" onfocus="this.value='';" type="text" value=""> 
+				<input id="mo_findBtn" onclick="return searchEngineMobile();" type="image" alt="검색" src="/images/dpt_2016/mo_btn_search.gif">
+			</fieldset>
+		</form>
+	</div>
+	<!--모바일검색:E-->
+	<!-- header_2022:S -->
+	
+		
+	
+
+
+
+
+
+
+
+ 
+<script type="text/javascript" src="/js/dpt/top_action.js"></script>
+
+	
+		<!-- gnb -->
+		<!-- gnb 메뉴 -->
+		<div class="lnb" id="gmenu">
+			<script>
+				$(document).on('click', '#menu_btn', function(){
+					$('.depth_text').addClass("on");
+				});
+			</script>
+			<div class="menu_show"><button type="button" class="menu_btn">주메뉴 열기</button></div>
+			<nav class="menu after eachdown multiple">
+				<h2 class="skip">주메뉴</h2>
+				<div class="menu_header">
+					<div class="link">
+						<ul class="link_list">
+							<li class="link_item login"><a href="/cmm/login.do?siteCode=DPT" class="link_anchor">로그인</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="wrap">
+					<div class="depth depth1">
+						<ul class="depth_list depth1_list cut">
+							<li class="depth_item depth1_item active">
+								<a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=0" class="depth_text depth1_text"><span>전자민원</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">전자민원</span> 
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="#" class="depth_text depth2_text"><span>민원신청</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=0" class="depth_text depth3_text"><span>1:1 민원신청</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=1" class="depth_text depth3_text"><span>공직자비리신고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=2" class="depth_text depth3_text"><span>예산낭비신고</span></a></li>
+                                                                                                                                                                        <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT01010108&menuId=DPT01010108" class="depth_text depth3_text"><span>지방보조금 부정수급 신고센터</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=3" class="depth_text depth3_text"><span>지방규제신고센터</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="http://www.sinmungo.go.kr" target="_blank" title="국무조정실 규제개혁신문고 새창 열림" class="depth_text depth4_text"><span>국무조정실 규제개혁신문고</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.osmb.go.kr/intro_new.jsp" target="_blank" ctitle="지방기업 규제애로 신고센터 새창 열림" class="depth_text depth4_text"><span>지방기업 규제애로 신고센터</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT0101010503&amp;menuId=DPT0101010503" class="depth_text depth4_text"><span>규제입증요청</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=4" class="depth_text depth3_text"><span>구인구직신청</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT0101_cmmMinwonWrite.do?type=5" class="depth_text depth3_text"><span>환경신문고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/DPT010102_cmmMinwonSinMunList.do" class="depth_text depth3_text"><span>나의민원</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT01010301_minwonFormList.do" class="depth_text depth3_text"><span>민원편람/서식</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010104&amp;menuId=DPT010104" class="depth_text depth3_text"><span>온라인민원발급</span></a></li>
+														<li class="depth_item depth3_item"><a href="http://www.gov.kr/main?a=AA020InfoCappViewApp&amp;HighCtgCD=A01007&amp;CappBizCD=17400000001&amp;tp_seq=01" title="안심상속 새창 열림" target="_blank" class="depth_text depth3_text"><span>안심상속</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://eminwon.daedeok.go.kr/emwp/gov/mogaha/ntis/web/emwp/cmmpotal/action/EmwpMainMgtAction.do" title="민원처리공개 새창 열림" target="_blank" class="depth_text depth3_text"><span>민원처리공개</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010107&menuId=DPT010107" class="depth_text depth3_text"><span>안전신문고</span></a></li>
+													</ul>
+												</div>
+											</li>
+
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010601&amp;menuId=DPT010601" class="depth_text depth2_text"><span>적극행정</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010601&amp;menuId=DPT010601" class="depth_text depth3_text"><span>제도소개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT010602_cmmBoardList.do" class="depth_text depth3_text"><span>적극행정소식</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt01/DPT010603_cmmMinwonList.do" class="depth_text depth3_text"><span>적극행정공무원칭찬</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010301&amp;menuId=DPT010301" class="depth_text depth2_text"><span>무인민원발급</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010301&amp;menuId=DPT010301" class="depth_text depth3_text"><span>무인민원발급안내</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010302&amp;menuId=DPT010302" class="depth_text depth3_text"><span>무인민원발급수수료</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt01/DPT010303&amp;menuId=DPT010303" class="depth_text depth3_text"><span>법원전용 통합무인민원발급기 안내</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&menuId=DPT06010101" class="depth_text depth2_text"><span>종합민원</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&amp;menuId=DPT06010101" class="depth_text depth3_text"><span>종합민원안내</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&amp;menuId=DPT06010101" class="depth_text depth4_text"><span>민원후견인제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010102&amp;menuId=DPT06010102" class="depth_text depth4_text"><span>구술·전화접수처리</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010103&amp;menuId=DPT06010103" class="depth_text depth4_text"><span>행정정보공동이용</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010104&amp;menuId=DPT06010104" class="depth_text depth4_text"><span>어디서나 민원처리제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010105&amp;menuId=DPT06010105" class="depth_text depth4_text"><span>사전심사청구제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010106&amp;menuId=DPT06010106" class="depth_text depth4_text"><span>본인서명사실확인서비스</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010108&amp;menuId=DPT06010108" class="depth_text depth4_text"><span>대덕구민의 권리</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010109&amp;menuId=DPT06010109" class="depth_text depth4_text"><span>민원행정안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010110&amp;menuId=DPT06010110" class="depth_text depth4_text"><span>민원조정위원회</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010111&amp;menuId=DPT06010111" class="depth_text depth4_text"><span>민원1회방문처리제</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010201&amp;menuId=DPT06010201" class="depth_text depth3_text"><span>여권</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010201&amp;menuId=DPT06010201" class="depth_text depth4_text"><span>여권업무안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/new/issue/photo.php" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>여권사진안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/issue/document.php" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>여권민원서식</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/new/" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>외교부 여권안내페이지</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010301&amp;menuId=DPT06010301" class="depth_text depth3_text"><span>부동산</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010301&amp;menuId=DPT06010301" class="depth_text depth4_text"><span>부동산중개수수료</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010302&amp;menuId=DPT06010302" class="depth_text depth4_text"><span>개별공시지가안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010303&amp;menuId=DPT06010303" class="depth_text depth4_text"><span>부동산정보통합열람</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010304&amp;menuId=DPT06010304" class="depth_text depth4_text"><span>부동산거래관리시스템</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010305&amp;menuId=DPT06010305" class="depth_text depth4_text"><span>부동산실거래조회</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010306&menuId=DPT06010306" class="depth_text depth4_text"><span>도로명주소안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010307&amp;menuId=DPT06010307" class="depth_text depth4_text"><span>조상땅 찾기</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010401&amp;menuId=DPT06010401" class="depth_text depth3_text"><span>교통</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010401&amp;menuId=DPT06010401" class="depth_text depth4_text"><span>자동차검사안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010402&amp;menuId=DPT06010402" class="depth_text depth4_text"><span>이륜차등록안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010403&amp;menuId=DPT06010403" class="depth_text depth4_text"><span>50CC미만 이륜차등록안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010404" class="depth_text depth4_text"><span>자동차등록원부발급</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010405&amp;menuId=DPT06010405" class="depth_text depth4_text"><span>화물차량유가보조금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010406&amp;menuId=DPT06010406" class="depth_text depth4_text"><span>주차장현황안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010407" class="depth_text depth4_text"><span>불법주정차 CCTV단속안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010408" class="depth_text depth4_text"><span>불법주정차 차량탑재형 CCTV단속안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010409" class="depth_text depth4_text"><span>불법주정차 주민신고제 통합운영안내</span></a></li>
+																</ul>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li class="depth_item depth1_item">
+								<a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010101&menuId=DPT02010101" class="depth_text depth1_text"><span>정보공개</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">정보공개</span> 
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010101&amp;menuId=DPT02010101" class="depth_text depth2_text"><span>행정정보공개</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010101&amp;menuId=DPT02010101" class="depth_text depth3_text"><span>정보공개제도</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010101&amp;menuId=DPT02010101" class="depth_text depth4_text"><span>정보공개제도란?</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010102&amp;menuId=DPT02010102" class="depth_text depth4_text"><span>정보공개 처리절차</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010103&amp;menuId=DPT02010103" class="depth_text depth4_text"><span>비공개대상정보</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010104&amp;menuId=DPT02010104" class="depth_text depth4_text"><span>불복구제절차</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010105&amp;menuId=DPT02010105" class="depth_text depth4_text"><span>정보공개수수료</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010106&amp;menuId=DPT02010106" class="depth_text depth4_text"><span>편람 및 서식</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="http://www.open.go.kr" target="_blank" title="정보공개신청 새창 열림" class="depth_text depth3_text"><span>정보공개신청</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT02010103&menuId=DPT02010103" class="depth_text depth3_text"><span>비공개대상정보</span></a></li>
+                                                        
+														<li class="depth_item depth3_item"><a href="/dpt/DPT020103_beforehandInfoList.do" class="depth_text depth3_text"><span>사전정보공개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT02010401_cmmBoardList.do" class="depth_text depth3_text"><span>업무추진비내역</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt02/DPT02010401_cmmBoardList.do" class="depth_text depth4_text"><span>단체장(구청장)</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt02/DPT02010402_cmmBoardList.do" class="depth_text depth4_text"><span>부구청장</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt02/DPT02010403_cmmBoardList.do" class="depth_text depth4_text"><span>국장</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt02/DPT02010404_cmmBoardList.do" class="depth_text depth4_text"><span>부서장(실·과장)</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt02/DPT02010405_cmmBoardList.do" class="depth_text depth4_text"><span>부서별</span></a></li>
+																	<li class="depth_item depth4_item"><a href="https://council.daedeok.go.kr/kr/noticeBBS.do?flag=all&amp;schwrd=%EC%97%85%EB%AC%B4&amp;x=0&amp;y=0" target="_blank" title="지방의원 새창 열림" class="depth_text depth4_text"><span>지방의원</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT0201010_cmmBoardList.do" class="depth_text depth3_text"><span>상품권 구매·사용내역</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020109_cmmBoardList.do" class="depth_text depth3_text"><span>신고포상금현황</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020105_cmmBoardList.do" class="depth_text depth3_text"><span>행정정보목록</span></a></li>
+														<li class="depth_item depth3_item"><a href="http://bigdata.daedeok.go.kr/bigdata/" target="_blank" title="빅데이터포털 새창 열림" class="depth_text depth3_text"><span>빅데이터포털</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020106_cmmBoardList.do?menuId=DPT020105" class="depth_text depth3_text"><span>공공데이터개방</span></a></li>
+														<li class="depth_item depth3_item"><a href="http://www.daedeok.go.kr/ftp/FTP.do" target="_blank" title="재정·세무 포털 새창 열림" class="depth_text depth3_text"><span>재정·세무 포털</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT02010801_cmmBoardList.do" target="_blank" title="개인정보처리현황공개 새창 열림" class="depth_text depth3_text"><span>개인정보처리현황공개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020112_cmmBoardList.do" title="하자검사현황" class="depth_text depth3_text"><span>하자검사현황</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt02/DPT020301_cmmGalleryList.do" class="depth_text depth2_text"><span>행정자료실</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020301_cmmGalleryList.do" class="depth_text depth3_text"><span>공보</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020302_cmmGalleryList.do" class="depth_text depth3_text"><span>백서</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT020313&amp;menuId=DPT020313" class="depth_text depth3_text"><span>조직정보공개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT020314&amp;menuId=DPT020314" class="depth_text depth3_text"><span>인사운영현황</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020304_cmmBoardList.do" class="depth_text depth3_text"><span>수의계약현황</span></a></li>
+														<li class="depth_item depth3_item"><a href="http://www.daedeok.go.kr/gyeyak/mainPage.do" target="_blank" title="계약정보공개 새창 열림" class="depth_text depth3_text"><span>계약정보공개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020305_cmmBoardList.do" class="depth_text depth3_text"><span>주간행사계획</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020308_cmmWorkList.do" class="depth_text depth3_text"><span>주요업무공개</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt02/DPT020201&amp;menuId=DPT020201" class="depth_text depth2_text"><span>정책실명</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT020201&amp;menuId=DPT020201" class="depth_text depth3_text"><span>정책실명제안내</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt02/DPT020202_cmmBoardList.do" class="depth_text depth3_text"><span>정책실명사업</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT020203&amp;menuId=DPT020203" class="depth_text depth3_text"><span>국민신청실명제</span></a></li>
+													</ul>
+												</div></li>
+											<li class="depth_item depth2_item"><a href="https://www.elis.go.kr/lgsltntc/lgsltNtcList" class="depth_text depth2_text"><span>법률정보</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="https://www.elis.go.kr/lgsltntc/lgsltNtcList" target="_blank" title="입법예고 새창 열림" class="depth_text depth3_text"><span>입법예고</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.elis.go.kr/allalr/allAlrList?ctpvCd=30&amp;sggCd=230" target="_blank" title="자치법규 새창 열림" class="depth_text depth3_text"><span>자치법규</span></a></li>
+														<li class="depth_item depth3_item"><a href="http://www.law.go.kr/main.html" target="_blank" title="법령 새창 열림" class="depth_text depth3_text"><span>법령</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://gwanbo.go.kr/main.do" target="_blank" title="전자관보 새창 열림" class="depth_text depth3_text"><span>전자관보</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.klac.or.kr/legalstruct/consultationGuidance.do" target="_blank" title="대한법률구조상담 새창 열림" class="depth_text depth3_text"><span>대한법률구조상담</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.easylaw.go.kr/CSP/Main.laf" target="_blank" title="생활법령정보 새창 열림" class="depth_text depth3_text"><span>생활법령정보</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item"><a href="/dpt/goContents.do?link=/dpt/dpt02/DPT0205&menuId=DPT0205" class="depth_text depth2_text"><span>정책연구용역</span></a></li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li class="depth_item depth1_item">
+								<a href="/dpt/dpt03/DPT030101_cmmBoardList.do?menuId=DPT030101" class="depth_text depth1_text"><span>구민참여</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">구민참여</span>
+												<!-- <span class="depth2_slogan">구민과 함께 하는<br>새로운 대덕!</span> -->
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt03/DPT030101_cmmBoardList.do?menuId=DPT030101" class="depth_text depth2_text"><span>칭찬합시다</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030101_cmmBoardList.do?menuId=DPT030101" class="depth_text depth3_text"><span>칭찬해볼래요</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<!-- <li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030201&amp;menuId=DPT030201" class="depth_text depth2_text"><span>Good! 아이디어</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030201&amp;menuId=DPT030201" class="depth_text depth3_text"><span>제도안내</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030202_goodIdeaList.do?menuId=DPT030202" class="depth_text depth3_text"><span>정책제안하기</span></a></li>
+													</ul>
+												</div>
+											</li> -->
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt03/DPT030301_GoQuestionaireList.do" class="depth_text depth2_text"><span>구민의견</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030301_GoQuestionaireList.do" class="depth_text depth3_text"><span>설문조사</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030302_cmmBoardList.do?menuId=DPT030302" class="depth_text depth3_text"><span>전자공청회</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030303_cmmBoardList.do?menuId=DPT030303" class="depth_text depth3_text"><span>정책포럼</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt03/DPT030401_cmmBoardList.do?menuId=DPT030401" class="depth_text depth2_text"><span>청렴한 구정</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030401_cmmBoardList.do?menuId=DPT030401" class="depth_text depth3_text"><span>감사공개방</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030402&amp;menuId=DPT030402" class="depth_text depth3_text"><span>주민감사 청구제도</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT03040301&amp;menuId=DPT03040301" class="depth_text depth3_text"><span>청렴부조리신고</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT03040301&amp;menuId=DPT03040301" class="depth_text depth4_text"><span>공직자비리신고</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT03040302&amp;menuId=DPT03040302" class="depth_text depth4_text"><span>공익신고자보호</span></a></li>
+																</ul>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030501&amp;menuId=DPT030501" class="depth_text depth2_text"><span>적극행정</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030501&amp;menuId=DPT030501" class="depth_text depth3_text"><span>제도소개</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030502_cmmBoardList.do" class="depth_text depth3_text"><span>적극행정소식</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030503&menuId=DPT030503" class="depth_text depth3_text"><span>적극행정 추천하기</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.laiis.go.kr/lips/nya/lrn/localRegulationList.do" target="_blank" title="새창 열림" class="depth_text depth3_text"><span>행정안전부 법령 유권해석 DB</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.moleg.go.kr/lawinfo/nwLwAnList.mo?mid=a10106020000" target="_blank" title="새창 열림" class="depth_text depth3_text"><span>법제처 법령 유권사례</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.epeople.go.kr/nep/pttn/negativePttn/NegativePttnCotents.npaid" target="_blank" title="새창 열림" class="depth_text depth3_text"><span>소극행정 신고센터</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt03/DPT030601_GoEventApplList.do?menuId=DPT030601" class="depth_text depth2_text"><span>행사접수</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt03/DPT030601_GoEventApplList.do?menuId=DPT030601" class="depth_text depth3_text"><span>행사접수</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030701&amp;menuId=DPT030701" class="depth_text depth2_text"><span>자랑스러운 대덕구민</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030701&amp;menuId=DPT030701" class="depth_text depth3_text"><span>대덕구민대상 안내</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT030702&amp;menuId=DPT030702" class="depth_text depth3_text"><span>대덕구민대상수상자</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item"><a href="/dpt/goContents.do?link=/dpt/dpt03/DPT0308&amp;menuId=DPT0308" class="depth_text depth2_text"><span>대덕구 옴부즈만</span></a></li>
+                                            <li class="depth_item depth2_item">
+												<a href="https://www.daedeok.go.kr/yesan/index.do" target="_blank" title="새창열림" class="depth_text depth2_text"><span>대덕구 주민참여예산제</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="https://www.daedeok.go.kr/yesan/contents/sub01_01.do" target="_blank" title="새창열림" class="depth_text depth3_text"><span>제도소개</span></a></li>
+														<li class="depth_item depth3_item"><a href="https://www.daedeok.go.kr/yesan/contents/sub06_02.do" target="_blank" title="새창열림"class="depth_text depth3_text"><span>제안하기</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="https://www.daedeok.go.kr/yesan/contents/sub06_03.do" target="_blank" title="새창열림"class="depth_text depth3_text"><span>투표하기</span></a></li>
+													</ul>
+												</div>
+											</li>
+                                        </ul>
+									</div>
+								</div>
+							</li>
+							<li class="depth_item depth1_item">
+								<a href="/dpt/dpt04/DPT040101_cmmBoardList.do" class="depth_text depth1_text"><span>구정소식</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">구정소식</span> 
+												<!-- <span class="depth2_slogan">구민을 위한 행정!<br> 살기 좋은 대덕!</span> -->
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt04/DPT040101_cmmBoardList.do" class="depth_text depth2_text"><span>새소식</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040101_cmmBoardList.do" class="depth_text depth3_text"><span>공지사항</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040102_cmmBoardList.do" class="depth_text depth3_text"><span>행사소식</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040103_cmmBoardList.do" class="depth_text depth3_text"><span>강좌(평생)교육</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040104_cmmBoardList.do" class="depth_text depth3_text"><span>행정복지센터소식</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt04/DPT040201_cmmBoardList.do" class="depth_text depth2_text"><span>고시공고</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040201_cmmBoardList.do" class="depth_text depth3_text"><span>입찰공고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040202_cmmBoardList.do" class="depth_text depth3_text"><span>채용공고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040203_cmmBoardList.do" class="depth_text depth3_text"><span>도시계획고시공고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040204_cmmBoardList.do" class="depth_text depth3_text"><span>고시공고</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040205_cmmBoardList.do" class="depth_text depth3_text"><span>입법예고</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040206_cmmBoardList.do" class="depth_text depth3_text"><span>개인정보공고</span></a></li> 
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt04/DPT040301_cmmBoardList.do" class="depth_text depth2_text"><span>보도 및 해명</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040301_cmmBoardList.do" class="depth_text depth3_text"><span>보도자료</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040303_cmmGalleryList.do?menuId=DPT040302" class="depth_text depth3_text"><span>대덕라이프</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item"><a href="/car/car02/CAR0202_cmmGalleryList.do?menuId=CAR0202" class="depth_text depth2_text"><span>대덕사진</span></a></li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt04/DPT040501_cmmGalleryList.do" class="depth_text depth2_text"><span>대덕영상</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040501_cmmGalleryList.do" class="depth_text depth3_text"><span>회의 생중계</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040502_cmmGalleryList.do" class="depth_text depth3_text"><span>대덕구 공식유튜브</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040503_cmmGalleryList.do" class="depth_text depth3_text"><span>이모저모</span></a></li>
+														<!-- <li class="depth_item depth3_item"><a href="/dpt/dpt04/DPT040503_cmmGalleryList.do" class="depth_text depth3_text"><span>동영상</span></a></li> -->
+													</ul>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li class="depth_item depth1_item">
+								<a href="/dpt/DPT050101_organChart.do" class="depth_text depth1_text"><span>대덕구소개</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">대덕구소개</span> 
+												<!-- <span class="depth2_slogan">구민과 함께 하는<br> 새로운 대덕!</span> -->
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="/dpt/DPT050101_organChart.do" class="depth_text depth2_text"><span>구청안내</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/DPT050101_organChart.do" class="depth_text depth3_text"><span>조직 및 업무</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050102_01&amp;menuId=DPT05010201" class="depth_text depth3_text"><span>청사안내(오시는길)</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050103&amp;menuId=DPT050103" class="depth_text depth3_text"><span>직속기관사업소</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT05010401&amp;menuId=DPT05010401" class="depth_text depth3_text"><span>행정복지센터</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050201&amp;menuId=DPT050201" class="depth_text depth2_text"><span>대덕의 상징</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050201&amp;menuId=DPT050201" class="depth_text depth3_text"><span>상징</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050202&amp;menuId=DPT050202" class="depth_text depth3_text"><span>캐릭터</span></a></li>
+														<!-- <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050203&amp;menuId=DPT050203" class="depth_text depth3_text"><span>노래</span></a></li> -->
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050203&amp;menuId=DPT050204" class="depth_text depth3_text"><span>QR코드</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050301_01&amp;menuId=DPT05030101" class="depth_text depth2_text"><span>대덕의역사</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050301_01&amp;menuId=DPT05030101" class="depth_text depth3_text"><span>대덕의역사</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt05/DPT050303_cmmGalleryList.do" class="depth_text depth3_text"><span>대덕의옛모습</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050401&amp;menuId=DPT050401" class="depth_text depth2_text"><span>지역현황</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050401&amp;menuId=DPT050401" class="depth_text depth3_text"><span>지역특성</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050402&amp;menuId=DPT050402" class="depth_text depth3_text"><span>인구와 면적</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050403&amp;menuId=DPT050403" class="depth_text depth3_text"><span>대덕구관내도</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/dpt05/DPT050501_cmmGalleryList.do" class="depth_text depth2_text"><span>대덕통계</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/dpt05/DPT050501_cmmGalleryList.do" class="depth_text depth3_text"><span>통계연보</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt05/DPT050502_cmmBoardList.do" class="depth_text depth3_text"><span>사업체조사</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt05/DPT050504_cmmBoardList.do?menuId=DPT050504" class="depth_text depth3_text"><span>주민등록현황</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050601&amp;menuId=DPT050601" class="depth_text depth2_text"><span>우호도시</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050601&amp;menuId=DPT050601" class="depth_text depth3_text"><span>우호도시소개</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT0507&amp;menuId=DPT0507" class="depth_text depth2_text"><span>행정서비스헌장</span></a></li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050801&amp;menuId=DPT050801" class="depth_text depth2_text"><span>대덕구 신청사 건립</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050801&amp;menuId=DPT050801" class="depth_text depth3_text"><span>신청사 건립 개요</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/dpt05/DPT050802_cmmBoardList.do" class="depth_text depth3_text"><span>신청사 건립 공사현황</span></a></li>
+													</ul>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li class="depth_item depth1_item">
+								<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&menuId=DPT06010101" class="depth_text depth1_text"><span>분야별정보</span></a>
+								<div class="depth depth2">
+									<div class="depth2_content">
+										<div class="depth_title depth2_title">
+											<div class="depth2_info">
+												<span class="depth2_subject">분야별정보</span> 
+											<!-- 	<span class="depth2_slogan">구민과 함께 하는<br> 새로운 대덕!</span> -->
+											</div>
+										</div>
+										<ul class="depth_list depth2_list cut">
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&amp;menuId=DPT06010101" class="depth_text depth2_text"><span>종합민원</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&amp;menuId=DPT06010101" class="depth_text depth3_text"><span>종합민원안내</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010101&amp;menuId=DPT06010101" class="depth_text depth4_text"><span>민원후견인제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010102&amp;menuId=DPT06010102" class="depth_text depth4_text"><span>구술·전화접수처리</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010103&amp;menuId=DPT06010103" class="depth_text depth4_text"><span>행정정보공동이용</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010104&amp;menuId=DPT06010104" class="depth_text depth4_text"><span>어디서나 민원처리제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010105&amp;menuId=DPT06010105" class="depth_text depth4_text"><span>사전심사청구제</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010106&amp;menuId=DPT06010106" class="depth_text depth4_text"><span>본인서명사실확인서비스</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010108&amp;menuId=DPT06010108" class="depth_text depth4_text"><span>대덕구민의 권리</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010109&amp;menuId=DPT06010109" class="depth_text depth4_text"><span>민원행정안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010110&amp;menuId=DPT06010110" class="depth_text depth4_text"><span>민원조정위원회</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010111&amp;menuId=DPT06010111" class="depth_text depth4_text"><span>민원1회방문처리제</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010201&amp;menuId=DPT06010201" class="depth_text depth3_text"><span>여권</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010201&amp;menuId=DPT06010201" class="depth_text depth4_text"><span>여권업무안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/new/issue/photo.php" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>여권사진안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/issue/document.php" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>여권민원서식</span></a></li>
+																	<li class="depth_item depth4_item"><a href="http://www.passport.go.kr/new/" target="_blank" title="새창 열림" class="depth_text depth4_text"><span>외교부 여권안내페이지</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010301&amp;menuId=DPT06010301" class="depth_text depth3_text"><span>부동산</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010301&amp;menuId=DPT06010301" class="depth_text depth4_text"><span>부동산중개수수료</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010302&amp;menuId=DPT06010302" class="depth_text depth4_text"><span>개별공시지가안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010303&amp;menuId=DPT06010303" class="depth_text depth4_text"><span>부동산정보통합열람</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010304&amp;menuId=DPT06010304" class="depth_text depth4_text"><span>부동산거래관리시스템</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010305&amp;menuId=DPT06010305" class="depth_text depth4_text"><span>부동산실거래조회</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010306&menuId=DPT06010306" class="depth_text depth4_text"><span>도로명주소안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010307&amp;menuId=DPT06010307" class="depth_text depth4_text"><span>조상땅 찾기</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010401&amp;menuId=DPT06010401" class="depth_text depth3_text"><span>교통</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010401&amp;menuId=DPT06010401" class="depth_text depth4_text"><span>자동차검사안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010402&amp;menuId=DPT06010402" class="depth_text depth4_text"><span>이륜차등록안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010403&amp;menuId=DPT06010403" class="depth_text depth4_text"><span>50CC미만 이륜차등록안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010404" class="depth_text depth4_text"><span>자동차등록원부발급</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010405&amp;menuId=DPT06010405" class="depth_text depth4_text"><span>화물차량유가보조금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010406&amp;menuId=DPT06010406" class="depth_text depth4_text"><span>주차장현황안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010407" class="depth_text depth4_text"><span>불법주정차 CCTV단속안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010408" class="depth_text depth4_text"><span>불법주정차 차량탑재형 CCTV단속안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010404&amp;menuId=DPT06010409" class="depth_text depth4_text"><span>불법주정차 주민신고제 통합운영안내</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<!-- <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06010501&amp;menuId=DPT06010501" class="depth_text depth3_text"><span>민방위</span></a> --></li> 
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020301&amp;menuId=DPT06020301" class="depth_text depth2_text"><span>주민복지</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020101&amp;menuId=DPT06020101" class="depth_text depth3_text"><span>가족·여성</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020101&amp;menuId=DPT06020101" class="depth_text depth4_text"><span>한부모가정지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020101&amp;menuId=DPT06020102" class="depth_text depth4_text"><span>다문화가족지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020101&amp;menuId=DPT06020103" class="depth_text depth4_text"><span>가정·성폭력 피해자<br>지원 및 예방</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020101&amp;menuId=DPT06020104" class="depth_text depth4_text"><span>여성친화도시</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020201&amp;menuId=DPT06020201" class="depth_text depth3_text"><span>보육·청소년</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020201&amp;menuId=DPT06020201" class="depth_text depth4_text"><span>보육료 및 양육수당 지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020201&amp;menuId=DPT06020202" class="depth_text depth4_text"><span>아동수당</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020201&amp;menuId=DPT06020203" class="depth_text depth4_text"><span>어린이집 현황</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020201&amp;menuId=DPT06020204" class="depth_text depth4_text"><span>출산장려금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020205&menuId=DPT06020205" class="depth_text depth4_text"><span>드림스타트</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020206&menuId=DPT06020206" class="depth_text depth4_text"><span>지역아동센터</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020209_01&amp;menuId=DPT0602020901" class="depth_text depth4_text"><span>청소년 문화시설</span></a></li>
+																	
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020208_01&menuId=DPT0602020801" class="depth_text depth4_text"><span>아동친화도시 소개</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020208_02&menuId=DPT0602020802" class="depth_text depth4_text"><span>아동권리 옹호관</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06020208_03_cmmBoardList.do" class="depth_text depth4_text"><span>아동친화도시 공지사항</span></a></li>
+																	
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020209&menuId=DPT06020209" class="depth_text depth4_text"><span>아이돌봄지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020210&menuId=DPT06020210" class="depth_text depth4_text"><span>아동학대 예방 및 보호</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020301&amp;menuId=DPT06020301" class="depth_text depth3_text"><span>어르신</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020301&amp;menuId=DPT06020301" class="depth_text depth4_text"><span>기초연금지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020302&amp;menuId=DPT06020302" class="depth_text depth4_text"><span>노인맞춤돌봄서비스</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020303&amp;menuId=DPT06020303" class="depth_text depth4_text"><span>장수축하금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020304&amp;menuId=DPT06020304" class="depth_text depth4_text"><span>경로당·노인복지관</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020305&amp;menuId=DPT06020305" class="depth_text depth4_text"><span>어르신사회활동지원<br>사업안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06020306_cmmBoardList.do" class="depth_text depth4_text"><span>무연분묘처리공고</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020401" class="depth_text depth3_text"><span>장애인</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020401" class="depth_text depth4_text"><span>장애인등록절차</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020402" class="depth_text depth4_text"><span>장애인연금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020403" class="depth_text depth4_text"><span>장애인자립자금대여</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020404" class="depth_text depth4_text"><span>언어발달지원서비스</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020405" class="depth_text depth4_text"><span>발달재활서비스</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020406" class="depth_text depth4_text"><span>장애인 차량지원및요금할인</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020407" class="depth_text depth4_text"><span>장애수당</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020401&amp;menuId=DPT06020408" class="depth_text depth4_text"><span>장애아동수당지원</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020501&amp;menuId=DPT06020501" class="depth_text depth3_text"><span>복지지원</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020501&amp;menuId=DPT06020501" class="depth_text depth4_text"><span>국가유공자지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020501&amp;menuId=DPT06020502" class="depth_text depth4_text"><span>정부양곡지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020501&amp;menuId=DPT06020503" class="depth_text depth4_text"><span>긴급복지지원제도</span></a></li>
+																	
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020506&menuId=DPT06020506" class="depth_text depth4_text"><span>자활근로사업</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020507&menuId=DPT06020507" class="depth_text depth4_text"><span>의료급여제도</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020508&menuId=DPT06020508" class="depth_text depth4_text"><span>바우처사업</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020509&menuId=DPT06020509" class="depth_text depth4_text"><span>희망복지지원단</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020510&menuId=DPT06020510" class="depth_text depth4_text"><span>맞춤형기초생활보장제도</span></a></li>
+																	
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06020511_cmmBoardList.do" class="depth_text depth4_text"><span>우리함께해요(나눔천사소개)</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06020512&amp;menuId=DPT06020512" class="depth_text depth4_text"><span>복지 부정수급 신고</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060207&amp;menuId=DPT060207" class="depth_text depth3_text"><span>대덕구복지관</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060206&amp;menuId=DPT060206" class="depth_text depth3_text"><span>자원봉사참여</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030101&amp;menuId=DPT06030101" class="depth_text depth2_text"><span>교육·문화</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030101&amp;menuId=DPT06030101" class="depth_text depth3_text"><span>정보화교육</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030101&amp;menuId=DPT06030101" class="depth_text depth4_text"><span>구민정보화교육안내</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030201&amp;menuId=DPT06030201" class="depth_text depth3_text"><span>평생학습</span></a></li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060303&amp;menuId=DPT060303" class="depth_text depth3_text"><span>도서관</span></a></li>
+                                                        
+                                                        <li class="depth_item depth3_item"><a href="https://www.daedeok.go.kr/ebook/site/home/index.php" target="_blank" title="새창열림" class="depth_text depth3_text"><span>행정전자도서관(e-book)</span></a></li>
+                                                        
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030401&amp;menuId=DPT06030401" class="depth_text depth3_text"><span>대덕구체육회</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06030401&amp;menuId=DPT06030401" class="depth_text depth4_text"><span>대덕구체육회</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/DPT060305_GoLifePhyProgList.do?menuId=DPT06030402" class="depth_text depth4_text"><span>생활체육지도 프로그램</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/DPT060305_GoSportInstConditionList.do?menuId=DPT06030403" class="depth_text depth4_text"><span>운동시설현황</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060306&amp;menuId=DPT060306" class="depth_text depth3_text"><span>대덕구장애인체육회</span></a></li>
+                                                        <li class="depth_item depth3_item"><a href="https://edu.daedeok.go.kr/" target="_blank" title="새창열림" class="depth_text depth3_text"><span>주민자치센터 프로그램</span></a></li>
+													</ul>
+												</div>
+											</li>
+											<li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040201&amp;menuId=DPT06040201" class="depth_text depth2_text"><span>지역경제</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040201&amp;menuId=DPT06040201" class="depth_text depth3_text"><span>생활경제</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040201&amp;menuId=DPT06040201" class="depth_text depth4_text"><span>착한가격업소</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06040202_cmmBoardList.do?menuId=DPT06040202" class="depth_text depth4_text"><span>물가정보</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040301&amp;menuId=DPT06040301" class="depth_text depth3_text"><span>일자리</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040301&amp;menuId=DPT06040301" class="depth_text depth4_text"><span>구인구직안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040301&amp;menuId=DPT06040302" class="depth_text depth4_text"><span>지역공동체일자리사업</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040301&amp;menuId=DPT06040303" class="depth_text depth4_text"><span>공공근로사업</span></a></li>
+																	<!-- <li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040301&amp;menuId=DPT06040304" class="depth_text depth4_text"><span>마을기업 안내</span></a></li> -->
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06040305_cmmBoardList.do?menuId=DPT06040305" class="depth_text depth4_text"><span>일자리정보 안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040306&menuId=DPT06040306" class="depth_text depth4_text"><span>청년 창업비용 지원</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040401&amp;menuId=DPT06040401" class="depth_text depth3_text"><span>사회적기업</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040401&amp;menuId=DPT06040401" class="depth_text depth4_text"><span>사회적기업이란</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040402&amp;menuId=DPT06040402" class="depth_text depth4_text"><span>대전형(예비)사회적기업이란</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040402&amp;menuId=DPT06040403" class="depth_text depth4_text"><span>대덕구(예비)사회적기업 소개</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040501&amp;menuId=DPT06040501" class="depth_text depth3_text"><span>기업지원</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040501&amp;menuId=DPT06040501" class="depth_text depth4_text"><span>소상공인상담센터 운영</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06040502_cmmBoardList.do?menuId=DPT06040502" class="depth_text depth4_text"><span>중소기업정책안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040503&amp;menuId=DPT06040503" class="depth_text depth4_text"><span>산업단지소개</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040504&amp;menuId=DPT06040504" class="depth_text depth4_text"><span>공장등록안내</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040601&amp;menuId=DPT06040601" class="depth_text depth3_text"><span>농축산</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040601&amp;menuId=DPT06040601" class="depth_text depth4_text"><span>반려동물관련 사업장</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040602&amp;menuId=DPT06040602" class="depth_text depth4_text"><span>유기동물 분양</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06040604&amp;menuId=DPT06040604" class="depth_text depth4_text"><span>길고양이개체수조절사업</span></a></li>
+																</ul>
+															</div>
+														</li>
+
+                                                        <li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060408&amp;menuId=DPT060408" class="depth_text depth3_text"><span>고향사랑기부제</span></a>                                                        </li>
+                                                        
+                                                        <li class="depth_item depth3_item">
+															<!--<a href="/dpt/dpt06/DPT060409_cmmBoardList.do" class="depth_text depth3_text"><span>민생회복 소비쿠폰</span></a>-->						
+                                                        </li>
+                                                        
+													</ul>
+												</div>
+											</li>
+                                            
+                                            <li class="depth_item depth2_item">
+												<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050101" class="depth_text depth2_text"><span>환경·위생</span></a>
+												<div class="depth depth3">
+													<ul class="depth_list depth3_list">
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050101" class="depth_text depth3_text"><span>환경</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050101" class="depth_text depth4_text"><span>환경개선부담금</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050102" class="depth_text depth4_text"><span>개인하수처리시설	청소</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050103" class="depth_text depth4_text"><span>건설폐기물처리계획신고</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050104" class="depth_text depth4_text"><span>탄소포인트제 안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050105" class="depth_text depth4_text"><span>환경신문고</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050101&amp;menuId=DPT06050106" class="depth_text depth4_text"><span>야생동물 피해지원</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06050107_cmmBoardList.do" class="depth_text depth4_text"><span>환경자료실</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item"><a href="/was/WAS.do" target="_blank" title="새창 열림" class="depth_text depth3_text"><span>생활폐기물배출신고</span></a></li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050301&amp;menuId=DPT06050301" class="depth_text depth3_text"><span>식품안전</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050301&amp;menuId=DPT06050301" class="depth_text depth4_text"><span>식중독예방지수</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06050302_cmmBoardList.do" class="depth_text depth4_text"><span>식품위생법 위반사실 공표</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06050303_cmmBoardList.do" class="depth_text depth4_text"><span>위해식품 등 회수 대상식품 회수사실 게재</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/dpt06/DPT06050304_cmmBoardList.do" class="depth_text depth4_text"><span>행정자료실</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050401&amp;menuId=DPT06050401" class="depth_text depth3_text"><span>식품위생</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050401&menuId=DPT06050401" class="depth_text depth4_text"><span>지역상품 소개 및 구매안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050402&menuId=DPT06050402" class="depth_text depth4_text"><span>식품진흥기금 융자안내</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050403&menuId=DPT06050403" class="depth_text depth4_text"><span>모범음식점 신청절차</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050404&menuId=DPT06050404" class="depth_text depth4_text"><span>안심 식당</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050405&menuId=DPT06050405" class="depth_text depth4_text"><span>식품안심업소</span></a></li>
+																</ul>
+															</div>
+														</li>
+														<li class="depth_item depth3_item">
+															<a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050501&amp;menuId=DPT06050501" class="depth_text depth3_text"><span>공중위생</span></a>
+															<div class="depth depth4">
+																<ul class="depth_list depth4_list">
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050501&amp;menuId=DPT06050501" class="depth_text depth4_text"><span>효실천업소</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050501&amp;menuId=DPT06050502" class="depth_text depth4_text"><span>이·미용사면허 신청</span></a></li>
+																	<li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06050501&amp;menuId=DPT06050503" class="depth_text depth4_text"><span>공중위생영업 신고</span></a></li>
+																</ul>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+                                            
+                                            
+											<li class="depth_item depth2_item"> <a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060601&menuId=DPT060601" class="depth_text depth2_text"><span>민방위</span></a>
+                                                  <div class="depth depth3">
+                                                    <ul class="depth_list depth3_list">
+                                                      <li class="depth_item depth3_item"> <a href="/dpt/goContents.do?link=/dpt/dpt06/DPT060601&menuId=DPT060601" class="depth_text depth3_text"><span>민방위제도</span></a></li>
+                                                
+                                                      <li class="depth_item depth3_item"> <a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06060201&menuId=DPT06060201" class="depth_text depth3_text"><span>민방위 교육·훈련</span></a>
+                                                        <div class="depth depth4">
+                                                          <ul class="depth_list depth4_list">
+                                                            <li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06060201&menuId=DPT06060201" class="depth_text depth4_text"><span>민방위 교육</span></a></li>
+                                                            <li class="depth_item depth4_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06060202&menuId=DPT06060202" class="depth_text depth4_text"><span>민방위 훈련</span></a></li>
+                                                          </ul>
+                                                        </div>
+                                                      </li>
+                                                      <li class="depth_item depth3_item"><a href="/dpt/goContents.do?link=/dpt/dpt06/DPT06060301&menuId=DPT06060301" class="depth_text depth3_text"><span>비상 대피·급수 시설</span></a></li>
+                                                      <li class="depth_item depth3_item"><a href="/dpt/dpt06/DPT060604_cmmBoardList.do" class="depth_text depth3_text"><span>게시판</span></a></li>
+                                                    </ul>
+                                                  </div>
+                                                </li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<!-- <li class="depth_item depth1_item"><a href="#" class="depth_text depth1_text"><span style="margin-top: -9px;"><img src="/images/dpt_2022/common/gnb_e.png" alt="대덕e로움"></span></a></li> -->
+						</ul>
+					</div>
+				</div>
+				<div class="menu_hide"><button type="button" class="menu_btn">주메뉴 닫기</button></div>
+			</nav>
+			<div class="search toggle">
+				<div class="search_show"><button class="search_button"><span class="skip">검색 열기</span></button></div>
+				<div class="search_panel">
+					<form name="totalSearchForm" id="totalSearchForm" method="post" class="search_form" action="https://search.daedeok.go.kr/RSA/front_new/Search.jsp" target="_blank">
+						<input type="hidden" name="collection_top" value="all" />
+						<fieldset class="search_fieldset">
+							<legend>검색</legend>
+							<input type="search" name="qt" id="query" class="search_input" title="검색어" placeholder="검색어를 입력해보세요.">
+							<button type="submit" class="search_submit" title="검색"><span class="skip">검색</span></button>
+						</fieldset>
+					</form>
+					<div class="search_word" id="search_word">
+						<span class="word_title">인기검색어</span>
+						<ol class="word_list num" id="popword_D"></ol>
+						<div class="control">
+							<button class="prev" type="button" data-control="prev">이전</button>
+							<button class="stop" type="button" data-control="stop">정지</button>
+							<button class="play" style="display: none;" type="button" data-control="play">재생</button>
+							<button class="next" type="button" data-control="next">다음</button>
+						</div>
+					</div>
+				</div>
+				<div class="search_hide">
+					<button class="search_button"><span class="skip">검색 닫기</span></button>
+				</div>
+			</div>
+			<script>
+					function readPupularSearchWord(){
+						$.ajax({
+							type: "GET",
+							url: "/search_week_xml2.jsp",
+							crossDomain: true,
+							success: function(data){
+								var html = "";
+								$(data).find('li').each(function(idx, row){
+									html += '<li><a href="#n" class="link">' + $(row).text() + '</a></li>';
+								})
+								$('#search_word > #popword_D').html(html);
+								var $keyword = $("#search_word");
+								var $keywordslider = $keyword.find('#popword_D');
+								
+								$keywordslider.slick({
+									draggable: true,
+									arrows: true,
+									dots: false,
+									fade:false,
+									infinite: true,
+									autoplay: true,
+									autoplaySpeed: 2000,
+									speed: 700,
+									mobileFirst: true,
+									prevArrow : $keyword.find(".prev"),
+									nextArrow : $keyword.find(".next"),
+									pauseOnDotsHover: true,
+									slidesToShow: 2,
+									slidesToScroll: 1,
+									variableWidth:true
+								});
+
+								$keywordslider_pause = $keyword.find(".stop");
+								$keywordslider_play = $keyword.find(".play");
+								$keywordslider_play.hide();
+								$keywordslider_pause.on('click', function() {
+								$keywordslider_pause.hide();
+								$keywordslider_play.show().focus();
+								$keywordslider.slick('slickPause').slick('slickSetOption', true);
+								});
+								$keywordslider_play.on('click', function() {
+								$keywordslider_pause.show().focus();
+								$keywordslider_play.hide();
+								$keywordslider.slick('slickPlay').slick('slickSetOption', true);
+								});
+
+								$(window).on('resize orientationchange', function() {
+									$keywordslider.slick('resize');
+								});
+								
+								$("#search_word a").click(function() {
+									var $form = $("form[name=totalSearchForm]");
+									var keyword = $(this).text();
+									$form.find("[name=qt]").val(keyword);
+									$form.submit();
+									return false;
+								});
+
+							},
+							error:function(e){
+								console.log(e);
+								//alert("통신에 문제가 생겼습니다. 다시 시도해주세요.");
+							}
+						});
+					}
+					readPupularSearchWord();
+				</script>
+		</div>
+		<script type="text/javascript">
+			var a = "";
+			if (a != "") {
+				a = ma
+			} else {
+				a = 0
+			}
+
+			$("#gnb2").gnb({
+				param : '#tm', // 타겟
+				index1 : 01 - 1, // 1차메뉴 index
+				index2 : a, // 2차메뉴 index
+				img : {
+					use : null,
+					chr : null,
+					format : null
+				}, // 이미지 사용 유무 설정 img{use: "true", chr: "_ov", format: "gif"}
+				isMain : "", // 메인일경우 확인
+				control : "mouseenter focus", // 헨들러 설정 단일, 복수 설정 가능.
+				addRound : null, // 2차메뉴 처음과 끝 요소에 leftCap, rightCap 클래스 추가
+				avoid : null
+			// 마지막 메뉴  기능 삭제
+			});
+		</script>
+	
+	 
+
+	<!-- header_2022:E -->
+</header>
+<!--header:E-->
+<!--모바일 메뉴, 검색버튼:S-->
+<!-- <p class="nav_mobile">
+	<a id="open_mn" href="#topmenu">menu</a><a id="open_sc" href="#topsearch" title="검색" onclick="fn_show_search(); return false;">search</a>
+</p> -->
+<!--모바일 메뉴, 검색버튼:E-->
+  <!-- header 끝 -->
+  
+  
+<div id="tbanner_04">
+	<span>내 일상이 즐거운 대덕구 </span>
+	</div>
+
+  <!-- 상단 배너영역 끝 -->
+  
+  <div id="container" class="group">
+    
+<div id="lnb">
+<div class="box">
+			<h2>구정소식</h2>
+			<p class="path">E- Civil Affairs</p></div>
+		
+			<ul class="group">
+				<li><a href="/dpt/dpt04/DPT040101_cmmBoardList.do">새소식<span class="more"><em class="hor"></em><em class="ver"></em></span></a>
+					<ul class="dh0 m_hidden">
+						<li><a href="/dpt/dpt04/DPT040101_cmmBoardList.do">공지사항<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040102_cmmBoardList.do">행사소식<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040103_cmmBoardList.do">강좌(평생)교육<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040104_cmmBoardList.do">행정복지센터소식<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+					</ul>
+				</li>
+				<li><a href="/dpt/dpt04/DPT040204_cmmBoardList.do">고시공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a>
+					<ul class="dh1 m_hidden">
+						<li><a href="/dpt/dpt04/DPT040201_cmmBoardList.do">입찰공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040202_cmmBoardList.do">채용공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040203_cmmBoardList.do">도시계획고시공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040204_cmmBoardList.do">고시공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040205_cmmBoardList.do">입법예고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+                        <li><a href="/dpt/dpt04/DPT040206_cmmBoardList.do">개인정보공고<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+					</ul>
+				</li>
+				<li><a href="/dpt/dpt04/DPT040301_cmmBoardList.do">보도 및 해명<span class="more"><em class="hor"></em><em class="ver"></em></span></a>
+					<ul class="dh2 m_hidden">
+						<li><a href="/dpt/dpt04/DPT040301_cmmBoardList.do">보도자료<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<!--<li><a href="/dpt/dpt04/DPT040302_cmmBoardList.do">해명자료<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>-->
+						<li><a href="/dpt/dpt04/DPT040303_cmmGalleryList.do?menuId=DPT040302">대덕라이프<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+					</ul>
+				</li>
+				<li><a href="/car/car02/CAR0202_cmmGalleryList.do?menuId=CAR0202">대덕사진<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+				<li><a href="/dpt/dpt04/DPT040501_cmmGalleryList.do">대덕영상<span class="more"><em class="hor"></em><em class="ver"></em></span></a>
+					<ul class="dh3 m_hidden">
+ 						<li><a href="/dpt/dpt04/DPT040501_cmmGalleryList.do">회의 생중계<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040502_cmmGalleryList.do">대덕구 공식유튜브<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+						<li><a href="/dpt/dpt04/DPT040503_cmmGalleryList.do">이모저모<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li>
+ 						<!-- <li><a href="/dpt/dpt04/DPT040503_cmmGalleryList.do">동영상<span class="more"><em class="hor"></em><em class="ver"></em></span></a></li> -->
+					</ul>
+				</li>
+			</ul>
+           
+<script type="text/javascript">
+/* function searchEngine() {
+	if( searchEngine.qt.value == '' ) {
+		alert('Please insert searchword');
+		searchEngine.qt.focus();
+		return false;
+	}
+	
+	return true;
+} */
+
+$(function(){
+	$("#searchEngine").submit(function(){
+		if($.trim($("#qt").val()) == '') {
+			alert('Please insert searchword');
+			$("#qt").focus();
+			return false;
+		}
+	});
+});
+</script>    
+<fieldset>
+	<legend>해당 메뉴에서 검색하기</legend>
+	<form id="searchEngine" name="searchEngine" method="post" action="https://search.daedeok.go.kr/RSA/front_new/Search.jsp" target="_blank">
+        <input type="text" title="검색어 입력" id="qt" name="qt" class="lnb_search" onfocus="this.className='lnb_search focus'" onblur="javascript: if(this.value.length==0){this.className='lnb_search';} else{this.className='lnb_search focusnot';}" />
+	    <input type="image" class="lnb_search-btn" src="/images/dpt/sub/lnb_search.png" title="해당 메뉴에서 검색하기 실행" alt="해당 메뉴에서 검색하기 실행" />
+<!-- 	<input type="text" class="lnb_search" value="SEARCH" onfocus="if(this.value =='SEARCH'){ this.value =''}" onblur="if(this.value == ''){this.value='SEARCH'}" title="해당메뉴에서 내용 검색하기" /> -->
+<!-- 	    <input type="image" src="/images/dpt/sub/btn_search.png" alt="검색" class="btn_search" /> -->
+	</form>
+</fieldset>
+
+
+		</div>
+
+    <!-- LNB 영역 끝 -->
+    <!--contents --> 
+    <div id="contents">
+    <div class="this"><a href='/dpt/index.do'><span class='home'></span>Home</a> &gt; <a href='/dpt/dpt04/DPT040101_cmmBoardList.do'>구정소식</a> &gt; <a href='/dpt/dpt04/DPT040201_cmmBoardList.do'>고시공고</a> &gt; <span>채용공고</span> 
+    	<!-- <a href="/dpt/index.do"><span class="home"></span>home</a> &gt; <a href="/dpt/dpt02/DPT02010101.do">행정정보</a> &gt; <a href="/dpt/dpt02/DPT02010101.do">행정정보공개</a> &gt; <a href="/dpt/dpt02/DPT02010101.do">정보공개제도</a> &gt; <span>행정정보공개</span> --> 
+    	<a class="cssbtn print" href="#this" onclick="javascript:printThisPage();"><span class="pblit"></span>인쇄하기</a> 
+    </div>
+    <h1 class="tit"> 채용공고</h1>
+    <h1 class="m_tit mobile_con">고시공고</h1>
+    <ul class="depth3 mobile_con group">
+        <li><a href="/dpt/dpt04/DPT040201_cmmBoardList.do">입찰공고</a></li>
+        <li><a class="on" href="/dpt/dpt04/DPT040202_cmmBoardList.do">채용공고</a></li>
+        <li><a href="/dpt/dpt04/DPT040203_cmmBoardList.do">도시계획고시공고</a></li>
+        <li><a href="/dpt/dpt04/DPT040204_cmmBoardList.do">고시공고</a></li>
+      </ul>
+    <div class="complaint">
+
+		
+
+
+
+
+
+
+
+ 
+
+
+
+<script type="text/javascript">
+	/**
+	 * 카테고리 선택
+	 */
+	function fn_select_category(object) {
+		var frm = document.getElementById('searchForm');
+		frm.categorySeq.value = object.options[object.selectedIndex].value;
+	}
+
+	//글쓰기
+	function fn_board_write(resultData) {
+		var frm = document.getElementById('wriForm');
+		if (resultData != null && resultData.warnCnt > 0 && resultData.blockYn == 'N') {
+			alert('게시판 운영정책에 위배되는 게시글을 작성하여\r\n현재 ' + resultData.warnCnt + '회의 경고를 받으셨습니다.\r\n추후 글쓰기가 제한 되실 수 있으니 유의해주세요.');
+			frm.submit();
+		} else if (resultData != null && resultData.blockYn == 'Y') {
+			alert('게시판 운영정책에 위배되는 게시글을 작성하여\r\n현재 글쓰기가 제한 되셨습니다.');
+		} else {
+			frm.submit();
+		}
+	}
+
+	//게시판 글쓰기 제한 기능 보이기
+	function userBlockOpen(userSeqVal, userNmVal, this_el) {
+		var el = jQuery(this_el);
+		var position = el.position();
+		var x = position.left + 15;
+		var y = position.top + 5;
+		if (userSeqVal != null && userSeqVal != '') {
+			var boardId = document.blockForm.blockBoardId.value;
+			document.blockForm.blockUserSeq.value = userSeqVal;
+			document.blockForm.blockUserNm.value = userNmVal;
+			document.blockForm.style.left = x + 'px';
+			document.blockForm.style.top = y + 'px';
+			document.blockForm.style.display = 'block';
+			//사용자 글쓰기 차단 상세 내용 셋팅
+			//userBlockAjax(boardId, userSeqVal, '');
+		} else {
+			document.blockForm.blockUserSeq.value = '';
+			document.blockForm.blockUserNm.value = '';
+			document.blockForm.style.left = '0px';
+			document.blockForm.style.top = '0px';
+			document.blockForm.style.display = 'none';
+			alert('비회원 게시물이거나 사용자 정보가 존재하지않습니다.');
+		}
+	}
+
+	//게시판 글쓰기 제한 기능 제어
+	function userBlockProc(typeVal) {
+		var userSeq = document.blockForm.blockUserSeq.value;
+		var userNm = document.blockForm.blockUserNm.value;
+		var boardId = document.blockForm.blockBoardId.value;
+		if (typeVal != '') {
+			if (userSeq != '' && boardId != '') {
+				var typeNm = '';
+				if (typeVal == 'W') {
+					typeNm = '경고';
+				} else if (typeVal == 'B') {
+					typeNm = '차단';
+				} else if (typeVal == 'C') {
+					typeNm = '글쓰기 제한 해제';
+				}
+				if (confirm(userNm + '님을 ' + typeNm + '처리 하시겠습니까?')) {
+					userBlockAjax(boardId, userSeq, typeVal);
+				}
+			} else {
+				alert('회원정보가 없어 처리가 불가능합니다.');
+			}
+		}
+		document.blockForm.blockUserSeq.value = '';
+		document.blockForm.blockUserNm.value = '';
+		document.blockForm.style.left = '0px';
+		document.blockForm.style.top = '0px';
+		document.blockForm.style.display = 'none';
+	}
+
+	//게시판 글쓰기 제한 처리 AJAX
+	function userBlockAjax(boardIdVal, userSeqVal, procTypeVal) {
+		jQuery.ajax({
+			url : '/cmm/updateBoardBlockProcAjax.do',
+			type : 'post',
+			data : {
+				boardId : boardIdVal,
+				userSeq : userSeqVal,
+				procType : procTypeVal
+			},
+			dataType : 'json',
+			beforeSend : function(request) {
+				//showProgress();
+			},
+			success : function(data, status) {
+				if (procTypeVal == 'W') {
+					alert('해당 사용자에 대한 경고 처리가 완료되었습니다.\r\n현재 경고 : ' + data.resultMap.resultData.warnCnt);
+				} else if (procTypeVal == 'B') {
+					alert('해당 사용자에 대한 차단 처리가 완료되었습니다.');
+				} else if (procTypeVal == 'C') {
+					if (data.resultMap.resultCnt > 0) {
+						alert('해당 사용자에 대한 글쓰기 제한 해제처리가 완료되었습니다.');
+					} else {
+						alert('해당 사용자는 글쓰기 제한 상태가 아닙니다.');
+					}
+				} else if (procTypeVal == 'WRITE') {//쓰기 가능여부 체크
+					fn_board_write(data.resultMap.resultData);
+				} else {
+					//상세 데이터 조회하여 해당 사용자 차단 정보 셋팅
+					if (data.resultMap.resultData != null) {
+						jQuery('#blockBtnTypeW').text('경고 (' + data.resultMap.resultData.warnCnt + ')');
+						jQuery('#blockBtnTypeB').text('차단 (' + data.resultMap.resultData.blockYn + ')');
+					} else {
+						jQuery('#blockBtnTypeW').text('경고');
+						jQuery('#blockBtnTypeB').text('차단');
+					}
+				}
+			},
+			error : function(request, status, opt) {
+				//closeProgress();
+				alert('서비스에 실패하였습니다. Error Code [' + status + ']');
+			},
+			complete : function(request, status) {
+				//closeProgress();
+			}
+		});
+	}
+
+	/**
+	 * 수어정보 조회
+	 */
+	function fn_langVido() {
+		var rs = null;
+
+		$.ajax({
+			url : '/cmm/member/langVidoInfo.do',
+			type : 'post',
+			dataType : 'json',
+			data : $("#langVidoForm").serialize(),
+			async : false,
+			success : function(result) {
+				rs = result.langResultVO;
+				$('#sn').val(rs.sn);
+				$('#userId').val(rs.userId);
+			},
+			error : function(request, status, error) {
+				alert("영상조회에 실패하였습니다.\ncode:" + request.status + "\n" + "error:" + error);
+			},
+		});
+
+		if (rs.vidoSttus > 0) {
+			var windowW = 700;
+			var windowH = 450;
+			var left = Math.ceil((window.screen.width - windowW) / 2);
+			var top = Math.ceil((window.screen.height - windowH - 80) / 2);
+			var setting = "scrollbars=auto,top=" + top + ",left=" + left + ",height=" + windowH + ",width=" + windowW;
+			var frm = document.getElementById("langVidoForm");
+			var url = "https://daedeok.go.kr/sign/vidoService.do";
+			window.open("", "langPopup", setting);
+
+			frm.target = "langPopup";
+			frm.action = url;
+			frm.method = "post";
+			frm.submit();
+		} else {
+			alert("영상생성중입니다.");
+			return false;
+		}
+	}
+</script>
+
+<div class="skin list01">
+
+	<!-- 스킨종류 
+    skin(default), 
+    skin_gray(진한회색), 
+    skin_skyBlue(옅은 하늘색), 
+    skin_ligntGreen(옅은초록), 
+    skin_pink(옅은적색) -->
+	<div class="board_top group">
+		<div class="b_info">
+			
+			총 <span class="orange">2368</span>건 : <span class="orange">1/237</span>페이지
+		</div>
+		<div class="b_search">
+			<form id="searchForm" name="searchForm" method="post" action="/dpt/dpt04/DPT040202_cmmBoardList.do">
+				<!-- <input type="hidden"       name="pageIndex" 	value="1"/> -->
+				<input type="submit" style="display: none;" /> 
+				<input type="hidden" name="boardId" value="DPT_000008" /> 
+				<input type="hidden" name="categorySeq" value="" />
+
+				카테고리 선택&nbsp;&nbsp;			   
+					<select id="categorySeqS" title="카테고리를 선택합니다." class="wSelect01" name="categorySeqS" onchange="javascript:fn_select_category(  this  );">
+						<option value="">선택</option>
+						
+							<option value="1605">행정복지센터 공고</option>
+						
+							<option value="1606">사회복지 취업·구인</option>
+						
+							<option value="1607">지역경제 취업·구인</option>
+						
+							<option value="1608">도시녹지환경 취업·구인</option>
+						
+							<option value="1609">합격자공고</option>
+						
+					</select>&nbsp; 
+				
+				<select name="searchCondition" title="검색대상을 선택합니다">
+					<option value="">전체</option>
+					
+						
+						
+						
+							<option value="TITLE" >제목</option>
+							
+								<option value="WRITER_NM" >작성자</option>
+							
+							
+						
+					
+				</select> 
+				<input type="text" class="search_box" name="searchKeyword" title="검색어를 입력하세요" value="" /> 
+				<input class="cssbtn cssbtn02" type="button" value="검색" title="검색분류로 검색하기 버튼" onclick="fn_search()" />
+			</form>
+		</div>
+	</div>
+		
+			
+				<table class="board_list">
+				
+					
+					
+						<caption>
+							채용공고(목록화면) - 번호,
+							구분,  제목,
+							작성자,
+							
+							채용마감일,  첨부, 작성일, 조회수 정보를 제공하는 표 입니다.
+						</caption>
+					
+				
+				<thead>
+					<tr>
+						
+							
+							
+								<th class="dan01" scope="col">번호</th>
+							
+						
+						
+							<th class="dan01" scope="col">구분</th>
+						
+						<th class="dan02" scope="col">
+							
+								
+								제목
+							
+						</th>
+						
+						
+							
+								
+								
+								<th class="dan04" scope="col">작성자</th>
+							
+						
+						
+						
+							<th class="dan04" scope="col">채용마감일</th>
+						
+						
+						
+							
+							<th class="dan03" scope="col">첨부</th>
+						
+						
+						
+							
+							
+							<th class="dan04" scope="col">작성일</th>
+						
+						<th class="dan03" scope="col">조회수</th>
+					</tr>
+				</thead>
+				<tbody>
+					
+						
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2368
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109951000">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-09 | 박영욱 | 2027년 국가금연지원서비스사업 기간제근로자 채용공고</p> 2027년 국가금연지원서비스사업 기간제근로자 채용공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															박영욱
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-15</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-09</td>
+										
+									
+									<td>51</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2367
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109891110">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-07 | 양은수 | 2027년 불법광고물정비 기간제근로자 채용 공고</p> 2027년 불법광고물정비 기간제근로자 채용 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															양은수
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-11</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-07</td>
+										
+									
+									<td>586</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2366
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109889211">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-07 | 박나민 | 2027년 대덕구 평생학습관 기간제근로자 채용 공고</p> 2027년 대덕구 평생학습관 기간제근로자 채용 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															박나민
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-16</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-07</td>
+										
+									
+									<td>878</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2365
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109848650">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-04 | 최윤영 | 대덕구청 대표전화 상담업무(전화교환원) 기간제근로자 채용공고</p> 대덕구청 대표전화 상담업무(전화교환원) 기간제근로자 채용공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															최윤영
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-11</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-04</td>
+										
+									
+									<td>994</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2364
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109840926">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-04 | 강태훈 | 2027년 대덕구 공공도서관 및 공립작은도서관 기간제근로자 채용 공고</p> 2027년 대덕구 공공도서관 및 공립작은도서관 기간제근로자 채용 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															강태훈
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-15</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-04</td>
+										
+									
+									<td>1341</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2363
+										
+									</td>
+									
+										<td>행정복지센터 공고</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109801703">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-03 | 오재선 | 2027년 상반기 신탄진동 주민자치센터 프로그램 강사 모집 공고</p> 2027년 상반기 신탄진동 주민자치센터 프로그램 강사 모집 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															오재선
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-11</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-03</td>
+										
+									
+									<td>1202</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2362
+										
+									</td>
+									
+										<td></td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109779135">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-02 | 이은영 | 2027년 대덕문예회관 기간제근로자 채용 공고</p> 2027년 대덕문예회관 기간제근로자 채용 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															이은영
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-10</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-02</td>
+										
+									
+									<td>1030</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2361
+										
+									</td>
+									
+										<td>지역경제 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109769251">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-02 | 박지원 | 2027년 국가결핵관리사업 기간제근로자 채용 공고</p> 2027년 국가결핵관리사업 기간제근로자 채용 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															박지원
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-11</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-02</td>
+										
+									
+									<td>480</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2360
+										
+									</td>
+									
+										<td></td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109740097">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-01 | 이정화 | 2027년 국가유산 안전경비원 채용계획 공고</p> 2027년 국가유산 안전경비원 채용계획 공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															이정화
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-09</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-01</td>
+										
+									
+									<td>877</td>
+								</tr>
+							
+								
+								
+								<tr>
+									<td>
+										<!-- 정책실명사업은 등록번호로 나오게 별도 처리 --> 
+										
+											
+											2359
+										
+									</td>
+									
+										<td>사회복지 취업·구인</td>
+									
+									<td class="title">
+										<a href="/dpt/dpt04/DPT040202_cmmBoardView.do?boardId=DPT_000008&amp;pageIndex=1&amp;ntatcSeq=1109701954">
+											<p class="mobile_con"><span class="do02 cssradius"></span> 2026-12-01 | 신호철 | 대전광역시 대덕구 지역사회보장협의체 전담인력 채용공고</p> 대전광역시 대덕구 지역사회보장협의체 전담인력 채용공고
+										</a>
+									</td>
+									
+									
+										
+											
+											
+												<td>
+													
+														
+														
+															신호철
+														
+													
+												</td>
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										<td >2026-12-15</td>
+									
+									<td><span class="file">이 게시글에는 첨부파일이 있어요</span></td>
+									
+									
+										
+										
+										
+											<td>2026-12-01</td>
+										
+									
+									<td>703</td>
+								</tr>
+							
+						
+						
+					
+				</tbody>
+			</table>
+			<div class="paging">
+				<div class="boardbtn mb20 mobile_non">
+					<div class="pagination">
+						<a class="direction" href="#url" onclick="fn_link_page(1);"><img alt="처음 페이지 이동" src="/images/dpt/board/btn_num_forw.gif"></a> 
+<a class="direction prev" href="#url" onclick="fn_link_page(1);"><img alt="이전 페이지 이동" src="/images/dpt/board/btn_num_prev.gif" /></a> 
+<strong>1</strong> 
+<a href="#url" onclick="fn_link_page(2);">2</a> 
+<a href="#url" onclick="fn_link_page(3);">3</a> 
+<a href="#url" onclick="fn_link_page(4);">4</a> 
+<a href="#url" onclick="fn_link_page(5);">5</a> 
+<a href="#url" onclick="fn_link_page(6);">6</a> 
+<a href="#url" onclick="fn_link_page(7);">7</a> 
+<a href="#url" onclick="fn_link_page(8);">8</a> 
+<a href="#url" onclick="fn_link_page(9);">9</a> 
+<a href="#url" onclick="fn_link_page(10);">10</a> 
+<a class="direction next" href="#url" onclick="fn_link_page(11);"><img alt="다음 페이지 이동" src="/images/dpt/board/btn_num_next.gif" /></a>
+<a class="direction" href="#url" onclick="fn_link_page(237);"><img alt="마지막 페이지 이동" src="/images/dpt/board/btn_num_back.gif" /></a> 
+
+
+					</div>
+				</div>
+				<div class="mobile_con">
+					<div class="mboardbtn">
+						<div class="mpagination">
+							<a class="direction prev" href="#url" onclick="fn_link_page(1);"><img alt="이전 페이지 이동" src="/images/ect/board/mbtn_num_prev.png" width="25"/></a> 
+<strong>1</strong> 
+<a href="#url" onclick="fn_link_page(2);"  class="nb">2</a> 
+<a href="#url" onclick="fn_link_page(3);"  class="nb">3</a> 
+<a href="#url" onclick="fn_link_page(4);"  class="nb">4</a> 
+<a href="#url" onclick="fn_link_page(5);"  class="nb">5</a> 
+<a class="direction next" href="#url" onclick="fn_link_page(6);"><img alt="다음 페이지 이동" src="/images/ect/board/mbtn_num_next.png" width="25"/></a>
+
+
+						</div>
+					</div>
+				</div>
+				<div class="btn_set">
+					
+						
+						
+						
+						
+						
+					
+				</div>
+			</div>
+			
+			
+	
+
+	<div style="display: none;">
+		<form id="pageForm" name="pageForm" method="post" action="/dpt/dpt04/DPT040202_cmmBoardList.do">
+			<input type="submit" style="display: none;" /> 
+			<input type="hidden" name="pageIndex" value="" /> 
+			<input type="hidden" name="boardId" value="DPT_000008" /> 
+			<input type="hidden" name="searchCondition" value="" /> 
+			<input type="hidden" name="searchKeyword" value="" /> 
+			<input type="hidden" name="categorySeq" value="" />
+		</form>
+	</div>
+
+	<form id="wriForm" name="wriForm" action="/dpt/dpt04/DPT040202_cmmBoardWrite.do?editMode=ADD&amp;boardId=DPT_000008&amp;categorySeq=" method="get"></form>
+
+	<!-- 글쓰기 블럭처리 관련 폼 S -->
+	<form id="blockForm" name="blockForm" method="post" action="#"
+		class="block_user_area">
+		<input type="hidden" name="blockBoardId" value="DPT_000008"> 
+		<input type="hidden" name="blockUserSeq" value=""> 
+		<input type="hidden" name="blockUserNm" value="">
+		<!-- <a href="javascript:userBlockProc('W');" id="blockBtnTypeW">경고</a> 
+		<a href="javascript:userBlockProc('B');" id="blockBtnTypeB">차단</a> 
+		<a href="javascript:userBlockProc('C');" id="blockBtnTypeC">해제</a> 
+		<a href="javascript:userBlockProc('');"  id="blockBtnTypeN">취소</a> -->
+	</form>
+	<!-- 글쓰기 블럭처리 관련 폼 E -->
+</div>
+<!-- 수어시작 -->
+
+	<script>
+		$(document).ready(function() {
+
+			var btn = '<a class="video" href="#" onclick="fn_langVido()" title="수어영상보기 새창 열림">수어영상보기</a>';
+			var img = '<div class="imgLang" title="수어영상보기 새창 열림"><img src="/images/dpt_2016/img_lang.gif" alt="수어영상보기 "></div>';
+
+			if ('DPT_000008'.substr(0, 3) == 'DPT') {//대덕포탈 콘텐츠 수어영상보기 버튼
+				$('.print').parent().append(btn);
+				$('.video').append(img);
+			} else { //사이버구청장실 콘텐츠 수어영상보기 버튼
+				$('#path').after(btn);
+				$('.video').after(img);
+			}
+
+			//마우스 오버
+			$(".video").mouseover(function() {
+				$(".imgLang").css("display", "block");
+			});
+
+			$(".video").mouseout(function() {
+				$(".imgLang").css("display", "none");
+			});
+			$(".video").focusin(function() {
+				$(".imgLang").css("display", "block");
+			});
+
+			$(".video").focusout(function() {
+				$(".imgLang").css("display", "none");
+			});
+		});
+	</script>
+
+<form id="langVidoForm" action="/dpt/dpt04/DPT040202_cmmBoardList.do?boardId=DPT_000008&amp;listUrl=%2Fdpt%2Fdpt04%2FDPT040202_cmmBoardList.do&amp;viewUrl=%2Fdpt%2Fdpt04%2FDPT040202_cmmBoardView.do&amp;writeUrl=%2Fdpt%2Fdpt04%2FDPT040202_cmmBoardWrite.do" method="post">
+	<input type="hidden" id="sn" name="sn" value="" />
+	<input type="hidden" id="upSn" name="upSn" value="" />
+	<input type="hidden" id="cntntsTy" name="cntntsTy" value="MS2000" />
+	<input type="hidden" id="cntntsId" name="cntntsId" value="DPT_000008" />
+	<input type="hidden" id="type" name="type" value="homepage" />
+	<input type="hidden" id="userId" name="userId" value="" />
+	<input type="hidden" id="menuNm" name="menuNm" value="채용공고" />
+</form>
+<!-- 수어 끝 -->
+
+
+    </div>
+    
+
+
+
+
+
+
+
+ 
+<script type="text/javascript">
+
+var sitisSubmitYn = false;
+//alert('');
+
+/**
+ * 만족도 조사
+ */
+function fn_submitSatisScore() {
+	if(sitisSubmitYn || '' != ''){
+		alert("만족도 조사에 이미 참여하셨습니다.");
+		return false;
+	}
+    var menuId 		= 'DPT040202';
+    var userSeq 	= '';
+    var stsfdgPoint = '';
+    
+    if(userSeq.isEmpty()){
+    	alert("로그인하셔야 평가를 등록할 수 있습니다.");
+    }
+    else{
+			    
+	    // PC 버전 확인
+	    if(document.getElementById('satis01').checked) { stsfdgPoint = '5'; }
+	    if(document.getElementById('satis02').checked) { stsfdgPoint = '4'; }
+	    if(document.getElementById('satis03').checked) { stsfdgPoint = '3'; }
+	    if(document.getElementById('satis04').checked) { stsfdgPoint = '2'; }
+	    if(document.getElementById('satis05').checked) { stsfdgPoint = '1'; }
+	    
+	    if (stsfdgPoint == '0') {
+			// 선택을 안하고, 등록버튼을 누른경우
+	    	alert('점수를 선택해 주세요.');
+	    } 
+	    else {
+		    var stdgrOpn 	= document.getElementById('stdgrOpn').value;
+			var url = '/cmm/SatisProcJson.do';
+			var query = 'menuId=' + menuId +'&stsfdgPoint=' + stsfdgPoint +
+			       		'&stdgrOpn=' + stdgrOpn +'&userSeq=' + userSeq;
+			$.ajax({
+				url:url,
+				type:"post",		
+				dataType : "json",
+				data : query,
+				success : function(data, status){
+					var resultCode = data.resultCode;
+					if (resultCode == 'SUCCESS') {
+						alert('만족도 점수가 반영되었습니다.');
+					} else {
+						alert(data.errMsg);
+					}
+				},
+				error : function(request, status, opt){
+					alert("서비스에 실패하였습니다. Error Code ["+status+"]");
+				}
+			});	
+	    }
+	} 
+}
+
+/**
+ * 만족도 조사 - 모바일용
+ */
+function fn_submitSatisScoreMobile() {
+	if(sitisSubmitYn || '' != ''){
+		alert("만족도 조사에 이미 참여하셨습니다.");
+		return false;
+	}
+	
+    var menuId 		= 'DPT040202';
+    var userSeq 	= '';
+    var stsfdgPoint = '';
+    
+    
+    if(userSeq.isEmpty()){
+    	alert("로그인하셔야 평가를 등록할 수 있습니다.");
+    }
+    else{
+	    
+	    // 모바일 버전 확인
+    	stsfdgPoint = document.getElementById('mobile_stsfdgPoint').value;
+    	if (stsfdgPoint == null || stsfdgPoint == 'undefined' || stsfdgPoint == '') {
+    		stsfdgPoint = '';
+    	}
+	    
+	    if (stsfdgPoint == '') {
+	    	alert('점수를 선택해 주세요.');
+	    } 
+	    else {
+		    var stdgrOpn = document.getElementById('stdgrOpn').value;
+			var url = '/cmm/SatisProcJson.do';
+			var query = 
+			       'menuId=' + menuId +
+			       '&amp;stsfdgPoint=' + stsfdgPoint +
+			       '&amp;stdgrOpn=' + stdgrOpn +
+			       '&amp;userSeq=' + userSeq
+			       ;
+			
+			$.ajax({
+				url:url,
+				type:"post",		
+				dataType : "json",
+				data : query,
+				beforeSend:function(request){
+				},
+				success : function(data, status){
+					var resultCode = data.resultCode;
+					if (resultCode == 'SUCCESS') {
+						alert('만족도 점수가 반영되었습니다.');
+						sitisSubmitYn = true;
+					} else {
+						alert(data.errMsg);
+					}
+				},
+				error : function(request, status, opt){
+					alert("서비스에 실패하였습니다. Error Code ["+status+"]");
+				},
+				complete: function(request,status){
+				} 
+			});	
+	    }
+	} 
+}
+
+function fn_doneSatisScore(){
+   alert("만족도 조사에 이미 참여하셨습니다.");
+}
+</script>
+
+
+
+
+	<div class="satis">
+		<h3>만족도 평가<span class="starImg mobile_con"></span> <span class="satis_rtext"><span class="mobile_hidden">|</span> 현재 페이지에서 제공하는 정보와 편의성에 만족하셨습니까?</span></h3>
+		<div class="starWrap">
+			<input type="radio" name="satis" id="satis01" title="매우만족" value="5" /> <label for="satis01"><span class="star01"></span>매우만족</label>
+			<input type="radio" name="satis" id="satis02" title="만족"    value="4" /> <label for="satis02"><span class="star02"></span>만족</label>
+			<input type="radio" name="satis" id="satis03" title="보통"    value="3" /> <label for="satis03"><span class="star03"></span>보통</label>
+			<input type="radio" name="satis" id="satis04" title="불만"    value="2" /> <label for="satis04"><span class="star04"></span>불만</label>
+			<input type="radio" name="satis" id="satis05" title="매우불만" value="1" /> <label for="satis05"><span class="star05"></span>매우불만</label>
+		</div>
+		
+			
+				<div class="input">
+				
+					<input type="text" class="text" id="stdgrOpn"  value="평가를 등록해주세요." onfocus="javascript:this.value='';" title="평가를 등록해주세요"/>
+					<input type="image" class="btn" id="btn_comm" src="/images/dpt/common/btn_comm.gif" alt="만족도 평가 결과 등록버튼" title="확인버튼" onclick="javascript:fn_submitSatisScore()" />
+				</div>
+			
+			
+		
+		
+		<!--<div class="info">-->
+			
+				
+					
+				
+				
+					
+				
+			
+		<!--</div>-->
+
+		
+
+		
+
+		<div class="mobile_con">
+			<select class="select" id="mobile_stsfdgPoint" title="만족도 점수 선택">
+				<option value="">- 선택 -</option>
+				<option value="5" >매우만족</option>
+				<option value="4" >만족</option>
+				<option value="3" >보통</option>
+				<option value="2" >불만</option>
+				<option value="1" >매우불만</option>
+			</select>
+			<input type="image" class="btn" src="/images/dpt/common/btn_comm.gif" alt="만족도 평가 결과 등록버튼" title="확인버튼" onclick="javascript:fn_submitSatisScoreMobile()" />
+		</div>
+	</div>
+
+
+    </div>
+    <!--// contents --> 
+  </div>
+</div>
+<!-- wrap -->
+
+
+<!-- 네이버 검색 연관채널 등록 2023.01.25. -->
+<script type="application/ld+json">
+{
+ "@context": "http://schema.org",
+ "@type": "Person",
+ "name": "대전광역시 대덕구",
+ "url": "https://www.daedeok.go.kr",
+ "sameAs": [
+   "https://blog.naver.com/daedeokgu",
+   "https://www.facebook.com/happy.daedeok",
+   "https://www.youtube.com/@deokguTV",
+   "https://www.instagram.com/daedeokgu/",
+   "https://pf.kakao.com/_xfiUnT"
+ ]
+}
+</script>
+<!-- //네이버 검색 연관채널 등록 2023.01.25.00 -->
+
+<!-- 다음 검색 연관채널 등록 -->
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "대전광역시 대덕구",
+  "url": "https://www.daedeok.go.kr",
+  "sameAs": [
+    "https://www.youtube.com/@daedeokgu",
+    "https://www.instagram.com/daedeokgu/",
+  ]
+}
+</script>
+<!-- //다음 검색 연관채널 등록 -->
+
+
+<div id="footer">
+  <div class="foot_wrap">
+    <!-- 푸터 대표영역(로고·유틸리티·정책링크·연락처·저작권):S -->
+    <div class="foot_main foot_main_sub">
+    <div class="foot_logo">
+      <a href="/dpt/index.do"><img src="/images/dpt_2022/common/logo2.png" alt="대전광역시 대덕구"></a>
+    </div>
+    <div class="foot_body">
+    <div class="foot_util">
+      <h2 class="skip">유틸리티 메뉴</h2>
+      <ul class="foot_util_list">
+        
+          
+          
+            <li><a href="/dpt/member/dptLogin.do">로그인</a></li>
+          
+        
+        <li><a href="/dpt/member/dptSiteMap.do">사이트맵</a></li>
+      </ul>
+    </div>
+    <ul class="info group">
+      <li><a href="/dpt/member/dptPrivacy.do" class="first">개인정보처리방침</a> | </li>
+
+      <li><a href="/dpt/member/dptCopyright.do">저작권정책</a> | </li>
+      <li><a href="/dpt/member/dptEmail.do">이메일수집거부</a> | </li>
+
+      <li><a href="/dpt/member/dptViewer.do">뷰어프로그램</a> | </li>
+      <li><a href="/dpt/goContents.do?link=/dpt/dpt05/DPT050102_01&menuId=DPT05010201">찾아오시는길</a></li>
+      <!-- <li><a href="#this" class="rss"><span></span>RSS</a></li> -->
+    </ul>
+    <div class="logo">
+      <p class="add">우) 34443 대전광역시 대덕구 대전로1033번길 20 (오정동) / 
+      <span class="pc_tel">TEL : 042-608-6114 (월~금 / 09:00~18:00, 공휴일 제외)</span>
+      <span class="mobile_tel"><a href="tel:(042)608-6114">TEL : 042-608-6114 (월~금 / 09:00~18:00, 공휴일 제외)</a></span> / FAX (042)608-3939 </p>
+      <p class="copy">Copyright Daedeok-gu office. All Rights Reserved. </p>
+    </div>
+    </div>
+    <p class="good2016"><a href="http://www.kogl.or.kr" target="_blank" title="공공저작물 자유이용허락 새창 열림"><img src="/images/dpt_2016/open.png" border="0" alt="공공저작물 자유이용허락"/></a> <a href="http://www.webwatch.or.kr/Situation/WA_Situation.html?MenuCD=110"  target="_blank" title="웹와치 새창 열림"><img src="/images/dpt_2016/WA.png" border="0" alt="과학기술정보통신부 WEB ACCESSIBILITY 마크(웹 접근성 품질인증 마크)" /></a> <a href="javascript:certiPopup();" title="콘텐츠제공서비스 품질인증서 새창열림"><img src="/images/dpt_2016/good_2016_02.gif" alt="우수 콘텐츠 서비스 과학기술정보통신부"></a></p>
+    </div>
+    <!-- 푸터 대표영역:E -->
+    <div class="foot_btnSet mobile_con">
+      
+      <a href="#" class="last"><span class="blit"></span>맨위로</a> </div>
+    <!-- 풋터작업 --> 
+    <script type="text/javascript"> 
+			  function certiPopup() { 
+				   var sFeatures = "width=478, height=603, status=no, menubar=no, toolbar=no, location=no"; 
+				   var win = window.open("", "certiFormView", sFeatures); 
+				   
+				   win.document.write('<html><head><title>콘텐츠제공서비스 품질인증서</title></head>');
+				   win.document.write('<body>');
+				   win.document.write('<img src="/images/dpt_2016/good_2016_03.jpg" />');
+				   win.document.write('</body></html>');
+				   win.focus(); 
+			  } 
+		</script>
+    <!-- //풋터작업 -->
+    
+    
+
+<style>
+.site_link2020 span {
+	position:absolute; top:30px; right:0;
+}
+.site_link2020 span select {
+	height: 24px; font-size:12px; font-family:NanumGothic, Sans-serif; color:#505050; 
+}
+</style>
+
+
+<div class="site_link2020">
+	<span>
+		<select title="대덕구관련사이트 선택" onchange="linkChg(this,'goBtn');">
+	    	<option value="">=== 대덕구관련사이트 ===</option>
+	        <option value="https://lll.daedeok.go.kr/"> ·평생학습원</option>
+	        <option value="https://lib.daedeok.go.kr/"> ·평생학습도서관</option>
+	        <option value="http://rtms.daedeok.go.kr"> ·부동산거래관리시스템</option>
+	        <option value="https://eminwon.daedeok.go.kr/emwp/gov/mogaha/ntis/web/emwp/cmmpotal/action/EmwpMainMgtAction.do"> ·새올전자민원창구</option>
+	        <option value="http://eais.daedeok.go.kr"> ·건축행정시스템(세움터)</option>
+	        <option value="http://www.ddcc.or.kr/index.php"> ·대덕문화원</option>
+	        <option value="http://www.dd1318.com/youth"> ·대덕구청소년어울림센터</option>
+	        <option value="http://www.ddswc.net"> ·대덕구노인종합복지관</option>
+	        <option value="https://www.chorogusan-daejeon.or.kr/"> ·대전종합사회복지관</option>
+	        <option value="">=== 시청 · 구청 ===</option>
+	        <option value="http://www.daejeon.go.kr"> ·대전광역시청</option>
+	        <option value="http://www.donggu.go.kr/"> ·대전동구청</option>
+	        <option value="http://www.djjunggu.go.kr/"> ·대전중구청</option>
+	        <option value="http://www.seogu.go.kr/intro/main.do"> ·대전서구청</option>
+	        <option value="http://www.yuseong.go.kr/"> ·대전유성구청</option>
+	        <option value="">=== 유관기관 ===</option>
+	        <option value="http://www.hannam.ac.kr"> ·한남대학교</option>
+	        <option value="http://www.djpolice.go.kr/djdd"> ·대덕경찰서</option>
+	        <option value="http://www.djdbe.go.kr"> ·동부교육지원청</option>
+	        <option value="https://www.daejeon.go.kr/dj119/CmmContentsHtmlView.do?menuSeq=4446"> ·대덕소방서</option>
+	        <option value="http://www.koreapost.go.kr/cc/306"> ·대덕우체국</option>
+	        <option value="http://www.kcomwel.or.kr/hospital/daejeon"> ·근로복지공단 대전병원</option>
+	        <option value="http://daejeon.bohun.or.kr/000main/index.php"> ·대전보훈병원</option>
+	        <option value="https://info.korail.com/mbs/www/jsp/agency/agency_intro.jsp?ag_cd=C01099&amp;id=&amp;ag_code=KC0001"> ·대전철도차량정비단</option>
+	        <option value="http://www.nhis.or.kr/static/html/wbd/i/e/wbdie0101.html"> ·국민건강보험공단 대전충청지역본부</option>
+	        <option value="http://www.djic.or.kr"> ·대전산업단지관리공단</option>
+	        <option value="http://www.dicox.or.kr"> ·대덕산업단지관리공단</option>
+	        <option value="http://www.nps.or.kr/jsppage/hqCenter/hq/jisa1.jsp?areaCd=2510&amp;jisaCd=2513"> ·국민연금공단 북대전지사</option>
+	        <option value="http://www.waterworks.daejeon.kr/"> ·대전상수도사업본부</option>
+	        <option value="http://daejeon.scourt.go.kr/"> ·대전지방법원</option>
+	        <option value="http://d.nts.go.kr/"> ·대전지방국세청</option>
+	        <option value="http://d.nts.go.kr/bdj/"> ·북대전세무서</option>
+	        <option value="http://dj.nec.go.kr/dj/djdaedeok/sub1.jsp"> ·대덕구 선거관리위원회</option>
+	        <option value="https://www.gov.kr/portal/orgInfo?Mcode=11180"> ·중앙행정기관/지방자치단체</option>
+		</select>
+		<a href="javascript:;" id="goBtn" onclick="link_go();" ><img src="/images/dpt_2016/btn_go.gif" alt="사이트바로가기(새창열림)" style="vertical-align:middle"/></a> 
+	 
+		<script type="text/javascript">
+			var goBtn = document.getElementById("goBtn");
+			
+			// goBtn.onclick = function(){
+			// 	if(document.getElementById("relative").value != ''){
+			// 		this.href = document.getElementById("relative").value;
+			// 	}
+			// 	else{
+			// 		return false;
+			// 	}
+			// };
+				
+				//대덕구관련사이트 선택 링크주소 동적 변경
+			var chlink_url = '';
+			function linkChg(el,id_val){
+				//var goBtn_el = document.getElementById(id_val);
+				//goBtn_el.href = el.value;
+				chlink_url = el.value;
+			}
+			
+			//대덕구관련사이트 선택 링크주소 이동
+			function link_go(){
+				if(chlink_url != ''){
+					window.open(chlink_url);
+				}
+			}
+		</script>
+    </span> 
+</div>
+
+  </div>
+</div>
+<script src="/js/modernizr.min.js"></script> 
+<!--[if lt IE 10]>
+<script type="text/javascript" src="/daedeok/js/PIE.min.js"></script>
+<script type="text/javascript" src="/daedeok/js/dpt/action.PIE.js"></script>
+<script type="text/javascript" src="/daedeok/js/dpt/ie_action.js"></script>
+<![endif]--> 
+<script type="text/javascript">
+//<![CDATA[
+
+var s01 = 4; /* 대메뉴 페이지 번호 */
+var s02 = 2; /* 2depth 페이지 번호 */
+var s03 = 2; /* 3depth 페이지 번호 */
+var s04 = 0; /* 4depth 페이지 번호 */
+ 
+
+
+
+
+//]]>
+</script>
+</body>
+</html>
