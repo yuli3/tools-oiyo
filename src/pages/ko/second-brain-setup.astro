@@ -1,0 +1,34 @@
+---
+// 제2의 뇌 세팅 꾸러미 (2026-12-09). 세운: "제2의 뇌처럼 옵시디언·노션·구글 시트 세팅을 도와주는 스킬과 도구.
+//   Claude·Codex·ChatGPT·Gemini·Grok 등 어디서나 바로 세팅하고 1인 사업자·비거주자·개인이 바로 쓸 수 있게."
+// 엔진: lib/second-brain-kit.ts (스킬 oiyo-second-brain-setup과 같은 코드)
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import SecondBrainSetup from "../../components/tools/practice/SecondBrainSetup";
+
+const title = "제2의 뇌 세팅 꾸러미 — 옵시디언·노션·구글 시트, 어느 AI에서나 바로 쓰는 기록 보관소";
+const description = "개인, 1인 사업자, 해외에 사는 사람 가운데 고르고 옵시디언·노션·구글 시트 중 하나를 고르면 할 일·기록·고정지출·서류 만료일·거래처·신고 일정·체류일 표와 AI에게 줄 지침을 한 묶음으로 만들어 줘요. Claude, ChatGPT, Gemini, Grok, Codex 등 어느 AI에나 붙여 쓸 수 있고 무료예요.";
+const ko = {
+  introTitle: "일단 받은 것에 적고, 나중에 옮겨요",
+  intro: "기록 앱을 깔고도 빈 화면에서 멈추는 일이 많아요. 이 꾸러미는 바로 적기 시작할 수 있는 표와 폴더, 그리고 AI가 그 보관소를 같은 규칙으로 정리하게 하는 지침을 함께 줘요.",
+  howToTitle: "사용 방법",
+  steps: ["누가 쓰는지, 어디에 모을지, 쓰는 AI가 어떻게 일하는지 고르세요.", "꾸러미(zip)를 내려받아 화면의 세팅 순서대로 여세요.", "AI에게 지침을 주고 '주간 점검'이라고 말해 보세요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "세 가지 쓰임", body: "개인, 1인 사업자, 해외에 사는 사람." },
+    { title: "세 가지 앱", body: "옵시디언은 글 파일, 노션·구글 시트는 표 파일." },
+    { title: "어느 AI에서나", body: "폴더를 읽는 AI, 앱에 연결하는 AI, 대화만 하는 AI." },
+    { title: "무료, 가입 없음", body: "고른 것은 서버로 보내지 않아요." },
+  ],
+  disclaimer: "정리 틀과 지침을 만드는 도구예요. 옵시디언·노션·구글·각 AI 회사와 관계없고, 계정을 연결하거나 자료를 대신 옮기지 않아요. 앱의 메뉴 이름은 바뀔 수 있어 하는 일만 적었어요. 세금·법 판단은 하지 않아요.",
+};
+const faqs = [
+  { q: "어떤 AI에서 쓸 수 있나요?", a: "제품 이름이 아니라 일하는 방식으로 나눴어요. 내 폴더를 직접 읽고 쓰는 AI에는 폴더 안의 AGENTS.md가 규칙이 되고, 노션·드라이브에 연결하는 AI와 대화만 하는 AI에는 'AI 지침'을 맞춤 지침 칸에 붙여 넣으면 돼요. 그래서 Claude, ChatGPT, Gemini, Grok, Codex 같은 AI 어디서나 쓸 수 있어요." },
+  { q: "옵시디언과 노션·구글 시트 꾸러미는 무엇이 다른가요?", a: "옵시디언은 폴더와 글 파일(표가 들어 있는 노트, 템플릿)로 줘요. 노션과 구글 시트는 표마다 CSV 파일 하나로 줘서 가져오기로 올리면 돼요." },
+  { q: "1인 사업자 꾸러미의 신고 날짜는 믿어도 되나요?", a: "부가가치세·종합소득세 같은 일정은 세금 달력과 같은 계산(공휴일이면 다음 날)으로 넣어요. 내게 해당하는 신고인지는 직접 확인하고 해당하는 줄만 남기세요." },
+  { q: "해외에 사는 사람 꾸러미에는 왜 신고 날짜가 비어 있나요?", a: "나라마다 다르고 우리가 확인하지 않은 날짜를 넣지 않기 때문이에요. 체류일 기록과 나라별 계좌 표를 주고, 날짜는 그 나라 세무당국 누리집에서 확인해 적게 했어요." },
+];
+---
+<KrFinancePage slug="second-brain-setup" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <SecondBrainSetup client:load />
+  <p class="mt-4 text-xs text-muted-foreground">Claude 스킬로 받기: <a class="underline" href="/downloads/oiyo-second-brain-setup-skill.zip">oiyo-second-brain-setup</a> · <a class="underline" href="/ko/my-books-desk/">내 사업 자료 작업대</a> · <a class="underline" href="/ko/subscription-audit/">구독 점검</a></p>
+</KrFinancePage>
