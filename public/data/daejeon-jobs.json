@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T06:28:51.201Z",
+ "updatedAt": "2026-12-09T07:23:21.070Z",
  "sources": [
   {
    "id": "djcity",
@@ -193,6 +193,24 @@
     "장애인"
    ],
    "district": "대전 전역",
+   "stage": "모집"
+  },
+  {
+   "id": "seogu:53066",
+   "source": "seogu",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/view.do?notAncmtMgtNo=53066",
+   "org": "대전 서구청 월평3동",
+   "title": "2027년 월평3동 주민자치센터 프로그램 강사 모집 공고(3차)",
+   "postedAt": "2026-12-09",
+   "applyStart": "2026-12-09",
+   "applyEnd": "2026-12-16",
+   "bucket": "D",
+   "kind": "대전 서구청 월평3동 · 기타",
+   "employment": "기타",
+   "targets": [
+    "누구나"
+   ],
+   "district": "서구",
    "stage": "모집"
   },
   {
@@ -1115,16 +1133,14 @@
    "stage": "모집"
   },
   {
-   "id": "seogu:52976",
-   "source": "seogu",
-   "url": "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/view.do?notAncmtMgtNo=52976",
-   "org": "대전 서구청 운영지원과",
+   "id": "djcity:seogu-52976",
+   "source": "djcity",
+   "url": "http://eminwon.seogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?subCheck=Y&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=52976",
+   "org": "대전 서구청",
    "title": "대전광역시 서구 공무직 채용 공고(후생관 취사인부, 방문건강관리, 도로유지보수, 생활민원현장, 청사방호)",
    "postedAt": "2026-12-03",
-   "applyStart": "2026-12-03",
-   "applyEnd": "2026-12-10",
    "bucket": "B",
-   "kind": "대전 서구청 운영지원과 · 공무직",
+   "kind": "대전 서구 · 공무직",
    "employment": "공무직",
    "targets": [
     "누구나"
