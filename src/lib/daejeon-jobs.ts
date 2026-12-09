@@ -9,6 +9,7 @@ export type Target = "청년" | "어르신" | "저소득" | "장애인" | "누�
 import {
   SIDO_BY_CODE,
   regionOf,
+  sidosOfAreaCodes,
   sidosOfPlace,
   type SidoCode,
 } from "./kr-regions.ts";
@@ -841,4 +842,41 @@ export function jobIcs(job: Job, now: string): string {
     "END:VCALENDAR",
     "",
   ].join("\r\n");
+}
+
+/** 인사혁신처 공공취업정보 API(apis.data.go.kr/1760000/PblJobService/getList) XML. 나라일터 공고와 같은 자료라 출처는 gojobs로 둔다.
+ *  item: areacode(시군구 코드, 여러 개면 쉼표) | begindate | enddate | idx | insttname | regdate | title | type01(공고유형) | type02(기관구분) */
+export function parseMpmApi(xml: string): Raw[] {
+  const out: Raw[] = [];
+  for (const item of xml.match(/<item>[\s\S]*?<\/item>/g) ?? []) {
+    const tag = (k: string) =>
+      unescapeHtml(
+        item.match(new RegExp(`<${k}>([\\s\\S]*?)</${k}>`))?.[1] ?? "",
+      ).trim();
+    const idx = tag("idx");
+    const title = tag("title");
+    const org = tag("insttname");
+    const d8 = (v: string) =>
+      /^\d{8}$/.test(v)
+        ? `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}`
+        : undefined;
+    const postedAt = d8(tag("regdate"));
+    if (!idx || !title || !postedAt) continue;
+    const sidos = sidosOfAreaCodes(tag("areacode"));
+    out.push({
+      source: "gojobs",
+      url: `https://www.gojobs.go.kr/apmView.do?empmnsn=${idx}`,
+      org,
+      title,
+      postedAt,
+      applyStart: d8(tag("begindate")),
+      applyEnd: d8(tag("enddate")),
+      idKey: idx,
+      // 시도 이름으로 바꿔 넘기면 placeOf가 근무지 칸처럼 읽는다. 코드가 없으면(00000) 기관 이름으로 고른다.
+      place: sidos.length
+        ? sidos.map((c) => SIDO_BY_CODE[c].short.replace("·", ",")).join(",")
+        : undefined,
+    });
+  }
+  return out;
 }

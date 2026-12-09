@@ -23,6 +23,7 @@ import {
   parseDjCity,
   parseGojobs,
   parseKoreaKr,
+  parseMpmApi,
   parseNts,
   parseSaeolBoard,
   type Feed,
@@ -177,8 +178,33 @@ const PLANS: Plan[] = [
   {
     id: "gojobs",
     // 나라일터 검색(POST)은 브라우저 세션이 있어야 받아 줘서(400) 최근 공고 목록을 쪽마다 읽고 기관·제목으로 시도를 고른다.
-    // TODO: 인사혁신처 공공채용정보 API(data.go.kr 15151560) 키가 생기면 근무지 필터로 바꾼다.
+    // 인사혁신처 공공취업정보 API 키(DATA_GO_KR_KEY, GitHub 비밀값)가 있으면 API로 최근 45일 등록 공고를 모두 읽는다(시군구 코드가 붙어 있음).
     run: async () => {
+      const key = process.env.DATA_GO_KR_KEY;
+      if (key) {
+        const out: Raw[] = [];
+        const day = (n: number) =>
+          new Date(Date.now() + 9 * 3600000 - n * 86400000)
+            .toISOString()
+            .slice(0, 10);
+        for (const p of pages(20)) {
+          const url = `https://apis.data.go.kr/1760000/PblJobService/getList?serviceKey=${encodeURIComponent(key)}&pageNo=${p}&numOfRows=500&Begin_de=${day(45)}&End_de=${day(0)}`;
+          const res = await fetch(url, {
+            headers: { "user-agent": UA },
+            signal: AbortSignal.timeout(30000),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status} 인사혁신처 API`);
+          const xml = await res.text();
+          const code = xml.match(/<resultCode>(\d+)<\/resultCode>/)?.[1];
+          if (code && code !== "00")
+            throw new Error(`인사혁신처 API 오류 ${code}`);
+          const got = parseMpmApi(xml);
+          out.push(...got);
+          if (got.length < 500) break;
+          await sleep(500);
+        }
+        return out;
+      }
       const out: Raw[] = [];
       const seen = new Set<string>();
       for (const p of pages(10)) {

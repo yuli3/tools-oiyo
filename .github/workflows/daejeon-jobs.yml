@@ -25,6 +25,9 @@ jobs:
           node-version: 22
       - name: Collect
         run: node --experimental-strip-types scripts/daejeon-jobs/collect.ts --out public/data/public-jobs
+        env:
+          # 인사혁신처 공공취업정보 API (data.go.kr). 없으면 나라일터 최근 목록을 읽는다.
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - name: Commit if changed
         run: |
           git add public/data/public-jobs
