@@ -1,0 +1,16 @@
+User-agent: Yeti
+User-agent: Googlebot
+User-agent: Daum
+User-agent: Daumoa
+Allow: /kr/
+Disallow: *.xls$
+Disallow: *.xlsx$
+Disallow: *.pdf$
+Disallow: *.hwp$
+Disallow: *.doc$
+Disallow: *.docx$
+Disallow: /synap/
+Disallow: /prog/bbsArticle/
+Disallow: /cmm/
+Disallow: /cyber/
+

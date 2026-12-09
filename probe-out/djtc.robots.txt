@@ -1,0 +1,41 @@
+# 2020-02-04 Robots.txt Allow list
+# Except below list
+
+User-agent: * 
+Disallow: /comsys/
+
+Disallow: /kor/*.hwp$
+Disallow: /kor/*.xls$
+Disallow: /kor/*.xlsx$
+Disallow: /kor/*.doc$
+
+
+Disallow: /boardFileDown*
+
+Disallow: /kor/fieldTripList.do?menuIdx=436
+Disallow: /kor/galmaulList.do?menuIdx=440
+Disallow: /kor/pingpongList.do?menuIdx=598
+Disallow: /kor/pingpongList2.do?menuIdx=599
+Disallow: /kor/eventList.do?menuIdx=369
+Disallow: /kor/culturalList.do?menuIdx=467
+Disallow: /kor/faultList.do?menuIdx=469
+Disallow: /kor/complaint.do?menuIdx=529
+# 칭찬의소리
+Disallow: /kor/board.do?menuIdx=335
+# 시민아이디어 발굴함
+Disallow: /kor/board.do?menuIdx=336
+# 시민참여 예산방
+Disallow: /kor/board.do?menuIdx=616
+# 부패공익신고
+Disallow: /kor/board.do?menuIdx=338
+# 청탁금지법신고
+Disallow: /kor/board.do?menuIdx=339
+# 갑질피해신고
+Disallow: /kor/board.do?menuIdx=611
+# 예산낭비신고
+Disallow: /kor/board.do?menuIdx=340
+# 시민모니터토론방
+Disallow: /kor/board.do?menuIdx=345
+
+# 배너
+Disallow: /infozone*
