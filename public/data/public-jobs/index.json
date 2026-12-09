@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-09T08:47:22.554Z",
+ "updatedAt": "2026-12-09T09:52:46.273Z",
  "counts": {
-  "seoul": 208,
-  "busan": 60,
-  "daegu": 38,
-  "incheon": 65,
-  "gwangju-jeonnam": 65,
-  "daejeon": 121,
-  "ulsan": 18,
-  "sejong": 18,
-  "gyeonggi": 97,
-  "gangwon": 51,
-  "chungbuk": 39,
-  "chungnam": 35,
-  "jeonbuk": 29,
-  "gyeongbuk": 43,
-  "gyeongnam": 50,
-  "jeju": 17,
-  "etc": 199,
-  "all": 1153
+  "seoul": 1102,
+  "busan": 246,
+  "daegu": 165,
+  "incheon": 285,
+  "gwangju-jeonnam": 189,
+  "daejeon": 276,
+  "ulsan": 56,
+  "sejong": 205,
+  "gyeonggi": 540,
+  "gangwon": 209,
+  "chungbuk": 210,
+  "chungnam": 213,
+  "jeonbuk": 140,
+  "gyeongbuk": 223,
+  "gyeongnam": 234,
+  "jeju": 89,
+  "etc": 351,
+  "all": 4568
  },
  "sources": [
   {
@@ -40,7 +40,7 @@
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 100
+   "count": 3966
   },
   {
    "id": "koreakr",
