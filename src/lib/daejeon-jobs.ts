@@ -829,7 +829,7 @@ export function jobIcs(job: Job, now: string): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//tools.oiyo.net//daejeon-public-jobs//KO",
+    "PRODID:-//tools.oiyo.net//public-jobs//KO",
     "BEGIN:VEVENT",
     `UID:${job.id.replace(/[^\w-]/g, "-")}@tools.oiyo.net`,
     `DTSTAMP:${now.replace(/[-:]/g, "").replace(/\.\d+/, "")}`,

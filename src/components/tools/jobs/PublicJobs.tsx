@@ -88,7 +88,8 @@ interface Props {
 export default function PublicJobs({ defaultSido, pagePath }: Props) {
   const [sido, setSido] = useState<SidoCode | undefined>(defaultSido);
   const [counts0, setCounts0] = useState<Record<string, number>>({});
-  const [national, setNational] = useState(false);
+  // 세운: "대전 일자리와 전국 일자리 구분하지 않고" → 근무지 모르는 전국 공고를 기본으로 같이 보여 준다.
+  const [national, setNational] = useState(true);
   const [feed, setFeed] = useState<Feed | null>(null);
   const [err, setErr] = useState("");
   const [tab, setTab] = useState<Tab>("all");

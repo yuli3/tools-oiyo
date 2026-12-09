@@ -422,6 +422,25 @@ const NAME_RE = new RegExp(
   "g",
 );
 
+/** 시도를 안 다음에만 읽는 구 짧은 이름(예: "서울성북경찰서"의 성북). 흔한 낱말과 겹치는 것(연수·수영·수성 등)은 뺀다. */
+const GU_SHORT: Partial<Record<SidoCode, RegExp>> = {};
+for (const s of SIDO) {
+  const shorts = s.sigungu
+    .filter(
+      (g) =>
+        /구$/.test(g) &&
+        g.length >= 3 &&
+        (HOMES.get(g)?.length ?? 0) <= 1 &&
+        !/^(연수|수영|수성|남동|동래|중랑|영도|사상)구$/.test(g),
+    )
+    .map((g) => g.slice(0, -1));
+  if (shorts.length)
+    s.code &&
+      (GU_SHORT[s.code] = new RegExp(
+        `(?:(?<![가-힣])|(?<=${s.short.replace("·", "|")}))(${shorts.join("|")})(?=구|경찰서|세무서|소방서|우체국|보건소|교육지원청|고용센터|\\s|$)`,
+      ));
+}
+
 export interface Region {
   sido?: SidoCode;
   sigungu?: string;
@@ -465,6 +484,10 @@ export function regionOf(...parts: (string | undefined)[]): Region {
       break;
     }
   }
+  if (sido && !sigungu) {
+    const m = GU_SHORT[sido]?.exec(t);
+    if (m) sigungu = `${m[1]}구`;
+  }
   return { sido, sigungu };
 }
 
@@ -472,7 +495,10 @@ export function regionOf(...parts: (string | undefined)[]): Region {
 export function sidosOfPlace(place: string): SidoCode[] {
   const out = new Set<SidoCode>();
   for (const part of place.split(/[,·/\s]+/).filter(Boolean)) {
-    const code = firstSido(part) ?? regionOf(part).sido;
+    const exact = SIDO.find(
+      (s) => s.short === part || s.name === part || s.name.startsWith(part),
+    )?.code;
+    const code = exact ?? firstSido(part) ?? regionOf(part).sido;
     if (code) out.add(code);
   }
   return [...out];
