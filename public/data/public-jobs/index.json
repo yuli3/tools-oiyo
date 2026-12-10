@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-10T10:12:47.854Z",
+ "updatedAt": "2026-12-10T22:12:45.442Z",
  "counts": {
-  "seoul": 359,
-  "busan": 175,
-  "daegu": 74,
-  "incheon": 109,
-  "gwangju-jeonnam": 103,
-  "daejeon": 171,
-  "ulsan": 29,
-  "sejong": 59,
-  "gyeonggi": 205,
-  "gangwon": 88,
-  "chungbuk": 87,
-  "chungnam": 81,
-  "jeonbuk": 71,
-  "gyeongbuk": 78,
-  "gyeongnam": 109,
-  "jeju": 27,
-  "etc": 233,
-  "all": 2009
+  "seoul": 329,
+  "busan": 168,
+  "daegu": 64,
+  "incheon": 99,
+  "gwangju-jeonnam": 96,
+  "daejeon": 157,
+  "ulsan": 27,
+  "sejong": 58,
+  "gyeonggi": 195,
+  "gangwon": 85,
+  "chungbuk": 82,
+  "chungnam": 77,
+  "jeonbuk": 66,
+  "gyeongbuk": 75,
+  "gyeongnam": 106,
+  "jeju": 25,
+  "etc": 231,
+  "all": 1890
  },
  "sources": [
   {
@@ -26,21 +26,21 @@
    "name": "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)",
    "url": "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563",
    "ok": true,
-   "count": 55
+   "count": 54
   },
   {
    "id": "alio",
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 475
+   "count": 436
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 1250
+   "count": 1161
   },
   {
    "id": "koreakr",
@@ -53,9 +53,8 @@
    "id": "junggu",
    "name": "중구청 채용공고",
    "url": "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do",
-   "ok": false,
-   "count": 19,
-   "error": "HTTP 503 https://www.djjunggu.go.kr/prog/saeolGosi/GOSI_05/sub03_08/list.do?pageIndex=1"
+   "ok": true,
+   "count": 20
   },
   {
    "id": "seogu",
