@@ -181,10 +181,35 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     </div>
 
     {/* 2026-11-22 간단계산기: 어르신·저시력 사용자용 큰 글씨 계산기 모음으로 가는 큰 입구. */}
-    <a href={simpleHref('ko')} class="mb-5 flex min-h-20 items-center gap-4 rounded-2xl border-2 border-primary bg-primary/5 p-4 text-foreground hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
+    <a href={simpleHref('ko')} class="mb-4 flex min-h-20 items-center gap-4 rounded-2xl border-2 border-primary bg-primary/5 p-4 text-foreground hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
       <span aria-hidden="true" class="text-4xl">🧮</span>
       <span class="flex flex-col"><span class="text-xl font-black">{SIMPLE_UI['ko'].brand}</span><span class="text-sm text-muted-foreground">{SIMPLE_UI['ko'].hubLead}</span></span>
     </a>
+
+    {/* 2026-12-12 UX-01/UX-10: 실측 상위 도구 1탭 진입 + 지식 노동자 해방 Open-by-Default AI 비서 연동 안내 */}
+    <section aria-label="자주 찾는 도구 바로가기" class="mb-4 rounded-2xl border border-border bg-card p-4">
+      <p class="mb-2.5 text-xs font-bold text-muted-foreground">지금 많이 쓰는 도구</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/ko/secret-santa-generator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">마니또·시크릿 산타</a>
+        <a href="/ko/unemployment-benefits-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">실업급여 계산기</a>
+        <a href="/ko/health-insurance-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">지역 건보료·피부양자</a>
+        <a href="/ko/law-guide/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">법령 길잡이</a>
+        <a href="/ko/litigation-cost-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">소송비용 계산기</a>
+        <a href="/ko/public-jobs/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">공공기관 채용·일자리</a>
+      </div>
+    </section>
+
+    <aside aria-label="AI 비서 무료 연동 안내" class="mb-5 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-foreground">내 AI 비서(ChatGPT·Claude)에서 OIYO 무료 도구 바로 쓰기</p>
+        <p class="text-xs leading-relaxed text-muted-foreground">검증된 2026 법령 요율·계산 엔진과 OpenAPI·MCP 문서를 지식 노동자 누구나 무료로 연결해 쓸 수 있어요.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="/ko/law-guide/" class="inline-flex min-h-11 items-center rounded-lg border border-primary bg-primary px-3.5 text-xs font-bold text-primary-foreground transition-colors hover:opacity-90">법령 길잡이</a>
+        <a href="/llms.txt" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">llms.txt</a>
+        <a href="https://api.oiyo.net/docs" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">API·MCP 문서</a>
+      </div>
+    </aside>
 
     {/* WHY 2026-11-03 (impeccable pilot): 250여 개 카드를 모바일에서 끝없이 내리지 않도록 이름·설명 검색을 먼저 둬요. */}
     <div class="mb-4">
@@ -274,13 +299,16 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
 
     <!-- Tools Grid -->
     <div class="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" id="tools-grid">
-      {tools.map((tool) => {
+      {tools.map((tool, idx) => {
         const group = groupOf(tool);
         return (
           <a
             href={tool.href}
             data-group={group}
-            class="tool-card group flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition sm:p-5 hover:border-primary/60 hover:shadow-sm"
+            class:list={[
+              "tool-card group flex-col justify-between rounded-xl border border-border bg-card p-4 transition sm:p-5 hover:border-primary/60 hover:shadow-sm",
+              idx >= 24 ? "hidden" : "flex",
+            ]}
           >
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -307,24 +335,25 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       })}
     </div>
 
-    <button id="tools-show-more" type="button" hidden class="mt-4 min-h-11 w-full rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground">도구 더 보기</button>
+    <button id="tools-show-more" type="button" hidden={tools.length <= 24} class="mt-4 min-h-11 w-full rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground">도구 더 보기</button>
     <div data-tools-guide-ad-anchor></div>
 
     <SavingsQuickLinks />
 
-    {/* WHY (2026-10-21): expose real locale links without requiring JavaScript or a language select. */}
+    {/* WHY (2026-10-21): expose real locale links without requiring JavaScript or a language select.
+        WHY (2026-12-12 UX-01): 6개 언어 x utilityCatalog(~110개) 중복 660+ 링크를 한국어 홈에 전부 풀면
+        HTML이 593KB·1,363링크로 비대해진다. 파일 유틸 3종+PPI 직접 링크와 각 언어 허브 링크만 유지한다. */}
     <section class="mt-6 border-t border-border pt-4" aria-labelledby="file-tool-languages">
       <h2 id="file-tool-languages" class="text-base font-semibold text-foreground">파일·화면·개발 도구 · 언어별 바로가기</h2>
       <div class="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {locales.map((lang) => (
           <nav lang={lang} aria-label={`${lang.toUpperCase()} file tools`} class="rounded-lg border border-border">
-            {/* WHY 2026-11-03 (impeccable pilot): 링크는 HTML에 그대로 두고 접어서, 모바일 허브 길이의 절반을 차지하던 목록을 줄여요. */}
             <details>
               <summary class="flex min-h-11 cursor-pointer items-center px-3 text-sm font-semibold text-foreground">{({ ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文', fr: 'Français', es: 'Español' })[lang]} <span class="ml-1 font-normal text-muted-foreground">({utilitySlugs.length + 1 + utilityCatalog.length})</span></summary>
             <ul class="px-3 pb-2">
               {utilitySlugs.map((slug, i) => <li><a class="inline-flex min-h-11 items-center text-sm text-primary underline" href={`/${lang}/${slug}/`}>{utilityLabels[lang][i]}</a></li>)}
               <li><a class="inline-flex min-h-11 items-center text-sm text-primary underline" href={`/${lang}/monitor-ppi-calculator/`}>{monitorPpiCopy[lang].title}</a></li>
-              {utilityCatalog.map((t) => <li><a class="inline-flex min-h-11 items-center text-sm text-primary underline" href={`/${lang}/${t.slug}/`}>{t.title[lang]}</a></li>)}
+              <li><a class="inline-flex min-h-11 items-center text-sm font-bold text-primary underline" href={lang === 'ko' ? '/' : `/${lang}/`}>{({ ko: '한국어 전체 도구 보기 →', en: 'All English tools →', ja: '日本語ツール一覧 →', zh: '查看全部中文工具 →', fr: 'Tous les outils en français →', es: 'Todas las herramientas en español →' })[lang]}</a></li>
             </ul>
             </details>
           </nav>
@@ -373,7 +402,8 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           if (match) shown += 1;
           // 2026-11-06: search scans every card; pagination limits browsing only.
           const visible = match && (Boolean(q) || shown <= limit);
-          card.style.display = visible ? "flex" : "none";
+          card.classList.toggle("hidden", !visible);
+          card.classList.toggle("flex", visible);
         });
         if (more) more.hidden = Boolean(q) || shown <= limit;
         if (status) status.textContent = q ? (shown ? `${shown}개 도구가 맞아요.` : "맞는 도구가 없어요. 다른 낱말로 찾아 보세요.") : `${Math.min(shown, limit)} / ${shown}개 도구`;
@@ -394,7 +424,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       search?.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" || e.isComposing) return;
         apply();
-        const first = (grid ? Array.from(grid.children) as HTMLElement[] : original).find((c) => c.style.display !== "none");
+        const first = (grid ? Array.from(grid.children) as HTMLElement[] : original).find((c) => !c.classList.contains("hidden"));
         const link = first?.matches("a") ? (first as HTMLAnchorElement) : first?.querySelector<HTMLAnchorElement>("a[href]");
         if (link) { e.preventDefault(); link.click(); }
       });
