@@ -1,29 +1,31 @@
 # OIYO Tools (tools.oiyo.net)
 
-> Browser-based file utilities in six languages, plus South Korean labor and everyday calculators. Tool inputs are processed locally; the site uses Google Analytics and AdSense.
+> Open, browser-based deterministic calculators, statutory labor/tax/welfare guides (2026 rates), senior-friendly simple calculators, and 6-language file utilities. Inputs stay in the browser; the site uses Google Analytics and AdSense.
 
-## About
-OIYO Tools provides client-side deterministic computation for statutory labor benefits, energy tariffs, military service, and civil life calculations in South Korea. Statutory rates as of 2026-01-01 (source of truth: api.oiyo.net `src/modules/kr-rates-2026.mjs`).
+## Open Access for Knowledge Workers & AI Assistants
+- [All Korean Tools Hub](https://tools.oiyo.net/): 300+ deterministic calculators and life/law utilities.
+- [Korean Statutory Law Guides (법령 길잡이)](https://tools.oiyo.net/ko/law-guide/): Tax, labor, welfare, real estate, and administrative law guides with primary `law.go.kr` citations.
+- [Senior & Low-Vision Simple Calculators (간단계산기)](https://tools.oiyo.net/ko/simple-calculators/): Large-text, audio-readout everyday calculators in 6 languages.
+- [OIYO B2A API & MCP Docs](https://api.oiyo.net/docs): Programmatic deterministic endpoints and MCP integration.
+- [OpenAPI Specification](https://api.oiyo.net/openapi.json): Machine-readable API schema.
 
-## File utilities (ko, en, ja, zh, fr, es)
-Replace `/en/` with any listed locale to open the same utility in that language.
-- https://tools.oiyo.net/en/image-converter/: Convert HEIC, WebP, PNG and JPG; compress and download locally.
-- https://tools.oiyo.net/en/pdf-merge-split/: Merge PDFs or extract page ranges in the browser.
-- https://tools.oiyo.net/en/qr-code-generator/: Generate static text, URL, email and Wi-Fi QR codes locally.
+## High-Demand Interactive Tools
+- [Secret Santa Generator (마니또·시크릿 산타)](https://tools.oiyo.net/ko/secret-santa-generator/): Instant draw and link sharing in 6 languages.
+- [Public Jobs Finder (공공기관 채용·일자리)](https://tools.oiyo.net/ko/public-jobs/): Public-sector employment and benefit guide.
+- [Litigation Cost Calculator (소송비용 계산기)](https://tools.oiyo.net/ko/litigation-cost-calculator/): Statutory stamp duty and service fee calculation.
+- [Unemployment Benefits Calculator (실업급여 모의 계산기)](https://tools.oiyo.net/ko/unemployment-benefits-calculator/): 2026 statutory floor 66,048 KRW/day, cap 68,100 KRW/day, 120–270 days.
+- [Parental Leave Calculator (육아휴직 & 6+6 특례)](https://tools.oiyo.net/ko/parental-leave-calculator/): 2025/2026 reform, no deferred 25%, 6+6 up to 4.5M KRW/month.
+- [Overtime, Night & Holiday Pay Calculator (연장·야간·휴일수당)](https://tools.oiyo.net/ko/overtime-pay-calculator/): Labor Standards Act Art. 56 multipliers.
+- [Regional NHI & Dependent Check (지역 건보료·피부양자)](https://tools.oiyo.net/ko/health-insurance-calculator/): 2026 rate 7.19%, 211.5 KRW/point, 100M KRW property deduction.
+- [Temporary Two-House Tax Deadline Simulator (일시적 2주택 비과세)](https://tools.oiyo.net/ko/temporary-two-house-tax-calculator/): 1-2-3 rule & 3-year disposal deadline D-Day.
+- [Car Bond Refund Calculator (자동차 채권 환급금)](https://tools.oiyo.net/ko/car-bond-refund-calculator/): Regional statutory purchase & discount rates.
+- [City Gas Bill Calculator (도시가스 요금)](https://tools.oiyo.net/ko/gas-bill-calculator/): KOGAS calorific value & tariff calculation.
+- [Running Time Gender Equivalent](https://tools.oiyo.net/en/male-to-female-running-time-converter/): Male-to-female running time converter.
+- [CrossFit Weight Equivalent](https://tools.oiyo.net/en/crossfit-male-to-female-weight-converter/): Male-to-female CrossFit weight converter.
+- [Face Ratio Analyzer](https://tools.oiyo.net/en/face-ratio/): Local browser-side facial proportion measurement.
 
-## South Korean calculators (11 tools)
-- `/ko/unemployment-benefits-calculator/`: Korean Employment Insurance Jobseeker Allowance (실업급여) simulation (2026 separations: daily floor 66,048 KRW, ceiling 68,100 KRW, 120-270 days based on age and insured period).
-- `/ko/parental-leave-calculator/`: Parental leave benefit after the 2025 reform (no deferred 25%; 6+6 caps 2.5M-4.5M KRW).
-- `/ko/overtime-pay-calculator/`: Overtime, Night, and Holiday Premium Pay Calculator (근로기준법 56조: 연장 1.5배, 야간 0.5배 가산, 휴일 1.5배/2.0배).
-- `/ko/health-insurance-calculator/`: Regional NHI premium, 2026 (7.19%, 211.5 KRW per property point, 100M KRW property deduction).
-- `/ko/temporary-two-house-tax-calculator/`: Temporary Two-House Tax-Exempt Disposal Deadline Simulator (1-2-3 rule).
-- `/ko/car-bond-refund-calculator/`: Regional Mandatory Car Bond Purchase & Discount Sale Calculator (2026 regional table).
-- `/ko/gas-bill-calculator/`: Residential City Gas Bill Calculator (KOGAS 발열량 단가, 주택용 난방·취사 단가, 기본료 및 부가세).
-- `/ko/military-service-calculator/`: Military Service Duration and Promotion Calculator (육군·해병대 18개월, 해군 20개월, 공군·사회복무 21개월, 계급별 진급일 및 잔여일수).
-- `/ko/waste-sorter/`: Domestic Waste Sorting Helper (생활폐기물 종량제·음식물·재활용·특수규격봉투 16대 품목 판정).
-- `/ko/wind-chill-calculator/`: Wind Chill and Heat Index Calculator (KMA 공식 JAG/TI 체감온도 모델).
-- `/ko/business-day-checker/`: Korean Statutory Business Day & Holiday Checker (관공서의 공휴일에 관한 규정 및 대체공휴일 판정).
-
-## API
-For programmatic access, see our B2A Gateway at `https://api.oiyo.net`.
-OpenAPI Specification: `https://api.oiyo.net/openapi.json`.
+## 6-Language File & Display Utilities (ko, en, ja, zh, fr, es)
+- [Image Converter & Compressor](https://tools.oiyo.net/en/image-converter/): HEIC, WebP, PNG, JPG conversion locally in browser.
+- [PDF Merge & Split](https://tools.oiyo.net/en/pdf-merge-split/): Merge PDFs or extract page ranges locally.
+- [QR Code Generator](https://tools.oiyo.net/en/qr-code-generator/): Text, URL, email, and Wi-Fi QR codes locally.
+- [Monitor PPI Calculator](https://tools.oiyo.net/en/monitor-ppi-calculator/): Screen pixel density and viewing distance geometry.
