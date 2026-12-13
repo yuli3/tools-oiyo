@@ -217,14 +217,25 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
 
     <aside aria-label="AI 비서 무료 연동 안내" class="mb-5 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="space-y-1">
-        <p class="text-sm font-bold text-foreground">내 AI 비서(ChatGPT·Claude)에서 OIYO 무료 도구 바로 쓰기</p>
-        <p class="text-xs leading-relaxed text-muted-foreground">검증된 2026 법령 요율·계산 엔진과 OpenAPI·MCP 문서를 지식 노동자 누구나 무료로 연결해 쓸 수 있어요.</p>
+        <p class="text-sm font-bold text-foreground">내 AI 비서(ChatGPT·Claude·Cursor)에서 OIYO 무료 도구 바로 쓰기</p>
+        <p class="text-xs leading-relaxed text-muted-foreground">검증된 2026 법령 요율·300+ 결정론적 계산 엔진, 45종 오픈 스킬과 MCP·OpenAPI 문서를 지식 노동자 누구나 바로 연결해 쓸 수 있어요.</p>
       </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <a href="/ko/law-guide/" class="inline-flex min-h-11 items-center rounded-lg border border-primary bg-primary px-3.5 text-xs font-bold text-primary-foreground transition-colors hover:opacity-90">법령 길잡이</a>
-        <a href="/llms.txt" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">llms.txt</a>
-        <a href="https://api.oiyo.net/docs" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary">API·MCP 문서</a>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          type="button"
+          data-copy-mcp="https://api.oiyo.net/mcp"
+          data-copy-label="MCP 주소 복사"
+          data-copied-label="복사됨!"
+          class="inline-flex min-h-11 items-center rounded-lg border border-primary bg-primary px-3.5 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          MCP 주소 복사
+        </button>
+        <a href="https://github.com/yuli3/oiyo-skills" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 스킬 45종</a>
+        <a href="/llms.txt" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">llms.txt</a>
+        <a href="https://api.oiyo.net/docs" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">API·MCP 문서</a>
+        <a href="https://apify.com/oiyo/api-oiyo" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Apify</a>
       </div>
+      <span id="mcp-copy-status" class="sr-only" aria-live="polite"></span>
     </aside>
 
     {/* WHY 2026-11-03 (impeccable pilot): 250여 개 카드를 모바일에서 끝없이 내리지 않도록 이름·설명 검색을 먼저 둬요. */}
@@ -249,7 +260,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     <div class="mb-4 flex items-center gap-2 overflow-x-auto pb-2" id="filter-bar">
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-primary bg-primary min-h-11 px-3.5 py-1.5 text-xs font-bold text-primary-foreground transition shadow-xs"
+        class="motion-press shrink-0 rounded-lg border border-primary bg-primary min-h-11 px-3.5 py-1.5 text-xs font-bold text-primary-foreground transition shadow-xs"
         data-filter="all"
         aria-pressed="true"
       >
@@ -257,7 +268,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="money"
         aria-pressed="false"
       >
@@ -265,7 +276,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="health"
         aria-pressed="false"
       >
@@ -273,7 +284,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="labor"
         aria-pressed="false"
       >
@@ -281,7 +292,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="living"
         aria-pressed="false"
       >
@@ -289,7 +300,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
       data-filter="calendar"
       aria-pressed="false"
       >
@@ -297,7 +308,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       </button>
       <button
         type="button"
-        class="filter-btn motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+        class="motion-press shrink-0 rounded-lg border border-border bg-card min-h-11 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         data-filter="utility"
         aria-pressed="false"
       >
@@ -383,7 +394,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     </button>
 
     <script>
-      const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+      const buttons = document.querySelectorAll<HTMLButtonElement>("#filter-bar [data-filter]");
       const grid = document.querySelector<HTMLElement>("#tools-grid");
       const cards = document.querySelectorAll<HTMLElement>(".tool-card");
       const original = Array.from(cards);
@@ -492,6 +503,25 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
         pill.addEventListener("click", () => {
           search.scrollIntoView({ behavior: "smooth", block: "center" });
           search.focus({ preventScroll: true });
+        });
+      }
+
+      const mcpBtn = document.querySelector<HTMLButtonElement>("[data-copy-mcp]");
+      const mcpStatus = document.querySelector<HTMLElement>("#mcp-copy-status");
+      if (mcpBtn) {
+        let resetTimer: number | undefined;
+        mcpBtn.addEventListener("click", async () => {
+          const url = mcpBtn.dataset.copyMcp || "https://api.oiyo.net/mcp";
+          try {
+            await navigator.clipboard.writeText(url);
+            const copied = mcpBtn.dataset.copiedLabel || "복사됨!";
+            mcpBtn.textContent = copied;
+            if (mcpStatus) mcpStatus.textContent = `${url} ${copied}`;
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => { mcpBtn.textContent = mcpBtn.dataset.copyLabel || "MCP 주소 복사"; }, 1800);
+          } catch {
+            window.prompt("MCP URL", url);
+          }
         });
       }
     </script>
