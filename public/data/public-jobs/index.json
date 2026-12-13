@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-13T02:12:54.275Z",
+ "updatedAt": "2026-12-13T06:12:53.728Z",
  "counts": {
   "seoul": 313,
   "busan": 147,
   "daegu": 60,
-  "incheon": 109,
+  "incheon": 108,
   "gwangju-jeonnam": 86,
-  "daejeon": 158,
+  "daejeon": 157,
   "ulsan": 13,
   "sejong": 55,
   "gyeonggi": 179,
@@ -15,10 +15,10 @@
   "chungnam": 75,
   "jeonbuk": 60,
   "gyeongbuk": 69,
-  "gyeongnam": 94,
+  "gyeongnam": 95,
   "jeju": 22,
   "etc": 218,
-  "all": 1778
+  "all": 1777
  },
  "sources": [
   {
@@ -26,7 +26,7 @@
    "name": "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)",
    "url": "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563",
    "ok": true,
-   "count": 56
+   "count": 55
   },
   {
    "id": "alio",
@@ -40,7 +40,7 @@
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 1086
+   "count": 1088
   },
   {
    "id": "koreakr",
