@@ -6,12 +6,13 @@ interface Props { slug: string }
 const { slug } = Astro.props;
 const hits = COMPETENCIES.filter((c) => c.tools.includes(slug));
 const skills = [...new Set(hits.flatMap((c) => c.skills))].filter((s) => SKILLS[s]);
+// 2026-12-14: 접어 둔다. 계산하러 온 사람에게 zip·MCP 주소는 본문이 아니다.
 const mcp = [...new Set(hits.flatMap((c) => c.mcp ?? []))].slice(0, 4);
 ---
 {(skills.length > 0 || mcp.length > 0) && (
-  <aside class="rounded-lg border border-border bg-muted/40 p-4 text-sm print:hidden" aria-label="AI로 이어서 쓰기">
-    <p class="font-semibold">Claude·AI로 이어서 쓰기</p>
-    <ul class="mt-2 space-y-1">
+  <details class="rounded-lg border border-border bg-muted/40 px-4 text-sm print:hidden [&[open]]:pb-4">
+    <summary class="flex min-h-11 cursor-pointer items-center font-semibold">AI 비서·개발자용 (Claude 스킬·MCP)</summary>
+    <ul class="space-y-1">
       {skills.map((s) => (
         <li>Claude 스킬 <a class="font-medium underline underline-offset-4" href={SKILLS[s].zip} download>{SKILLS[s].name} (zip)</a> — 같은 근거로 Claude와 대화하며 이어 가요.</li>
       ))}
@@ -20,5 +21,5 @@ const mcp = [...new Set(hits.flatMap((c) => c.mcp ?? []))].slice(0, 4);
       )}
     </ul>
     <p class="mt-2 text-xs text-muted-foreground">분야별로 모아 보려면 <a class="underline underline-offset-4" href="/ko/pro-office/#KR">실무 오피스</a>에 들러요.</p>
-  </aside>
+  </details>
 )}
