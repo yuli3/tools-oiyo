@@ -28,7 +28,7 @@ export default function YearEndPreview2026() {
               </li>
             ))}
           </ol>
-          <ChoiceChips<Who | "all"> legend="12월에 챙길 것, 내 상황은?" value={who} options={WHO} onChange={(v) => { setWho(v); track("tool_calculate", { tool_id: TOOL_ID }, true); }} />
+          <ChoiceChips<Who | "all"> legend="지금 챙길 것, 내 상황은?" value={who} options={WHO} onChange={(v) => { setWho(v); track("tool_calculate", { tool_id: TOOL_ID }, true); }} />
           <ul className="grid gap-3 sm:grid-cols-2">
             {tips.map((t) => (
               <li key={t.id} className="rounded-md border border-border px-4 py-3 text-sm">
@@ -39,7 +39,7 @@ export default function YearEndPreview2026() {
               </li>
             ))}
           </ul>
-          <p className="text-xs leading-5 text-muted-foreground">국세청 안내를 정리한 일반 정보예요. 세무 상담이나 신고 대행이 아니에요. 간소화 개통일과 회사 제출일은 공지가 나오면 확인해요. 기준일 {YE_PREVIEW_AS_OF}. 입력값은 서버로 보내지 않아요.</p>
+          <p className="text-xs leading-5 text-muted-foreground">국세청 안내를 정리한 일반 정보예요. 세무 상담이나 신고 대행이 아니에요. 간소화 개통일은 국세청 발표 전이고, 회사 제출일은 회사가 정해요. 기준일 {YE_PREVIEW_AS_OF}. 입력값은 서버로 보내지 않아요.</p>
         </>
       )}
     </CalendarShell>

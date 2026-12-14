@@ -1,13 +1,13 @@
 // 주요 나라 전문가 업무 범위 지도 (2026-12-08). 세운 요청: "주요 나라의 전문가들의 업무 범위 지도".
-// 줄은 직업이 아니라 "일" 15개, 칸은 나라 12곳. 칸마다 누가 할 수 있는지, 근거, 읽은 곳을 적어요.
+// 줄은 직업이 아니라 "일" 17개, 칸은 나라 12곳. 칸마다 누가 할 수 있는지, 근거, 읽은 곳을 적어요.
 // 규칙: 직접 읽은 법령·공식 안내만 적어요. 읽지 못한 칸은 넣지 않아요(= 미확인). 기억으로 채우지 않아요.
 // 표 쪽(/ko/world-pro-scope-map/), 나라별 쪽(/ko/pro-scope-<나라>/), 스킬·MCP가 이 파일 하나를 읽어요.
 // 검증: src/data/world-pro-scope.test.ts.
 
-export const SCOPE_AS_OF = "2026-12-08";
+export const SCOPE_AS_OF = "2026-12-14";
 
 export type CountryId = "kr" | "jp" | "us" | "uk" | "de" | "fr" | "es" | "cn" | "tw" | "sg" | "ca" | "au";
-export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs";
+export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs" | "finAdvice" | "insSales";
 /** licensed 자격·등록자만 / partial 조건부·일부만 / open 자격 없이 가능 / half 범위만 확인(독점 여부는 못 읽음) */
 export type Status = "licensed" | "partial" | "open" | "half";
 /** new 2026-12-08에 원문·공식 안내를 읽음 / pack 나라별 세무 자료(이미 검증해 쓰는 값) / kr 한국 법령 길잡이 자료 */
@@ -44,6 +44,8 @@ export const TASKS: { id: TaskId; name: string; group: "세무·회계" | "노�
   { id: "realty", name: "부동산 중개", group: "재산·보험", desc: "매매·임대차를 중개하는 일" },
   { id: "appraisal", name: "감정평가", group: "재산·보험", desc: "토지·건물 값을 공식으로 평가하는 일" },
   { id: "adjusting", name: "보험 손해사정", group: "재산·보험", desc: "보험 사고의 손해액과 보험금을 사정하는 일" },
+  { id: "finAdvice", name: "투자·금융상품 자문", group: "재산·보험", desc: "돈을 받고 남에게 맞춘 투자나 금융상품 선택을 조언하는 일" },
+  { id: "insSales", name: "보험 모집", group: "재산·보험", desc: "보험 계약 체결을 중개하거나 대리하는 일" },
 ];
 
 export const STATUS_LABEL: Record<Status | "none", string> = {
@@ -88,13 +90,29 @@ export const CELLS: Record<CountryId, Row> = {
     realty: kr(["개업공인중개사"], "등록한 중개사무소만 매매·임대차를 중개해요.", "공인중개사법 제9조"),
     appraisal: kr(["감정평가사"], "보상·소송·담보를 위한 감정평가는 감정평가사가 해요.", "감정평가법 제10조·제21조"),
     adjusting: kr(["손해사정사"], "손해액·보험금 사정은 손해사정사가 해요. 피해자를 대리한 합의·소송은 변호사 영역이에요.", "보험업법 제185조·제188조, 변호사법 제109조"),
+    finAdvice: kr(["투자자문업자(등록)", "금융상품자문업자(등록)", "유사투자자문업자(신고)"], "개별 고객에게 맞춘 투자 자문은 등록, 여러 사람에게 파는 유료 조언은 신고가 필요해요. 가계 정리와 제도 설명에 머무르면 자문업 정의에 들지 않아요.", "자본시장법 제17조·제101조, 금융소비자보호법 제2조·제12조", "partial"),
+    insSales: kr(["보험설계사", "보험대리점", "보험중개사", "보험회사 임직원"], "보험 모집은 등록한 설계사·대리점·중개사와 보험회사 임직원만 해요.", "보험업법 제83조·제84조"),
   },
   jp: {
     taxFiling: { s: "licensed", who: ["税理士", "税理士法人"], ko: "세무 대리와 세무 서류 작성은 税理士만 해요. 돈을 받지 않아도 반복하면 금지에 걸려요.", cite: "税理士法第2条第1項・第52条, 基本通達2-1", from: "pack" },
     taxAdvice: { s: "licensed", who: ["税理士", "税理士法人"], ko: "구체적인 질문에 답하고 의견을 주는 세무 상담도 税理士 업무예요. 일반적인 제도 설명은 여기에 들지 않아요.", cite: "税理士法第2条第1項・第52条, 基本通達2-6", from: "pack" },
+    audit: { s: "licensed", who: ["公認会計士", "監査法人"], ko: "남의 요청으로 돈을 받고 재무서류를 감사·증명하는 일은 公認会計士와 監査法人만 해요.", cite: "公認会計士法第2条第1項・第47条の2", from: "new" },
+    payroll: { s: "partial", who: ["社会保険労務士", "社会保険労務士法人"], ko: "돈을 받고 노동·사회보험 신청서를 만들고 대신 내는 일은 社会保険労務士만 업으로 해요. 다른 법률이 정한 경우와 정령이 정한 업무에 딸린 경우는 예외예요.", cite: "社会保険労務士法第2条第1項・第27条", from: "new", gap: "급여 계산만 맡는 경우와 원천세 신고 쪽 규칙은 읽지 못했어요." },
+    litigation: { s: "licensed", who: ["弁護士", "弁護士法人"], ko: "돈을 받을 목적으로 소송·비송·행정 불복 같은 법률 사건의 대리·감정·화해를 업으로 하는 일은 弁護士만 해요. 다른 법률에 따로 정한 경우는 예외예요.", cite: "弁護士法第3条第1項・第72条", from: "new" },
+    registry: { s: "licensed", who: ["司法書士", "司法書士法人"], ko: "등기·공탁 절차 대리와 법무국에 내는 서류 작성은 司法書士会에 든 司法書士만 해요.", cite: "司法書士法第3条第1項・第73条第1項", from: "new", gap: "第73条 단서(다른 법률이 허용하는 경우)는 읽지 못했어요." },
+    adminDocs: { s: "licensed", who: ["行政書士", "行政書士法人"], ko: "돈을 받고 관공서에 내는 서류를 만드는 일은 行政書士만 업으로 해요. 어떤 이름으로 받든 대가를 받으면 해당하고, 다른 법률이 정한 경우는 예외예요.", cite: "行政書士法第1条の3・第19条第1項", from: "new", gap: "체류 신청 대행(申請取次) 규칙은 읽지 못했어요." },
+    realty: { s: "licensed", who: ["宅地建物取引業者(免許)"], ko: "면허를 받지 않으면 宅地建物取引業을 할 수 없어요.", cite: "宅地建物取引業法第3条第1項・第12条第1項", from: "new" },
+    appraisal: { s: "licensed", who: ["不動産鑑定士"], ko: "不動産鑑定士가 아니면 감정업자의 업무로 부동산 감정평가를 할 수 없어요.", cite: "不動産の鑑定評価に関する法律第36条第1項", from: "new" },
+    insSales: { s: "licensed", who: ["生命保険募集人(登録)", "損害保険代理店(登録)", "少額短期保険募集人", "保険仲立人(登録)"], ko: "법이 정한 사람 말고는 누구도 보험 모집을 할 수 없어요. 생명보험 모집인과 손해보험 대리점은 내각총리대신에게 등록해야 해요.", cite: "保険業法第275条第1項・第276条", from: "new" },
+    finAdvice: { s: "licensed", who: ["金融商品取引業者(投資助言・代理業の登録)"], ko: "보수를 받기로 하고 유가증권의 가치나 투자 판단을 조언하는 계약(投資顧問契約)을 맺어 조언하는 일은 등록한 사람만 해요. 누구나 살 수 있는 신문·잡지·책은 빠져요.", cite: "金融商品取引法第2条第8項第11号・第28条第3項・第29条", from: "new" },
+    customs: { s: "licensed", who: ["通関業者(財務大臣の許可)"], ko: "通関業을 하려면 재무대신의 허가를 받아야 해요.", cite: "通関業法第3条第1項", from: "new", gap: "허가 없이 한 경우의 벌칙과 通関士를 둬야 하는 규칙은 읽지 못했어요." },
+    patent: { s: "licensed", who: ["弁理士", "弁理士法人"], ko: "돈을 받고 특허·실용신안·디자인·상표의 특허청 절차를 대리하는 일은 弁理士만 업으로 해요. 특허료 납부 대리처럼 정령이 뺀 일은 예외예요.", cite: "弁理士法第75条", from: "new" },
   },
   us: {
     taxFiling: { s: "partial", who: ["PTIN holder", "Enrolled Agent", "CPA", "Attorney"], ko: "돈을 받고 연방 신고서를 만들려면 PTIN만 있으면 되고 자격증은 요구하지 않아요. IRS 앞에서 제한 없이 대리하는 것은 변호사·CPA·Enrolled Agent뿐이에요.", cite: "IRS PTIN requirements for tax return preparers (2026-10-29), 31 CFR 10.3 (Circular 230)", from: "new", gap: "주마다 따로 두는 신고 대행인 등록 제도는 읽지 못했어요." },
+    visa: { s: "partial", who: ["Attorney", "Accredited representative (recognized organization)"], ko: "이민 절차에서 남을 대리할 수 있는 사람은 규정이 정해 둬요. 미국 변호사, 감독을 받는 로스쿨 학생·졸업생, 인정된 단체의 공인 대리인 등이에요.", cite: "8 CFR 292.1(a)", from: "new", gap: "(a)(3)과 서류 작성만 돕는 사람에 대한 주별 규칙은 읽지 못했어요." },
+    patent: { s: "licensed", who: ["Registered patent attorney", "Registered patent agent", "Attorney (trademark)"], ko: "특허 사건에서 남을 대리하는 일은 USPTO에 등록한 사람만 해요. 상표 사건은 변호사가 등록 없이 대리할 수 있어요.", cite: "37 CFR 11.5, 11.10(a), 11.14(a)", from: "new" },
+    customs: { s: "licensed", who: ["Licensed customs broker"], ko: "남을 위해 통관 업무를 하려면 면허를 받아야 해요. 자기 물건을 직접 통관하는 수입자·수출자와 브로커의 직원은 면허가 필요 없어요.", cite: "19 CFR 111.2(a)", from: "new" },
   },
   uk: {
     taxFiling: { s: "partial", who: ["tax adviser (HMRC agent services account)"], ko: "자격증 요건은 안내에 없어요. 다만 돈을 받고 남의 세금으로 HMRC와 일하면 HMRC에 등록해야 해요. 가족·친구를 무료로 돕는 것은 빠져요.", cite: "gov.uk Check if and when you need to register as a tax adviser with HMRC (2026-11-17)", from: "pack" },
@@ -104,6 +122,8 @@ export const CELLS: Record<CountryId, Row> = {
     litigation: { s: "licensed", who: ["authorised person (solicitor, barrister 등)"], ko: "소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 4", from: "new", gap: "누가 할 수 있는지 정한 s.13과 벌칙 s.14는 읽지 못했어요." },
     registry: { s: "licensed", who: ["authorised person"], ko: "토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 5", from: "new", gap: "누가 할 수 있는지 정한 s.13은 읽지 못했어요." },
     visa: { s: "licensed", who: ["IAA registered adviser", "solicitor", "barrister"], ko: "이민 상담을 하는 사람은 모두 IAA에 등록했거나 승인된 전문 단체 회원이어야 해요.", cite: "gov.uk Find an immigration adviser", from: "new" },
+    patent: { s: "open", who: ["registered patent attorney (이름 사용만 제한)"], ko: "특허 출원 대리 일 자체는 누구나 할 수 있어요. 다만 등록하지 않은 사람은 patent agent나 patent attorney라는 이름을 쓸 수 없어요.", cite: "Copyright, Designs and Patents Act 1988 s.274(1), s.276(1)", from: "new", gap: "Legal Services Act 2007과 유럽특허조약에 따른 제한은 읽지 못했어요." },
+    finAdvice: { s: "licensed", who: ["authorised person (FCA)", "exempt person"], ko: "투자자에게 하는 투자 조언은 규제 대상 활동이고, 인가받았거나 면제된 사람만 규제 대상 활동을 할 수 있어요.", cite: "Financial Services and Markets Act 2000 s.19, Regulated Activities Order 2001 art.53(1)", from: "new", gap: "art.53의 세부 요건과 면제 범위는 읽지 못했어요." },
   },
   de: {
     taxFiling: { s: "licensed", who: ["Steuerberater", "Rechtsanwalt", "Wirtschaftsprüfer", "vereidigter Buchprüfer"], ko: "업으로 세무를 돕는 일은 법이 허락한 사람만 해요. 돈을 받지 않는 도움은 예외지만, 가족이 아닌 사람을 도울 때는 자격자의 지도가 있어야 해요.", cite: "StBerG § 2 Abs. 1, § 3, § 6 Abs. 1 Nr. 2, Abs. 2", from: "new" },

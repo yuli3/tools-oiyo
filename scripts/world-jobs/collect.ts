@@ -30,20 +30,26 @@ const UA =
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// USAJOBS는 30쪽 가까이 넘기는 도중 한 쪽만 503을 내는 일이 잦다(2026-12-12·13 실패).
+// 처음부터 다시 받지 않도록 쪽마다 5xx·네트워크 오류를 6번까지 기다렸다 다시 묻는다(5·10·20·40·60초).
+const TRIES = 6;
 async function get(url: string, timeout = 60000): Promise<Response> {
   for (let t = 0; ; t++) {
+    let err: unknown;
     try {
       const res = await fetch(url, {
         headers: { "user-agent": UA },
         signal: AbortSignal.timeout(timeout),
       });
       if (res.ok) return res;
-      if (t >= 2 || res.status < 500)
-        throw new Error(`HTTP ${res.status} ${url}`);
+      err = new Error(`HTTP ${res.status} ${url}`);
+      if (res.status < 500) throw err;
     } catch (e) {
-      if (t >= 2) throw e;
+      if (e === err) throw e;
+      err = e;
     }
-    await sleep(3000 * (t + 1));
+    if (t >= TRIES - 1) throw err;
+    await sleep(Math.min(60000, 5000 * 2 ** t));
   }
 }
 

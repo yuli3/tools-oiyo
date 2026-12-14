@@ -37,7 +37,11 @@ export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
   ],
   'retirement-tax-calculator': [{ id: 'SU9rYKP8ZuM', title: '퇴직금 1억 원 받으면 세금은 얼마일까? 퇴직소득세는 이렇게 계산됩니다' }],
   'pension-tax-calculator': [{ id: 'I29xKrIwQts', title: '연금 받을 때도 세금이 붙을까? 헷갈리는 연금소득세 정리' }],
-  'private-pension-separate-tax-calculator': [{ id: 'I29xKrIwQts', title: '연금 받을 때도 세금이 붙을까? 헷갈리는 연금소득세 정리' }],
+  'private-pension-separate-tax-calculator': [
+    { id: 'C9ZtImBBg8o', title: '연금저축 깨기 전에 잠깐! 중도해지 세금부터 주식 양도소득세 환급까지 [국세매거진]' },
+    { id: 'AOv3KbP0sM8', title: '연금저축 중도해지하면 세금 폭탄?! 해지 전 꼭 확인하세요!' },
+    { id: 'I29xKrIwQts', title: '연금 받을 때도 세금이 붙을까? 헷갈리는 연금소득세 정리' },
+  ],
   'comprehensive-real-estate-tax-calculator': [
     { id: 'UHFC2oY9giI', title: '종부세, 납부 전 필수 체크부터 부부 공동명의 절세법까지 [국세매거진]' },
     { id: '2hDL7V2krls', title: '종부세 합산배제, 나도 해당될까? 달라지는 종부세까지 총정리' },
@@ -56,6 +60,16 @@ export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
     { id: 'M8OuJPPmeDQ', title: '취업 후 상환 학자금대출, 이자 면제 대상과 기간이 확대됐다고?!' },
   ],
   'work-child-incentive-calculator': [{ id: 'F1gn-AclNZI', title: '2026년 상반기분 근로장려금 신청하세요!' }],
+  // 2026-12-14 주간: 부모님 국민연금과 부양가족 공제, 연금저축 중도해지, 주식 양도세 기본공제(국세청 12-07~12-09).
+  'dependent-deduction-checker': [
+    { id: 'lm0iyWlAw5Q', title: '부모님이 국민연금을 받아도 공제가 가능하다?! 알아두면 든든한 연금 절세 상식 [국세매거진]' },
+    { id: 'Z8jT2YrO8o0', title: '국민연금 받는 부모님, 연말정산 부양가족 공제 가능할까?' },
+  ],
+  'isa-vs-pension-calculator': [{ id: 'AOv3KbP0sM8', title: '연금저축 중도해지하면 세금 폭탄?! 해지 전 꼭 확인하세요!' }],
+  'overseas-stock-vs-etf-tax-calculator': [
+    { id: 'VUC78AyVzDQ', title: '주식 양도소득세, 기본공제 빠뜨렸다면? 세금 환급받는 방법!' },
+    { id: 'C9ZtImBBg8o', title: '연금저축 깨기 전에 잠깐! 중도해지 세금부터 주식 양도소득세 환급까지 [국세매거진]' },
+  ],
   'housing-rental-income-tax-calculator': [{ id: 'wJQY93blKJw', title: '주택임대 분리과세 홈택스 신고' }],
 };
 
