@@ -1,14 +1,20 @@
 // 2026 귀속 연말정산 미리보기·간소화 시즌 안내 (2026-11-22, 전 분야 작업 1번). 화면: components/tools/nts/YearEndPreview2026.tsx
 // 사실: 국세청 카드뉴스 「13월의 월급, 나는 얼마나 받을까?」(정책브리핑 2026-10-23) — 미리보기 2026.10.28~12.18, 간소화 2027년 1월 개통 예정,
 // 2026년 달라지는 공제(카드 한도·교육비·고향사랑·월세). 법정 기한은 소득세법 조문. 간소화 개통일·회사 제출일은 공지 전이라 날짜를 만들지 않아요.
-export const YE_PREVIEW_AS_OF = "2026-11-30";
+export const YE_PREVIEW_AS_OF = "2026-12-14";
 export const NTS_CARD = "국세청 카드뉴스(정책브리핑 2026-10-23)";
+// 2026-12-14: 국세청 보도자료 「연말정산을 더 편리하게, 일괄제공 서비스 이용 안내」(2026-12-02)에서 읽은 1월 일정. 간소화 개통일은 이 자료에 없어 날짜를 넣지 않아요.
+export const NTS_BULK = "국세청 「일괄제공 서비스 이용 안내」(2026-12-02)";
 
 export type YeEvent = { id: string; label: string; date: string | null; cite: string; note?: string; daysLeft: number | null };
 const BASE: Omit<YeEvent, "daysLeft">[] = [
   { id: "preview-open", label: "연말정산 미리보기 열림(홈택스)", date: "2026-10-28", cite: NTS_CARD },
   { id: "preview-close", label: "연말정산 미리보기 마감", date: "2026-12-18", cite: NTS_CARD, note: "1~9월 카드 사용액은 실제 금액, 10~12월은 예상액을 넣어 계산해요." },
   { id: "year-close", label: "2026년 지출·납입이 공제에 잡히는 마지막 날", date: "2026-12-31", cite: "소득세법 제5조(과세기간 1월 1일~12월 31일)", note: "연금저축·IRP 납입, 기부, 카드 사용은 이날까지 한 것만 2026 귀속이에요." },
+  { id: "bulk-roster", label: "회사가 일괄제공 받을 근로자 명단 등록(홈택스)", date: "2027-01-14", cite: NTS_BULK, note: "올해 새로 온 사람뿐 아니라 계속 다니는 사람까지 전체 명단을 올려요." },
+  { id: "bulk-consent", label: "근로자가 간소화 자료 일괄제공에 동의", date: "2027-01-19", cite: NTS_BULK, note: "2026년 12월 1일부터 홈택스·손택스에서 동의해요. 본인인증이 어려우면 서면 동의도 있어요. 동의하지 않으면 자료를 직접 내려받아 회사에 내요." },
+  { id: "bulk-family", label: "부양가족이 자료 제공에 동의", date: "2027-01-19", cite: NTS_BULK, note: "이날까지 동의한 부양가족 자료가 근로자 자료와 함께 회사로 가요." },
+  { id: "bulk-send", label: "국세청이 회사에 간소화 자료 일괄제공", date: "2027-01-20", cite: NTS_BULK, note: "파일을 만드는 데 시간이 걸리면 1~2일 더 걸릴 수 있어요." },
   { id: "simplified", label: "연말정산 간소화 자료 조회(홈택스)", date: null, cite: NTS_CARD, note: "2027년 1월 개통 예정이에요. 정확한 날은 국세청 공지로 확인해요." },
   { id: "company", label: "회사에 공제 신고서·증빙 내기", date: null, cite: "소득세법 제140조", note: "마감은 회사가 정해요." },
   { id: "settle", label: "회사가 2월분 급여 때 연말정산", date: null, cite: "소득세법 제137조①", note: "환급·추가 납부가 2월 급여(또는 3월)에 반영돼요." },

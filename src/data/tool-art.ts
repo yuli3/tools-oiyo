@@ -15,7 +15,11 @@ export function toolIcon(slug: string | undefined): string | undefined {
   return slug && icons.has(slug) ? `/images/tool-icons/${slug}.webp` : undefined;
 }
 
+// 2026-12-14: 시즌 허브처럼 공유가 많은 쪽은 묶음 그림 대신 자기 공유 이미지를 써요(public/images/og/<slug>.jpg).
+const ownOg = new Set<string>(['year-end-settlement-preview-2026']);
+
 export function toolOgImage(slug: string | undefined): string | undefined {
+  if (slug && ownOg.has(slug)) return `https://tools.oiyo.net/images/og/${slug}.jpg`;
   const group = utilityCatalog.find((t) => t.slug === slug)?.group;
   return group && groupOg.has(group) ? `https://tools.oiyo.net/images/og/tools-${group}.jpg` : undefined;
 }

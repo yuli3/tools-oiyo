@@ -10,6 +10,14 @@ test("year-end preview timeline", () => {
   assert.equal(by["simplified"].date, null);
   assert.equal(by["simplified"].daysLeft, null);
   assert.equal(by["statement"].date, "2027-03-10");
+  // 국세청 2026-12-02 일괄제공 안내의 1월 일정
+  assert.equal(by["bulk-roster"].date, "2027-01-14");
+  assert.equal(by["bulk-consent"].date, "2027-01-19");
+  assert.equal(new Date("2027-01-19T00:00:00Z").getUTCDay(), 2);
+  assert.equal(by["bulk-send"].date, "2027-01-20");
+  const dec = yearEndTimeline("2026-12-26").filter((e) => e.daysLeft != null && e.daysLeft >= 0).sort((a, b) => a.daysLeft! - b.daysLeft!);
+  assert.equal(dec[0].id, "year-close");
+  assert.equal(dec[1].id, "bulk-roster");
   assert.equal(new Date("2027-05-31T00:00:00Z").getUTCDay(), 1);
   assert.equal(tipsFor("renter").some((x) => x.id === "rent"), true);
   assert.equal(tipsFor("single").some((x) => x.id === "rent"), false);

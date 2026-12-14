@@ -19,6 +19,8 @@ import { SIMPLE_UI, simpleHref } from '../data/simple-calculators';
 
 // 2026-10-17: 카드 설명의 법정 수치는 SSOT에서 읽고, blog.oiyo.net과 겹치지 않는
 // 고유 계산기와 2026-10-19 이관한 파일 도구를 정본 주소로 안내해요.
+// 2026-12-14: 성탄이 지나면 시크릿 산타 자리(첫 칸)를 연말정산 허브가 이어받아요. 빌드할 때의 한국 날짜로 정해요.
+const afterChristmas = Date.now() >= Date.parse("2026-12-26T00:00:00+09:00");
 const R = KR_RATES_2026;
 const won = (n: number) => n.toLocaleString("ko-KR");
 const pct = (r: number) => Number((r * 100).toFixed(3));
@@ -190,7 +192,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     <section aria-label="자주 찾는 도구 바로가기" class="mb-4 rounded-2xl border border-border bg-card p-4">
       <p class="mb-2.5 text-xs font-bold text-muted-foreground">지금 많이 쓰는 도구</p>
       <div class="flex flex-wrap gap-2">
-        <a href="/ko/secret-santa-generator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">마니또·시크릿 산타</a>
+        {afterChristmas ? <a href="/ko/year-end-settlement-preview-2026/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">연말정산 1월 일정·환급 계산</a> : <a href="/ko/secret-santa-generator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">마니또·시크릿 산타</a>}
         <a href="/ko/unemployment-benefits-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">실업급여 계산기</a>
         <a href="/ko/health-insurance-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">지역 건보료·피부양자</a>
         <a href="/ko/law-guide/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">법령 길잡이</a>
