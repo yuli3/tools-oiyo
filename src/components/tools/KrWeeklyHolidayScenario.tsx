@@ -1,4 +1,5 @@
 // 주휴수당 (2026-11-16 쉬운 설명·가정 변화 적용). 자격 확인이 필요한 기존 계산기는 전문가 모드 아래 펼치기로 남겨요.
+import { useKrMinWage } from "./viz/useKrMinWage";
 import { RATES } from "../../lib/kr-payroll-2026";
 import { WEEKLY_ASSUMPTIONS, weeklyBridge, weeklyMonthly, weeklyPlain, weeklyResult, type WeeklyLite } from "../../lib/kr-money-scenarios";
 import NumberField from "./payroll/NumberField";
@@ -13,6 +14,11 @@ const KEYS = ["hourly", "days", "hours"] as const;
 type Key = (typeof KEYS)[number];
 const EXAMPLE: WeeklyLite = { hourly: RATES.minimumWage, days: 5, hours: 4 };
 
+function MinWageNote() {
+  const mw = useKrMinWage();
+  return <p className="mt-2 text-xs text-muted-foreground">{mw.year}년 최저시급은 {mw.hourly.toLocaleString("ko-KR")}원이에요.</p>;
+}
+
 export default function KrWeeklyHolidayScenario() {
   return (
     <ScenarioTool<WeeklyLite, Key>
@@ -26,7 +32,7 @@ export default function KrWeeklyHolidayScenario() {
         { title: "시급은 얼마인가요?", keys: ["hourly"], body: (
           <>
             <MoneyField label="시급" value={input.hourly} onChange={(v) => edit({ hourly: v }, ["hourly"])} />
-            <p className="mt-2 text-xs text-muted-foreground">2026년 최저시급은 {RATES.minimumWage.toLocaleString("ko-KR")}원이에요.</p>
+            <MinWageNote />
           </>
         ) },
         { title: "일주일에 며칠, 하루 몇 시간 일하나요?", keys: ["days", "hours"], body: (

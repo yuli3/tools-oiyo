@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useKrMinWage } from "./viz/useKrMinWage";
 import { parseWorkText, RATES, weeklyHolidayPay, WEEKLY_COMPARISON_WEEKS } from "../../lib/kr-payroll-2026";
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
@@ -9,7 +10,11 @@ const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const hours = (n: number) => `${Number(n.toFixed(2))}시간`;
 
 export default function WeeklyHolidayPayCalculator() {
+  const mw = useKrMinWage();
   const [hourlyWage, setHourlyWage] = useState<number>(RATES.minimumWage);
+  // 시급을 손대지 않았으면 기본값을 그 해 최저임금으로 맞춰요(2027-01-01부터 10,700원).
+  const touched = useRef(false);
+  useEffect(() => { if (!touched.current) setHourlyWage(mw.hourly); }, [mw.hourly]);
   const [daysPerWeek, setDaysPerWeek] = useState(5);
   const [hoursPerDay, setHoursPerDay] = useState(4);
   const [wholeWeek, setWholeWeek] = useState("unknown");
@@ -19,13 +24,13 @@ export default function WeeklyHolidayPayCalculator() {
   const valid = [hourlyWage, daysPerWeek, hoursPerDay].every(Number.isFinite) && hourlyWage > 0 && daysPerWeek > 0 && daysPerWeek <= 7 && hoursPerDay > 0 && hoursPerDay <= 24;
   let r: ReturnType<typeof weeklyHolidayPay> | null = null;
   try {
-    if (valid) r = weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employedWholeWeek: condition(wholeWeek), completedScheduledDays: condition(attendance) });
+    if (valid) r = weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employedWholeWeek: condition(wholeWeek), completedScheduledDays: condition(attendance), today: mw.today });
   } catch { /* WHY 2026-10-24: keep oversized edits in the form and show the existing error instead of crashing React. */ }
 
   const applyText = (text: string) => {
     const parsed = parseWorkText(text);
     const filled: string[] = [];
-    if (parsed.hourlyWage) { setHourlyWage(parsed.hourlyWage); filled.push("시급"); }
+    if (parsed.hourlyWage) { touched.current = true; setHourlyWage(parsed.hourlyWage); filled.push("시급"); }
     if (parsed.daysPerWeek) { setDaysPerWeek(parsed.daysPerWeek); filled.push("주 근무일"); }
     if (parsed.hoursPerDay) { setHoursPerDay(parsed.hoursPerDay); filled.push("하루 근무시간"); }
     return filled;
@@ -41,7 +46,7 @@ export default function WeeklyHolidayPayCalculator() {
       />
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <NumberField label="시급" value={hourlyWage} onChange={setHourlyWage} suffix="원" step={10} />
+        <NumberField label="시급" value={hourlyWage} onChange={(v) => { touched.current = true; setHourlyWage(v); }} suffix="원" step={10} />
         <NumberField label="주 근무일" value={daysPerWeek} onChange={setDaysPerWeek} suffix="일" />
         <NumberField label="하루 근무시간" value={hoursPerDay} onChange={setHoursPerDay} suffix="시간" step={0.5} />
       </div>
@@ -83,7 +88,7 @@ export default function WeeklyHolidayPayCalculator() {
             </dl>
             {r.belowMinimumWage && (
               <p role="alert" className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-                시급 {won(hourlyWage)}은 2026년 최저임금 {won(RATES.minimumWage)}보다 낮습니다. 최저임금법 위반이 될 수 있어요.
+                시급 {won(hourlyWage)}은 {mw.year}년 최저임금 {won(mw.hourly)}보다 낮습니다. 최저임금법 위반이 될 수 있어요.
               </p>
             )}
             <ResultSteps

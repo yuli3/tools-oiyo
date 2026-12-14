@@ -1,5 +1,6 @@
 // 2묶음(집·대출·저축·노무) 계산기의 가정 목록·다리 단계·쉬운 결과 문장 (2026-11-16).
 // 계산은 각 엔진 파일이 하고, 여기는 "무엇을 바꿔 볼 수 있고 어떻게 설명할지"만 정해요.
+import { krMinWage } from "./kr-min-wage.ts";
 import { computeEmployerInsurance } from "./finance/salary-calculator.ts";
 import { depositInterest, type DepositKind } from "./kr-deposit.ts";
 import { MEDICAL_CREDIT, medicalExpenseCredit } from "./kr-medical-cost-2026.ts";
@@ -130,7 +131,7 @@ export const weeklyResult = (i: WeeklyLite) =>
 export const weeklyMonthly = (i: WeeklyLite) => weeklyResult(i).monthlyPay;
 
 export const WEEKLY_ASSUMPTIONS: Assumption<WeeklyLite>[] = [
-  money<WeeklyLite>("hourly", "시급", "시급", (i) => i.hourly, (i, v) => ({ ...i, hourly: Math.max(1, Math.round(v / 10) * 10) }), () => [RATES.minimumWage, Math.round(RATES.minimumWage * 2)], [{ at: RATES.minimumWage, label: "최저임금" }]),
+  money<WeeklyLite>("hourly", "시급", "시급", (i) => i.hourly, (i, v) => ({ ...i, hourly: Math.max(1, Math.round(v / 10) * 10) }), () => [krMinWage().hourly, Math.round(krMinWage().hourly * 2)], [{ at: krMinWage().hourly, label: "최저임금" }]),
   { key: "days", label: "주 소정근로일", plain: "일주일에 일하는 날", unit: "days", kind: "assumption", get: (i) => i.days, set: (i, v) => ({ ...i, days: Math.min(7, Math.max(1, Math.round(v))) }), range: fixedRange(1, 6) },
   { key: "hours", label: "1일 소정근로시간", plain: "하루 일하는 시간", unit: "hours", kind: "assumption", get: (i) => i.hours, set: (i, v) => ({ ...i, hours: Math.min(12, Math.max(0.5, Math.round(v * 2) / 2)) }), range: fixedRange(1, 10) },
 ];
@@ -149,7 +150,7 @@ export function weeklyPlain(i: WeeklyLite, top?: TornadoBar) {
   const reasons: string[] = [];
   if (r.weeklyHours < 15) reasons.push(`일주일에 ${r.weeklyHours}시간이라 15시간이 안 돼서 주휴수당이 없어요. 하루 ${Math.ceil(((15 - r.weeklyHours) / i.days) * 2) / 2}시간만 늘려도 생겨요.`);
   else reasons.push(`일주일에 15시간 넘게 일해서, 그 주를 다 나오면 하루치(${(r.holidayHours).toFixed(1)}시간)를 더 받아요.`);
-  if (r.belowMinimumWage) reasons.push(`시급이 2026년 최저임금 ${RATES.minimumWage.toLocaleString("ko-KR")}원보다 낮아요. 최저임금 위반일 수 있어요.`);
+  if (r.belowMinimumWage) reasons.push(`시급이 ${krMinWage().year}년 최저임금 ${krMinWage().hourly.toLocaleString("ko-KR")}원보다 낮아요. 최저임금 위반일 수 있어요.`);
   reasons.push("월급은 한 주 받는 돈 × 4.345주로 어림했어요.");
   return {
     headline: r.holidayPay > 0 ? `주휴수당은 한 주 약 ${roughWon(r.holidayPay)}, 한 달이면 약 ${roughWon(r.monthlyPay)}을 받아요.` : `주휴수당 없이 한 달 약 ${roughWon(r.monthlyPay)}을 받아요.`,

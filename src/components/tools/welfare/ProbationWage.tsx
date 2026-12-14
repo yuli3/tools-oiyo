@@ -1,5 +1,6 @@
 // 수습 최저임금 점검 (2026-11-16, Gemini 이전 A). 계산: lib/kr-welfare-2026.ts probationMinWage.
-import { WELFARE_AS_OF, MIN_WAGE_2026, probationMinWage, type ProbationInput } from "../../../lib/kr-welfare-2026";
+import { useKrMinWage } from "../viz/useKrMinWage";
+import { WELFARE_AS_OF, probationMinWage, type ProbationInput } from "../../../lib/kr-welfare-2026";
 import { PROBATION_ASSUMPTIONS, probationShort } from "../../../lib/kr-welfare-scenarios";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
@@ -31,7 +32,8 @@ export default function ProbationWage() {
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<ProbationInput>) => setInput({ ...input, ...p });
-  const r = probationMinWage(input);
+  const mw = useKrMinWage();
+  const r = probationMinWage(input, mw.today);
   const contract: Contract = input.contractMonths === 0 ? "open" : input.contractMonths >= 12 ? "year" : "short";
   const headline = r.ok ? `시급 ${input.hourlyWage.toLocaleString("ko-KR")}원은 지금 받아야 할 최저 ${r.minimum.toLocaleString("ko-KR")}원 이상이에요.` : `최저임금보다 시급 ${r.shortHourly.toLocaleString("ko-KR")}원, 한 달 약 ${roughWon(r.shortMonthly)} 적게 받고 있어요.`;
   const reasons = [WHY[r.why], "수습 기간에도 3개월 이상 일했다면 해고하려면 30일 전 예고나 해고예고수당이 필요해요(근로기준법 제26조). 3개월 미만이면 예고 의무가 없어요."];
@@ -74,8 +76,8 @@ export default function ProbationWage() {
           title="시급 비교"
           items={[
             { label: "내 시급", value: input.hourlyWage, current: true },
-            { label: "수습 90%", value: Math.round(MIN_WAGE_2026 * 0.9) },
-            { label: "2026 최저임금", value: MIN_WAGE_2026 },
+            { label: "수습 90%", value: Math.round(mw.hourly * 0.9) },
+            { label: `${mw.year} 최저임금`, value: mw.hourly },
           ]}
           format={(n) => `${Math.round(n).toLocaleString("ko-KR")}원`}
         />
