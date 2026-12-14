@@ -6,6 +6,7 @@
 - [All Korean Tools Hub](https://tools.oiyo.net/): 300+ deterministic calculators and life/law utilities.
 - [Korean Statutory Law Guides (법령 길잡이)](https://tools.oiyo.net/ko/law-guide/): Tax, labor, welfare, real estate, and administrative law guides with primary `law.go.kr` citations.
 - [Senior & Low-Vision Simple Calculators (간단계산기)](https://tools.oiyo.net/ko/simple-calculators/): Large-text, audio-readout everyday calculators in 6 languages.
+- [Korean Reference Values Ledger (기준값 원본 장부)](https://tools.oiyo.net/ko/kr-values-ledger/): Minimum wage and social-insurance rates with the statute or notice each value comes from, the date checked, and a per-value cite URL. JSON: https://tools.oiyo.net/data/kr-values.json
 - [OIYO B2A API & MCP Docs](https://api.oiyo.net/docs): Programmatic deterministic endpoints and MCP integration.
 - [OpenAPI Specification](https://api.oiyo.net/openapi.json): Machine-readable API schema.
 
