@@ -116,6 +116,24 @@ export const DEMOS = {
       { text: "한 달(4.345주)", caption: "한 달이면 이만큼", hold: 3.4 },
     ],
   },
+  yearend: {
+    no: 7,
+    path: "/ko/year-end-settlement-preview-2026/",
+    name: "연말정산 한곳에",
+    // 화면의 D-day가 게시일 기준이 되도록 시계를 게시일에 맞춘다(자막에 기준일을 적는다).
+    clock: "2026-12-16T19:00:00+09:00",
+    hook: ["연말정산,", "1월에 뭘 언제", "<b>해야 하나요?</b>"],
+    fills: [],
+    shows: [
+      { text: "2026년 지출·납입이 공제에 잡히는 마지막 날", caption: "12월 31일까지 쓴 돈만 올해 공제", hold: 2.6 },
+      { text: "회사가 일괄제공 받을 근로자 명단 등록(홈택스)", caption: "1월 14일, 회사가 명단을 올려요", hold: 2.6 },
+      { text: "근로자가 간소화 자료 일괄제공에 동의", caption: "1월 19일까지 나는 홈택스에서 동의", hold: 2.8 },
+      { text: "부양가족이 자료 제공에 동의", caption: "부양가족도 같은 날까지 동의", hold: 2.4 },
+      { tap: "월세 사는 직장인", text: "지금 챙길 것, 내 상황은?", caption: "내 상황을 누르면", hold: 1.8 },
+      { text: "계약서·이체 내역을 챙겨요", caption: "챙길 것만 골라 보여 줘요", hold: 3.0 },
+    ],
+    outroNote: "D-day는 12월 16일 기준",
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
@@ -175,6 +193,7 @@ async function render(id, demo, { base, outDir, chromium }) {
     frames.push([file, sec]);
   };
   const tag = `오이요 1분 도구 #${demo.no}`;
+  if (demo.clock) await page.clock.setFixedTime(new Date(demo.clock));
 
   await page.goto(base + demo.path, { waitUntil: "networkidle", timeout: 120000 });
   await page.evaluate(() => localStorage.clear());
@@ -200,6 +219,14 @@ async function render(id, demo, { base, outDir, chromium }) {
   }
 
   for (const s of demo.shows) {
+    if (s.tap) {
+      const btn = page.getByRole("button", { name: s.tap, exact: true }).first();
+      await center(btn);
+      await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
+      await snap(0.8);
+      await btn.click();
+      await page.waitForTimeout(300);
+    }
     const el = page.getByText(s.text, { exact: !!s.exact }).first();
     await center(el);
     await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
@@ -209,7 +236,7 @@ async function render(id, demo, { base, outDir, chromium }) {
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await setOverlay(page, {
-    full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료</p>`,
+    full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료${demo.outroNote ? `<br><small>${demo.outroNote}</small>` : ""}</p>`,
   });
   await snap(3.0);
   await browser.close();
