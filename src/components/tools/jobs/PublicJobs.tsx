@@ -18,6 +18,16 @@ import {
   type Profile,
   type Target,
 } from "../../../lib/daejeon-jobs";
+import {
+  FIELD_BY_ID,
+  FIELD_GROUPS,
+  JOB_FIELDS,
+  cycleField,
+  fieldsOf,
+  matchesFields,
+  parseFieldFilter,
+  type FieldFilter,
+} from "../../../lib/job-fields";
 import { SIDO, SIDO_BY_CODE, type SidoCode } from "../../../lib/kr-regions";
 import { track } from "../viz/track";
 
@@ -54,6 +64,7 @@ function load(): {
   profile: Profile;
   big: boolean;
   sido?: View;
+  fields?: FieldFilter;
 } {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "{}");
@@ -68,6 +79,7 @@ function load(): {
       profile: v.profile ?? {},
       big: !!v.big,
       sido,
+      fields: parseFieldFilter(v.fields),
     };
   } catch {
     return { picks: EMPTY_PICKS, profile: {}, big: false };
@@ -106,6 +118,9 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
   const [picks, setPicks] = useState<Picks>(EMPTY_PICKS);
   const [profile, setProfile] = useState<Profile>({});
   const [big, setBig] = useState(false);
+  // 세운 12-14: "사무(행정, 회계, ...), 의사, 간호사 등 세부 영역을 포함하거나 제외하거나 하는 필터링"
+  const [fields, setFields] = useState<FieldFilter>({});
+  const [fieldsOpen, setFieldsOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState("");
   const today = kst();
@@ -119,7 +134,18 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     setProfile(s.profile);
     setBig(s.big);
     // 고르는 순서: 주소의 ?sido= → 이 기기에 저장한 시도 → 이 쪽의 기본 시도
-    const fromUrl = new URLSearchParams(location.search).get("sido");
+    const params = new URLSearchParams(location.search);
+    const fromUrl = params.get("sido");
+    // 주소의 ?inc=nurse,doctor&exc=clean 이 있으면 저장한 것보다 먼저 쓴다.
+    const linked: Record<string, string> = {};
+    for (const id of (params.get("inc") ?? "").split(",")) linked[id] = "in";
+    for (const id of (params.get("exc") ?? "").split(",")) linked[id] = "out";
+    const fromParams = parseFieldFilter(linked);
+    const startFields = Object.keys(fromParams).length
+      ? fromParams
+      : (s.fields ?? {});
+    setFields(startFields);
+    setFieldsOpen(Object.keys(startFields).length > 0);
     setSido(isView(fromUrl) ? fromUrl : (s.sido ?? defaultSido ?? "all"));
     setReady(true);
     if (fromLink)
@@ -195,11 +221,14 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ picks, profile, big, sido }));
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({ picks, profile, big, sido, fields }),
+      );
     } catch {
       /* 저장 못 해도 화면은 그대로 */
     }
-  }, [picks, profile, big, sido, ready]);
+  }, [picks, profile, big, sido, fields, ready]);
 
   const toggle = (k: keyof Picks, v: string) =>
     setPicks((p) => ({
@@ -228,6 +257,61 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     [feed, today, showClosed],
   );
 
+  const tagsOf = (j: Job) => j.fields ?? fieldsOf(j.title);
+  /** 직무 꼬리표별 건수(직무 필터를 걸기 전, 지금 모집 중인 공고 기준) */
+  const fieldCounts = useMemo(() => {
+    const c: Record<string, number> = { none: 0 };
+    for (const j of open) {
+      const t = tagsOf(j);
+      if (t.length === 0) c.none += 1;
+      const groups = new Set<string>();
+      for (const id of t) {
+        c[id] = (c[id] ?? 0) + 1;
+        if (FIELD_BY_ID[id]) groups.add(FIELD_BY_ID[id].group);
+      }
+      for (const g of groups) c[g] = (c[g] ?? 0) + 1;
+    }
+    return c;
+  }, [open]);
+  const fieldKeys = Object.keys(fields);
+  const fieldSummary = (mode: "in" | "out") =>
+    fieldKeys
+      .filter((k) => fields[k] === mode)
+      .map(
+        (k) =>
+          FIELD_BY_ID[k]?.label ??
+          FIELD_GROUPS.find((g) => g.id === k)?.label ??
+          "미분류",
+      )
+      .join(", ");
+  const fieldChip = (key: string, label: string, strong = false) => {
+    const mode = fields[key];
+    return (
+      <button
+        key={key}
+        type="button"
+        aria-label={`${label} ${mode === "in" ? "보는 중" : mode === "out" ? "빼는 중" : "고르지 않음"}`}
+        onClick={() => {
+          setFields((f) => cycleField(f, key));
+          track("daejeon_jobs_action", { action: "field", field: key });
+        }}
+        className={`${btn} shrink-0 ${strong ? "" : "font-normal"} ${
+          mode === "in"
+            ? "border-primary bg-primary text-primary-foreground"
+            : mode === "out"
+              ? "border-destructive bg-background text-muted-foreground line-through"
+              : "border-border bg-background text-foreground hover:bg-muted"
+        }`}
+      >
+        {mode === "in" ? "✓ " : mode === "out" ? "✕ " : ""}
+        {label}
+        <span className="ml-1 text-xs font-normal no-underline opacity-80">
+          {fieldCounts[key] ?? 0}
+        </span>
+      </button>
+    );
+  };
+
   const list = useMemo(() => {
     const words = q.trim().split(/\s+/).filter(Boolean);
     return open
@@ -240,6 +324,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
       )
       .filter((j) => showHidden || tab === "want" || !hidden(j))
       .filter((j) => bucket === "all" || j.bucket === bucket)
+      .filter((j) => matchesFields(tagsOf(j), fields))
       .filter((j) =>
         district === "all"
           ? true
@@ -269,6 +354,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     district,
     target,
     visitOnly,
+    fields,
     q,
     picks,
     profile,
@@ -521,6 +607,61 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
                 </button>
               ))}
             </div>
+            <details
+              className="rounded-md border border-border bg-background p-3"
+              open={fieldsOpen}
+              onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
+            >
+              <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-foreground">
+                하는 일로 고르기
+                {fieldKeys.length > 0 && (
+                  <span className="ml-2 font-normal text-muted-foreground">
+                    {[
+                      fieldSummary("in") && `보기: ${fieldSummary("in")}`,
+                      fieldSummary("out") && `빼기: ${fieldSummary("out")}`,
+                    ]
+                      .filter(Boolean)
+                      .join(" / ")}
+                  </span>
+                )}
+              </summary>
+              <p className="mt-1 text-xs text-muted-foreground">
+                한 번 누르면 그것만 보고, 한 번 더 누르면 목록에서 빼요. 세
+                번째에 풀려요. 굵은 이름은 묶음 전체예요.
+              </p>
+              <div className="mt-2 space-y-2">
+                {FIELD_GROUPS.map((g) => (
+                  <div
+                    key={g.id}
+                    className="flex flex-wrap gap-2"
+                    role="group"
+                    aria-label={g.label}
+                  >
+                    {fieldChip(g.id, `${g.label} 전체`, true)}
+                    {JOB_FIELDS.filter((f) => f.group === g.id).map((f) =>
+                      fieldChip(f.id, f.label),
+                    )}
+                  </div>
+                ))}
+                <div className="flex flex-wrap items-center gap-2">
+                  {fieldChip("none", "일이 안 적힌 공고", true)}
+                  {fieldKeys.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setFields({})}
+                      className={`${btn} border-border bg-background text-foreground hover:bg-muted`}
+                    >
+                      모두 풀기
+                    </button>
+                  )}
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                공고 제목에 적힌 낱말로 나눈 것이라 틀릴 수 있어요. 한 공고에
+                여러 일이 같이 있으면, 뺀 일만 있는 공고만 숨겨요. 제목에 일이
+                안 적힌 공고(예: 「기간제근로자 채용」)는 따로 모았어요.
+              </p>
+            </details>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <label className="block text-xs text-muted-foreground">
                 {sidoInfo && sidoInfo.sigungu.length ? "시군구" : "지역"}
