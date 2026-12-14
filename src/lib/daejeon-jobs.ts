@@ -6,6 +6,7 @@
 
 export type Bucket = "A" | "B" | "C" | "D";
 export type Target = "청년" | "어르신" | "저소득" | "장애인" | "누구나";
+import { fieldsOf } from "./job-fields.ts";
 import {
   SIDO_BY_CODE,
   regionOf,
@@ -46,6 +47,8 @@ export interface Job {
   district: District;
   sidos: SidoCode[]; // 근무 시도. 비어 있으면 근무지를 모르는 전국 공고
   stage: Stage;
+  /** 제목으로 고른 직무 꼬리표(job-fields.ts). 옛 자료에는 없어서 화면이 제목으로 다시 고른다. */
+  fields?: string[];
 }
 
 export interface Feed {
@@ -411,6 +414,7 @@ export function classify(raw: {
     district,
     sidos,
     stage: stageOf(raw.title),
+    fields: fieldsOf(raw.title),
   };
 }
 
