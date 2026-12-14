@@ -32,7 +32,7 @@ export const ANNUAL_VALUES_AS_OF = "2026-12-14";
 
 export const ANNUAL_VALUES: AnnualValue[] = [
   { id: "holidays", label: "공휴일 표(기한 계산)", file: "src/lib/kr-business-day.ts", cycle: "jan", year: 2027, next: { year: 2028, status: "unknown", note: "2027까지 있음. 2028 월력요항은 2027년 6월쯤 발표" }, expectMonth: 6 },
-  { id: "min-wage", label: "최저임금", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "10,700원(kr-rates-2027.mjs). 급여 계산 전환은 1월 1일" }, expectMonth: 8 },
+  { id: "min-wage", label: "최저임금", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "10,700원(kr-rates-2027.mjs). 최저임금 비교는 kr-min-wage.ts가 1월 1일에 날짜로 전환. 실업급여 하한·산재 최저보상은 고시 확인 전이라 2026 값" }, expectMonth: 8 },
   { id: "pension-rate", label: "국민연금 보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "9.5% → 10%(국민연금공단 안내, kr-rates-2027.mjs insuranceEvidence)" } },
   { id: "pension-bounds", label: "국민연금 기준소득월액 상·하한", file: "src/lib/kr-rates-2026.mjs", cycle: "jul", year: 2026, next: { year: 2027, status: "unknown", note: "2027-07 구간은 2027년 초 고시" }, expectMonth: 2 },
   { id: "health-rate", label: "건강보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "7.19%(2026-09-08 건정심), 시행령 개정 확인 전" }, expectMonth: 12 },

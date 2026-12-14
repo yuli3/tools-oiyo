@@ -1,15 +1,16 @@
 ---
 // Moved from blog.oiyo.net/ko/weekly-holiday-pay-calculator/ on 2026-10-27 (W10a). Copy kept from Blog.
+import { krMinWage } from "../../lib/kr-min-wage";
 import Korea2027Comparison from "../../components/tools/Korea2027Comparison";
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import KrWeeklyHolidayScenario from "../../components/tools/KrWeeklyHolidayScenario";
 import { RATES, RATES_AS_OF, weeklyHolidayPay } from "../../lib/kr-payroll-2026";
 
 const title = "주휴수당 계산기 2026 — 알바 주휴수당·주급·월급 환산";
-const description = "시급과 주 근무일·하루 근무시간을 넣으면 확인한 적용조건에 따른 주휴수당·주급과 월 환산 비교액을 보여줘요. 2026년 최저임금 10,320원 기준.";
+const mw = krMinWage();
+const description = `시급과 주 근무일·하루 근무시간을 넣으면 확인한 적용조건에 따른 주휴수당·주급과 월 환산 비교액을 보여줘요. ${mw.year}년 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원 기준.`;
 
-const sample = weeklyHolidayPay({ hourlyWage: RATES.minimumWage, daysPerWeek: 5, hoursPerDay: 4 });
-const fullTime = weeklyHolidayPay({ hourlyWage: RATES.minimumWage, daysPerWeek: 5, hoursPerDay: 8 });
+const sample = weeklyHolidayPay({ hourlyWage: mw.hourly, daysPerWeek: 5, hoursPerDay: 4 });
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 const ko = {
@@ -26,7 +27,7 @@ const ko = {
   highlights: [
     { title: "한 줄 입력", body: "문장으로 적으면 브라우저 안에서 읽어 칸을 채웁니다. 입력은 저장하거나 보내지 않습니다." },
     { title: "계산 과정 공개", body: "15시간 기준, 40시간 상한, 월 4.345주 환산을 단계별로 보여 줍니다." },
-    { title: "최저임금 경고", body: `시급이 2026년 최저임금 ${won(RATES.minimumWage)}보다 낮으면 알려 줍니다.` },
+    { title: "최저임금 경고", body: `시급이 ${mw.year}년 최저임금 ${won(mw.hourly)}보다 낮으면 알려 줍니다.` },
   ],
   relatedTitle: "관련 도구",
   related: [
@@ -49,6 +50,6 @@ const faqs = [
   <KrWeeklyHolidayScenario client:load />
   <ol class="mt-4 grid gap-2 sm:grid-cols-3" aria-label="주휴 조건 확인 순서"><li class="rounded-lg border border-border p-3 text-sm">① 4주 평균 소정근로시간</li><li class="rounded-lg border border-border p-3 text-sm">② 1주 근로관계·소정근로일 개근</li><li class="rounded-lg border border-border p-3 text-sm">③ 확인된 조건의 금액 비교</li></ol>
   <p class="mt-3 text-sm"><a class="text-primary underline" href="https://1350.moel.go.kr/rtmview.do?id=1000278823&amp;page=1&amp;type=ALL">고용노동부: 소정근로시간과 근무형태별 주휴시간</a></p>
-  <p class="mt-4 text-xs text-muted-foreground">근거: 근로기준법 제55조(휴일), 같은 법 시행령 제30조, 제18조 제3항(단시간 근로자). 2026년 최저임금 시간급 10,320원(2027년 10,700원). 기준일 {RATES_AS_OF}.</p>
+  <p class="mt-4 text-xs text-muted-foreground">근거: 근로기준법 제55조(휴일), 같은 법 시행령 제30조, 제18조 제3항(단시간 근로자). 최저임금 시간급 2026년 10,320원, 2027년 10,700원(1월 1일부터). 기준일 {RATES_AS_OF}.</p>
   <Korea2027Comparison client:load mode="wage" />
 </KrFinancePage>

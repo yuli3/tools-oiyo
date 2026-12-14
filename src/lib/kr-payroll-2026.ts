@@ -4,6 +4,7 @@
 // When a year changes, update RATES and the tests, not the formulas.
 
 import { AMOUNT, parseKrAmount } from "./kr-vat-2026.ts";
+import { krMinWage } from "./kr-min-wage.ts";
 
 export const RATES_AS_OF = "2026-10-12";
 
@@ -30,6 +31,8 @@ export interface WeeklyInput {
   hoursPerDay: number;
   employedWholeWeek?: boolean;
   completedScheduledDays?: boolean;
+  /** 최저임금과 견줄 날짜(YYYY-MM-DD). 안 주면 오늘이에요(2027-01-01부터 10,700원). */
+  today?: string;
 }
 
 export interface WeeklyResult {
@@ -44,7 +47,7 @@ export interface WeeklyResult {
 }
 
 /** 주휴수당: 주 소정근로 15시간 이상이면 (주 소정시간 ÷ 40) × 8시간분, 40시간을 넘으면 8시간분. */
-export function weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employedWholeWeek, completedScheduledDays }: WeeklyInput): WeeklyResult {
+export function weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employedWholeWeek, completedScheduledDays, today }: WeeklyInput): WeeklyResult {
   if (![hourlyWage, daysPerWeek, hoursPerDay].every(Number.isFinite) || hourlyWage <= 0 || daysPerWeek <= 0 || daysPerWeek > 7 || hoursPerDay <= 0 || hoursPerDay > 24) throw new RangeError("Invalid weekly pay input");
   if ([employedWholeWeek, completedScheduledDays].some((v) => v !== undefined && typeof v !== "boolean")) throw new TypeError("Eligibility must be boolean or omitted");
   const weeklyHours = daysPerWeek * hoursPerDay;
@@ -64,7 +67,7 @@ export function weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employe
     holidayPay,
     weeklyPay,
     monthlyPay,
-    belowMinimumWage: hourlyWage < RATES.minimumWage,
+    belowMinimumWage: hourlyWage < krMinWage(today).hourly,
   };
 }
 

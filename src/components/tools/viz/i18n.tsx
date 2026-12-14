@@ -58,7 +58,7 @@ export const VIZ_TEXT: Record<VizLang, VizText> = {
     question: (n, t) => `질문 ${n} / ${t}`, prev: "이전", unknown: "잘 모르겠어요", next: "다음", seeResult: "결과 보기",
     stepperNote: '답할 때마다 아래 결과가 바로 바뀌어요. "잘 모르겠어요"는 예시 값을 그대로 두고 "가정"으로 표시해요.',
     hasExample: "아직 예시 값이 들어 있어요. ", hasGuess: "모른다고 답한 항목은 가정으로 계산했어요. ", improve: "아는 값으로 바꾸면 더 정확해져요.",
-    askTitle: "세무사에게 확인할 것", askNote: "이 결과는 추정이에요. 실제 신고 금액은 세무사와 확인하세요.",
+    askTitle: "전문가에게 확인할 것", askNote: "이 결과는 추정이에요. 실제 금액은 담당 기관이나 전문가와 확인하세요.",
     tryTitle: "가정을 바꿔 보세요", tryNote: "슬라이더를 움직이면 위 결과와 아래 그래프가 같이 바뀌어요.", tagExample: "예시", tagGuess: "가정",
     sweepLegend: "한 가지 가정을 끝까지 바꿔 보기", sweepTitle: (n, r) => `${n}에 따라 ${r}이 이렇게 바뀌어요`,
     sweepMarks: "점선은 법이나 기준이 바뀌는 지점이에요. 그래프를 누르거나 끌어도 값이 바뀌어요.", sweepPlain: "그래프를 누르거나 끌어도 값이 바뀌어요.",

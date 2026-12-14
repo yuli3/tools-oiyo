@@ -41,8 +41,14 @@ export default function SimplifiedPdfImport({ onApply, note }: { onApply: (fill:
   const rows = res ? (Object.entries(res.fill) as [keyof YeFill, number][]) : [];
 
   return (
-    <section aria-labelledby="ye-pdf" className="space-y-3 rounded-2xl border-2 border-primary/40 bg-card p-4">
-      <h2 id="ye-pdf" className="text-lg font-bold text-foreground">간소화 PDF 넣기</h2>
+    // 2026-12-14: 한 줄로 접어 둔다. 펼친 카드가 첫 질문과 입력칸 사이를 한 화면 넘게 벌렸다.
+    // 파일을 읽고 나면(결과·오류) 스스로 펼쳐진다.
+    <details open={Boolean(res || err || busy) || undefined} className="group rounded-2xl border border-primary/40 bg-card px-4 [&[open]]:pb-4">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-base font-bold text-foreground [&::-webkit-details-marker]:hidden">
+        <h2 id="ye-pdf" className="text-base font-bold">간소화 PDF로 칸 채우기 <span className="font-normal text-muted-foreground">(선택)</span></h2>
+        <span aria-hidden="true" className="text-lg text-muted-foreground group-open:hidden">+</span>
+      </summary>
+      <div className="space-y-3">
       <p className="text-sm leading-6 text-foreground">홈택스에서 내려받은 연말정산 간소화 PDF를 넣으면 보험료·의료비·카드·연금저축 같은 칸을 채워 드려요. <strong>파일은 이 브라우저 안에서만 읽고 서버로 보내지 않아요.</strong></p>
       <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-border bg-background px-4 py-3 text-sm font-bold text-foreground hover:border-primary">
         {busy ? "읽는 중…" : "PDF 고르기 (또는 XML)"}
@@ -72,6 +78,7 @@ export default function SimplifiedPdfImport({ onApply, note }: { onApply: (fill:
         )}
       </div>
       <p className="text-xs text-muted-foreground">읽는 규칙: 국세청 연말정산간소화 전자문서 XML 정의서 v1.79. 상세내역이 있으면 기본내역과 겹치지 않게 상세만 써요.</p>
-    </section>
+      </div>
+    </details>
   );
 }
