@@ -1,38 +1,58 @@
 ---
-// 전문가 사무소 허브 (2026-11-23, 세운 요청). 새 계산 없음: 기존 도구·MCP·Claude 스킬을 건물 → 층(나라) → 방(세무·노무·행정·법무·통관·재무설계)으로 묶었어요.
-// 자격 명칭을 이름에 쓰지 않아요. 실제 자격사 사무소가 아니라 상담 전 정리용 도구 모음이에요.
+// 실무 오피스 (2026-11-23 첫 판: 건물 → 층 → 방. 2026-12-14 새 화면, 세운 "이대로 진행").
+// 새 화면: "무슨 일로 오셨어요?" 한 줄 + 세 가지 깊이(처음 온 사람 · 일로 다루는 사람 · 전문가).
+// 전문가 화면은 실무 프로그램 구조(업무 메뉴 · 신고리스트 · 근거 찾기)를 따라요. 새 계산 없음.
+// 예전 층별 안내(나라·분야별 전체 도구)는 아래 접힌 칸에 그대로 있어요(#KR/tax 같은 옛 주소도 열려요).
+// 자격 명칭을 이름에 쓰지 않아요. 자격사 사무소가 아니라 무료 도구와 일반 정보예요.
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import OfficeTeamInterest from "../../components/office/OfficeTeamInterest.astro";
 import ProOffice from "../../components/tools/office/ProOffice";
+import OfficeDesk from "../../components/tools/office/OfficeDesk";
 import { officeFloors, OFFICE_AS_OF, OFFICE_SLUGS } from "../../data/pro-office";
 import { OFFICE_COPY } from "../../data/pro-office-copy";
+import { ANNUAL_VALUES } from "../../data/annual-values";
+import { OFFICE_DESK_AS_OF } from "../../lib/office-desk-2026";
 
-const title = "실무 오피스 — 세무·노무·행정·법무·통관·재무설계 도구를 나라별 사무소처럼";
-const description = "1층 안내 데스크에서 나라(층)를 고르고 세무실·노무실·행정·생활실·법무실·통관·무역실·재무설계실(한국 본관은 보험실·부동산실·창업·경영실·복지·의료실까지)에 들어가 접수 질문, 계산 도구, Claude 스킬·MCP, 한 장짜리 상담 결과지 인쇄까지. 한국 본관과 해외 11개국 층.";
+const title = "실무 오피스 — 무슨 일로 오셨어요? 할 일·기한부터 신고리스트·근거 찾기까지";
+const description = "겪는 일을 한 줄로 적으면 할 일의 순서와 기한, 혼자 할 수 있는 일과 맡길 일을 보여 줘요. 경리·총무는 다가오는 마감과 내년에 바뀌는 값을, 전문가는 수임처 신고리스트(단계별 진행·기한·CSV)와 조문 근거 찾기·자문 메모를 써요. 무료, 입력은 브라우저에만 있어요.";
 const floors = officeFloors("ko");
+const seen = new Set<string>();
+const proTools = (floors.find((f) => f.id === "KR")?.rooms ?? []).flatMap((r) => r.tools).filter((t) => t.who === "pro" && !seen.has(t.href) && seen.add(t.href)).slice(0, 16).map((t) => ({ href: t.href, title: t.title }));
+const order = ["enacted", "announced", "proposal", "no-change", "unknown"];
+const values = ANNUAL_VALUES.filter((v) => !v.id.startsWith("world-")).map((v) => ({ label: v.label, year: v.year, nextYear: v.next.year, status: v.next.status, note: v.next.note })).sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
 const shell = {
-  introTitle: "상담 전에 들르는 사무소",
-  intro: "세무·노무·행정·법무·통관·재무설계 실무자와 그 고객이 쓰는 도구를 사무소처럼 배치했어요. 한국 본관은 직업별 역량 지도에서, 해외 층은 각 나라 공식 자료로 만든 현지어 도구에서 가져왔어요. 방마다 결론을 바꾸는 접수 질문, 계산·확인 도구, AI 도구, 인쇄용 상담 결과지가 있어요.",
+  introTitle: "같은 사실을 세 가지 깊이로",
+  intro: "세무·노무·행정·법무 일을 처음 겪는 사람, 일로 다루는 경리·총무·사장님, 수임처를 맡은 전문가가 같은 화면에서 시작해요. 위에서 일을 적거나 고르고 깊이를 바꾸면 돼요. 근거는 직접 읽은 법령과 공식 안내만 적고, 확인하지 못한 값은 미확인으로 남겨요.",
   howToTitle: "이렇게 써요",
-  steps: ["층별 안내판에서 나라를 골라요.", "세무실·노무실·행정·생활실·법무실·재무설계실 중 하나에 들어가요. 한국 본관에는 보험실·부동산실·창업·경영실·복지·의료실도 있어요.", "접수 질문을 체크하고, 쓸 도구를 열고 결과지에 넣을 도구를 체크해요.", "상담 결과지를 인쇄해 기록으로 남겨요."],
-  highlightsTitle: "방마다 있는 것",
+  steps: ["겪는 일을 한 줄로 적거나 예시를 눌러요.", "처음이에요, 일로 다뤄요, 전문가예요 중 맞는 깊이를 골라요.", "처음이면 할 일의 순서와 기한을 보고 도구로 숫자를 정리해요.", "전문가는 수임처를 더해 단계와 기한을 관리하고, 근거 찾기에서 조문을 골라 자문 메모로 내보내요."],
+  highlightsTitle: "깊이마다 있는 것",
   highlights: [
-    { title: "① 접수", body: "누구의 일인지, 언제인지, 어떤 서류가 있는지, 기한이 남았는지처럼 결론을 바꾸는 사실을 먼저 물어요." },
-    { title: "② 상담 테이블", body: "그 방의 계산·확인 도구를 고객용·실무자용으로 나눠 보여 주고, 자주 쓰는 도구는 즐겨찾기로 1층 로비에 꽂아 둬요." },
-    { title: "③ 서가", body: "같은 공식을 쓰는 Claude 스킬 내려받기와 MCP 서버 주소, 방에서 부를 수 있는 MCP 도구 이름." },
-    { title: "④ 상담 결과지", body: "체크한 접수 항목, 쓴 도구, 메모, 무료 공식 창구를 한 장으로 인쇄해요. 입력값은 브라우저에만 있어요." },
+    { title: "처음이에요", body: "언제 무엇을 하는지 순서대로, 근거 조문, 혼자 할 수 있는 일과 무료 공식 창구." },
+    { title: "일로 다뤄요", body: "사업자 유형에 맞춘 다가오는 신고·납부 마감, 내년에 바뀌는 값의 확인 상태, 대장과 자료 요청 도구." },
+    { title: "전문가예요", body: "업무별 신고리스트(여섯 단계 건수, 정렬, 기한 D-day, CSV)와 조문 근거 찾기. 답에 쓴 근거와 보기만 한 자료를 나눠 자문 메모로 내보내요." },
+    { title: "하지 않는 일", body: "전자신고, 홈택스 연결, 신고·소송 대리는 하지 않아요. 수임처 목록은 브라우저에만 저장돼요." },
   ],
   disclaimer: "일반 정보와 계산 도구예요. 세무·법률 자문, 신고·소송 대리가 아니에요. 개별 사안은 자격사나 무료 공식 창구에 확인하세요.",
 };
 const faqs = [
   { q: "세무사·노무사 사무소인가요?", a: "아니에요. 자격사 사무소가 아니라 무료 도구와 일반 정보예요. 상담·대리·신고를 하지 않고, 방마다 무료 공식 창구를 적어 뒀어요." },
-  { q: "세무사랑·Tax Partners 같은 프로그램을 대신하나요?", a: "아니에요. 신고서 작성·전자신고·장부는 그 프로그램에서 하고, 여기는 상담 자리에서 사실을 정리하고 숫자를 미리 잡아 보는 보충 도구예요." },
+  { q: "세무사랑·Tax Partners 같은 프로그램을 대신하나요?", a: "아니에요. 신고서 작성·전자신고·장부는 그 프로그램에서 하고, 여기는 수임처별 진행 단계와 기한을 관리하고 근거 조문을 확인하는 보충 도구예요." },
+  { q: "수임처 목록은 어디에 저장되나요?", a: "이 브라우저에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. CSV로 내려받아 옮길 수 있고, 주민등록번호 같은 개인정보는 적지 마세요." },
+  { q: "근거 찾기는 AI가 답하나요?", a: "아니에요. 직접 읽고 쉬운 말로 풀어 둔 조문 사전에서 낱말로 찾아요. 답은 사람이 쓰고, 답에 쓴 조문과 보기만 한 조문을 나눠 자문 메모에 적어요. 원문과 시행일은 국가법령정보센터 링크에서 확인하세요." },
   { q: "다른 나라 손님이 오면요?", a: "해외 층에 일본·미국·중국·대만·영국·독일·프랑스·스페인·싱가포르·캐나다·호주 도구가 그 나라 말로 있어요. 같은 사무소의 영어·일본어·프랑스어·스페인어·중국어판도 있어요." },
 ];
 const other = [["en", "English"], ["ja", "日本語"], ["fr", "Français"], ["es", "Español"], ["zh", "中文"]] as const;
 ---
 <KrFinancePage slug="pro-office" locale="ko" title={title} description={description} shell={shell} faqs={faqs} koOnly group="money">
-  <ProOffice client:load locale="ko" floors={floors} copy={OFFICE_COPY.ko} asOf={OFFICE_AS_OF} />
-  <p class="mt-4 text-sm text-muted-foreground">다른 언어: {other.map(([l, n], i) => (<>{i ? " · " : ""}<a class="underline underline-offset-4" href={`/${l}/${OFFICE_SLUGS[l]}/`}>{n}</a></>))} · 관련: <a class="underline underline-offset-4" href="/ko/pro-competency-map/">전문 직업 역량 지도</a> · <a class="underline underline-offset-4" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline underline-offset-4" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a></p>
+  <OfficeDesk client:load proTools={proTools} values={values} asOf={OFFICE_DESK_AS_OF} />
+  <details id="office-floors" class="mt-6 rounded-xl border border-border p-4">
+    <summary class="min-h-11 cursor-pointer py-2 font-semibold">나라·분야별로 전체 도구 보기 (한국과 해외 11개국)</summary>
+    <div class="mt-3"><ProOffice client:visible locale="ko" floors={floors} copy={OFFICE_COPY.ko} asOf={OFFICE_AS_OF} /></div>
+  </details>
+  <script is:inline>
+    // 옛 주소(#KR, #KR/tax, #JP/labor …)로 오면 층별 안내를 펼쳐요.
+    (function () { var h = decodeURIComponent(location.hash.slice(1)); if (/^[A-Z]{2}(\/|$)/.test(h)) { var d = document.getElementById("office-floors"); if (d) { d.open = true; d.scrollIntoView(); } } })();
+  </script>
+  <p class="mt-4 text-sm text-muted-foreground">다른 언어: {other.map(([l, n], i) => (<>{i ? " · " : ""}<a class="underline underline-offset-4" href={`/${l}/${OFFICE_SLUGS[l]}/`}>{n}</a></>))} · 관련: <a class="underline underline-offset-4" href="/ko/pro-competency-map/">전문 직업 역량 지도</a> · <a class="underline underline-offset-4" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline underline-offset-4" href="/ko/world-pro-scope-map/">나라별 업무 범위 지도</a> · <a class="underline underline-offset-4" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a></p>
   <OfficeTeamInterest page="pro-office" />
 </KrFinancePage>
