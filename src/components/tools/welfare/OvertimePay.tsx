@@ -1,4 +1,5 @@
 // 연장·야간·휴일수당 (2026-11-16 개편). 공식은 통상임금·포괄임금 도구와 같은 premiumPay(lib/kr-welfare-2026.ts) 하나만 써요.
+import { useKrMinWage } from "../viz/useKrMinWage";
 import { MIN_WAGE_2026, WELFARE_AS_OF, premiumPay } from "../../../lib/kr-welfare-2026";
 import { OVERTIME_ASSUMPTIONS, overtimeTotal, type OvertimeInput } from "../../../lib/kr-welfare-scenarios";
 import ChoiceChips from "../payroll/ChoiceChips";
@@ -19,11 +20,12 @@ export default function OvertimePay() {
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<OvertimeInput>) => setInput({ ...input, ...p });
+  const mw = useKrMinWage();
   const r = premiumPay(input.hourly, input, input.smallFirm);
   const reasons: string[] = [];
   if (input.smallFirm) reasons.push("직원 5명 미만 회사는 50% 가산이 없어서 일한 시간만큼만 받아요(야간 가산도 없어요).");
   else reasons.push("연장근로는 시급의 1.5배, 밤 10시~아침 6시는 0.5배를 더, 휴일은 8시간까지 1.5배·넘으면 2배예요.");
-  if (input.hourly < MIN_WAGE_2026) reasons.push(`시급이 2026년 최저임금 ${MIN_WAGE_2026.toLocaleString("ko-KR")}원보다 낮아요. 최저임금부터 확인하세요.`);
+  if (input.hourly < mw.hourly) reasons.push(`시급이 ${mw.year}년 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원보다 낮아요. 최저임금부터 확인하세요.`);
   reasons.push("상여금·고정수당이 있으면 시급이 기본급만으로 계산한 것보다 높아요. 통상임금 계산기로 시급부터 구해 보세요.");
 
   const memo = () =>

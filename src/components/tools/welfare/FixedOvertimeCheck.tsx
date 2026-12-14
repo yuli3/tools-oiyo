@@ -1,6 +1,7 @@
 // 포괄임금 고정 연장수당 점검 (2026-11-16). 계산: lib/kr-welfare-2026.ts.
+import { useKrMinWage } from "../viz/useKrMinWage";
 import { useMemo } from "react";
-import { WELFARE_AS_OF, MIN_WAGE_2026, fixedOvertimeCheck, type FixedOtInput } from "../../../lib/kr-welfare-2026";
+import { WELFARE_AS_OF, fixedOvertimeCheck, type FixedOtInput } from "../../../lib/kr-welfare-2026";
 import { FIXED_OT_ASSUMPTIONS, fixedOtShort } from "../../../lib/kr-welfare-scenarios";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
@@ -20,14 +21,15 @@ export default function FixedOvertimeCheck() {
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<FixedOtInput>) => setInput({ ...input, ...p });
-  const r = fixedOvertimeCheck(input);
+  const mw = useKrMinWage();
+  const r = fixedOvertimeCheck(input, mw.today);
   const assumptions = useMemo(() => FIXED_OT_ASSUMPTIONS(input), [input.basePay, input.fixedOtPay, input.monthlyHours, input.smallFirm]);
 
   const reasons: string[] = [`기본급·고정수당 ${roughWon(input.basePay)}을 ${input.monthlyHours ?? 209}시간으로 나눈 시급 ${exactWon(r.hourly)}로 계산했어요.`];
   reasons.push(`고정 연장수당 ${roughWon(r.fixed)}은 연장근로 약 ${r.coveredHours}시간 몫이에요.`);
   if (r.shortMonthly > 0) reasons.push(`실제로 일한 시간의 법정 수당이 ${roughWon(r.legal.total)}이라 한 달 ${roughWon(r.shortMonthly)}이 모자라요. 포괄임금 계약이어도 이 차액은 받을 수 있어요.`);
   else reasons.push("고정 수당이 실제 일한 시간의 법정 수당보다 많아서 모자란 돈은 없어요.");
-  if (r.belowMinWage) reasons.push(`시급이 2026년 최저임금 ${MIN_WAGE_2026.toLocaleString("ko-KR")}원보다 낮아요. 한 달 약 ${roughWon(r.minWageGap)}이 모자랄 수 있어요.`);
+  if (r.belowMinWage) reasons.push(`시급이 ${mw.year}년 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원보다 낮아요. 한 달 약 ${roughWon(r.minWageGap)}이 모자랄 수 있어요.`);
   if (input.smallFirm) reasons.push("5인 미만 사업장은 가산(50%) 없이 일한 시간만큼만 계산해요.");
 
   const memo = () =>

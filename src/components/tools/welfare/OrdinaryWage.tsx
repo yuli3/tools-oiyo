@@ -1,5 +1,6 @@
 // 통상임금·연장수당 (2026-11-16). 계산: lib/kr-welfare-2026.ts.
-import { WELFARE_AS_OF, MIN_WAGE_2026, ordinaryWage, type OrdinaryWageInput } from "../../../lib/kr-welfare-2026";
+import { useKrMinWage } from "../viz/useKrMinWage";
+import { WELFARE_AS_OF, ordinaryWage, type OrdinaryWageInput } from "../../../lib/kr-welfare-2026";
 import { ORDINARY_ASSUMPTIONS, ordinaryPremium } from "../../../lib/kr-welfare-scenarios";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
@@ -19,14 +20,15 @@ export default function OrdinaryWage() {
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<OrdinaryWageInput>) => setInput({ ...input, ...p });
-  const r = ordinaryWage(input);
+  const mw = useKrMinWage();
+  const r = ordinaryWage(input, mw.today);
 
   const reasons: string[] = [`한 달 통상임금 ${roughWon(r.monthly)}을 ${r.hours}시간으로 나눠 시급 ${exactWon(r.hourly)}이에요.`];
   if (r.ruling) reasons.push(`상여금에 "지급일에 재직 중"같은 조건이 붙어 있어도 2024년 12월 대법원 판결 뒤로는 통상임금에 들어가요. 판결 전 방식(시급 ${exactWon(r.hourlyBefore)})보다 연장수당이 한 달 ${roughWon(r.diffMonthly)} 늘어요.`);
   else if (input.bonusAnnual > 0) reasons.push("조건 없이 정기적으로 주는 상여금은 판결 전에도 통상임금이었어요.");
   if (input.smallFirm) reasons.push("5인 미만 사업장은 연장·야간·휴일 가산(50%)이 없고 일한 시간만큼만 받아요.");
   else reasons.push("연장근로는 시급의 1.5배, 밤 10시~아침 6시는 0.5배를 더, 휴일 8시간까지 1.5배·넘으면 2배예요.");
-  if (r.belowMinWage) reasons.push(`기본급과 고정수당을 시간으로 나눈 값이 2026년 최저임금 ${MIN_WAGE_2026.toLocaleString("ko-KR")}원보다 낮아 보여요. 최저임금 산입 범위로 다시 확인하세요.`);
+  if (r.belowMinWage) reasons.push(`기본급과 고정수당을 시간으로 나눈 값이 ${mw.year}년 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원보다 낮아 보여요. 최저임금 산입 범위로 다시 확인하세요.`);
 
   const memo = () =>
     [

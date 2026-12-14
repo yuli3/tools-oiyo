@@ -3,9 +3,10 @@
 // premiumPay(lib/kr-welfare-2026.ts) 하나예요(예전 페이지 안 스크립트의 같은 공식은 지웠어요).
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import OvertimePay from "../../components/tools/welfare/OvertimePay";
-import { KR_RATES_2026 } from "../../lib/kr-rates-2026.mjs";
+import { krMinWage } from "../../lib/kr-min-wage";
 
-const MIN_WAGE = KR_RATES_2026.minimumWage;
+// 빌드하는 날의 최저임금(2027-01-01부터 10,700원)
+const MIN_WAGE = krMinWage().hourly;
 const title = "연장·야간·휴일수당 가산수당 계산기";
 const description = "근로기준법 제56조에 따른 연장근로(1.5배), 야간근로(0.5배 가산), 휴일근로(8시간 이내 1.5배 / 8시간 초과 2.0배) 가산수당을 계산하고, 시간과 시급을 바꾸면 수당이 어떻게 바뀌는지 그래프로 보여 줘요.";
 const ko = {
