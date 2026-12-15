@@ -61,6 +61,7 @@
   ! X-Frame-Options
 
 # 가족 도우미 — AI 비서가 읽는 지시문. 검색에는 안 잡히게 해요(2026-12-15).
-/family/*
-  X-Robots-Tag: noindex
+/f/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
   Cache-Control: public, max-age=600
