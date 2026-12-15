@@ -14,8 +14,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // 블로그용 위젯(/ko/embed/)은 noindex라 사이트맵에서 빼요.
-      // 가족 도우미(/family/)도 noindex라 빼요(2026-12-15).
-      filter: (page) => !page.includes("/embed/") && !page.includes("/family/"),
+      // 가족 도우미(/f/<비밀 값>/)는 noindex이고 주소가 알려지면 안 돼서 빼요(2026-12-15).
+      filter: (page) => !page.includes("/embed/") && !/\/f\/[^/]+\//.test(page),
       serialize(item) {
         const d = lastmodFor(new URL(item.url).pathname, PAGE_DATES);
         return d ? { ...item, lastmod: d } : item;
