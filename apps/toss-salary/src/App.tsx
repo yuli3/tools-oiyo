@@ -97,7 +97,7 @@ export default function App() {
   return (
     <main className="page">
       <header className="head">
-        <h1>월급·퇴직금 계산기</h1>
+        <h1>실수령액 계산기</h1>
         <p>{BASIS} · 입력값은 이 기기에만 저장돼요</p>
       </header>
 
