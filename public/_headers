@@ -59,3 +59,8 @@
 # Cloudflare 규칙은 splat 하나만 돼요.
 /ko/embed/*
   ! X-Frame-Options
+
+# 가족 도우미 — AI 비서가 읽는 지시문. 검색에는 안 잡히게 해요(2026-12-15).
+/family/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=600
