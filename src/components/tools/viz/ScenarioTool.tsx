@@ -11,6 +11,7 @@ import AssumptionPanel from "./AssumptionPanel";
 import ModeToggle from "./ModeToggle";
 import PlainSummary, { AskAdviser, ReasonList } from "./PlainSummary";
 import QuestionStepper, { type Question } from "./QuestionStepper";
+import ResultBar from "./ResultBar";
 import SweepPanel from "./SweepPanel";
 import TornadoChart from "./TornadoChart";
 import { exactWon, roughWon, type AdvisoryMode } from "./format";
@@ -75,6 +76,8 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
   const [mode, setMode] = useAdvisoryMode(p.toolId);
   const base = useScenario<I, K>(p.toolId, p.example, p.assumptions, p.keys);
   const resultRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
   const easy = mode === "easy";
   const lang = p.lang ?? "ko";
   const currency = p.currency ?? "KRW";
@@ -111,13 +114,21 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
 
   return (
     <VizLangProvider value={{ lang, currency }}>
-      <div className="space-y-5">
+      <div ref={rootRef} className="space-y-5">
+        <ResultBar
+          label={p.resultName}
+          value={fmt(p.evaluate(input))}
+          extra={barExtra(metrics, fmt(p.evaluate(input)))}
+          resultRef={headRef}
+          rootRef={rootRef}
+        />
         <ModeToggle mode={mode} onChange={setMode} />
         {easy ? (
           <QuestionStepper
             questions={p.questions(s)}
             onUnknown={s.keepAsGuess}
             resultRef={resultRef}
+            tags={s.tags}
           />
         ) : (
           <section aria-label={t.input} className="space-y-4">
@@ -129,6 +140,7 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
           ref={resultRef}
           className="scroll-mt-4 space-y-4 rounded-md border border-border bg-card px-4 py-4"
         >
+          <div ref={headRef} className="scroll-mt-24 space-y-4">
           <PlainSummary
             headline={plain.headline}
             driver={plain.driver}
@@ -154,6 +166,7 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
               ))}
             </dl>
           )}
+          </div>
           <ReasonList reasons={plain.reasons} />
           {sliders.length > 0 && (
             <AssumptionPanel
@@ -192,4 +205,10 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
       </div>
     </VizLangProvider>
   );
+}
+
+/** 결과 바 두 번째 값: 핵심 값과 다른 첫 지표(예: 「1년이면 3,187만 원」). 글자 이름일 때만. */
+function barExtra(metrics: Metric[], main: string): string | undefined {
+  const m = metrics.find((x) => x.value !== main && typeof x.label === "string");
+  return m ? `${m.label as string} ${m.value}` : undefined;
 }
