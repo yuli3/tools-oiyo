@@ -134,6 +134,49 @@ export const DEMOS = {
     ],
     outroNote: "D-day는 12월 16일 기준",
   },
+  pension: {
+    no: 8,
+    path: "/ko/pension-optimizer-calculator/",
+    name: "연금 최적화 계산기",
+    hook: ["올해 환급,", "12월 31일 전에", "<b>더 늘릴 수 있다?</b>"],
+    fills: [],
+    shows: [
+      { text: "올해 세액공제는 약", caption: "예시: IRP 매달 20만 원이면", hold: 3.4 },
+      { text: "한도까지", caption: "한도 남은 만큼 넣으면 더 돌려받아요", hold: 3.8 },
+      { text: "65세 연금 계좌", caption: "노후 연금 계좌도 같이 커져요", hold: 3.0 },
+      { text: "가정을 바꿔 보세요", caption: "넣는 돈을 바꾸면 바로 다시 계산", hold: 2.8 },
+    ],
+    outroNote: "예시 값 기준 · 12월 31일 납입분까지 올해 공제",
+  },
+  dependent: {
+    no: 9,
+    path: "/ko/dependent-deduction-checker/",
+    name: "부양가족 공제 판정기",
+    hook: ["부모님 올리면", "연말정산 세금", "<b>얼마나 줄까?</b>"],
+    fills: [],
+    shows: [
+      { text: "근로소득만 있으면 500만 원까지 괜찮아요", caption: "가족 월급 500만 원까지는 OK", hold: 2.6 },
+      { text: "기본 150만 + 경로우대 100만", caption: "70세 이상 부모님은 100만 더", hold: 2.8 },
+      { text: "명을 올리면 세금이 약", caption: "예시 3명이면 세금이 이만큼 줄어요", hold: 3.2 },
+      { text: "맞벌이면 한 가족은 한 사람만", caption: "맞벌이는 한 사람만 올려요", hold: 2.4 },
+    ],
+    outroNote: "예시 값 기준 추정 · 2026년 귀속",
+  },
+  santa: {
+    no: 10,
+    path: "/ko/secret-santa-generator/",
+    name: "마니또 뽑기",
+    hook: ["송년회 마니또,", "방장도 모르게", "<b>뽑을 수 있다?</b>"],
+    fills: [
+      { label: "모임 이름", text: "우리 팀 송년회", caption: "모임 이름 적고" },
+      { label: "참여자 이름", loose: true, text: "민지\n준호\n서연\n도윤", caption: "이름을 한 줄에 한 명" },
+    ],
+    shows: [
+      { tap: "마니또 뽑기", text: "각 사람에게 자기 링크만 보내 주세요", caption: "뽑기 누르면", hold: 2.8 },
+      { text: "링크 복사", caption: "사람마다 자기 링크만 보내면 끝", hold: 2.8 },
+    ],
+    outroNote: "가입 없이 무료 · 이름은 서버에 저장 안 해요",
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
@@ -203,7 +246,7 @@ async function render(id, demo, { base, outDir, chromium }) {
   await snap(2.4);
 
   for (const f of demo.fills) {
-    const box = page.getByLabel(f.label, { exact: true }).first();
+    const box = page.getByLabel(f.label, { exact: !f.loose }).first();
     await center(box);
     await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` });
     await snap(0.5);
