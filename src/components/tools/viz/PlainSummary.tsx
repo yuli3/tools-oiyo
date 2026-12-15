@@ -7,7 +7,9 @@ export default function PlainSummary({ headline, driver, hasExample, hasGuess }:
       <p className="text-lg font-semibold leading-7 text-foreground">{headline}</p>
       {driver && <p className="mt-2 text-sm leading-6 text-foreground">{driver}</p>}
       {(hasExample || hasGuess) && (
-        <p className="mt-2 rounded-md bg-warning px-3 py-2 text-xs leading-5 text-warning-foreground">
+        // 2026-12-15: 진한 주황 띠가 결과보다 먼저 눈에 들어와서, 작은 「예시」 꼬리표 + 흐린 한 줄로 낮췄어요.
+        <p data-example-note className="mt-2 text-xs leading-5 text-muted-foreground">
+          {hasExample && <span className="mr-1 whitespace-nowrap rounded-sm bg-warning px-1 font-semibold text-warning-foreground">{t.tagExample}</span>}
           {hasExample ? t.hasExample : ""}
           {hasGuess ? t.hasGuess : ""}
           {t.improve}

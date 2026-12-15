@@ -8,7 +8,7 @@ export interface Question<K extends string> {
 }
 
 /** 쉬운 설명 모드의 질문 카드: 한 번에 하나, 이전·잘 모르겠어요·다음. 답할 때마다 아래 결과가 바로 바뀌어요. */
-export default function QuestionStepper<K extends string>({ questions, onUnknown, resultRef }: { questions: Question<K>[]; onUnknown: (keys: readonly K[]) => void; resultRef?: RefObject<HTMLElement | null> }) {
+export default function QuestionStepper<K extends string>({ questions, onUnknown, resultRef, tags }: { questions: Question<K>[]; onUnknown: (keys: readonly K[]) => void; resultRef?: RefObject<HTMLElement | null>; tags?: Partial<Record<K, "example" | "guess" | null>> }) {
   const [q, setQ] = useState(0);
   const i = Math.min(q, questions.length - 1);
   const cur = questions[i];
@@ -30,7 +30,11 @@ export default function QuestionStepper<K extends string>({ questions, onUnknown
         <div className="motion-bar h-full w-(--progress) rounded-full bg-primary" style={{ "--progress": `${((i + 1) / questions.length) * 100}%` } as CSSProperties} />
       </div>
       <div key={i} className="motion-step-in">
-        <h2 className="mt-3 text-lg font-semibold text-foreground">{cur.title}</h2>
+        <h2 className="mt-3 text-lg font-semibold text-foreground">
+          {cur.title}
+          {/* 2026-12-15: 아직 예시 값인 칸이면 질문 옆에 작은 꼬리표만 붙여요. */}
+          {tags && cur.keys.some((k) => tags[k] === "example") && <span className="ml-2 whitespace-nowrap rounded-sm bg-warning px-1 align-middle text-xs font-semibold text-warning-foreground">{t.tagExample}</span>}
+        </h2>
         <div className="mt-3">{cur.body}</div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
