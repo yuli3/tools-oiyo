@@ -6,11 +6,13 @@
 import { KR_RATES_2026, RATES_VERIFIED_ON } from "../lib/kr-rates-2026.mjs";
 import { KR_RATES_2027 } from "../lib/kr-rates-2027.mjs";
 import { KR_MIN_WAGE } from "../lib/kr-min-wage.ts";
+import { VAT_RATES, VAT_RATES_AS_OF } from "../lib/kr-vat-2026.ts";
+import { VAT_CREDIT_AS_OF, cardSalesCredit, deemedRate } from "../lib/kr-vat-credits-2026.ts";
 
 export type LedgerStatus = "in-force" | "enacted" | "announced";
 export type LedgerEntry = {
   id: string;
-  group: "wage" | "pension" | "health" | "employment" | "leave" | "tax";
+  group: "wage" | "pension" | "health" | "employment" | "leave" | "tax" | "vat";
   label: string;
   /** 화면과 JSON에 그대로 쓰는 값. */
   value: string;
@@ -41,9 +43,15 @@ const G = R.inheritanceGift;
 const eok = (n: number) => (n % 50_000_000 === 0 && n >= 100_000_000 ? `${n / 100_000_000}억 원` : `${(n / 10_000).toLocaleString("ko-KR")}만 원`);
 /** [상한, 세율] 표를 "1,400만 원 이하 6% · … · 초과 45%" 한 줄로. */
 const ladder = (rows: readonly (readonly number[])[]) => rows.map((r, i) => (Number.isFinite(r[0]) ? `${eok(r[0])} 이하 ${pct(r[1])}` : `${eok(rows[i - 1][0])} 초과 ${pct(r[1])}`)).join(" · ");
+const C = R.cardDeduction;
+// 부가세 공제 값은 계산 함수 안에 있어서, 함수를 불러 값을 읽어요(따로 적으면 어긋날 수 있어요).
+const cardSales = cardSalesCredit({ cardSales: 1_000_000, priorYearSupply: 0 });
+const deemed = deemedRate("restaurant-individual", 100_000_000);
+const N26 = "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.";
 const law = (name: string, article: string) => `https://www.law.go.kr/법령/${name}/${article}`;
 
 export const KR_LEDGER_AS_OF = "2026-12-15";
+// 2027년 신용카드 매출세액공제·의제매입 특례는 국회 통과 기사만 봤고 공포 조문을 못 읽어서 넣지 않았어요(annual-values.ts).
 
 export const KR_LEDGER: LedgerEntry[] = [
   { id: "min-wage-2026", group: "wage", label: "최저임금 (시간급)", value: won(KR_MIN_WAGE[2026]), number: KR_MIN_WAGE[2026], unit: "KRW/hour", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "고용노동부고시 제2025-47호 「2026년 적용 최저임금 고시」", url: "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000262710", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/weekly-holiday-pay-calculator/", label: "주휴수당 계산기" }, { href: "/ko/probation-minimum-wage-checker/", label: "수습 최저임금 점검" }] },
@@ -71,9 +79,17 @@ export const KR_LEDGER: LedgerEntry[] = [
   { id: "gift-deduction-marriage-birth", group: "tax", label: "혼인·출산 증여재산공제 (합쳐서 평생)", value: won(G.marriageBirthDeduction), number: G.marriageBirthDeduction, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제53조의2", url: law("상속세및증여세법", "제53조의2"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
   { id: "inheritance-lump-sum", group: "tax", label: "상속세 일괄공제", value: won(G.inheritanceLumpSum), number: G.inheritanceLumpSum, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제21조", url: law("상속세및증여세법", "제21조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
   { id: "inheritance-filing-credit", group: "tax", label: "상속세·증여세 신고세액공제", value: pct(G.filingCredit), number: G.filingCredit, unit: "ratio", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제69조", url: law("상속세및증여세법", "제69조"), checked: RATES_VERIFIED_ON, tools: [] },
+  { id: "card-deduction-threshold", group: "tax", label: "신용카드 등 소득공제: 공제가 시작되는 사용액 (총급여 대비)", value: pct(C.thresholdRatio), number: C.thresholdRatio, unit: "ratio", from: "2026-01-01", note: N26, status: "in-force", basis: "조세특례제한법 제126조의2", url: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/card-income-deduction-calculator/", label: "카드 소득공제 계산기" }] },
+  { id: "card-deduction-rates", group: "tax", label: "신용카드 등 소득공제율", value: `신용카드 ${pct(C.rates.credit)} · 체크카드·현금영수증 ${pct(C.rates.debitCash)} · 전통시장·대중교통 ${pct(C.rates.market)}`, number: C.rates.credit, unit: "ratio", from: "2026-01-01", note: N26, status: "in-force", basis: "조세특례제한법 제126조의2", url: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/card-income-deduction-calculator/", label: "카드 소득공제 계산기" }] },
+  { id: "card-deduction-base-limit", group: "tax", label: "신용카드 등 소득공제 기본한도 (총급여 7천만 원 이하, 자녀 0·1·2명 이상)", value: C.baseLimitUpToTier.map(won).join(" · "), number: C.baseLimitUpToTier[0], unit: "KRW", from: "2026-01-01", to: "2028-12-31", status: "in-force", basis: "조세특례제한법 제126조의2 (2025-12-23 개정, 2026-01-01 이후 지출분)", url: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/card-income-deduction-calculator/", label: "카드 소득공제 계산기" }] },
+  { id: "vat-late-payment-per-day", group: "vat", label: "납부지연가산세 (1일)", value: "10만분의 22", number: VAT_RATES.latePaymentPerDay, unit: "ratio", from: "2026-01-01", note: N26, status: "in-force", basis: "국세기본법 제47조의4", url: law("국세기본법", "제47조의4"), checked: VAT_RATES_AS_OF, tools: [{ href: "/ko/vat-penalty-calculator/", label: "부가세 가산세 계산기" }] },
+  { id: "vat-no-filing-penalty", group: "vat", label: "무신고가산세 (일반)", value: pct(VAT_RATES.noFiling), number: VAT_RATES.noFiling, unit: "ratio", from: "2026-01-01", note: N26, status: "in-force", basis: "국세기본법 제47조의2", url: law("국세기본법", "제47조의2"), checked: VAT_RATES_AS_OF, tools: [{ href: "/ko/vat-penalty-calculator/", label: "부가세 가산세 계산기" }] },
+  { id: "vat-deemed-rent-interest", group: "vat", label: "간주임대료 정기예금이자율 (연)", value: pct(VAT_RATES.deemedRentInterest), number: VAT_RATES.deemedRentInterest, unit: "ratio", from: "2026-01-01", note: N26, status: "in-force", basis: "부가가치세법 시행규칙 제47조", url: law("부가가치세법시행규칙", "제47조"), checked: VAT_RATES_AS_OF, tools: [{ href: "/ko/deemed-rent-vat-calculator/", label: "간주임대료 계산기" }] },
+  { id: "vat-card-sales-credit", group: "vat", label: "신용카드매출전표 등 발행세액공제 (개인사업자, 직전 연도 공급가액 10억 원 이하)", value: `발행금액의 ${pct(cardSales.rate)}, 연 ${won(cardSales.remainingCap)} 한도`, number: cardSales.rate, unit: "ratio", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "부가가치세법 제46조", url: law("부가가치세법", "제46조"), checked: VAT_CREDIT_AS_OF, tools: [{ href: "/ko/vat-credit-calculator/", label: "부가세 공제 계산기" }] },
+  { id: "vat-deemed-input-restaurant", group: "vat", label: "의제매입세액 공제율 (개인 음식점, 반기 과세표준 2억 원 이하)", value: `${deemed[0]}/${deemed[1]}`, number: deemed[0] / deemed[1], unit: "ratio", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "부가가치세법 제42조·시행령 제84조", url: law("부가가치세법", "제42조"), checked: VAT_CREDIT_AS_OF, tools: [{ href: "/ko/vat-credit-calculator/", label: "부가세 공제 계산기" }] },
 ];
 
-export const LEDGER_GROUPS: Record<LedgerEntry["group"], string> = { wage: "임금", pension: "국민연금", health: "건강보험·장기요양", employment: "고용보험·실업급여", leave: "육아휴직", tax: "세금" };
+export const LEDGER_GROUPS: Record<LedgerEntry["group"], string> = { wage: "임금", pension: "국민연금", health: "건강보험·장기요양", employment: "고용보험·실업급여", leave: "육아휴직", tax: "소득세·상속세·증여세", vat: "부가가치세·가산세" };
 export const LEDGER_STATUS: Record<LedgerStatus, string> = { "in-force": "시행 중", enacted: "확정 (시행 전)", announced: "발표 (시행령·고시 원문 확인 전)" };
 
 /** 오늘 날짜 기준으로 상태를 다시 읽어요: 확정 값은 시행일이 지나면 "시행 중", 끝난 값은 "지난 값". */

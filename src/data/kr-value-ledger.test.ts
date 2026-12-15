@@ -55,3 +55,12 @@ test("tax rows read their numbers from the rates file and say when the start dat
   assert.ok(by("inheritance-lump-sum").note);
   assert.equal(by("income-tax-brackets").note, undefined);
 });
+
+test("VAT rows come out of the calculator functions", () => {
+  const by = (id: string) => KR_LEDGER.find((e) => e.id === id)!;
+  assert.equal(by("vat-card-sales-credit").value, "발행금액의 1.3%, 연 10,000,000원 한도");
+  assert.equal(by("vat-deemed-input-restaurant").value, "9/109");
+  assert.equal(by("card-deduction-rates").value, "신용카드 15% · 체크카드·현금영수증 30% · 전통시장·대중교통 40%");
+  assert.equal(by("vat-card-sales-credit").to, "2026-12-31");
+  assert.equal(KR_LEDGER.length, 33);
+});

@@ -34,7 +34,7 @@ GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-15. 웹
 
 - 육아휴직급여 월 상한 (1~3개월): **2,500,000원** (2025-01-01 ~ 바뀔 때까지, 시행 중). 근거: 고용보험법 시행령 제95조 https://www.law.go.kr/법령/고용보험법시행령/제95조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#parental-leave-cap-2026
 
-## 세금
+## 소득세·상속세·증여세
 
 - 종합소득세 기본세율 (과세표준 8단계): **1,400만 원 이하 6% · 5,000만 원 이하 15% · 8,800만 원 이하 24% · 1.5억 원 이하 35% · 3억 원 이하 38% · 5억 원 이하 40% · 10억 원 이하 42% · 10억 원 초과 45%** (2023-01-01 ~ 바뀔 때까지, 시행 중). 근거: 소득세법 제55조 제1항 https://www.law.go.kr/법령/소득세법/제55조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#income-tax-brackets
 - 기본공제 (1명당, 연): **1,500,000원** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 소득세법 제50조 https://www.law.go.kr/법령/소득세법/제50조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#income-tax-basic-deduction
@@ -46,3 +46,14 @@ GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-15. 웹
 - 혼인·출산 증여재산공제 (합쳐서 평생): **100,000,000원** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 상속세 및 증여세법 제53조의2 https://www.law.go.kr/법령/상속세및증여세법/제53조의2 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#gift-deduction-marriage-birth
 - 상속세 일괄공제: **500,000,000원** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 상속세 및 증여세법 제21조 https://www.law.go.kr/법령/상속세및증여세법/제21조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#inheritance-lump-sum
 - 상속세·증여세 신고세액공제: **3%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 상속세 및 증여세법 제69조 https://www.law.go.kr/법령/상속세및증여세법/제69조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#inheritance-filing-credit
+- 신용카드 등 소득공제: 공제가 시작되는 사용액 (총급여 대비): **25%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 조세특례제한법 제126조의2 https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#card-deduction-threshold
+- 신용카드 등 소득공제율: **신용카드 15% · 체크카드·현금영수증 30% · 전통시장·대중교통 40%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 조세특례제한법 제126조의2 https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#card-deduction-rates
+- 신용카드 등 소득공제 기본한도 (총급여 7천만 원 이하, 자녀 0·1·2명 이상): **3,000,000원 · 3,500,000원 · 4,000,000원** (2026-01-01 ~ 2028-12-31, 시행 중). 근거: 조세특례제한법 제126조의2 (2025-12-23 개정, 2026-01-01 이후 지출분) https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#card-deduction-base-limit
+
+## 부가가치세·가산세
+
+- 납부지연가산세 (1일): **10만분의 22** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 국세기본법 제47조의4 https://www.law.go.kr/법령/국세기본법/제47조의4 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-late-payment-per-day
+- 무신고가산세 (일반): **20%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 국세기본법 제47조의2 https://www.law.go.kr/법령/국세기본법/제47조의2 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-no-filing-penalty
+- 간주임대료 정기예금이자율 (연): **3.1%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 부가가치세법 시행규칙 제47조 https://www.law.go.kr/법령/부가가치세법시행규칙/제47조 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-deemed-rent-interest
+- 신용카드매출전표 등 발행세액공제 (개인사업자, 직전 연도 공급가액 10억 원 이하): **발행금액의 1.3%, 연 10,000,000원 한도** (2026-01-01 ~ 2026-12-31, 시행 중). 근거: 부가가치세법 제46조 https://www.law.go.kr/법령/부가가치세법/제46조 · 확인한 날 2026-11-20 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-card-sales-credit
+- 의제매입세액 공제율 (개인 음식점, 반기 과세표준 2억 원 이하): **9/109** (2026-01-01 ~ 2026-12-31, 시행 중). 근거: 부가가치세법 제42조·시행령 제84조 https://www.law.go.kr/법령/부가가치세법/제42조 · 확인한 날 2026-11-20 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-deemed-input-restaurant
