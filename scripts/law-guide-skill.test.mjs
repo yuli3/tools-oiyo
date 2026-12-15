@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
-import { LAW_SKILL_LIBS, LAW_SKILL_DIR, renderReferences, renderCompetencies, renderPractice } from "./build-law-guide-skill.mjs";
+import { LAW_SKILL_LIBS, LAW_SKILL_DIR, renderReferences, renderCompetencies, renderPractice, renderValues } from "./build-law-guide-skill.mjs";
 import { renderSkillLib } from "./build-advisor-skill.mjs";
 
 test("law guide skill scripts and references match src/lib", async () => {
@@ -12,6 +12,7 @@ test("law guide skill scripts and references match src/lib", async () => {
   for (const [d, md] of Object.entries(await renderReferences())) assert.equal(readFileSync(resolve(LAW_SKILL_DIR, "references", `${d}.md`), "utf8"), md, `references/${d}.md: run node scripts/build-law-guide-skill.mjs`);
   assert.equal(readFileSync(resolve(LAW_SKILL_DIR, "references/competencies.md"), "utf8"), await renderCompetencies(), "references/competencies.md: run node scripts/build-law-guide-skill.mjs");
   assert.equal(readFileSync(resolve(LAW_SKILL_DIR, "references/practice.md"), "utf8"), await renderPractice(), "references/practice.md: run node scripts/build-law-guide-skill.mjs");
+  assert.equal(readFileSync(resolve(LAW_SKILL_DIR, "references/values.md"), "utf8"), await renderValues(), "references/values.md: run node scripts/build-law-guide-skill.mjs");
 });
 
 test("law guide CLI: 실무 계산·길잡이", () => {

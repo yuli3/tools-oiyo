@@ -10,14 +10,17 @@ import { KR_MIN_WAGE } from "../lib/kr-min-wage.ts";
 export type LedgerStatus = "in-force" | "enacted" | "announced";
 export type LedgerEntry = {
   id: string;
-  group: "wage" | "pension" | "health" | "employment" | "leave";
+  group: "wage" | "pension" | "health" | "employment" | "leave" | "tax";
   label: string;
   /** 화면과 JSON에 그대로 쓰는 값. */
   value: string;
   /** 기계가 읽는 숫자(원 또는 비율). */
   number: number;
   unit: "KRW" | "KRW/hour" | "KRW/day" | "KRW/month" | "ratio";
+  /** 적용 시작일. note가 있으면 "이 날 기준으로 확인"이라는 뜻이에요. */
   from: string;
+  /** 시작일을 원문에서 확인하지 못했을 때의 안내. */
+  note?: string;
   to?: string;
   status: LedgerStatus;
   /** 근거 법령·고시·발표 이름. */
@@ -33,8 +36,14 @@ const pct = (r: number, digits = 2) => `${(r * 100).toFixed(digits).replace(/\.?
 const R = KR_RATES_2026;
 const E = KR_RATES_2027.insuranceEvidence;
 const b26 = R.pension.bounds[1];
+const T = R.incomeTax;
+const G = R.inheritanceGift;
+const eok = (n: number) => (n % 50_000_000 === 0 && n >= 100_000_000 ? `${n / 100_000_000}억 원` : `${(n / 10_000).toLocaleString("ko-KR")}만 원`);
+/** [상한, 세율] 표를 "1,400만 원 이하 6% · … · 초과 45%" 한 줄로. */
+const ladder = (rows: readonly (readonly number[])[]) => rows.map((r, i) => (Number.isFinite(r[0]) ? `${eok(r[0])} 이하 ${pct(r[1])}` : `${eok(rows[i - 1][0])} 초과 ${pct(r[1])}`)).join(" · ");
+const law = (name: string, article: string) => `https://www.law.go.kr/법령/${name}/${article}`;
 
-export const KR_LEDGER_AS_OF = "2026-12-14";
+export const KR_LEDGER_AS_OF = "2026-12-15";
 
 export const KR_LEDGER: LedgerEntry[] = [
   { id: "min-wage-2026", group: "wage", label: "최저임금 (시간급)", value: won(KR_MIN_WAGE[2026]), number: KR_MIN_WAGE[2026], unit: "KRW/hour", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "고용노동부고시 제2025-47호 「2026년 적용 최저임금 고시」", url: "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000262710", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/weekly-holiday-pay-calculator/", label: "주휴수당 계산기" }, { href: "/ko/probation-minimum-wage-checker/", label: "수습 최저임금 점검" }] },
@@ -52,9 +61,19 @@ export const KR_LEDGER: LedgerEntry[] = [
   { id: "unemployment-cap-2026", group: "employment", label: "구직급여 1일 상한", value: won(R.unemployment.dailyCap), number: R.unemployment.dailyCap, unit: "KRW/day", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "고용노동부 1350 상담 안내(2026-01-01 이후 이직자 구직급여 상한)", url: "https://1350.moel.go.kr/rtmview.do?id=1000324861", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/unemployment-benefits-calculator/", label: "실업급여 계산기" }] },
   { id: "unemployment-floor-2026", group: "employment", label: "구직급여 1일 하한 (1일 8시간)", value: won(R.unemployment.dailyFloor8h), number: R.unemployment.dailyFloor8h, unit: "KRW/day", from: "2026-01-01", to: "2026-12-31", status: "in-force", basis: "고용보험법 제46조(최저임금의 80% × 소정근로시간)", url: "https://www.law.go.kr/법령/고용보험법/제46조", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/unemployment-benefits-calculator/", label: "실업급여 계산기" }] },
   { id: "parental-leave-cap-2026", group: "leave", label: "육아휴직급여 월 상한 (1~3개월)", value: won(R.parentalLeave.general[0].cap), number: R.parentalLeave.general[0].cap, unit: "KRW/month", from: "2025-01-01", status: "in-force", basis: "고용보험법 시행령 제95조", url: "https://www.law.go.kr/법령/고용보험법시행령/제95조", checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/parental-leave-calculator/", label: "육아휴직급여 계산기" }] },
+  { id: "income-tax-brackets", group: "tax", label: "종합소득세 기본세율 (과세표준 8단계)", value: ladder(T.brackets), number: T.brackets[T.brackets.length - 1][1], unit: "ratio", from: "2023-01-01", status: "in-force", basis: "소득세법 제55조 제1항", url: law("소득세법", "제55조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/year-end-settlement-preview-2026/", label: "연말정산 미리보기" }] },
+  { id: "income-tax-basic-deduction", group: "tax", label: "기본공제 (1명당, 연)", value: won(T.personalDeductionPerPerson), number: T.personalDeductionPerPerson, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "소득세법 제50조", url: law("소득세법", "제50조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/year-end-settlement-preview-2026/", label: "연말정산 미리보기" }] },
+  { id: "income-tax-standard-credit", group: "tax", label: "근로자 표준세액공제 (연)", value: won(T.standardTaxCredit), number: T.standardTaxCredit, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "소득세법 제59조의4 제9항", url: law("소득세법", "제59조의4"), checked: RATES_VERIFIED_ON, tools: [] },
+  { id: "local-income-tax-rate", group: "tax", label: "개인지방소득세 (소득세 대비)", value: pct(T.localIncomeTaxRate), number: T.localIncomeTaxRate, unit: "ratio", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "지방세법 제103조의3", url: law("지방세법", "제103조의3"), checked: RATES_VERIFIED_ON, tools: [] },
+  { id: "inheritance-gift-brackets", group: "tax", label: "상속세·증여세 세율 (과세표준 5단계)", value: ladder(G.brackets), number: G.brackets[G.brackets.length - 1][1], unit: "ratio", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제26조", url: law("상속세및증여세법", "제26조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
+  { id: "gift-deduction-adult-child", group: "tax", label: "증여재산공제: 성년 자녀가 부모에게 받을 때 (10년 합산)", value: won(G.giftDeductions.child_adult), number: G.giftDeductions.child_adult, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제53조", url: law("상속세및증여세법", "제53조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
+  { id: "gift-deduction-spouse", group: "tax", label: "증여재산공제: 배우자에게 받을 때 (10년 합산)", value: won(G.giftDeductions.spouse), number: G.giftDeductions.spouse, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제53조", url: law("상속세및증여세법", "제53조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
+  { id: "gift-deduction-marriage-birth", group: "tax", label: "혼인·출산 증여재산공제 (합쳐서 평생)", value: won(G.marriageBirthDeduction), number: G.marriageBirthDeduction, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제53조의2", url: law("상속세및증여세법", "제53조의2"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
+  { id: "inheritance-lump-sum", group: "tax", label: "상속세 일괄공제", value: won(G.inheritanceLumpSum), number: G.inheritanceLumpSum, unit: "KRW", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제21조", url: law("상속세및증여세법", "제21조"), checked: RATES_VERIFIED_ON, tools: [{ href: "/ko/inheritance-tax-calculator/", label: "상속세 계산기" }, { href: "/ko/gift-tax-calculator/", label: "증여세 계산기" }] },
+  { id: "inheritance-filing-credit", group: "tax", label: "상속세·증여세 신고세액공제", value: pct(G.filingCredit), number: G.filingCredit, unit: "ratio", from: "2026-01-01", note: "2026년에 적용되는 값으로 확인했어요. 처음 시행된 날은 확인하지 않아 적지 않았어요.", status: "in-force", basis: "상속세 및 증여세법 제69조", url: law("상속세및증여세법", "제69조"), checked: RATES_VERIFIED_ON, tools: [] },
 ];
 
-export const LEDGER_GROUPS: Record<LedgerEntry["group"], string> = { wage: "임금", pension: "국민연금", health: "건강보험·장기요양", employment: "고용보험·실업급여", leave: "육아휴직" };
+export const LEDGER_GROUPS: Record<LedgerEntry["group"], string> = { wage: "임금", pension: "국민연금", health: "건강보험·장기요양", employment: "고용보험·실업급여", leave: "육아휴직", tax: "세금" };
 export const LEDGER_STATUS: Record<LedgerStatus, string> = { "in-force": "시행 중", enacted: "확정 (시행 전)", announced: "발표 (시행령·고시 원문 확인 전)" };
 
 /** 오늘 날짜 기준으로 상태를 다시 읽어요: 확정 값은 시행일이 지나면 "시행 중", 끝난 값은 "지난 값". */
