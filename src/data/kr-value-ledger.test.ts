@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { KR_LEDGER, ledgerJson, ledgerState } from "./kr-value-ledger.ts";
 import { KR_RATES_2026 } from "../lib/kr-rates-2026.mjs";
 import { krMinWage } from "../lib/kr-min-wage.ts";
+import { existsSync } from "node:fs";
 
 test("every ledger value has a source address, a checked date and a unique id", () => {
   const ids = new Set<string>();
@@ -13,7 +14,10 @@ test("every ledger value has a source address, a checked date and a unique id", 
     assert.match(e.checked, /^\d{4}-\d{2}-\d{2}$/, e.id);
     assert.match(e.from, /^\d{4}-\d{2}-\d{2}$/, e.id);
     assert.ok(e.basis.length > 4 && Number.isFinite(e.number), e.id);
-    for (const t of e.tools) assert.match(t.href, /^\/ko\/[a-z0-9-]+\/$/, e.id);
+    for (const t of e.tools) {
+      assert.match(t.href, /^\/ko\/[a-z0-9-]+\/$/, e.id);
+      assert.ok(existsSync(new URL(`../pages${t.href.slice(0, -1)}.astro`, import.meta.url)), `${e.id}: ${t.href} has no page`);
+    }
   }
 });
 
@@ -41,4 +45,13 @@ test("state follows the date, and the JSON carries a cite address per value", ()
   const j = ledgerJson();
   assert.equal(j.values.length, KR_LEDGER.length);
   assert.ok(j.values.every((v) => v.cite.endsWith(`#${v.id}`)));
+});
+
+test("tax rows read their numbers from the rates file and say when the start date was not checked", () => {
+  const by = (id: string) => KR_LEDGER.find((e) => e.id === id)!;
+  assert.equal(by("income-tax-brackets").value, "1,400만 원 이하 6% · 5,000만 원 이하 15% · 8,800만 원 이하 24% · 1.5억 원 이하 35% · 3억 원 이하 38% · 5억 원 이하 40% · 10억 원 이하 42% · 10억 원 초과 45%");
+  assert.equal(by("inheritance-gift-brackets").value, "1억 원 이하 10% · 5억 원 이하 20% · 10억 원 이하 30% · 30억 원 이하 40% · 30억 원 초과 50%");
+  assert.equal(by("gift-deduction-adult-child").number, KR_RATES_2026.inheritanceGift.giftDeductions.child_adult);
+  assert.ok(by("inheritance-lump-sum").note);
+  assert.equal(by("income-tax-brackets").note, undefined);
 });

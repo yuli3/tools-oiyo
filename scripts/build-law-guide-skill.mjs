@@ -97,11 +97,25 @@ export async function renderPractice() {
   return lines.join("\n") + "\n";
 }
 
+/** references/values.md: 기준값 원본 장부(값·근거 원문·확인한 날). src/data/kr-value-ledger.ts에서 만들어요. */
+export async function renderValues() {
+  const d = await import(pathToFileURL(resolve(root, "src/data/kr-value-ledger.ts")).href);
+  const lines = ["# 한국 기준값 원본 장부", "", `GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 ${d.KR_LEDGER_AS_OF}. 웹: https://tools.oiyo.net/ko/kr-values-ledger/ · JSON: https://tools.oiyo.net/data/kr-values.json`, "",
+    "값을 말할 때는 이 표의 값과 근거를 함께 적는다. 상태가 \"발표\"인 값은 시행령·고시 원문을 읽지 못한 값이니 확정이라고 말하지 않는다. 표에 없는 값은 추정하지 않고 모른다고 한다.", ""];
+  for (const [g, name] of Object.entries(d.LEDGER_GROUPS)) {
+    lines.push(`## ${name}`, "");
+    for (const e of d.KR_LEDGER.filter((x) => x.group === g)) lines.push(`- ${e.label}: **${e.value}** (${e.from} ~ ${e.to ?? "바뀔 때까지"}, ${d.LEDGER_STATUS[e.status]}). 근거: ${e.basis} ${e.url} · 확인한 날 ${e.checked} · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#${e.id}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const name of LAW_SKILL_LIBS) writeFileSync(resolve(LAW_SKILL_DIR, "scripts", `${name}.mjs`), renderSkillLib(name));
   for (const [d, md] of Object.entries(await renderReferences())) writeFileSync(resolve(LAW_SKILL_DIR, "references", `${d}.md`), md);
   writeFileSync(resolve(LAW_SKILL_DIR, "references", "competencies.md"), await renderCompetencies());
   writeFileSync(resolve(LAW_SKILL_DIR, "references", "practice.md"), await renderPractice());
+  writeFileSync(resolve(LAW_SKILL_DIR, "references", "values.md"), await renderValues());
   const out = resolve(root, "public/downloads/oiyo-kr-law-guide-skill.zip");
   mkdirSync(dirname(out), { recursive: true });
   rmSync(out, { force: true });
