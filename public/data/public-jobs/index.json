@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-15T06:12:22.751Z",
+ "updatedAt": "2026-12-15T10:12:23.293Z",
  "counts": {
-  "seoul": 321,
-  "busan": 144,
-  "daegu": 67,
+  "seoul": 319,
+  "busan": 145,
+  "daegu": 66,
   "incheon": 111,
-  "gwangju-jeonnam": 76,
-  "daejeon": 156,
+  "gwangju-jeonnam": 78,
+  "daejeon": 163,
   "ulsan": 12,
   "sejong": 58,
-  "gyeonggi": 190,
-  "gangwon": 75,
-  "chungbuk": 78,
+  "gyeonggi": 191,
+  "gangwon": 76,
+  "chungbuk": 80,
   "chungnam": 76,
-  "jeonbuk": 64,
-  "gyeongbuk": 71,
-  "gyeongnam": 98,
-  "jeju": 21,
-  "etc": 231,
-  "all": 1811
+  "jeonbuk": 65,
+  "gyeongbuk": 74,
+  "gyeongnam": 100,
+  "jeju": 22,
+  "etc": 232,
+  "all": 1830
  },
  "sources": [
   {
@@ -33,21 +33,21 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 383
+   "count": 386
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 1112
+   "count": 1128
   },
   {
    "id": "koreakr",
    "name": "정책브리핑 채용정보 (중앙부처·지자체·공공기관)",
    "url": "https://www.korea.kr/archive/recruitInfoList.do",
    "ok": true,
-   "count": 587
+   "count": 584
   },
   {
    "id": "junggu",
