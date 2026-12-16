@@ -1,6 +1,6 @@
 # 한국 기준값 원본 장부
 
-GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-15. 웹: https://tools.oiyo.net/ko/kr-values-ledger/ · JSON: https://tools.oiyo.net/data/kr-values.json
+GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-16. 웹: https://tools.oiyo.net/ko/kr-values-ledger/ · JSON: https://tools.oiyo.net/data/kr-values.json
 
 값을 말할 때는 이 표의 값과 근거를 함께 적는다. 상태가 "발표"인 값은 시행령·고시 원문을 읽지 못한 값이니 확정이라고 말하지 않는다. 표에 없는 값은 추정하지 않고 모른다고 한다.
 
@@ -52,6 +52,7 @@ GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-15. 웹
 
 ## 부가가치세·가산세
 
+- 부가가치세 세율 (일반과세자): **10%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 부가가치세법 제30조 (「부가가치세의 세율은 10퍼센트로 한다.」, 법률 제21065호 기준 원문) https://www.law.go.kr/법령/부가가치세법/제30조 · 확인한 날 2026-12-16 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-rate
 - 납부지연가산세 (1일): **10만분의 22** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 국세기본법 제47조의4 https://www.law.go.kr/법령/국세기본법/제47조의4 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-late-payment-per-day
 - 무신고가산세 (일반): **20%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 국세기본법 제47조의2 https://www.law.go.kr/법령/국세기본법/제47조의2 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-no-filing-penalty
 - 간주임대료 정기예금이자율 (연): **3.1%** (2026-01-01 ~ 바뀔 때까지, 시행 중). 근거: 부가가치세법 시행규칙 제47조 https://www.law.go.kr/법령/부가가치세법시행규칙/제47조 · 확인한 날 2026-10-12 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#vat-deemed-rent-interest

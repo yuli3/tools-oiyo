@@ -62,5 +62,5 @@ test("VAT rows come out of the calculator functions", () => {
   assert.equal(by("vat-deemed-input-restaurant").value, "9/109");
   assert.equal(by("card-deduction-rates").value, "신용카드 15% · 체크카드·현금영수증 30% · 전통시장·대중교통 40%");
   assert.equal(by("vat-card-sales-credit").to, "2026-12-31");
-  assert.equal(KR_LEDGER.length, 33);
+  assert.equal(KR_LEDGER.length, 34);
 });
