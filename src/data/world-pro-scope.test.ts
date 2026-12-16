@@ -96,3 +96,18 @@ test("직접 하기 창구: 공식 주소, 채운 칸에만, 직접 하기 답�
   assert.equal(a.selfHelp[0].by, "国税庁");
   assert.equal(guideAnswer("hire", "jp", "taxFiling").selfHelp.length, 0);
 });
+
+test("공식 원문 주소: 정부 법령·안내 사이트만, 채운 칸에만", async () => {
+  const { SOURCES } = await import("./world-pro-scope.ts");
+  const ok = /^https:\/\/(www\.law\.go\.kr|laws\.e-gov\.go\.jp|www\.gesetze-im-internet\.de|www\.legislation\.gov\.uk|www\.ecfr\.gov|www\.govinfo\.gov|www\.gov\.uk)\//;
+  let n = 0;
+  for (const [c, row] of Object.entries(SOURCES)) for (const [t, list] of Object.entries(row ?? {})) {
+    assert.ok(CELLS[c as keyof typeof CELLS][t as keyof (typeof CELLS)["kr"]], `${c}.${t}`);
+    for (const s of list ?? []) { assert.match(s.url, ok, s.url); n++; }
+  }
+  assert.ok(n >= 80);
+  const { guideAnswer } = await import("../lib/scope-guide.ts");
+  assert.ok(guideAnswer("hire", "de", "audit").sources[0].url.endsWith("hgb/__319.html"));
+  assert.equal(guideAnswer("hire", "fr", "realty").sources.length, 0);
+  for (const r of SELF_HELP) for (const ch of r.channels ?? []) if (ch.url) assert.match(ch.url, /^https:\/\//);
+});
