@@ -204,6 +204,29 @@ export const COUNTRY_LINKS: Record<CountryId, { href: string; label: string }[]>
   au: [{ href: "/en/australia-skilled-visa-points-calculator/", label: "호주 기술이민 점수" }],
 };
 
+/**
+ * 맡기기 전에 "진짜 등록자인지" 확인하는 공식 명부 (2026-12-16, 세운 "불편 해결·공익·수익").
+ * 규칙: 감독기관·법정 등록 단체가 운영하는 명부만, 직접 열어 본 주소만 적어요. 민간 소개 사이트는 넣지 않아요.
+ */
+export type Register = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; checked: string };
+export const REGISTERS: Register[] = [
+  { c: "kr", tasks: ["litigation"], name: "변호사 검색", by: "대한변호사협회", url: "https://www.koreanbar.or.kr/pages/search/search1.asp", checked: "2026-12-16" },
+  { c: "kr", tasks: ["taxFiling", "taxAdvice"], name: "세무사 찾기", by: "한국세무사회", url: "https://www.kacta.or.kr/kacpta_view/kac_search/taxaccountant_n.asp", checked: "2026-12-16" },
+  { c: "kr", tasks: ["realty"], name: "부동산 중개업 조회", by: "국토교통부 브이월드(전국 지자체 등록 정보)", url: "https://www.vworld.kr/dtld/broker/dtld_list_s001.do", checked: "2026-12-16" },
+  { c: "kr", tasks: ["finAdvice"], name: "제도권 금융회사 조회", by: "금융감독원 금융소비자 포털 파인", url: "https://fine.fss.or.kr/fine/fncco/systemFncCo/list.do?menuNo=900038", checked: "2026-12-16" },
+  { c: "jp", tasks: ["taxFiling", "taxAdvice"], name: "税理士情報検索サイト", by: "日本税理士会連合会", url: "https://www.zeirishikensaku.jp/", checked: "2026-12-16" },
+  { c: "jp", tasks: ["litigation"], name: "弁護士検索", by: "日本弁護士連合会", url: "https://member.nichibenren.or.jp/general_search", checked: "2026-12-16" },
+  { c: "jp", tasks: ["realty"], name: "宅地建物取引業者 検索", by: "国土交通省", url: "https://etsuran2.mlit.go.jp/TAKKEN/", checked: "2026-12-16" },
+  { c: "jp", tasks: ["finAdvice"], name: "免許・許可・登録等を受けている事業者一覧", by: "金融庁", url: "https://www.fsa.go.jp/menkyo/menkyo.html", checked: "2026-12-16" },
+  { c: "us", tasks: ["finAdvice"], name: "Investment Adviser Public Disclosure", by: "SEC", url: "https://adviserinfo.sec.gov/", checked: "2026-12-16" },
+  { c: "us", tasks: ["finAdvice"], name: "BrokerCheck", by: "FINRA", url: "https://brokercheck.finra.org/", checked: "2026-12-16" },
+  { c: "uk", tasks: ["litigation", "registry"], name: "Solicitors Register", by: "Solicitors Regulation Authority", url: "https://www.sra.org.uk/consumers/register/", checked: "2026-12-16" },
+  { c: "uk", tasks: ["finAdvice"], name: "Financial Services Register", by: "Financial Conduct Authority", url: "https://register.fca.org.uk/s/", checked: "2026-12-16" },
+  { c: "de", tasks: ["litigation"], name: "Bundesweites Amtliches Anwaltsverzeichnis", by: "Bundesrechtsanwaltskammer", url: "https://bravsearch.bea-brak.de/bravsearch/", checked: "2026-12-16" },
+  { c: "de", tasks: ["insSales", "finAdvice"], name: "Vermittlerregister", by: "DIHK (Versicherungs- und Finanzanlagenvermittler)", url: "https://www.vermittlerregister.info/", checked: "2026-12-16" },
+];
+export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) => r.c === c && r.tasks.includes(t));
+
 export const cell = (c: CountryId, t: TaskId): Cell | undefined => CELLS[c][t];
 export const statusOf = (c: CountryId, t: TaskId): Status | "none" => CELLS[c][t]?.s ?? "none";
 export const filledCount = (c?: CountryId) => (c ? Object.keys(CELLS[c]).length : COUNTRIES.reduce((n, x) => n + Object.keys(CELLS[x.id]).length, 0));

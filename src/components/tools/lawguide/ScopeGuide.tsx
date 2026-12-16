@@ -88,6 +88,20 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
           )}
           <p className="mt-3 leading-7">{a.body}</p>
           {a.caution && <p className="mt-2 text-sm leading-6">{a.caution}</p>}
+          {a.registers.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-muted-foreground">진짜 등록자인지 확인하는 공식 명부</p>
+              <ul className="mt-1 space-y-1">
+                {a.registers.map((r) => (
+                  <li key={r.url} className="break-words text-sm">
+                    <a className="font-semibold text-primary underline underline-offset-4" href={r.url} target="_blank" rel="noopener noreferrer"
+                      onClick={() => track("scope_register_open", { country, task, by: r.by })}>{r.name}</a>
+                    <span className="text-muted-foreground"> · {r.by}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {intent === "self" && country === "kr" && selfHref && (
             <p className="mt-2 text-sm"><a className="font-semibold text-primary underline underline-offset-4" href={selfHref}>한국은 할 일 순서와 무료 창구 길잡이에서 이어서 볼 수 있어요</a></p>
           )}

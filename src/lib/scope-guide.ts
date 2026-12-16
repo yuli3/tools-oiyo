@@ -1,7 +1,7 @@
 // "무엇을 하고 싶으세요?" 길잡이 (2026-12-16, 세운 "실무 오피스를 이걸로 교체").
 // 업무 범위 지도(src/data/world-pro-scope.ts)의 한 칸을 사용자가 하려는 일에 맞춘 한 문장으로 바꿔요.
 // 새 사실을 만들지 않아요. 칸이 없으면 "아직 못 읽었어요", 직접 하기는 데이터가 없어서 "아직 정리 전"으로만 답해요.
-import { CELLS, COUNTRIES, STATUS_LABEL, TASKS, statusOf, type CountryId, type Status, type TaskId } from "../data/world-pro-scope.ts";
+import { CELLS, COUNTRIES, STATUS_LABEL, TASKS, registersFor, statusOf, type CountryId, type Register, type Status, type TaskId } from "../data/world-pro-scope.ts";
 
 export type Intent = "hire" | "earn" | "self";
 export const INTENTS: { id: Intent; label: string }[] = [
@@ -27,6 +27,8 @@ export type GuideAnswer = {
   caution?: string;
   cite?: string;
   gap?: string;
+  /** 맡기기 전에 등록 여부를 확인하는 공식 명부 */
+  registers: Register[];
 };
 
 const HIRE: Record<Status, (c: string, t: string) => string> = {
@@ -47,7 +49,7 @@ export function guideAnswer(intent: Intent, country: CountryId, task: TaskId): G
   const t = TASKS.find((x) => x.id === task)!.name;
   const x = CELLS[country][task];
   const status = statusOf(country, task);
-  const base = { status, statusLabel: STATUS_LABEL[status], who: x?.who ?? [], cite: x?.cite, gap: x?.gap };
+  const base = { status, statusLabel: STATUS_LABEL[status], who: x?.who ?? [], cite: x?.cite, gap: x?.gap, registers: [] as Register[] };
   if (!x) return { ...base, title: `${c}의 ${t} 규칙은 아직 원문을 읽지 못했어요`, body: "읽기 전에는 답을 적지 않아요. 아래에서 같은 일을 다른 나라와 비교해 볼 수 있어요." };
   if (intent === "self") {
     return { ...base, who: [], title: `${c}에서 내 ${josa(t, "을", "를")} 직접 하는 규칙은 아직 정리하지 않았어요`, body: `지도는 남을 대신해 하는 일의 규칙만 담고 있어요. 참고로 남이 대신할 때는 이래요. ${x.ko}` };
@@ -59,6 +61,7 @@ export function guideAnswer(intent: Intent, country: CountryId, task: TaskId): G
     whoLabel: intent === "hire" ? "찾을 사람" : "필요한 자격·등록",
     body: x.ko,
     caution: intent === "hire" && s === "licensed" ? "자격 없는 사람에게 돈을 주고 맡기면 그 사람이 법을 어기는 일이 될 수 있어요. 맡기기 전에 등록 명부에서 확인하세요." : undefined,
+    registers: intent === "hire" ? registersFor(country, task) : [],
   };
 }
 
