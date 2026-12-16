@@ -1,6 +1,6 @@
 # 주요 나라 전문가 업무 범위 지도
 
-GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채운 칸 74/204. 웹: https://tools.oiyo.net/ko/world-pro-scope-map/ · MCP get_world_professional_scope
+GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채운 칸 75/204. 웹: https://tools.oiyo.net/ko/world-pro-scope-map/ · MCP get_world_professional_scope
 
 다른 나라에서 이 일을 누구에게 맡겨야 하는지, 돈을 받고 하려면 어떤 자격·등록이 필요한지 물으면 이 표의 칸과 근거를 함께 적는다. 칸이 없으면 "미확인"이라고 말하고 기억으로 채우지 않는다. "범위만 확인"은 자격 없는 사람 금지 조문을 읽지 못한 칸이다. 이 표는 남을 대신해 하는 일의 규칙이고, 본인이 직접 하는 규칙은 담고 있지 않다.
 
@@ -84,7 +84,7 @@ GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채
 - 투자·금융상품 자문: **자격·등록자만** — authorised person (FCA), exempt person. 투자자에게 하는 투자 조언은 규제 대상 활동이고, 인가받았거나 면제된 사람만 규제 대상 활동을 할 수 있어요. 근거: Financial Services and Markets Act 2000 s.19, Regulated Activities Order 2001 art.53(1) · 못 읽은 부분: art.53의 세부 요건과 면제 범위는 읽지 못했어요.
 - 보험 모집: 미확인
 
-## 독일 (de) 9/17
+## 독일 (de) 10/17
 
 - 세금 신고 대리: **자격·등록자만** — Steuerberater, Rechtsanwalt, Wirtschaftsprüfer, vereidigter Buchprüfer. 업으로 세무를 돕는 일은 법이 허락한 사람만 해요. 돈을 받지 않는 도움은 예외지만, 가족이 아닌 사람을 도울 때는 자격자의 지도가 있어야 해요. 근거: StBerG § 2 Abs. 1, § 3, § 6 Abs. 1 Nr. 2, Abs. 2
 - 세무 상담: **자격·등록자만** — Steuerberater, Rechtsanwalt, Wirtschaftsprüfer. 세무 상담도 '세무 도움'에 들어가 같은 사람만 해요. 근거: StBerG § 2 Abs. 1, § 3
@@ -92,11 +92,11 @@ GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채
 - 장부 작성: **조건부·일부만** — Buchhalter (kaufmännische Ausbildung + 3 Jahre). 계정과목표 만들기와 일상 거래 기장은 상업 직업교육 시험을 통과하고 3년 넘게(주 16시간 이상) 부기 일을 한 사람이 책임지면 할 수 있어요. 결산과 세금 신고는 여기에 없어요. 근거: StBerG § 6 Abs. 1 Nr. 1
 - 급여·사회보험 신고: **조건부·일부만** — Buchhalter (kaufmännische Ausbildung + 3 Jahre). 일상 급여 계산과 급여세 신고서 작성도 같은 조건으로 할 수 있어요. 근거: StBerG § 6 Abs. 1 Nr. 1
 - 노동 분쟁 대리: 미확인
-- 소송 대리: **조건부·일부만** — Rechtsanwalt. 주 법원(Landgericht)과 고등법원, 연방대법원에서는 당사자가 반드시 변호사를 세워야 해요. 그 아래 구법원(Amtsgericht)은 이 조항의 의무가 없어요. 근거: ZPO § 78 Abs. 1 · 못 읽은 부분: 구법원에서 누가 남을 대리할 수 있는지 정한 ZPO § 79는 읽지 못했어요.
+- 소송 대리: **자격·등록자만** — Rechtsanwalt, registrierter Inkassodienstleister (일부 절차). 주 법원 이상에서는 반드시 변호사를 세워야 해요. 구법원에서도 남을 대리할 수 있는 사람은 변호사와 법이 꼽은 사람뿐이에요. 회사 직원, 돈을 받지 않는 성인 가족, 소비자 단체, 등록한 채권 추심업자(일부 절차) 같은 경우예요. 근거: ZPO § 78 Abs. 1, § 79 Abs. 1·2
 - 등기: 미확인
 - 체류·비자 신청: 미확인
 - 행정 서류 대행: 미확인
-- 특허 출원: 미확인
+- 특허 출원: **범위만 확인** — Patentanwalt, Rechtsanwalt. 특허·실용신안·디자인·상표에 관해 남에게 조언하고 대리하는 일은 변리사(Patentanwalt)의 직무예요. 법원 밖 법률 서비스는 법이 허락한 사람만 할 수 있어요. 근거: PatAnwO § 3 Abs. 1·2, RDG § 3 · 못 읽은 부분: 특허청 출원 서류 작성만 돕는 일이 RDG § 2의 법률 서비스에 드는지는 읽지 못했어요.
 - 통관: 미확인
 - 부동산 중개: **자격·등록자만** — Immobilienmakler (Erlaubnis nach § 34c GewO). 업으로 토지·건물·주택 계약을 중개하거나 계약 기회를 알려 주려면 관할 관청의 허가를 받아야 해요. 근거: GewO § 34c Abs. 1 Nr. 1
 - 감정평가: 미확인
