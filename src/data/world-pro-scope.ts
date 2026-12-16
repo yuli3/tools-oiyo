@@ -365,6 +365,19 @@ export const AFTER_HIRE: AfterHire[] = [
 export const afterHireFor = (c: CountryId, t: TaskId) => (CELLS[c]?.[t] ? AFTER_HIRE.filter((r) => r.c === c && (r.tasks.length === 0 || r.tasks.includes(t))) : []);
 
 /**
+ * 「법원이 그은 선」 (2026-12-16). 전문가의 실제 불편: 자격 사이 경계를 넘어 형사 처벌까지 가는 일.
+ * 판례 원문(국가법령정보센터)에서 판시사항을 직접 읽은 것만 적어요.
+ */
+export type Boundary = { c: CountryId; tasks: TaskId[]; court: string; date: string; caseNo: string; url: string; ko: string; checked: string };
+export const BOUNDARY: Boundary[] = [
+  { c: "kr", tasks: ["labor", "litigation"], court: "대법원", date: "2022-01-13", caseNo: "2015도6329", url: "https://www.law.go.kr/판례/(2015도6329)", checked: "2026-12-16",
+    ko: "근로감독관에게 처벌을 구하는 고소·고발장을 대신 써서 내거나, 그걸 위한 법률상담을 하는 일은 공인노무사 직무가 아니에요. 고소당한 쪽이 수사 단계에서 내는 답변서를 대신 써 주는 일도 마찬가지예요. 이런 일은 변호사 영역이라 노무사가 돈을 받고 하면 변호사법 위반이 될 수 있어요." },
+  { c: "kr", tasks: ["labor", "litigation"], court: "대법원", date: "2022-01-13", caseNo: "2015도6326", url: "https://www.law.go.kr/판례/(2015도6326)", checked: "2026-12-16",
+    ko: "근로감독관이 특별사법경찰관으로서 중대재해를 수사하는 절차는 원칙적으로 형사소송법 절차예요. 노무사가 노동 관계 법령을 넘어 수사 절차(형사소송법)까지 상담하면 직무 범위를 벗어난 것이 될 수 있어요." },
+];
+export const boundaryFor = (c: CountryId, t: TaskId) => (CELLS[c]?.[t] ? BOUNDARY.filter((r) => r.c === c && r.tasks.includes(t)) : []);
+
+/**
  * "내 일을 직접 하기" 공식 창구 (2026-12-16). 본인이 직접 하거나 무료로 도움받는 정부·공공 창구만, 직접 열어 읽은 내용만 적어요.
  * what은 그 쪽에서 읽은 것만 쉬운 말로. 조건(소득 기준 등)은 읽은 그대로.
  */

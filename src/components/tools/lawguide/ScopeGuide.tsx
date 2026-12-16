@@ -127,6 +127,20 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
               </ul>
             </div>
           )}
+          {a.boundary.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-muted-foreground">법원이 그은 선</p>
+              <ul className="mt-1 space-y-2">
+                {a.boundary.map((b) => (
+                  <li key={b.caseNo} className="rounded-md border border-border p-3 text-sm">
+                    <a className="font-semibold text-primary underline underline-offset-4" href={b.url} target="_blank" rel="noopener noreferrer"
+                      onClick={() => track("scope_boundary_open", { country, task, case: b.caseNo })}>{b.court} {b.date} {b.caseNo}</a>
+                    <p className="mt-1 leading-6">{b.ko}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {a.afterHire.length > 0 && (
             <div className="mt-3">
               <p className="text-sm font-semibold text-muted-foreground">맡긴 뒤 문제가 생기면</p>
