@@ -371,8 +371,18 @@ export const afterHireFor = (c: CountryId, t: TaskId) => (CELLS[c]?.[t] ? AFTER_
 /** 그 기관이 직접 운영하는 창구. 기관 쪽에서 읽은 것만 적어요. */
 export type Channel = { kind: "phone" | "online" | "visit" | "chat" | "find" | "foreign" | "related"; label: string; url?: string; note?: string };
 export const CHANNEL_KIND: Record<Channel["kind"], string> = { phone: "전화", online: "온라인 상담·접수", visit: "방문", chat: "채팅·AI", find: "가까운 곳 찾기", foreign: "외국어", related: "함께 운영" };
-export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string; channels?: Channel[] };
+/** fee: 공식 누리집에 적힌 수수료(읽은 날 기준). lookalike: 사칭·대행 사이트 피해를 알린 공식 주의보. */
+export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string; channels?: Channel[]; fee?: string; lookalike?: Source };
+/** 한국소비자원 피해예방주의보(2026-09-03): 1372 전자여행허가 상담 51건 중 35건이 대행 사이트, 수수료 과다 30건, 공식보다 최대 30배. */
+export const ETA_WARN: Source = { label: "한국소비자원 피해예방주의보: 전자여행허가는 방문국 정부 공식 누리집에서 (2026-09-03)", url: "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004556088" };
+const ETA_WHAT = "비자 없이 여행 가기 전에 받는 전자여행허가는 본인이 공식 누리집이나 공식 앱에서 직접 신청해요. 검색 맨 위에 뜨는 대행 사이트는 공식 수수료의 몇 배를 받아요.";
 export const SELF_HELP: SelfHelp[] = [
+  { c: "us", tasks: ["visa"], name: "ESTA 공식 신청", by: "미국 세관국경보호청(CBP)", url: "https://esta.cbp.dhs.gov/esta", what: ETA_WHAT, free: false, fee: "USD 40.62", checked: "2026-12-16", lookalike: ETA_WARN },
+  { c: "uk", tasks: ["visa"], name: "UK ETA 공식 신청", by: "GOV.UK (Home Office)", url: "https://www.gov.uk/eta", what: ETA_WHAT, free: false, fee: "£20", checked: "2026-12-16", lookalike: ETA_WARN },
+  { c: "ca", tasks: ["visa"], name: "eTA 공식 신청", by: "캐나다 이민부(IRCC)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html", what: ETA_WHAT, free: false, fee: "CAN$7", checked: "2026-12-16", lookalike: ETA_WARN,
+    channels: [{ kind: "foreign", label: "한국어 안내", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply-ko.html" }] },
+  { c: "au", tasks: ["visa"], name: "Australian ETA 앱", by: "호주 내무부(Home Affairs)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601", what: ETA_WHAT, free: false, fee: "AUD 20 (앱 사용 서비스 요금, 다른 요금 없음)", checked: "2026-12-16", lookalike: ETA_WARN },
+  { c: "kr", tasks: ["visa"], name: "K-ETA 공식 신청 (한국에 오는 외국인)", by: "법무부 출입국·외국인정책본부", url: "https://www.k-eta.go.kr/", what: "비자 없이 한국에 오는 외국인은 K-ETA 누리집이나 K-ETA 앱에서만 신청해요. 고액 수수료를 받는 유사 대행·피싱 사이트를 누리집이 직접 경고해요. 한시 면제 국가는 누리집 공지를 보세요.", free: false, fee: "KRW 10,000", checked: "2026-12-16", lookalike: ETA_WARN },
   { c: "kr", tasks: ["taxFiling"], name: "홈택스", by: "국세청", url: "https://www.hometax.go.kr/", what: "본인 세금 신고와 연말정산 자료 조회, 소득금액증명 발급을 직접 해요.", free: true, checked: "2026-12-16",
     channels: [
       { kind: "phone", label: "국세상담센터 126", url: "https://call.nts.go.kr/", note: "국번 없이 126, 통화료는 거는 사람이 내요" },

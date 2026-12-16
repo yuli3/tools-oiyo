@@ -49,6 +49,8 @@ const faqs = [
                   ))}
                   {selfHelpFor(id, t.id).map((r) => (<>
                     <p class="break-words text-sm">직접 하기: <a class="font-semibold text-primary underline underline-offset-4" href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a> <span class="text-xs text-muted-foreground">· {r.by}</span> <span class="text-muted-foreground">{r.what}</span></p>
+                    {r.fee && <p class="text-sm">공식 수수료: <strong>{r.fee}</strong> <span class="text-xs text-muted-foreground">({r.checked} 공식 누리집에서 읽음)</span></p>}
+                    {r.lookalike && <p class="break-words text-xs text-muted-foreground">주소가 공식 누리집과 같은지 꼭 확인하세요. <a class="underline underline-offset-4" href={r.lookalike.url} target="_blank" rel="noopener noreferrer">{r.lookalike.label}</a></p>}
                     {r.channels && (
                       <ul class="ml-4 list-disc text-sm text-muted-foreground">
                         {r.channels.map((ch) => (

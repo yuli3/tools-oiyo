@@ -95,7 +95,9 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
                   <a className="font-semibold text-primary underline underline-offset-4 break-words" href={r.url} target="_blank" rel="noopener noreferrer"
                     onClick={() => track("scope_self_open", { country, task, by: r.by })}>{r.name}</a>
                   <span className="text-sm text-muted-foreground"> · {r.by}{r.free ? " · 무료" : ""}</span>
+                  {r.fee && <p className="mt-1 text-sm font-semibold">공식 수수료: {r.fee} <span className="font-normal text-muted-foreground">({r.checked} 공식 누리집에서 읽음)</span></p>}
                   <p className="mt-1 text-sm leading-6">{r.what}</p>
+                  {r.lookalike && <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">주소가 공식 누리집과 같은지 꼭 확인하세요. <a className="underline underline-offset-4" href={r.lookalike.url} target="_blank" rel="noopener noreferrer">{r.lookalike.label}</a></p>}
                   {r.channels && r.channels.length > 0 && (
                     <ul className="mt-2 space-y-1 text-sm">
                       {r.channels.map((ch) => (
