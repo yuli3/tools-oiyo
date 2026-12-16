@@ -127,3 +127,15 @@ test("맡긴 뒤 문제가 생기면: 채운 칸에만, 공식 주소만, 맡기
   assert.ok(guideAnswer("hire", "kr", "litigation").afterHire.length >= 3);
   assert.equal(guideAnswer("earn", "kr", "litigation").afterHire.length, 0);
 });
+
+test("전자여행허가: 공식 누리집·공식 수수료·사칭 주의보", async () => {
+  const { SELF_HELP, selfHelpFor, ETA_WARN } = await import("./world-pro-scope.ts");
+  const eta = SELF_HELP.filter((r) => r.fee);
+  assert.ok(eta.length >= 5);
+  for (const r of eta) {
+    assert.match(r.url, /^https:\/\/(esta\.cbp\.dhs\.gov|www\.gov\.uk|www\.canada\.ca|immi\.homeaffairs\.gov\.au|www\.k-eta\.go\.kr)\//, r.url);
+    assert.equal(r.lookalike?.url, ETA_WARN.url);
+  }
+  assert.match(ETA_WARN.url, /^https:\/\/www\.kca\.go\.kr\//);
+  assert.equal(selfHelpFor("ca", "visa")[0].fee, "CAN$7");
+});
