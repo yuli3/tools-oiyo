@@ -139,3 +139,12 @@ test("전자여행허가: 공식 누리집·공식 수수료·사칭 주의보",
   assert.match(ETA_WARN.url, /^https:\/\/www\.kca\.go\.kr\//);
   assert.equal(selfHelpFor("ca", "visa")[0].fee, "CAN$7");
 });
+
+test("법원이 그은 선: 판례 원문 주소, 채운 칸에만, 모든 의도에", async () => {
+  const { BOUNDARY, boundaryFor } = await import("./world-pro-scope.ts");
+  for (const b of BOUNDARY) { assert.match(b.url, /^https:\/\/www\.law\.go\.kr\/판례\//); assert.match(b.date, /^\d{4}-\d{2}-\d{2}$/); }
+  assert.equal(boundaryFor("kr", "labor").length, 2);
+  assert.equal(boundaryFor("jp", "labor").length, 0);
+  const { guideAnswer } = await import("../lib/scope-guide.ts");
+  assert.equal(guideAnswer("earn", "kr", "labor").boundary.length, 2);
+});

@@ -1,7 +1,7 @@
 // "무엇을 하고 싶으세요?" 길잡이 (2026-12-16, 세운 "실무 오피스를 이걸로 교체").
 // 업무 범위 지도(src/data/world-pro-scope.ts)의 한 칸을 사용자가 하려는 일에 맞춘 한 문장으로 바꿔요.
 // 새 사실을 만들지 않아요. 칸이 없으면 "아직 못 읽었어요", 직접 하기는 데이터가 없어서 "아직 정리 전"으로만 답해요.
-import { CELLS, COUNTRIES, STATUS_LABEL, TASKS, afterHireFor, registersFor, selfHelpFor, sourcesFor, statusOf, type CountryId, type AfterHire, type Register, type SelfHelp, type Source, type Status, type TaskId } from "../data/world-pro-scope.ts";
+import { CELLS, COUNTRIES, STATUS_LABEL, TASKS, afterHireFor, boundaryFor, registersFor, selfHelpFor, sourcesFor, statusOf, type CountryId, type AfterHire, type Boundary, type Register, type SelfHelp, type Source, type Status, type TaskId } from "../data/world-pro-scope.ts";
 
 export type Intent = "hire" | "earn" | "self";
 export const INTENTS: { id: Intent; label: string }[] = [
@@ -35,6 +35,8 @@ export type GuideAnswer = {
   sources: Source[];
   /** 맡긴 뒤 문제가 생기면 찾을 공식 창구 */
   afterHire: AfterHire[];
+  /** 자격 사이 경계를 법원이 정한 판례 */
+  boundary: Boundary[];
 };
 
 const HIRE: Record<Status, (c: string, t: string) => string> = {
@@ -55,7 +57,7 @@ export function guideAnswer(intent: Intent, country: CountryId, task: TaskId): G
   const t = TASKS.find((x) => x.id === task)!.name;
   const x = CELLS[country][task];
   const status = statusOf(country, task);
-  const base = { status, statusLabel: STATUS_LABEL[status], who: x?.who ?? [], cite: x?.cite, gap: x?.gap, registers: [] as Register[], selfHelp: [] as SelfHelp[], sources: x ? sourcesFor(country, task) : [], afterHire: [] as AfterHire[] };
+  const base = { status, statusLabel: STATUS_LABEL[status], who: x?.who ?? [], cite: x?.cite, gap: x?.gap, registers: [] as Register[], selfHelp: [] as SelfHelp[], sources: x ? sourcesFor(country, task) : [], afterHire: [] as AfterHire[], boundary: x ? boundaryFor(country, task) : [] };
   const help = intent === "self" ? selfHelpFor(country, task) : [];
   if (help.length) {
     return { ...base, who: [], selfHelp: help, title: `${c}에서 내 ${josa(t, "은", "는")} 이 공식 창구에서 직접 할 수 있어요`, body: x ? `남이 대신할 때의 규칙도 함께 보세요. ${x.ko}` : "남이 대신할 때의 규칙은 아직 원문을 읽지 못했어요." };
