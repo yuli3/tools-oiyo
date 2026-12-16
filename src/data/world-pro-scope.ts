@@ -112,6 +112,8 @@ export const CELLS: Record<CountryId, Row> = {
   },
   us: {
     taxFiling: { s: "partial", who: ["PTIN holder", "Enrolled Agent", "CPA", "Attorney"], ko: "돈을 받고 연방 신고서를 만들려면 PTIN만 있으면 되고 자격증은 요구하지 않아요. IRS 앞에서 제한 없이 대리하는 것은 변호사·CPA·Enrolled Agent뿐이에요.", cite: "IRS PTIN requirements for tax return preparers (2026-10-29), 31 CFR 10.3 (Circular 230)", from: "new", gap: "주마다 따로 두는 신고 대행인 등록 제도는 읽지 못했어요." },
+    audit: { s: "partial", who: ["registered public accounting firm (PCAOB)"], ko: "상장회사와 증권 브로커·딜러의 감사 보고서는 공개회사회계감독위원회(PCAOB)에 등록한 회계법인만 만들 수 있어요.", cite: "15 U.S.C. § 7212(a) (Sarbanes-Oxley Act § 102)", from: "new", gap: "비상장 회사 감사를 정하는 주별 공인회계사법은 읽지 못했어요." },
+    finAdvice: { s: "licensed", who: ["registered investment adviser (SEC)", "state-registered investment adviser"], ko: "투자 자문업자는 등록하지 않으면 업무를 할 수 없어요. 고객이 모두 같은 주에 사는 소규모 자문업자 같은 예외는 주에 등록해요.", cite: "15 U.S.C. § 80b-3(a)·(b), § 80b-3a (Investment Advisers Act § 203)", from: "new", gap: "주 등록 기준(운용 자산 규모)의 세부는 읽지 못했어요." },
     visa: { s: "partial", who: ["Attorney", "Accredited representative (recognized organization)"], ko: "이민 절차에서 남을 대리할 수 있는 사람은 규정이 정해 둬요. 미국 변호사, 감독을 받는 로스쿨 학생·졸업생, 인정된 단체의 공인 대리인 등이에요.", cite: "8 CFR 292.1(a)", from: "new", gap: "(a)(3)과 서류 작성만 돕는 사람에 대한 주별 규칙은 읽지 못했어요." },
     patent: { s: "licensed", who: ["Registered patent attorney", "Registered patent agent", "Attorney (trademark)"], ko: "특허 사건에서 남을 대리하는 일은 USPTO에 등록한 사람만 해요. 상표 사건은 변호사가 등록 없이 대리할 수 있어요.", cite: "37 CFR 11.5, 11.10(a), 11.14(a)", from: "new" },
     customs: { s: "licensed", who: ["Licensed customs broker"], ko: "남을 위해 통관 업무를 하려면 면허를 받아야 해요. 자기 물건을 직접 통관하는 수입자·수출자와 브로커의 직원은 면허가 필요 없어요.", cite: "19 CFR 111.2(a)", from: "new" },
@@ -121,10 +123,11 @@ export const CELLS: Record<CountryId, Row> = {
     audit: { s: "licensed", who: ["statutory auditor (recognised supervisory body member)"], ko: "법정 감사인은 인정된 감독 단체의 회원이고 그 단체 규칙으로 자격이 있어야 해요.", cite: "Companies Act 2006 s.1212(1)", from: "new" },
     bookkeeping: { s: "partial", who: ["accountancy service provider"], ko: "자격증 요건은 안내에 없어요. 장부 작성·결산 서비스를 하면 자금세탁방지 감독을 받아야 해서 HMRC나 전문 단체에 등록해요.", cite: "gov.uk Money laundering regulations: accountancy service provider registration", from: "new" },
     payroll: { s: "partial", who: ["payroll agent"], ko: "회계 서비스나 세무 조언을 함께 하는 급여 대행은 자금세탁방지 감독 등록 대상이에요.", cite: "gov.uk Money laundering regulations: accountancy service provider registration", from: "new", gap: "급여 대행만 할 때의 규칙은 일부 예외만 읽었어요." },
-    litigation: { s: "licensed", who: ["authorised person (solicitor, barrister 등)"], ko: "소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 4", from: "new", gap: "누가 할 수 있는지 정한 s.13과 벌칙 s.14는 읽지 못했어요." },
-    registry: { s: "licensed", who: ["authorised person"], ko: "토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요.", cite: "Legal Services Act 2007 s.12(1), Schedule 2 para 5", from: "new", gap: "누가 할 수 있는지 정한 s.13은 읽지 못했어요." },
+    litigation: { s: "licensed", who: ["authorised person (solicitor, barrister 등)"], ko: "소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요. 인가받은 사람이나 면제된 사람만 할 수 있고, 자격 없이 하면 범죄예요.", cite: "Legal Services Act 2007 s.12(1), s.13(2), s.14(1), Schedule 2 para 4", from: "new" },
+    registry: { s: "licensed", who: ["authorised person"], ko: "토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요. 인가받은 사람이나 면제된 사람만 할 수 있어요.", cite: "Legal Services Act 2007 s.12(1), s.13(2), s.14(1), Schedule 2 para 5", from: "new" },
     visa: { s: "licensed", who: ["IAA registered adviser", "solicitor", "barrister"], ko: "이민 상담을 하는 사람은 모두 IAA에 등록했거나 승인된 전문 단체 회원이어야 해요.", cite: "gov.uk Find an immigration adviser", from: "new" },
     patent: { s: "open", who: ["registered patent attorney (이름 사용만 제한)"], ko: "특허 출원 대리 일 자체는 누구나 할 수 있어요. 다만 등록하지 않은 사람은 patent agent나 patent attorney라는 이름을 쓸 수 없어요.", cite: "Copyright, Designs and Patents Act 1988 s.274(1), s.276(1)", from: "new", gap: "Legal Services Act 2007과 유럽특허조약에 따른 제한은 읽지 못했어요." },
+    realty: { s: "open", who: ["estate agent (면허 없음, 부적격자는 금지 명령)"], ko: "부동산 중개에 면허 제도가 없어요. 사기·폭력 같은 범죄나 차별을 한 사람은 감독 기관이 중개 일을 못 하게 금지 명령을 내려요. 최소 역량 기준을 정할 수 있는 조항은 아직 시행되지 않았어요.", cite: "Estate Agents Act 1979 s.3(1), s.22(1) (prospective)", from: "new", gap: "분쟁 조정 제도 가입 의무와 자금세탁방지 등록은 읽지 못했어요." },
     finAdvice: { s: "licensed", who: ["authorised person (FCA)", "exempt person"], ko: "투자자에게 하는 투자 조언은 규제 대상 활동이고, 인가받았거나 면제된 사람만 규제 대상 활동을 할 수 있어요.", cite: "Financial Services and Markets Act 2000 s.19, Regulated Activities Order 2001 art.53(1)", from: "new", gap: "art.53의 세부 요건과 면제 범위는 읽지 못했어요." },
   },
   de: {
@@ -200,6 +203,46 @@ export const COUNTRY_LINKS: Record<CountryId, { href: string; label: string }[]>
   ca: [{ href: "/en/canada-express-entry-crs-calculator/", label: "캐나다 Express Entry CRS 점수" }],
   au: [{ href: "/en/australia-skilled-visa-points-calculator/", label: "호주 기술이민 점수" }],
 };
+
+/**
+ * 맡기기 전에 "진짜 등록자인지" 확인하는 공식 명부 (2026-12-16, 세운 "불편 해결·공익·수익").
+ * 규칙: 감독기관·법정 등록 단체가 운영하는 명부만, 직접 열어 본 주소만 적어요. 민간 소개 사이트는 넣지 않아요.
+ */
+export type Register = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; checked: string };
+export const REGISTERS: Register[] = [
+  { c: "kr", tasks: ["litigation"], name: "변호사 검색", by: "대한변호사협회", url: "https://www.koreanbar.or.kr/pages/search/search1.asp", checked: "2026-12-16" },
+  { c: "kr", tasks: ["taxFiling", "taxAdvice"], name: "세무사 찾기", by: "한국세무사회", url: "https://www.kacta.or.kr/kacpta_view/kac_search/taxaccountant_n.asp", checked: "2026-12-16" },
+  { c: "kr", tasks: ["realty"], name: "부동산 중개업 조회", by: "국토교통부 브이월드(전국 지자체 등록 정보)", url: "https://www.vworld.kr/dtld/broker/dtld_list_s001.do", checked: "2026-12-16" },
+  { c: "kr", tasks: ["finAdvice"], name: "제도권 금융회사 조회", by: "금융감독원 금융소비자 포털 파인", url: "https://fine.fss.or.kr/fine/fncco/systemFncCo/list.do?menuNo=900038", checked: "2026-12-16" },
+  { c: "jp", tasks: ["taxFiling", "taxAdvice"], name: "税理士情報検索サイト", by: "日本税理士会連合会", url: "https://www.zeirishikensaku.jp/", checked: "2026-12-16" },
+  { c: "jp", tasks: ["litigation"], name: "弁護士検索", by: "日本弁護士連合会", url: "https://member.nichibenren.or.jp/general_search", checked: "2026-12-16" },
+  { c: "jp", tasks: ["realty"], name: "宅地建物取引業者 検索", by: "国土交通省", url: "https://etsuran2.mlit.go.jp/TAKKEN/", checked: "2026-12-16" },
+  { c: "jp", tasks: ["finAdvice"], name: "免許・許可・登録等を受けている事業者一覧", by: "金融庁", url: "https://www.fsa.go.jp/menkyo/menkyo.html", checked: "2026-12-16" },
+  { c: "us", tasks: ["finAdvice"], name: "Investment Adviser Public Disclosure", by: "SEC", url: "https://adviserinfo.sec.gov/", checked: "2026-12-16" },
+  { c: "us", tasks: ["finAdvice"], name: "BrokerCheck", by: "FINRA", url: "https://brokercheck.finra.org/", checked: "2026-12-16" },
+  { c: "uk", tasks: ["litigation", "registry"], name: "Solicitors Register", by: "Solicitors Regulation Authority", url: "https://www.sra.org.uk/consumers/register/", checked: "2026-12-16" },
+  { c: "uk", tasks: ["finAdvice"], name: "Financial Services Register", by: "Financial Conduct Authority", url: "https://register.fca.org.uk/s/", checked: "2026-12-16" },
+  { c: "de", tasks: ["litigation"], name: "Bundesweites Amtliches Anwaltsverzeichnis", by: "Bundesrechtsanwaltskammer", url: "https://bravsearch.bea-brak.de/bravsearch/", checked: "2026-12-16" },
+  { c: "de", tasks: ["insSales", "finAdvice"], name: "Vermittlerregister", by: "DIHK (Versicherungs- und Finanzanlagenvermittler)", url: "https://www.vermittlerregister.info/", checked: "2026-12-16" },
+];
+export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) => r.c === c && r.tasks.includes(t));
+
+/**
+ * "내 일을 직접 하기" 공식 창구 (2026-12-16). 본인이 직접 하거나 무료로 도움받는 정부·공공 창구만, 직접 열어 읽은 내용만 적어요.
+ * what은 그 쪽에서 읽은 것만 쉬운 말로. 조건(소득 기준 등)은 읽은 그대로.
+ */
+export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string };
+export const SELF_HELP: SelfHelp[] = [
+  { c: "kr", tasks: ["taxFiling"], name: "홈택스", by: "국세청", url: "https://www.hometax.go.kr/", what: "본인 세금 신고와 연말정산 자료 조회, 소득금액증명 발급을 직접 해요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation"], name: "전자소송포털", by: "대법원", url: "https://ecfs.scourt.go.kr/", what: "대리인 없이 본인 사건의 서류를 내고, 송달 문서와 사건 진행을 직접 확인해요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation", "labor"], name: "대한법률구조공단", by: "법무부 산하 공단", url: "https://www.klac.or.kr/", what: "방문·화상 상담 예약, 사이버 상담, 법률 서식과 「혼자하는 소송」 안내가 있어요.", free: true, checked: "2026-12-16" },
+  { c: "jp", tasks: ["taxFiling"], name: "確定申告書等作成コーナー", by: "国税庁", url: "https://www.keisan.nta.go.jp/", what: "본인 확정신고서와 결산서를 국세청 작성 코너에서 직접 만들어요. 2026년분 코너는 2027년 1월 상순에 열 예정이에요.", free: true, checked: "2026-12-16" },
+  { c: "jp", tasks: ["litigation", "registry", "labor"], name: "法テラス 無料法律相談", by: "日本司法支援センター", url: "https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html", what: "수입과 자산이 기준 이하인 사람은 변호사·司法書士 무료 법률상담을 한 번에 30분, 같은 문제로 3번까지 받아요. 미리 예약해요.", free: true, checked: "2026-12-16" },
+  { c: "us", tasks: ["taxFiling"], name: "VITA / TCE", by: "IRS", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", what: "기본 세금 신고서를 무료로 만들어 줘요. 대체로 소득이 약 70,244달러 이하인 사람, 장애가 있는 사람, 영어가 서툰 사람이 대상이고, TCE는 60세 이상을 도와요.", free: true, checked: "2026-12-16" },
+  { c: "uk", tasks: ["taxFiling"], name: "File your Self Assessment tax return online", by: "HMRC (GOV.UK)", url: "https://www.gov.uk/log-in-file-self-assessment-tax-return", what: "자영업자나 임대 소득이 있는 사람은 Self Assessment 신고서를 온라인으로 직접 내요. 기한을 넘기면 벌금이 있어요.", free: true, checked: "2026-12-16" },
+  { c: "de", tasks: ["taxFiling"], name: "ELSTER", by: "Finanzverwaltung (온라인 세무서)", url: "https://www.elster.de/eportal/start", what: "계정을 만들고 세금 신고를 온라인으로 직접 내요. 인쇄와 우편이 필요 없어요.", free: true, checked: "2026-12-16" },
+];
+export const selfHelpFor = (c: CountryId, t: TaskId) => SELF_HELP.filter((r) => r.c === c && r.tasks.includes(t));
 
 export const cell = (c: CountryId, t: TaskId): Cell | undefined => CELLS[c][t];
 export const statusOf = (c: CountryId, t: TaskId): Status | "none" => CELLS[c][t]?.s ?? "none";

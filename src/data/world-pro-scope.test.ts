@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { CELLS, COUNTRIES, COUNTRY_LINKS, STATUS_LABEL, TASKS, filledCount, statusOf, totalCells } from "./world-pro-scope.ts";
+import { CELLS, COUNTRIES, COUNTRY_LINKS, REGISTERS, STATUS_LABEL, TASKS, filledCount, registersFor, SELF_HELP, selfHelpFor, statusOf, totalCells } from "./world-pro-scope.ts";
 
 test("업무 범위 지도: 나라 12곳, 일 17가지, 칸 키가 모두 목록에 있어요", () => {
   assert.equal(COUNTRIES.length, 12);
@@ -61,10 +61,38 @@ test("하고 싶은 일 길잡이: 칸에서만 답하고, 없는 칸과 직접 
   assert.equal(none.status, "none");
   assert.equal(none.who.length, 0);
   assert.match(none.title, /읽지 못했어요/);
-  const self = guideAnswer("self", "kr", "taxFiling");
+  const self = guideAnswer("self", "kr", "audit");
   assert.match(self.title, /아직 정리하지 않았어요/);
   assert.equal(self.who.length, 0);
   const n = statusCounts(allCells());
   assert.equal(n.licensed + n.partial + n.open + n.half, filledCount());
   assert.equal(n.none, totalCells - filledCount());
+});
+
+test("확인 명부: 공식 주소만, 채운 칸에만 붙고, 맡기기 답에만 나와요", async () => {
+  for (const r of REGISTERS) {
+    assert.match(r.url, /^https:\/\//, r.name);
+    assert.match(r.checked, /^\d{4}-\d{2}-\d{2}$/);
+    for (const t of r.tasks) assert.ok(CELLS[r.c][t], `${r.c}.${t} 칸 없이 명부만 있으면 안 돼요`);
+  }
+  assert.equal(new Set(REGISTERS.map((r) => `${r.c}|${r.url}`)).size, REGISTERS.length);
+  assert.equal(registersFor("de", "insSales")[0].name, "Vermittlerregister");
+  const { guideAnswer } = await import("../lib/scope-guide.ts");
+  assert.ok(guideAnswer("hire", "kr", "litigation").registers.some((r) => r.by === "대한변호사협회"));
+  assert.equal(guideAnswer("earn", "kr", "litigation").registers.length, 0);
+  assert.equal(guideAnswer("hire", "fr", "realty").registers.length, 0);
+});
+
+test("직접 하기 창구: 공식 주소, 채운 칸에만, 직접 하기 답에만 나와요", async () => {
+  for (const r of SELF_HELP) {
+    assert.match(r.url, /^https:\/\//, r.name);
+    assert.match(r.what, /요\.$/, r.name);
+    for (const t of r.tasks) assert.ok(CELLS[r.c][t], `${r.c}.${t}`);
+  }
+  assert.ok(selfHelpFor("us", "taxFiling").some((r) => r.by === "IRS"));
+  const { guideAnswer } = await import("../lib/scope-guide.ts");
+  const a = guideAnswer("self", "jp", "taxFiling");
+  assert.match(a.title, /직접 할 수 있어요/);
+  assert.equal(a.selfHelp[0].by, "国税庁");
+  assert.equal(guideAnswer("hire", "jp", "taxFiling").selfHelp.length, 0);
 });
