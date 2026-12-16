@@ -1,7 +1,7 @@
 // "무엇을 하고 싶으세요?" 길잡이 (2026-12-16). 실무 오피스 입구이자 업무 범위 지도의 첫 화면이에요.
 // 하고 싶은 것(맡기기·돈 벌기·직접 하기) × 일 × 나라를 고르면 지도 한 칸에서 답을 만들어요. 답 문장은 src/lib/scope-guide.ts.
 import { useEffect, useState, type CSSProperties } from "react";
-import { CHANNEL_KIND, COUNTRIES, COUNTRY_LINKS, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, statusOf, totalCells, type CountryId, type Status, type TaskId } from "../../../data/world-pro-scope";
+import { AFTER_HIRE_WHY, CHANNEL_KIND, COUNTRIES, COUNTRY_LINKS, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, statusOf, totalCells, type CountryId, type Status, type TaskId } from "../../../data/world-pro-scope";
 import { INTENTS, allCells, guideAnswer, josa, statusCounts, type Intent } from "../../../lib/scope-guide";
 import { track } from "../viz/track";
 
@@ -120,6 +120,33 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
                     <a className="font-semibold text-primary underline underline-offset-4" href={r.url} target="_blank" rel="noopener noreferrer"
                       onClick={() => track("scope_register_open", { country, task, by: r.by })}>{r.name}</a>
                     <span className="text-muted-foreground"> · {r.by}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {a.afterHire.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-muted-foreground">맡긴 뒤 문제가 생기면</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">한국소비자원에 들어온 법률서비스 피해 구제 신청은 사건 방치, 상담과 다른 계약, 보수 다툼이 많았어요 (<a className="underline underline-offset-4" href={AFTER_HIRE_WHY.url} target="_blank" rel="noopener noreferrer">법률신문 보도</a>). 계약 전에 착수금·성공보수·환불 조건을 글로 받아 두세요.</p>
+              <ul className="mt-2 space-y-3">
+                {a.afterHire.map((r) => (
+                  <li key={r.url + r.name} className="rounded-md border border-border p-3">
+                    <a className="font-semibold text-primary underline underline-offset-4 break-words" href={r.url} target="_blank" rel="noopener noreferrer"
+                      onClick={() => track("scope_after_open", { country, task, by: r.by })}>{r.name}</a>
+                    <span className="text-sm text-muted-foreground"> · {r.by}</span>
+                    <p className="mt-1 text-sm leading-6">{r.what}</p>
+                    {r.channels && r.channels.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-sm">
+                        {r.channels.map((ch) => (
+                          <li key={ch.label} className="break-words">
+                            <span className="text-muted-foreground">{CHANNEL_KIND[ch.kind]} · </span>
+                            {ch.url ? <a className="text-primary underline underline-offset-4" href={ch.url} target="_blank" rel="noopener noreferrer">{ch.label}</a> : <span>{ch.label}</span>}
+                            {ch.note && <span className="text-muted-foreground"> ({ch.note})</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

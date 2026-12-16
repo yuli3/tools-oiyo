@@ -2,7 +2,7 @@
 // 나라별 전문가 업무 범위 쪽 12개 (2026-12-08). 표 쪽(/ko/world-pro-scope-map/)과 같은 데이터를 써요.
 // 자바스크립트 없이 읽히게 정적 목록으로 그려요.
 import KrFinancePage from "../../components/KrFinancePage.astro";
-import { CELLS, COUNTRIES, COUNTRY_LINKS, FROM_LABEL, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, registersFor, selfHelpFor, sourcesFor, CHANNEL_KIND, type CountryId } from "../../data/world-pro-scope";
+import { CELLS, COUNTRIES, COUNTRY_LINKS, FROM_LABEL, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, afterHireFor, registersFor, selfHelpFor, sourcesFor, CHANNEL_KIND, type CountryId } from "../../data/world-pro-scope";
 
 export function getStaticPaths() {
   return COUNTRIES.map((c) => ({ params: { country: c.id } }));
@@ -49,6 +49,16 @@ const faqs = [
                   ))}
                   {selfHelpFor(id, t.id).map((r) => (<>
                     <p class="break-words text-sm">직접 하기: <a class="font-semibold text-primary underline underline-offset-4" href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a> <span class="text-xs text-muted-foreground">· {r.by}</span> <span class="text-muted-foreground">{r.what}</span></p>
+                    {r.channels && (
+                      <ul class="ml-4 list-disc text-sm text-muted-foreground">
+                        {r.channels.map((ch) => (
+                          <li class="break-words">{CHANNEL_KIND[ch.kind]} · {ch.url ? <a class="text-primary underline underline-offset-4" href={ch.url} target="_blank" rel="noopener noreferrer">{ch.label}</a> : ch.label}{ch.note && ` (${ch.note})`}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </>))}
+                  {afterHireFor(id, t.id).map((r) => (<>
+                    <p class="break-words text-sm">맡긴 뒤 문제가 생기면: <a class="font-semibold text-primary underline underline-offset-4" href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a> <span class="text-xs text-muted-foreground">· {r.by}</span> <span class="text-muted-foreground">{r.what}</span></p>
                     {r.channels && (
                       <ul class="ml-4 list-disc text-sm text-muted-foreground">
                         {r.channels.map((ch) => (

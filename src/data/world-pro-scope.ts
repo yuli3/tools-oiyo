@@ -322,6 +322,7 @@ export const sourcesFor = (c: CountryId, t: TaskId): Source[] => SOURCES[c]?.[t]
 export type Register = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; checked: string };
 export const REGISTERS: Register[] = [
   { c: "kr", tasks: ["litigation"], name: "변호사 검색", by: "대한변호사협회", url: "https://www.koreanbar.or.kr/pages/search/search1.asp", checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation"], name: "변호사 징계내역", by: "대한변호사협회", url: "https://www.koreanbar.or.kr/pages/discipline/list.asp", checked: "2026-12-16" },
   { c: "kr", tasks: ["taxFiling", "taxAdvice"], name: "세무사 찾기", by: "한국세무사회", url: "https://www.kacta.or.kr/kacpta_view/kac_search/taxaccountant_n.asp", checked: "2026-12-16" },
   { c: "kr", tasks: ["realty"], name: "부동산 중개업 조회", by: "국토교통부 브이월드(전국 지자체 등록 정보)", url: "https://www.vworld.kr/dtld/broker/dtld_list_s001.do", checked: "2026-12-16" },
   { c: "kr", tasks: ["finAdvice"], name: "제도권 금융회사 조회", by: "금융감독원 금융소비자 포털 파인", url: "https://fine.fss.or.kr/fine/fncco/systemFncCo/list.do?menuNo=900038", checked: "2026-12-16" },
@@ -342,6 +343,26 @@ export const REGISTERS: Register[] = [
   { c: "de", tasks: ["insSales", "finAdvice"], name: "Vermittlerregister", by: "DIHK (Versicherungs- und Finanzanlagenvermittler)", url: "https://www.vermittlerregister.info/", checked: "2026-12-16" },
 ];
 export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) => r.c === c && r.tasks.includes(t));
+
+/**
+ * 「맡긴 뒤 문제가 생기면」 (2026-12-16). 세운 요청: "시민들의 실제 불편함과 전문가들의 실제 불편함을 해결".
+ * 왜: 한국소비자원에 들어온 법률서비스 피해 구제 신청은 사건 방치, 상담과 다른 계약, 보수 분쟁이 많았다(법률신문 보도, AFTER_HIRE_WHY).
+ * 법령 원문이나 기관 쪽에서 직접 읽은 창구만 적어요. tasks가 비면 그 나라의 모든 일에 보여요.
+ */
+export type AfterHire = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; checked: string; cite?: Source; channels?: Channel[] };
+export const AFTER_HIRE_WHY: Source = { label: "법률신문 2026 보도: 한국소비자원 법률서비스 피해 구제 신청 유형", url: "https://www.lawtimes.co.kr/news/articleView.html?idxno=216090" };
+export const AFTER_HIRE: AfterHire[] = [
+  { c: "kr", tasks: ["litigation"], name: "수임료 분쟁 조정 신청", by: "각 지방변호사회 분쟁조정위원회", url: "https://www.koreanbar.or.kr/pages/introduce/role_5.asp", what: "착수금·성공보수 같은 수임료 다툼은 의뢰인이 지방변호사회에 조정을 신청할 수 있어요. 위원회가 양쪽을 조사해 조정안을 권고해요.", checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation"], name: "징계개시 청원", by: "소속 지방변호사회장 → 대한변호사협회장", url: "https://www.law.go.kr/법령/변호사법/제97조의3", what: "의뢰인과 그 가족은 맡긴 변호사에게 징계 사유가 있으면 소속 지방변호사회장에게 징계개시 신청을 청원할 수 있어요. 기각되거나 3개월이 지나도 결정이 없으면 대한변호사협회장에게 다시 청원해요.", checked: "2026-12-16", cite: krLaw("변호사법", "제97조의3"),
+    channels: [{ kind: "related", label: "변호사 징계내역 보기", url: "https://www.koreanbar.or.kr/pages/discipline/list.asp" }] },
+  { c: "kr", tasks: [], name: "1372소비자상담센터", by: "공정거래위원회", url: "https://www.ccn.go.kr/", what: "돈을 내고 맡긴 서비스로 피해를 입었으면 전화나 인터넷으로 소비자 상담을 신청해요. 상담 사례와 소비자 분쟁 해결 기준도 찾아볼 수 있어요.", checked: "2026-12-16",
+    channels: [
+      { kind: "phone", label: "국번 없이 1372", note: "통화료는 거는 사람이 내요" },
+      { kind: "online", label: "인터넷 상담신청", url: "https://www.ccn.go.kr/contents/view.ccn?gSiteCode=2&gMenuCode=3&nMenuCode=54" },
+      { kind: "related", label: "손말이음센터(청각·언어 장애인 중계)", url: "https://107.relaycall.or.kr/user/main" },
+    ] },
+];
+export const afterHireFor = (c: CountryId, t: TaskId) => (CELLS[c]?.[t] ? AFTER_HIRE.filter((r) => r.c === c && (r.tasks.length === 0 || r.tasks.includes(t))) : []);
 
 /**
  * "내 일을 직접 하기" 공식 창구 (2026-12-16). 본인이 직접 하거나 무료로 도움받는 정부·공공 창구만, 직접 열어 읽은 내용만 적어요.
