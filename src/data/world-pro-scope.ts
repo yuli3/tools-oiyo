@@ -155,9 +155,9 @@ export const CELLS: Record<CountryId, Row> = {
     taxAdvice: { s: "partial", who: ["涉税专业服务机构"], ko: "일반 세무 상담과 전문 세무 고문도 같은 기관들이 하는 '세무 전문 서비스'에 들어가요.", cite: "国家税务总局令第58号", from: "pack" },
   },
   tw: {
-    taxFiling: { s: "half", who: ["記帳士", "會計師"], ko: "記帳士는 등록 지역에서 세금 신고를 대리해요(소득세 감사 인증 신고와 불복은 빠져요). 會計師는 세무 사건 대리와 불복까지 해요.", cite: "記帳士法第13條, 會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+    taxFiling: { s: "half", who: ["記帳士", "會計師"], ko: "記帳士는 등록 지역에서 세금 신고를 대리해요(소득세 감사 인증 신고와 불복은 빠져요). 會計師는 세무 사건 대리와 불복까지 해요.", cite: "記帳士法第13條, 會計師法第39條, 第69條", from: "pack", gap: "영리사업소득세 신고의 인증(簽證)은 會計師만 해요(제69조). 일반 신고 대리를 자격 없는 사람에게 금지하는 조문은 읽지 못했어요." },
     taxAdvice: { s: "half", who: ["記帳士", "會計師"], ko: "세무 상담은 두 자격의 업무 범위에 모두 들어 있어요.", cite: "記帳士法第13條, 會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
-    audit: { s: "half", who: ["會計師"], ko: "재무 보고서 인증은 會計師 업무예요.", cite: "會計師法第39條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
+    audit: { s: "licensed", who: ["會計師"], ko: "재무 보고서 인증(簽證)은 會計師 업무예요. 자격 없이 하면 5년 이하 징역이나 60만~300만 대만달러 벌금이에요.", cite: "會計師法第39條, 第69條", from: "new" },
     bookkeeping: { s: "half", who: ["記帳士", "會計師"], ko: "상업 회계 사무 처리는 記帳士 업무 범위에 들어 있어요.", cite: "記帳士法第13條", from: "pack", gap: "자격 없는 사람을 금지하는 조문은 읽지 못했어요." },
   },
   sg: {
@@ -167,7 +167,7 @@ export const CELLS: Record<CountryId, Row> = {
   },
   ca: {
     taxFiling: { s: "open", who: ["representative"], ko: "국세청 대리인은 회계사·장부 담당자·가족·친구 누구든 될 수 있고 자격 요건은 안내에 없어요. 전자 신고(EFILE)를 쓰려면 적합성 심사를 받아요. 돈을 받고 한 해 5건 넘게 만들면 전자 신고가 의무예요.", cite: "canada.ca Representative authorization (2026-06-30), EFILE eligibility (2026-10-30)", from: "new", gap: "퀘벡주 규칙은 읽지 못했어요." },
-    visa: { s: "licensed", who: ["lawyer", "paralegal (law society)", "notaire (Québec)", "RCIC (College of Immigration and Citizenship Consultants)"], ko: "돈을 받는 대리인은 법률가 단체 회원, 퀘벡 공증인, 이민 컨설턴트 협회 회원이어야 해요. 무자격 유료 대리인을 쓰면 신청서가 반려되거나 거절될 수 있어요. 가족·친구의 무료 도움은 괜찮아요.", cite: "canada.ca Learn about representatives (2026-12-03)", from: "new" },
+    visa: { s: "licensed", who: ["lawyer", "paralegal (law society)", "notaire (Québec)", "RCIC (College of Immigration and Citizenship Consultants)"], ko: "돈을 받는 대리인은 법률가 단체 회원, 퀘벡 공증인, 이민 컨설턴트 협회 회원이어야 해요. 무자격 유료 대리인을 쓰면 신청서가 반려되거나 거절될 수 있어요. 가족·친구의 무료 도움은 괜찮아요.", cite: "Immigration and Refugee Protection Act s.91, canada.ca Learn about representatives (2026-12-03)", from: "new" },
   },
   au: {
     taxFiling: { s: "licensed", who: ["registered tax agent (TPB)"], ko: "돈을 받고 세무 대리 서비스를 하려면 세무사 위원회(TPB)에 등록해야 해요. 등록 없이 하면 민사 벌금이 개인 91만 호주달러까지예요.", cite: "Tax Agent Services Act 2009 (tpb.gov.au 안내, 2026-11-12)", from: "new", gap: "법 조문 번호는 안내에 없었어요." },
@@ -216,6 +216,10 @@ const gii = (label: string, path: string): Source => ({ label, url: `https://www
 const leg = (label: string, path: string): Source => ({ label, url: `https://www.legislation.gov.uk/${path}` });
 const ecfr = (label: string, title: number, sec: string): Source => ({ label, url: `https://www.ecfr.gov/current/title-${title}/section-${sec}` });
 const usc = (label: string, title: number, sec: string): Source => ({ label, url: `https://www.govinfo.gov/link/uscode/${title}/${sec}?link-type=html` });
+const moj = (label: string, pcode: string, no: number): Source => ({ label, url: `https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${pcode}&flno=${no}` });
+const CN58: Source = { label: "涉税专业服务管理办法（试行）国家税务总局令第58号", url: "https://www.gov.cn/zhengce/202505/content_7022513.htm" };
+const ACRA_PA: Source = { label: "ACRA PA requirements & eligibility", url: "https://www.acra.gov.sg/register/public-accountant/requirements-eligibility/" };
+const AU_TASA: Source = { label: "Tax Agent Services Act 2009", url: "https://www.legislation.gov.au/C2009A00013/latest/text" };
 const J = {
   zeirishi: egov("税理士法", "326AC1000000237"), cpa: egov("公認会計士法", "323AC0000000103"), sharoushi: egov("社会保険労務士法", "343AC1000000089"),
   bengoshi: egov("弁護士法", "324AC1000000205"), shihou: egov("司法書士法", "325AC1000000197"), gyousei: egov("行政書士法", "326AC1000000004"),
@@ -278,6 +282,35 @@ export const SOURCES: Partial<Record<CountryId, Partial<Record<TaskId, Source[]>
     taxAdvice: [gii("StBerG § 2", "stberg/__2"), gii("StBerG § 3", "stberg/__3")],
     bookkeeping: [gii("StBerG § 6", "stberg/__6")],
     payroll: [gii("StBerG § 6", "stberg/__6")],
+  },
+  es: {
+    taxFiling: [{ label: "Ley 58/2003 General Tributaria art. 46", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a46" }, { label: "Ley 58/2003 General Tributaria art. 92", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a92" }],
+  },
+  cn: {
+    taxFiling: [{ label: "税收征收管理法 第八十九条", url: "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html" }, CN58],
+    taxAdvice: [CN58],
+  },
+  tw: {
+    taxFiling: [moj("記帳士法 第13條", "G0340110", 13), moj("會計師法 第39條", "G0400067", 39), moj("會計師法 第69條", "G0400067", 69)],
+    taxAdvice: [moj("記帳士法 第13條", "G0340110", 13), moj("會計師法 第39條", "G0400067", 39)],
+    audit: [moj("會計師法 第39條", "G0400067", 39), moj("會計師法 第69條", "G0400067", 69)],
+    bookkeeping: [moj("記帳士法 第13條", "G0340110", 13)],
+  },
+  sg: {
+    taxFiling: [ACRA_PA],
+    audit: [{ label: "Accountants Act 2004", url: "https://sso.agc.gov.sg/Act/AA2004" }, ACRA_PA],
+    bookkeeping: [ACRA_PA],
+  },
+  ca: {
+    taxFiling: [{ label: "CRA Representative authorization", url: "https://www.canada.ca/en/revenue-agency/services/tax/representative-authorization.html" }, { label: "CRA EFILE for electronic filers", url: "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/efile-electronic-filers.html" }],
+    visa: [{ label: "IRPA s.91", url: "https://laws-lois.justice.gc.ca/eng/acts/i-2.5/section-91.html" }, { label: "IRCC Learn about representatives", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/learn-about-representatives.html" }],
+  },
+  au: {
+    taxFiling: [AU_TASA],
+    taxAdvice: [AU_TASA],
+    audit: [{ label: "Corporations Act 2001", url: "https://www.legislation.gov.au/C2004A00818/latest/text" }],
+    bookkeeping: [AU_TASA],
+    visa: [{ label: "Migration Act 1958", url: "https://www.legislation.gov.au/C1958A00062/latest/text" }],
   },
 };
 export const sourcesFor = (c: CountryId, t: TaskId): Source[] => SOURCES[c]?.[t] ?? [];
@@ -352,7 +385,13 @@ export const SELF_HELP: SelfHelp[] = [
       { kind: "phone", label: "AARP Tax-Aide(TCE) 찾기 888-227-7669", note: "1~4월" },
     ] },
   { c: "uk", tasks: ["taxFiling"], name: "File your Self Assessment tax return online", by: "HMRC (GOV.UK)", url: "https://www.gov.uk/log-in-file-self-assessment-tax-return", what: "자영업자나 임대 소득이 있는 사람은 Self Assessment 신고서를 온라인으로 직접 내요. 기한을 넘기면 벌금이 있어요.", free: true, checked: "2026-12-16" },
-  { c: "ca", tasks: ["taxFiling"], name: "Free tax clinics (CVITP)", by: "Canada Revenue Agency", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html", what: "소득이 많지 않고 세금 상황이 단순한 사람은 지역 무료 세무 클리닉에서 자원봉사자가 신고서를 만들어 줘요. 퀘벡은 ITAVP예요.", free: true, checked: "2026-12-16" },
+  { c: "ca", tasks: ["taxFiling"], name: "Free tax clinics (CVITP)", by: "Canada Revenue Agency", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html", what: "소득이 많지 않고 세금 상황이 단순한 사람은 지역 무료 세무 클리닉에서 자원봉사자가 신고서를 만들어 줘요. 퀘벡은 ITAVP예요.", free: true, checked: "2026-12-16",
+    channels: [
+      { kind: "find", label: "무료 세무 클리닉 찾기", url: "https://apps.cra-arc.gc.ca/ebci/oecv/external/prot/startClinicSearch.action?request_locale=en_CA" },
+      { kind: "phone", label: "개인 세금 상담 1-800-959-8281", url: "https://www.canada.ca/en/revenue-agency/corporate/contact-information.html", note: "유콘·노스웨스트·누나부트는 1-866-426-1527, 캐나다·미국 밖에서는 1-613-940-8495 수신자 부담" },
+      { kind: "phone", label: "청각장애인 문자 전화(TTY) 1-800-267-7622", url: "https://www.canada.ca/en/revenue-agency/corporate/contact-information.html" },
+      { kind: "chat", label: "CRA 계정 안 실시간 채팅", url: "https://www.canada.ca/en/revenue-agency/corporate/contact-information/online-chat.html", note: "평일 오전 8시~오후 8시(미국 동부 시간)" },
+    ] },
   { c: "au", tasks: ["taxFiling"], name: "How to lodge your tax return", by: "Australian Taxation Office", url: "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return", what: "myTax로 온라인에서 직접 내거나, 종이 신고서로 내거나, 등록한 세무 대리인에게 맡기는 방법을 골라요.", free: true, checked: "2026-12-16" },
   { c: "es", tasks: ["taxFiling"], name: "Campaña de Renta (Renta WEB)", by: "Agencia Tributaria", url: "https://sede.agenciatributaria.gob.es/Sede/Renta.html", what: "소득세 신고서 초안을 Renta WEB에서 직접 확인하고 내요. 가상 도우미와 상담 채팅도 있어요. 2025년분 신고는 2026년 4월 8일에 시작했어요.", free: true, checked: "2026-12-16" },
   { c: "tw", tasks: ["taxFiling"], name: "財政部電子申報繳稅服務網", by: "財政部", url: "https://tax.nat.gov.tw/", what: "종합소득세를 5월 1일부터 6월 1일 사이에 온라인으로 직접 신고하고, 세액 시산 서비스도 써요. 외국인용 신고도 있어요.", free: true, checked: "2026-12-16" },
