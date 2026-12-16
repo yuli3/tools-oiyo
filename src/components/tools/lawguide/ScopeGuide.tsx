@@ -1,7 +1,7 @@
 // "무엇을 하고 싶으세요?" 길잡이 (2026-12-16). 실무 오피스 입구이자 업무 범위 지도의 첫 화면이에요.
 // 하고 싶은 것(맡기기·돈 벌기·직접 하기) × 일 × 나라를 고르면 지도 한 칸에서 답을 만들어요. 답 문장은 src/lib/scope-guide.ts.
 import { useEffect, useState, type CSSProperties } from "react";
-import { COUNTRIES, COUNTRY_LINKS, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, statusOf, totalCells, type CountryId, type Status, type TaskId } from "../../../data/world-pro-scope";
+import { CHANNEL_KIND, COUNTRIES, COUNTRY_LINKS, SCOPE_AS_OF, STATUS_LABEL, TASKS, filledCount, statusOf, totalCells, type CountryId, type Status, type TaskId } from "../../../data/world-pro-scope";
 import { INTENTS, allCells, guideAnswer, josa, statusCounts, type Intent } from "../../../lib/scope-guide";
 import { track } from "../viz/track";
 
@@ -96,6 +96,17 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
                     onClick={() => track("scope_self_open", { country, task, by: r.by })}>{r.name}</a>
                   <span className="text-sm text-muted-foreground"> · {r.by}{r.free ? " · 무료" : ""}</span>
                   <p className="mt-1 text-sm leading-6">{r.what}</p>
+                  {r.channels && r.channels.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-sm">
+                      {r.channels.map((ch) => (
+                        <li key={ch.label} className="break-words">
+                          <span className="text-muted-foreground">{CHANNEL_KIND[ch.kind]} · </span>
+                          {ch.url ? <a className="text-primary underline underline-offset-4" href={ch.url} target="_blank" rel="noopener noreferrer">{ch.label}</a> : <span>{ch.label}</span>}
+                          {ch.note && <span className="text-muted-foreground"> ({ch.note})</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
@@ -118,6 +129,13 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
             <p className="mt-2 text-sm"><a className="font-semibold text-primary underline underline-offset-4" href={selfHref}>한국은 할 일 순서와 무료 창구 길잡이에서 이어서 볼 수 있어요</a></p>
           )}
           {a.cite && <p className="mt-3 break-words text-xs text-muted-foreground">근거: {a.cite}</p>}
+          {a.sources.length > 0 && (
+            <p className="mt-1 break-words text-xs text-muted-foreground">원문:{" "}
+              {a.sources.map((src, i) => (
+                <span key={src.url + i}>{i > 0 && " · "}<a className="text-primary underline underline-offset-4" href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></span>
+              ))}
+            </p>
+          )}
           {a.gap && <p className="mt-1 text-xs text-muted-foreground">못 읽은 부분: {a.gap}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             <a className="flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold hover:bg-muted" href={`/ko/pro-scope-${country}/`}>{cName}의 일 {TASKS.length}가지 보기</a>

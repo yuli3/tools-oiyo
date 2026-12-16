@@ -205,6 +205,84 @@ export const COUNTRY_LINKS: Record<CountryId, { href: string; label: string }[]>
 };
 
 /**
+ * 칸마다 공식 원문 주소 (2026-12-16, 세운 "공식 출처 항상 밝히기").
+ * 정부 법령 사이트(국가법령정보센터·e-Gov·gesetze-im-internet·legislation.gov.uk·eCFR·govinfo)와 정부 안내 쪽만, 열어서 확인한 주소만.
+ * 아직 주소를 확인하지 못한 칸은 cite 글만 있어요.
+ */
+export type Source = { label: string; url: string };
+const krLaw = (law: string, art: string): Source => ({ label: `${law} ${art}`, url: `https://www.law.go.kr/법령/${law}/${art}` });
+const egov = (name: string, id: string): Source => ({ label: name, url: `https://laws.e-gov.go.jp/law/${id}` });
+const gii = (label: string, path: string): Source => ({ label, url: `https://www.gesetze-im-internet.de/${path}.html` });
+const leg = (label: string, path: string): Source => ({ label, url: `https://www.legislation.gov.uk/${path}` });
+const ecfr = (label: string, title: number, sec: string): Source => ({ label, url: `https://www.ecfr.gov/current/title-${title}/section-${sec}` });
+const usc = (label: string, title: number, sec: string): Source => ({ label, url: `https://www.govinfo.gov/link/uscode/${title}/${sec}?link-type=html` });
+const J = {
+  zeirishi: egov("税理士法", "326AC1000000237"), cpa: egov("公認会計士法", "323AC0000000103"), sharoushi: egov("社会保険労務士法", "343AC1000000089"),
+  bengoshi: egov("弁護士法", "324AC1000000205"), shihou: egov("司法書士法", "325AC1000000197"), gyousei: egov("行政書士法", "326AC1000000004"),
+  takken: egov("宅地建物取引業法", "327AC1000000176"), kantei: egov("不動産の鑑定評価に関する法律", "338AC0000000152"), hoken: egov("保険業法", "407AC0000000105"),
+  kinsho: egov("金融商品取引法", "323AC0000000025"), tsukan: egov("通関業法", "342AC0000000122"), benri: egov("弁理士法", "412AC0000000049"),
+};
+const GOVUK_ASP: Source = { label: "GOV.UK: accountancy service provider registration", url: "https://www.gov.uk/guidance/money-laundering-regulations-accountancy-service-provider-registration" };
+export const SOURCES: Partial<Record<CountryId, Partial<Record<TaskId, Source[]>>>> = {
+  kr: {
+    taxFiling: [krLaw("세무사법", "제2조"), krLaw("세무사법", "제20조")],
+    taxAdvice: [krLaw("세무사법", "제2조"), krLaw("세무사법", "제20조")],
+    audit: [krLaw("공인회계사법", "제2조"), krLaw("주식회사등의외부감사에관한법률", "제9조")],
+    bookkeeping: [krLaw("세무사법", "제2조"), krLaw("세무사법", "제20조")],
+    payroll: [krLaw("공인노무사법", "제2조"), krLaw("세무사법", "제2조")],
+    labor: [krLaw("공인노무사법", "제2조"), krLaw("공인노무사법", "제27조")],
+    litigation: [krLaw("변호사법", "제3조"), krLaw("변호사법", "제109조")],
+    registry: [krLaw("법무사법", "제2조"), krLaw("법무사법", "제3조")],
+    visa: [krLaw("행정사법", "제2조")],
+    adminDocs: [krLaw("행정사법", "제2조"), krLaw("행정사법", "제3조")],
+    patent: [krLaw("변리사법", "제2조"), krLaw("변리사법", "제21조")],
+    customs: [krLaw("관세사법", "제2조"), krLaw("관세사법", "제3조")],
+    realty: [krLaw("공인중개사법", "제9조")],
+    appraisal: [krLaw("감정평가및감정평가사에관한법률", "제10조"), krLaw("감정평가및감정평가사에관한법률", "제21조")],
+    adjusting: [krLaw("보험업법", "제185조"), krLaw("보험업법", "제188조"), krLaw("변호사법", "제109조")],
+    finAdvice: [krLaw("자본시장과금융투자업에관한법률", "제17조"), krLaw("자본시장과금융투자업에관한법률", "제101조"), krLaw("금융소비자보호에관한법률", "제12조")],
+    insSales: [krLaw("보험업법", "제83조"), krLaw("보험업법", "제84조")],
+  },
+  jp: {
+    taxFiling: [J.zeirishi], taxAdvice: [J.zeirishi], bookkeeping: [J.zeirishi], audit: [J.cpa], payroll: [J.sharoushi], labor: [J.sharoushi, J.bengoshi],
+    litigation: [J.bengoshi], registry: [J.shihou], adminDocs: [J.gyousei], realty: [J.takken], appraisal: [J.kantei], insSales: [J.hoken],
+    finAdvice: [J.kinsho], customs: [J.tsukan], patent: [J.benri],
+  },
+  us: {
+    taxFiling: [ecfr("31 CFR 10.3", 31, "10.3")],
+    audit: [usc("15 U.S.C. § 7212", 15, "7212")],
+    finAdvice: [usc("15 U.S.C. § 80b-3", 15, "80b-3"), usc("15 U.S.C. § 80b-3a", 15, "80b-3a")],
+    visa: [ecfr("8 CFR 292.1", 8, "292.1")],
+    patent: [ecfr("37 CFR 11.5", 37, "11.5"), ecfr("37 CFR 11.10", 37, "11.10"), ecfr("37 CFR 11.14", 37, "11.14")],
+    customs: [ecfr("19 CFR 111.2", 19, "111.2")],
+  },
+  uk: {
+    taxFiling: [{ label: "GOV.UK: register as a tax adviser with HMRC", url: "https://www.gov.uk/guidance/check-if-and-when-you-need-to-register-as-a-tax-adviser-with-hmrc" }],
+    audit: [leg("Companies Act 2006 s.1212", "ukpga/2006/46/section/1212")],
+    bookkeeping: [GOVUK_ASP], payroll: [GOVUK_ASP],
+    litigation: [leg("Legal Services Act 2007 s.12", "ukpga/2007/29/section/12"), leg("Legal Services Act 2007 Sch 2", "ukpga/2007/29/schedule/2")],
+    registry: [leg("Legal Services Act 2007 s.12", "ukpga/2007/29/section/12"), leg("Legal Services Act 2007 Sch 2", "ukpga/2007/29/schedule/2")],
+    visa: [{ label: "GOV.UK: Find an immigration adviser", url: "https://www.gov.uk/find-an-immigration-adviser" }],
+    patent: [leg("CDPA 1988 s.274", "ukpga/1988/48/section/274")],
+    realty: [leg("Estate Agents Act 1979 s.3", "ukpga/1979/38/section/3")],
+    finAdvice: [leg("FSMA 2000 s.19", "ukpga/2000/8/section/19"), leg("RAO 2001 art.53", "uksi/2001/544/article/53")],
+  },
+  de: {
+    audit: [gii("HGB § 319", "hgb/__319")],
+    litigation: [gii("ZPO § 78", "zpo/__78"), gii("ZPO § 79", "zpo/__79")],
+    realty: [gii("GewO § 34c", "gewo/__34c")],
+    insSales: [gii("GewO § 34d", "gewo/__34d")],
+    finAdvice: [gii("GewO § 34f", "gewo/__34f"), gii("GewO § 34h", "gewo/__34h")],
+    patent: [gii("PatAnwO § 3", "patanwo/__3"), gii("RDG § 3", "rdg/__3")],
+    taxFiling: [gii("StBerG § 2", "stberg/__2"), gii("StBerG § 3", "stberg/__3"), gii("StBerG § 6", "stberg/__6")],
+    taxAdvice: [gii("StBerG § 2", "stberg/__2"), gii("StBerG § 3", "stberg/__3")],
+    bookkeeping: [gii("StBerG § 6", "stberg/__6")],
+    payroll: [gii("StBerG § 6", "stberg/__6")],
+  },
+};
+export const sourcesFor = (c: CountryId, t: TaskId): Source[] => SOURCES[c]?.[t] ?? [];
+
+/**
  * 맡기기 전에 "진짜 등록자인지" 확인하는 공식 명부 (2026-12-16, 세운 "불편 해결·공익·수익").
  * 규칙: 감독기관·법정 등록 단체가 운영하는 명부만, 직접 열어 본 주소만 적어요. 민간 소개 사이트는 넣지 않아요.
  */
@@ -236,14 +314,43 @@ export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) =>
  * "내 일을 직접 하기" 공식 창구 (2026-12-16). 본인이 직접 하거나 무료로 도움받는 정부·공공 창구만, 직접 열어 읽은 내용만 적어요.
  * what은 그 쪽에서 읽은 것만 쉬운 말로. 조건(소득 기준 등)은 읽은 그대로.
  */
-export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string };
+/** 그 기관이 직접 운영하는 창구. 기관 쪽에서 읽은 것만 적어요. */
+export type Channel = { kind: "phone" | "online" | "visit" | "chat" | "find" | "foreign" | "related"; label: string; url?: string; note?: string };
+export const CHANNEL_KIND: Record<Channel["kind"], string> = { phone: "전화", online: "온라인 상담·접수", visit: "방문", chat: "채팅·AI", find: "가까운 곳 찾기", foreign: "외국어", related: "함께 운영" };
+export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string; channels?: Channel[] };
 export const SELF_HELP: SelfHelp[] = [
-  { c: "kr", tasks: ["taxFiling"], name: "홈택스", by: "국세청", url: "https://www.hometax.go.kr/", what: "본인 세금 신고와 연말정산 자료 조회, 소득금액증명 발급을 직접 해요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["taxFiling"], name: "홈택스", by: "국세청", url: "https://www.hometax.go.kr/", what: "본인 세금 신고와 연말정산 자료 조회, 소득금액증명 발급을 직접 해요.", free: true, checked: "2026-12-16",
+    channels: [
+      { kind: "phone", label: "국세상담센터 126", url: "https://call.nts.go.kr/", note: "국번 없이 126, 통화료는 거는 사람이 내요" },
+      { kind: "find", label: "지방청·세무서 찾기", url: "https://www.nts.go.kr/nts/taxSrch/taxSrchPage.do?mi=6761" },
+      { kind: "visit", label: "세무서 민원실 대기 인원 보기", url: "https://teht.hometax.go.kr/websquare/websquare.html?w2xPath=/ui/ca/e/c/UTECAECA05.xml" },
+    ] },
   { c: "kr", tasks: ["litigation"], name: "전자소송포털", by: "대법원", url: "https://ecfs.scourt.go.kr/", what: "대리인 없이 본인 사건의 서류를 내고, 송달 문서와 사건 진행을 직접 확인해요.", free: true, checked: "2026-12-16" },
-  { c: "kr", tasks: ["litigation", "labor"], name: "대한법률구조공단", by: "법무부 산하 공단", url: "https://www.klac.or.kr/", what: "방문·화상 상담 예약, 사이버 상담, 법률 서식과 「혼자하는 소송」 안내가 있어요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation", "labor"], name: "대한법률구조공단", by: "법무부 산하 공단", url: "https://www.klac.or.kr/", what: "전화·방문·화상·사이버 상담과 법률 서식, 「혼자하는 소송」 안내가 있어요.", free: true, checked: "2026-12-16",
+    channels: [
+      { kind: "phone", label: "132 법률상담 콜센터", url: "https://www.klac.or.kr/legalstruct/telephoneConsultation.do", note: "국번 없이 132, 해외 82-54-132, 평일 9:00~11:50·13:00~17:50, 통화료는 거는 사람이 내요" },
+      { kind: "online", label: "사이버 상담", url: "https://www.klac.or.kr/legalstruct/cyberConsultation.do" },
+      { kind: "visit", label: "방문 상담 예약", url: "https://www.klac.or.kr/legalstruct/visitingConsultation.do" },
+      { kind: "online", label: "화상 상담 예약", url: "https://www.klac.or.kr/legalstruct/remoteConsultation.do" },
+      { kind: "chat", label: "법률똑똑이(AI 질의응답)", url: "https://www.klac.or.kr/legalsmart/legalSmartGuide.do" },
+      { kind: "find", label: "전국 사무소", url: "https://www.klac.or.kr/visit/mainOfficeList.do" },
+      { kind: "related", label: "전자접수·혼자하는 소송", url: "https://support.klac.or.kr/" },
+      { kind: "related", label: "주택·상가건물임대차분쟁조정위원회", url: "https://www.hldcc.or.kr/" },
+    ] },
   { c: "jp", tasks: ["taxFiling"], name: "確定申告書等作成コーナー", by: "国税庁", url: "https://www.keisan.nta.go.jp/", what: "본인 확정신고서와 결산서를 국세청 작성 코너에서 직접 만들어요. 2026년분 코너는 2027년 1월 상순에 열 예정이에요.", free: true, checked: "2026-12-16" },
-  { c: "jp", tasks: ["litigation", "registry", "labor"], name: "法テラス 無料法律相談", by: "日本司法支援センター", url: "https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html", what: "수입과 자산이 기준 이하인 사람은 변호사·司法書士 무료 법률상담을 한 번에 30분, 같은 문제로 3번까지 받아요. 미리 예약해요.", free: true, checked: "2026-12-16" },
-  { c: "us", tasks: ["taxFiling"], name: "VITA / TCE", by: "IRS", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", what: "기본 세금 신고서를 무료로 만들어 줘요. 대체로 소득이 약 70,244달러 이하인 사람, 장애가 있는 사람, 영어가 서툰 사람이 대상이고, TCE는 60세 이상을 도와요.", free: true, checked: "2026-12-16" },
+  { c: "jp", tasks: ["litigation", "registry", "labor"], name: "法テラス 無料法律相談", by: "日本司法支援センター", url: "https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html", what: "수입과 자산이 기준 이하인 사람은 변호사·司法書士 무료 법률상담을 한 번에 30분, 같은 문제로 3번까지 받아요. 미리 예약해요.", free: true, checked: "2026-12-16",
+    channels: [
+      { kind: "phone", label: "法テラス・サポートダイヤル 0570-078374", url: "https://www.houterasu.or.jp/site/soudanmadoguchi-houseido/support-dial.html", note: "평일 9~21시, 토요일 9~17시" },
+      { kind: "online", label: "メールで問い合わせ", url: "https://www.houterasu.or.jp/site/soudanmadoguchi-houseido/mail-form.html", note: "24시간 받아요" },
+      { kind: "find", label: "お近くの法テラス", url: "https://www.houterasu.or.jp/chihoujimusho/index.html" },
+      { kind: "foreign", label: "For Foreign Nationals", url: "https://www.houterasu.or.jp/site/foreign-nationals/" },
+    ] },
+  { c: "us", tasks: ["taxFiling"], name: "VITA / TCE", by: "IRS", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", what: "기본 세금 신고서를 무료로 만들어 줘요. 대체로 소득이 약 70,244달러 이하인 사람, 장애가 있는 사람, 영어가 서툰 사람이 대상이고, TCE는 60세 이상을 도와요.", free: true, checked: "2026-12-16",
+    channels: [
+      { kind: "find", label: "VITA/TCE Locator Tool", url: "https://freetaxassistance.for.irs.gov/s/sitelocator" },
+      { kind: "phone", label: "VITA/TCE 찾기 800-906-9887" },
+      { kind: "phone", label: "AARP Tax-Aide(TCE) 찾기 888-227-7669", note: "1~4월" },
+    ] },
   { c: "uk", tasks: ["taxFiling"], name: "File your Self Assessment tax return online", by: "HMRC (GOV.UK)", url: "https://www.gov.uk/log-in-file-self-assessment-tax-return", what: "자영업자나 임대 소득이 있는 사람은 Self Assessment 신고서를 온라인으로 직접 내요. 기한을 넘기면 벌금이 있어요.", free: true, checked: "2026-12-16" },
   { c: "ca", tasks: ["taxFiling"], name: "Free tax clinics (CVITP)", by: "Canada Revenue Agency", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html", what: "소득이 많지 않고 세금 상황이 단순한 사람은 지역 무료 세무 클리닉에서 자원봉사자가 신고서를 만들어 줘요. 퀘벡은 ITAVP예요.", free: true, checked: "2026-12-16" },
   { c: "au", tasks: ["taxFiling"], name: "How to lodge your tax return", by: "Australian Taxation Office", url: "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return", what: "myTax로 온라인에서 직접 내거나, 종이 신고서로 내거나, 등록한 세무 대리인에게 맡기는 방법을 골라요.", free: true, checked: "2026-12-16" },
