@@ -1,6 +1,6 @@
 # 주요 나라 전문가 업무 범위 지도
 
-GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채운 칸 75/204. 웹: https://tools.oiyo.net/ko/world-pro-scope-map/ · MCP get_world_professional_scope
+GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채운 칸 78/204. 웹: https://tools.oiyo.net/ko/world-pro-scope-map/ · MCP get_world_professional_scope
 
 다른 나라에서 이 일을 누구에게 맡겨야 하는지, 돈을 받고 하려면 어떤 자격·등록이 필요한지 물으면 이 표의 칸과 근거를 함께 적는다. 칸이 없으면 "미확인"이라고 말하고 기억으로 채우지 않는다. "범위만 확인"은 자격 없는 사람 금지 조문을 읽지 못한 칸이다. 이 표는 남을 대신해 하는 일의 규칙이고, 본인이 직접 하는 규칙은 담고 있지 않다.
 
@@ -44,11 +44,11 @@ GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채
 - 투자·금융상품 자문: **자격·등록자만** — 金融商品取引業者(投資助言・代理業の登録). 보수를 받기로 하고 유가증권의 가치나 투자 판단을 조언하는 계약(投資顧問契約)을 맺어 조언하는 일은 등록한 사람만 해요. 누구나 살 수 있는 신문·잡지·책은 빠져요. 근거: 金融商品取引法第2条第8項第11号・第28条第3項・第29条
 - 보험 모집: **자격·등록자만** — 生命保険募集人(登録), 損害保険代理店(登録), 少額短期保険募集人, 保険仲立人(登録). 법이 정한 사람 말고는 누구도 보험 모집을 할 수 없어요. 생명보험 모집인과 손해보험 대리점은 내각총리대신에게 등록해야 해요. 근거: 保険業法第275条第1項・第276条
 
-## 미국 (us) 4/17
+## 미국 (us) 6/17
 
 - 세금 신고 대리: **조건부·일부만** — PTIN holder, Enrolled Agent, CPA, Attorney. 돈을 받고 연방 신고서를 만들려면 PTIN만 있으면 되고 자격증은 요구하지 않아요. IRS 앞에서 제한 없이 대리하는 것은 변호사·CPA·Enrolled Agent뿐이에요. 근거: IRS PTIN requirements for tax return preparers (2026-10-29), 31 CFR 10.3 (Circular 230) · 못 읽은 부분: 주마다 따로 두는 신고 대행인 등록 제도는 읽지 못했어요.
 - 세무 상담: 미확인
-- 법정 감사: 미확인
+- 법정 감사: **조건부·일부만** — registered public accounting firm (PCAOB). 상장회사와 증권 브로커·딜러의 감사 보고서는 공개회사회계감독위원회(PCAOB)에 등록한 회계법인만 만들 수 있어요. 근거: 15 U.S.C. § 7212(a) (Sarbanes-Oxley Act § 102) · 못 읽은 부분: 비상장 회사 감사를 정하는 주별 공인회계사법은 읽지 못했어요.
 - 장부 작성: 미확인
 - 급여·사회보험 신고: 미확인
 - 노동 분쟁 대리: 미확인
@@ -61,10 +61,10 @@ GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채
 - 부동산 중개: 미확인
 - 감정평가: 미확인
 - 보험 손해사정: 미확인
-- 투자·금융상품 자문: 미확인
+- 투자·금융상품 자문: **자격·등록자만** — registered investment adviser (SEC), state-registered investment adviser. 투자 자문업자는 등록하지 않으면 업무를 할 수 없어요. 고객이 모두 같은 주에 사는 소규모 자문업자 같은 예외는 주에 등록해요. 근거: 15 U.S.C. § 80b-3(a)·(b), § 80b-3a (Investment Advisers Act § 203) · 못 읽은 부분: 주 등록 기준(운용 자산 규모)의 세부는 읽지 못했어요.
 - 보험 모집: 미확인
 
-## 영국 (uk) 9/17
+## 영국 (uk) 10/17
 
 - 세금 신고 대리: **조건부·일부만** — tax adviser (HMRC agent services account). 자격증 요건은 안내에 없어요. 다만 돈을 받고 남의 세금으로 HMRC와 일하면 HMRC에 등록해야 해요. 가족·친구를 무료로 돕는 것은 빠져요. 근거: gov.uk Check if and when you need to register as a tax adviser with HMRC (2026-11-17)
 - 세무 상담: 미확인
@@ -72,13 +72,13 @@ GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 2026-12-16. 채
 - 장부 작성: **조건부·일부만** — accountancy service provider. 자격증 요건은 안내에 없어요. 장부 작성·결산 서비스를 하면 자금세탁방지 감독을 받아야 해서 HMRC나 전문 단체에 등록해요. 근거: gov.uk Money laundering regulations: accountancy service provider registration
 - 급여·사회보험 신고: **조건부·일부만** — payroll agent. 회계 서비스나 세무 조언을 함께 하는 급여 대행은 자금세탁방지 감독 등록 대상이에요. 근거: gov.uk Money laundering regulations: accountancy service provider registration · 못 읽은 부분: 급여 대행만 할 때의 규칙은 일부 예외만 읽었어요.
 - 노동 분쟁 대리: 미확인
-- 소송 대리: **자격·등록자만** — authorised person (solicitor, barrister 등). 소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요. 근거: Legal Services Act 2007 s.12(1), Schedule 2 para 4 · 못 읽은 부분: 누가 할 수 있는지 정한 s.13과 벌칙 s.14는 읽지 못했어요.
-- 등기: **자격·등록자만** — authorised person. 토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요. 근거: Legal Services Act 2007 s.12(1), Schedule 2 para 5 · 못 읽은 부분: 누가 할 수 있는지 정한 s.13은 읽지 못했어요.
+- 소송 대리: **자격·등록자만** — authorised person (solicitor, barrister 등). 소송 수행과 법정 변론권은 법이 정한 '유보된 법률 활동'이에요. 인가받은 사람이나 면제된 사람만 할 수 있고, 자격 없이 하면 범죄예요. 근거: Legal Services Act 2007 s.12(1), s.13(2), s.14(1), Schedule 2 para 4
+- 등기: **자격·등록자만** — authorised person. 토지 등기법에 따른 이전·담보 서류 작성과 등기 신청은 '유보된 법률 활동'이에요. 인가받은 사람이나 면제된 사람만 할 수 있어요. 근거: Legal Services Act 2007 s.12(1), s.13(2), s.14(1), Schedule 2 para 5
 - 체류·비자 신청: **자격·등록자만** — IAA registered adviser, solicitor, barrister. 이민 상담을 하는 사람은 모두 IAA에 등록했거나 승인된 전문 단체 회원이어야 해요. 근거: gov.uk Find an immigration adviser
 - 행정 서류 대행: 미확인
 - 특허 출원: **자격 없이 가능** — registered patent attorney (이름 사용만 제한). 특허 출원 대리 일 자체는 누구나 할 수 있어요. 다만 등록하지 않은 사람은 patent agent나 patent attorney라는 이름을 쓸 수 없어요. 근거: Copyright, Designs and Patents Act 1988 s.274(1), s.276(1) · 못 읽은 부분: Legal Services Act 2007과 유럽특허조약에 따른 제한은 읽지 못했어요.
 - 통관: 미확인
-- 부동산 중개: 미확인
+- 부동산 중개: **자격 없이 가능** — estate agent (면허 없음, 부적격자는 금지 명령). 부동산 중개에 면허 제도가 없어요. 사기·폭력 같은 범죄나 차별을 한 사람은 감독 기관이 중개 일을 못 하게 금지 명령을 내려요. 최소 역량 기준을 정할 수 있는 조항은 아직 시행되지 않았어요. 근거: Estate Agents Act 1979 s.3(1), s.22(1) (prospective) · 못 읽은 부분: 분쟁 조정 제도 가입 의무와 자금세탁방지 등록은 읽지 못했어요.
 - 감정평가: 미확인
 - 보험 손해사정: 미확인
 - 투자·금융상품 자문: **자격·등록자만** — authorised person (FCA), exempt person. 투자자에게 하는 투자 조언은 규제 대상 활동이고, 인가받았거나 면제된 사람만 규제 대상 활동을 할 수 있어요. 근거: Financial Services and Markets Act 2000 s.19, Regulated Activities Order 2001 art.53(1) · 못 읽은 부분: art.53의 세부 요건과 면제 범위는 읽지 못했어요.
