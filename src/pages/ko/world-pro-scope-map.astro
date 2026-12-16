@@ -3,6 +3,7 @@
 // 직접 읽은 법령·공식 안내만 적고, 읽지 못한 칸은 "미확인"으로 둬요. 데이터: src/data/world-pro-scope.ts
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import WorldScopeMap from "../../components/tools/lawguide/WorldScopeMap";
+import ScopeGuide from "../../components/tools/lawguide/ScopeGuide";
 import { COUNTRIES, SCOPE_AS_OF, TASKS, filledCount, totalCells } from "../../data/world-pro-scope";
 
 const filled = filledCount();
@@ -16,7 +17,8 @@ const faqs = [
 ];
 ---
 <KrFinancePage slug="world-pro-scope-map" locale="ko" title={title} description={description} faqs={faqs} koOnly>
-  <section>
+  <ScopeGuide client:load selfHref="/ko/pro-office/#office-prev" />
+  <section class="mt-8">
     <h2 class="text-lg font-bold text-foreground">같은 일을 나라마다 누가 할 수 있나요</h2>
     <p class="mt-2 text-sm leading-6 text-muted-foreground">칸 {totalCells}개 가운데 {filled}개를 채웠어요. 나라를 고르면 그 나라의 일 {TASKS.length}가지가 세로로 나오고, 넓은 화면에서는 표의 칸을 눌러 근거 조문을 볼 수 있어요.</p>
     <div class="mt-4"><WorldScopeMap client:load /></div>

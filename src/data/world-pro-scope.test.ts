@@ -44,3 +44,26 @@ test("업무 범위 지도: 나라별 연결 쪽이 실제로 있어요", () => 
   assert.ok(existsSync("src/pages/ko/world-pro-scope-map.astro"));
   assert.ok(existsSync("src/pages/ko/pro-scope-[country].astro"));
 });
+
+test("하고 싶은 일 길잡이: 칸에서만 답하고, 없는 칸과 직접 하기는 지어내지 않아요", async () => {
+  const { guideAnswer, josa, statusCounts, allCells } = await import("../lib/scope-guide.ts");
+  assert.equal(josa("세금 신고 대리", "은", "는"), "세금 신고 대리는");
+  assert.equal(josa("법정 감사", "은", "는"), "법정 감사는");
+  assert.equal(josa("등기", "을", "를"), "등기를");
+  assert.equal(josa("통관", "을", "를"), "통관을");
+  const jp = guideAnswer("hire", "jp", "registry");
+  assert.equal(jp.status, "licensed");
+  assert.ok(jp.who.includes("司法書士"));
+  assert.ok(jp.caution);
+  assert.match(guideAnswer("earn", "uk", "patent").title, /자격 없이도/);
+  const none = guideAnswer("hire", "jp", "visa");
+  assert.equal(none.status, "none");
+  assert.equal(none.who.length, 0);
+  assert.match(none.title, /읽지 못했어요/);
+  const self = guideAnswer("self", "kr", "taxFiling");
+  assert.match(self.title, /아직 정리하지 않았어요/);
+  assert.equal(self.who.length, 0);
+  const n = statusCounts(allCells());
+  assert.equal(n.licensed + n.partial + n.open + n.half, filledCount());
+  assert.equal(n.none, totalCells - filledCount());
+});

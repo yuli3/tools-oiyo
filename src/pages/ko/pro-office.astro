@@ -1,5 +1,7 @@
 ---
 // 실무 오피스 (2026-11-23 첫 판: 건물 → 층 → 방. 2026-12-14 새 화면, 세운 "이대로 진행").
+// 2026-12-16 세운 "실무 오피스를 이걸로 교체": 입구를 "무엇을 하고 싶으세요?" 길잡이(업무 범위 지도 12개 나라)로 바꿨어요.
+// 12-14 화면(세 가지 깊이)과 층별 안내는 아래 접힌 칸에 그대로 있어요(#easy·#work·#pro, #KR/tax 옛 주소는 자동으로 펼쳐요).
 // 새 화면: "무슨 일로 오셨어요?" 한 줄 + 세 가지 깊이(처음 온 사람 · 일로 다루는 사람 · 전문가).
 // 전문가 화면은 실무 프로그램 구조(업무 메뉴 · 신고리스트 · 근거 찾기)를 따라요. 새 계산 없음.
 // 예전 층별 안내(나라·분야별 전체 도구)는 아래 접힌 칸에 그대로 있어요(#KR/tax 같은 옛 주소도 열려요).
@@ -8,33 +10,37 @@ import KrFinancePage from "../../components/KrFinancePage.astro";
 import OfficeTeamInterest from "../../components/office/OfficeTeamInterest.astro";
 import ProOffice from "../../components/tools/office/ProOffice";
 import OfficeDesk from "../../components/tools/office/OfficeDesk";
+import ScopeGuide from "../../components/tools/lawguide/ScopeGuide";
+import WorldScopeMap from "../../components/tools/lawguide/WorldScopeMap";
+import { COUNTRIES, TASKS } from "../../data/world-pro-scope";
 import { officeFloors, OFFICE_AS_OF, OFFICE_SLUGS } from "../../data/pro-office";
 import { OFFICE_COPY } from "../../data/pro-office-copy";
 import { ANNUAL_VALUES } from "../../data/annual-values";
 import { OFFICE_DESK_AS_OF } from "../../lib/office-desk-2026";
 
-const title = "실무 오피스 — 무슨 일로 오셨어요? 할 일·기한부터 신고리스트·근거 찾기까지";
-const description = "겪는 일을 한 줄로 적으면 할 일의 순서와 기한, 혼자 할 수 있는 일과 맡길 일을 보여 줘요. 경리·총무는 다가오는 마감과 내년에 바뀌는 값을, 전문가는 수임처 신고리스트(단계별 진행·기한·CSV)와 조문 근거 찾기·자문 메모를 써요. 무료, 입력은 브라우저에만 있어요.";
+const title = `실무 오피스 — 무엇을 하고 싶으세요? ${COUNTRIES.length}개 나라 전문가 업무 길잡이`;
+const description = `세금 신고 대리, 감사, 소송, 등기, 비자, 특허, 중개 같은 일 ${TASKS.length}가지를 ${COUNTRIES.length}개 나라에서 누구에게 맡겨야 하는지, 이 일로 돈을 벌려면 어떤 자격·등록이 필요한지 법령 원문 근거와 함께 알려 줘요. 한국은 할 일 순서·기한·무료 창구와 마감·신고리스트 도구도 있어요.`;
 const floors = officeFloors("ko");
 const seen = new Set<string>();
 const proTools = (floors.find((f) => f.id === "KR")?.rooms ?? []).flatMap((r) => r.tools).filter((t) => t.who === "pro" && !seen.has(t.href) && seen.add(t.href)).slice(0, 16).map((t) => ({ href: t.href, title: t.title }));
 const order = ["enacted", "announced", "proposal", "no-change", "unknown"];
 const values = ANNUAL_VALUES.filter((v) => !v.id.startsWith("world-")).map((v) => ({ label: v.label, year: v.year, nextYear: v.next.year, status: v.next.status, note: v.next.note })).sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
 const shell = {
-  introTitle: "같은 사실을 세 가지 깊이로",
-  intro: "세무·노무·행정·법무 일을 처음 겪는 사람, 일로 다루는 경리·총무·사장님, 수임처를 맡은 전문가가 같은 화면에서 시작해요. 위에서 일을 적거나 고르고 깊이를 바꾸면 돼요. 근거는 직접 읽은 법령과 공식 안내만 적고, 확인하지 못한 값은 미확인으로 남겨요.",
+  introTitle: "하고 싶은 일에서 시작해요",
+  intro: `맡기고 싶은지, 이 일로 돈을 벌고 싶은지, 내 일을 직접 하고 싶은지 고르고 일과 나라를 고르면 돼요. 답은 주요 ${COUNTRIES.length}개 나라 업무 범위 지도의 한 칸에서 나오고, 칸마다 근거 조문과 아직 못 읽은 부분을 같이 보여 줘요. 읽지 못한 칸은 미확인으로 남겨요.`,
   howToTitle: "이렇게 써요",
-  steps: ["겪는 일을 한 줄로 적거나 예시를 눌러요.", "처음이에요, 일로 다뤄요, 전문가예요 중 맞는 깊이를 골라요.", "처음이면 할 일의 순서와 기한을 보고 도구로 숫자를 정리해요.", "전문가는 수임처를 더해 단계와 기한을 관리하고, 근거 찾기에서 조문을 골라 자문 메모로 내보내요."],
-  highlightsTitle: "깊이마다 있는 것",
+  steps: ["맡기고 싶어요, 이 일로 돈을 벌고 싶어요, 내 일을 직접 하고 싶어요 중 하나를 골라요.", "세금 신고 대리, 소송 대리, 등기 같은 일을 골라요.", "나라를 고르면 찾을 사람이나 필요한 자격·등록, 근거 조문이 나와요.", "같은 일을 다른 나라와 비교하고, 아래 지도에서 칸을 눌러 근거를 더 봐요."],
+  highlightsTitle: "여기 있는 것",
   highlights: [
-    { title: "처음이에요", body: "언제 무엇을 하는지 순서대로, 근거 조문, 혼자 할 수 있는 일과 무료 공식 창구." },
-    { title: "일로 다뤄요", body: "사업자 유형에 맞춘 다가오는 신고·납부 마감, 내년에 바뀌는 값의 확인 상태, 대장과 자료 요청 도구." },
-    { title: "전문가예요", body: "업무별 신고리스트(여섯 단계 건수, 정렬, 기한 D-day, CSV)와 조문 근거 찾기. 답에 쓴 근거와 보기만 한 자료를 나눠 자문 메모로 내보내요." },
-    { title: "하지 않는 일", body: "전자신고, 홈택스 연결, 신고·소송 대리는 하지 않아요. 수임처 목록은 브라우저에만 저장돼요." },
+    { title: "맡기기", body: "그 나라에서 이 일을 해도 되는 자격·등록 이름과, 자격 없는 사람에게 맡기면 생기는 문제." },
+    { title: "돈 벌기", body: "이 일을 업으로 하려면 필요한 자격·등록, 또는 자격 없이도 되는 일인지." },
+    { title: "직접 하기", body: "본인이 직접 하는 규칙은 아직 정리 중이에요. 한국은 할 일 순서와 무료 창구 길잡이가 아래에 있어요." },
+    { title: "하지 않는 일", body: "자격사 소개·알선, 신고·소송 대리는 하지 않아요. 맡길 때는 그 나라 등록 명부에서 직접 확인하세요." },
   ],
-  disclaimer: "일반 정보와 계산 도구예요. 세무·법률 자문, 신고·소송 대리가 아니에요. 개별 사안은 자격사나 무료 공식 창구에 확인하세요.",
+  disclaimer: "법령 정보와 일반 정보예요. 세무·법률 자문, 신고·소송 대리가 아니에요. 개별 사안은 자격사나 무료 공식 창구에 확인하세요.",
 };
 const faqs = [
+  { q: "답은 어디서 나오나요?", a: "주요 나라 전문가 업무 범위 지도에서 나와요. 직접 읽은 법령과 공식 안내만 적고, 읽지 못한 칸은 미확인으로 둬요. 같은 데이터를 업무 범위 지도 쪽과 API·MCP에서도 써요." },
   { q: "세무사·노무사 사무소인가요?", a: "아니에요. 자격사 사무소가 아니라 무료 도구와 일반 정보예요. 상담·대리·신고를 하지 않고, 방마다 무료 공식 창구를 적어 뒀어요." },
   { q: "세무사랑·Tax Partners 같은 프로그램을 대신하나요?", a: "아니에요. 신고서 작성·전자신고·장부는 그 프로그램에서 하고, 여기는 수임처별 진행 단계와 기한을 관리하고 근거 조문을 확인하는 보충 도구예요." },
   { q: "수임처 목록은 어디에 저장되나요?", a: "이 브라우저에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. CSV로 내려받아 옮길 수 있고, 주민등록번호 같은 개인정보는 적지 마세요." },
@@ -44,14 +50,31 @@ const faqs = [
 const other = [["en", "English"], ["ja", "日本語"], ["fr", "Français"], ["es", "Español"], ["zh", "中文"]] as const;
 ---
 <KrFinancePage slug="pro-office" locale="ko" title={title} description={description} shell={shell} faqs={faqs} koOnly group="money">
-  <OfficeDesk client:load proTools={proTools} values={values} asOf={OFFICE_DESK_AS_OF} />
+  <ScopeGuide client:load selfHref="#office-prev" />
+  <section class="mt-8" aria-labelledby="po-map">
+    <h2 id="po-map" class="text-lg font-bold text-foreground">일 × 나라 지도</h2>
+    <p class="mt-1 text-sm text-muted-foreground">칸을 누르면 근거 조문과 못 읽은 부분이 나와요.</p>
+    <div class="mt-3"><WorldScopeMap client:visible /></div>
+  </section>
+  <details id="office-prev" class="mt-8 rounded-xl border border-border p-4">
+    <summary class="min-h-11 cursor-pointer py-2 font-semibold">한국: 할 일 순서·무료 창구, 마감·신고리스트 (이전 화면)</summary>
+    <div class="mt-3"><OfficeDesk client:visible proTools={proTools} values={values} asOf={OFFICE_DESK_AS_OF} /></div>
+  </details>
   <details id="office-floors" class="mt-6 rounded-xl border border-border p-4">
     <summary class="min-h-11 cursor-pointer py-2 font-semibold">나라·분야별로 전체 도구 보기 (한국과 해외 11개국)</summary>
     <div class="mt-3"><ProOffice client:visible locale="ko" floors={floors} copy={OFFICE_COPY.ko} asOf={OFFICE_AS_OF} /></div>
   </details>
   <script is:inline>
-    // 옛 주소(#KR, #KR/tax, #JP/labor …)로 오면 층별 안내를 펼쳐요.
-    (function () { var h = decodeURIComponent(location.hash.slice(1)); if (/^[A-Z]{2}(\/|$)/.test(h)) { var d = document.getElementById("office-floors"); if (d) { d.open = true; d.scrollIntoView(); } } })();
+    // 옛 주소로 오면 접힌 칸을 펼쳐요: #KR, #KR/tax, #JP/labor … → 층별 안내, #easy·#work·#pro·#office-prev → 이전 화면.
+    (function () {
+      function go() {
+        var h = decodeURIComponent(location.hash.slice(1));
+        var id = /^[A-Z]{2}(\/|$)/.test(h) ? "office-floors" : /^(easy|work|pro|office-desk|office-prev)$/.test(h) ? "office-prev" : "";
+        var d = id && document.getElementById(id);
+        if (d) { d.open = true; d.scrollIntoView(); }
+      }
+      go(); addEventListener("hashchange", go);
+    })();
   </script>
   <p class="mt-4 text-sm text-muted-foreground">다른 언어: {other.map(([l, n], i) => (<>{i ? " · " : ""}<a class="underline underline-offset-4" href={`/${l}/${OFFICE_SLUGS[l]}/`}>{n}</a></>))} · 관련: <a class="underline underline-offset-4" href="/ko/kr-values-ledger/">기준값 원본 장부</a> · <a class="underline underline-offset-4" href="/ko/pro-competency-map/">전문 직업 역량 지도</a> · <a class="underline underline-offset-4" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline underline-offset-4" href="/ko/world-pro-scope-map/">나라별 업무 범위 지도</a> · <a class="underline underline-offset-4" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a></p>
   <OfficeTeamInterest page="pro-office" />
