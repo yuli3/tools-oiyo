@@ -223,6 +223,11 @@ export const REGISTERS: Register[] = [
   { c: "uk", tasks: ["litigation", "registry"], name: "Solicitors Register", by: "Solicitors Regulation Authority", url: "https://www.sra.org.uk/consumers/register/", checked: "2026-12-16" },
   { c: "uk", tasks: ["finAdvice"], name: "Financial Services Register", by: "Financial Conduct Authority", url: "https://register.fca.org.uk/s/", checked: "2026-12-16" },
   { c: "de", tasks: ["litigation"], name: "Bundesweites Amtliches Anwaltsverzeichnis", by: "Bundesrechtsanwaltskammer", url: "https://bravsearch.bea-brak.de/bravsearch/", checked: "2026-12-16" },
+  { c: "us", tasks: ["patent"], name: "Patent Practitioner Finder", by: "USPTO Office of Enrollment and Discipline", url: "https://oedci.uspto.gov/OEDCI/", checked: "2026-12-16" },
+  { c: "uk", tasks: ["visa"], name: "Find an immigration adviser", by: "GOV.UK (Immigration Advice Authority 등록 확인)", url: "https://www.gov.uk/find-an-immigration-adviser", checked: "2026-12-16" },
+  { c: "ca", tasks: ["visa"], name: "Find an Immigration Consultant", by: "College of Immigration and Citizenship Consultants", url: "https://college-ic.ca/protecting-the-public/find-an-immigration-consultant", checked: "2026-12-16" },
+  { c: "au", tasks: ["taxFiling", "taxAdvice"], name: "TPB Register", by: "Tax Practitioners Board", url: "https://www.tpb.gov.au/public-register", checked: "2026-12-16" },
+  { c: "au", tasks: ["visa"], name: "Search for registered migration agents", by: "OMARA", url: "https://portal.mara.gov.au/search-the-register-of-migration-agents/", checked: "2026-12-16" },
   { c: "de", tasks: ["insSales", "finAdvice"], name: "Vermittlerregister", by: "DIHK (Versicherungs- und Finanzanlagenvermittler)", url: "https://www.vermittlerregister.info/", checked: "2026-12-16" },
 ];
 export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) => r.c === c && r.tasks.includes(t));
@@ -240,6 +245,10 @@ export const SELF_HELP: SelfHelp[] = [
   { c: "jp", tasks: ["litigation", "registry", "labor"], name: "法テラス 無料法律相談", by: "日本司法支援センター", url: "https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html", what: "수입과 자산이 기준 이하인 사람은 변호사·司法書士 무료 법률상담을 한 번에 30분, 같은 문제로 3번까지 받아요. 미리 예약해요.", free: true, checked: "2026-12-16" },
   { c: "us", tasks: ["taxFiling"], name: "VITA / TCE", by: "IRS", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", what: "기본 세금 신고서를 무료로 만들어 줘요. 대체로 소득이 약 70,244달러 이하인 사람, 장애가 있는 사람, 영어가 서툰 사람이 대상이고, TCE는 60세 이상을 도와요.", free: true, checked: "2026-12-16" },
   { c: "uk", tasks: ["taxFiling"], name: "File your Self Assessment tax return online", by: "HMRC (GOV.UK)", url: "https://www.gov.uk/log-in-file-self-assessment-tax-return", what: "자영업자나 임대 소득이 있는 사람은 Self Assessment 신고서를 온라인으로 직접 내요. 기한을 넘기면 벌금이 있어요.", free: true, checked: "2026-12-16" },
+  { c: "ca", tasks: ["taxFiling"], name: "Free tax clinics (CVITP)", by: "Canada Revenue Agency", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html", what: "소득이 많지 않고 세금 상황이 단순한 사람은 지역 무료 세무 클리닉에서 자원봉사자가 신고서를 만들어 줘요. 퀘벡은 ITAVP예요.", free: true, checked: "2026-12-16" },
+  { c: "au", tasks: ["taxFiling"], name: "How to lodge your tax return", by: "Australian Taxation Office", url: "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return", what: "myTax로 온라인에서 직접 내거나, 종이 신고서로 내거나, 등록한 세무 대리인에게 맡기는 방법을 골라요.", free: true, checked: "2026-12-16" },
+  { c: "es", tasks: ["taxFiling"], name: "Campaña de Renta (Renta WEB)", by: "Agencia Tributaria", url: "https://sede.agenciatributaria.gob.es/Sede/Renta.html", what: "소득세 신고서 초안을 Renta WEB에서 직접 확인하고 내요. 가상 도우미와 상담 채팅도 있어요. 2025년분 신고는 2026년 4월 8일에 시작했어요.", free: true, checked: "2026-12-16" },
+  { c: "tw", tasks: ["taxFiling"], name: "財政部電子申報繳稅服務網", by: "財政部", url: "https://tax.nat.gov.tw/", what: "종합소득세를 5월 1일부터 6월 1일 사이에 온라인으로 직접 신고하고, 세액 시산 서비스도 써요. 외국인용 신고도 있어요.", free: true, checked: "2026-12-16" },
   { c: "de", tasks: ["taxFiling"], name: "ELSTER", by: "Finanzverwaltung (온라인 세무서)", url: "https://www.elster.de/eportal/start", what: "계정을 만들고 세금 신고를 온라인으로 직접 내요. 인쇄와 우편이 필요 없어요.", free: true, checked: "2026-12-16" },
 ];
 export const selfHelpFor = (c: CountryId, t: TaskId) => SELF_HELP.filter((r) => r.c === c && r.tasks.includes(t));
