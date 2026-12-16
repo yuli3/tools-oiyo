@@ -3,7 +3,7 @@
 // 검색에 안 잡히게 noindex, 사이트맵 제외. 새 도우미는 GUIDES 에 한 줄 더하면 된다.
 // 주소의 [token] 은 Pages 환경변수 FAMILY_TOKEN 이고 저장소에는 없다. 값이 없으면 이 페이지는 만들어지지 않는다.
 import Layout from "../../../components/Layout.astro";
-import { PRIZE_RULES, familyPaths, kstToday, openCandidates, prizeGuideUrl, prizeOneLiner, skillZipPath } from "../../../lib/family-guide";
+import { PRIZE_RULES, familyPaths, kstToday, openCandidates, prizeGuideUrl, prizeMessage, skillZipPath } from "../../../lib/family-guide";
 import data from "../../../data/family-prize-candidates.json";
 
 export const getStaticPaths = familyPaths;
@@ -11,22 +11,22 @@ const token = Astro.params.token!;
 
 const rows = openCandidates(kstToday());
 const GUIDES = [
-  { id: "prize", title: "상금헌터 도우미", body: "상금이 있는 공모전을 골라 주고, 요강을 확인하고, 초안을 만들고, 마감을 알려 줘요.", line: prizeOneLiner(token), url: prizeGuideUrl(token) },
+  { id: "prize", title: "상금헌터 도우미", body: "상금이 있는 공모전을 골라 주고, 요강을 확인하고, 초안을 만들고, 마감을 알려 줘요.", line: prizeMessage(token), url: prizeGuideUrl(token) },
 ];
 ---
 <Layout title="가족 도우미 — AI 비서에 링크 하나만 보내세요" description="가족용 안내 페이지예요." noindex locale="ko">
   <main class="mx-auto max-w-2xl px-4 py-8">
     <h1 class="text-2xl font-bold">가족 도우미</h1>
     <p class="mt-2 text-sm text-muted-foreground">이 주소는 가족에게만 드린 것이에요. 다른 곳에 올리지 말아 주세요.</p>
-    <p class="mt-2 text-muted-foreground">쓰는 AI 비서(메타 뮤즈, 피클, ChatGPT, Gemini, Claude 등)에 아래 문장을 그대로 보내면 돼요. 설치나 가입은 없어요.</p>
+    <p class="mt-2 text-muted-foreground">쓰는 AI 비서(메타 뮤즈, 피클, ChatGPT, Gemini, Claude 등)에 아래 글을 그대로 붙여 넣으면 돼요. 설치나 가입은 없어요.</p>
 
     {GUIDES.map((g) => (
       <section class="mt-6 rounded-xl border p-4">
         <h2 class="text-xl font-semibold">{g.title}</h2>
         <p class="mt-1">{g.body}</p>
-        <p class="mt-3 text-sm text-muted-foreground">AI 비서에 보낼 문장</p>
-        <p id={`line-${g.id}`} class="mt-1 rounded-lg bg-muted p-3 break-all">{g.line}</p>
-        <button type="button" data-copy={`line-${g.id}`} class="mt-3 min-h-14 w-full rounded-lg bg-primary px-4 text-lg font-semibold text-primary-foreground">문장 복사</button>
+        <p class="mt-3 text-sm text-muted-foreground">AI 비서에 붙여 넣을 글</p>
+        <p id={`line-${g.id}`} class="mt-1 rounded-lg bg-muted p-3 break-all whitespace-pre-line">{g.line}</p>
+        <button type="button" data-copy={`line-${g.id}`} class="mt-3 min-h-14 w-full rounded-lg bg-primary px-4 text-lg font-semibold text-primary-foreground">글 복사</button>
         <p class="mt-2 text-sm text-muted-foreground" aria-live="polite" data-copied={`line-${g.id}`}></p>
       </section>
     ))}
@@ -63,7 +63,7 @@ const GUIDES = [
       const text = document.getElementById(id).textContent;
       const out = document.querySelector(`[data-copied="${id}"]`);
       try { await navigator.clipboard.writeText(text); out.textContent = "복사했어요. AI 비서 대화창에 붙여 넣으세요."; }
-      catch { out.textContent = "복사가 안 되면 위 문장을 길게 눌러 복사하세요."; }
+      catch { out.textContent = "복사가 안 되면 위 글을 길게 눌러 복사하세요."; }
     }));
   </script>
 </Layout>
