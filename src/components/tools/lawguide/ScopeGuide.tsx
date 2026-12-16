@@ -88,6 +88,18 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
           )}
           <p className="mt-3 leading-7">{a.body}</p>
           {a.caution && <p className="mt-2 text-sm leading-6">{a.caution}</p>}
+          {a.selfHelp.length > 0 && (
+            <ul className="mt-3 space-y-3">
+              {a.selfHelp.map((r) => (
+                <li key={r.url} className="rounded-md border border-border p-3">
+                  <a className="font-semibold text-primary underline underline-offset-4 break-words" href={r.url} target="_blank" rel="noopener noreferrer"
+                    onClick={() => track("scope_self_open", { country, task, by: r.by })}>{r.name}</a>
+                  <span className="text-sm text-muted-foreground"> · {r.by}{r.free ? " · 무료" : ""}</span>
+                  <p className="mt-1 text-sm leading-6">{r.what}</p>
+                </li>
+              ))}
+            </ul>
+          )}
           {a.registers.length > 0 && (
             <div className="mt-3">
               <p className="text-sm font-semibold text-muted-foreground">진짜 등록자인지 확인하는 공식 명부</p>

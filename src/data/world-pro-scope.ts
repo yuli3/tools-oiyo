@@ -227,6 +227,23 @@ export const REGISTERS: Register[] = [
 ];
 export const registersFor = (c: CountryId, t: TaskId) => REGISTERS.filter((r) => r.c === c && r.tasks.includes(t));
 
+/**
+ * "내 일을 직접 하기" 공식 창구 (2026-12-16). 본인이 직접 하거나 무료로 도움받는 정부·공공 창구만, 직접 열어 읽은 내용만 적어요.
+ * what은 그 쪽에서 읽은 것만 쉬운 말로. 조건(소득 기준 등)은 읽은 그대로.
+ */
+export type SelfHelp = { c: CountryId; tasks: TaskId[]; name: string; by: string; url: string; what: string; free: boolean; checked: string };
+export const SELF_HELP: SelfHelp[] = [
+  { c: "kr", tasks: ["taxFiling"], name: "홈택스", by: "국세청", url: "https://www.hometax.go.kr/", what: "본인 세금 신고와 연말정산 자료 조회, 소득금액증명 발급을 직접 해요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation"], name: "전자소송포털", by: "대법원", url: "https://ecfs.scourt.go.kr/", what: "대리인 없이 본인 사건의 서류를 내고, 송달 문서와 사건 진행을 직접 확인해요.", free: true, checked: "2026-12-16" },
+  { c: "kr", tasks: ["litigation", "labor"], name: "대한법률구조공단", by: "법무부 산하 공단", url: "https://www.klac.or.kr/", what: "방문·화상 상담 예약, 사이버 상담, 법률 서식과 「혼자하는 소송」 안내가 있어요.", free: true, checked: "2026-12-16" },
+  { c: "jp", tasks: ["taxFiling"], name: "確定申告書等作成コーナー", by: "国税庁", url: "https://www.keisan.nta.go.jp/", what: "본인 확정신고서와 결산서를 국세청 작성 코너에서 직접 만들어요. 2026년분 코너는 2027년 1월 상순에 열 예정이에요.", free: true, checked: "2026-12-16" },
+  { c: "jp", tasks: ["litigation", "registry", "labor"], name: "法テラス 無料法律相談", by: "日本司法支援センター", url: "https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html", what: "수입과 자산이 기준 이하인 사람은 변호사·司法書士 무료 법률상담을 한 번에 30분, 같은 문제로 3번까지 받아요. 미리 예약해요.", free: true, checked: "2026-12-16" },
+  { c: "us", tasks: ["taxFiling"], name: "VITA / TCE", by: "IRS", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", what: "기본 세금 신고서를 무료로 만들어 줘요. 대체로 소득이 약 70,244달러 이하인 사람, 장애가 있는 사람, 영어가 서툰 사람이 대상이고, TCE는 60세 이상을 도와요.", free: true, checked: "2026-12-16" },
+  { c: "uk", tasks: ["taxFiling"], name: "File your Self Assessment tax return online", by: "HMRC (GOV.UK)", url: "https://www.gov.uk/log-in-file-self-assessment-tax-return", what: "자영업자나 임대 소득이 있는 사람은 Self Assessment 신고서를 온라인으로 직접 내요. 기한을 넘기면 벌금이 있어요.", free: true, checked: "2026-12-16" },
+  { c: "de", tasks: ["taxFiling"], name: "ELSTER", by: "Finanzverwaltung (온라인 세무서)", url: "https://www.elster.de/eportal/start", what: "계정을 만들고 세금 신고를 온라인으로 직접 내요. 인쇄와 우편이 필요 없어요.", free: true, checked: "2026-12-16" },
+];
+export const selfHelpFor = (c: CountryId, t: TaskId) => SELF_HELP.filter((r) => r.c === c && r.tasks.includes(t));
+
 export const cell = (c: CountryId, t: TaskId): Cell | undefined => CELLS[c][t];
 export const statusOf = (c: CountryId, t: TaskId): Status | "none" => CELLS[c][t]?.s ?? "none";
 export const filledCount = (c?: CountryId) => (c ? Object.keys(CELLS[c]).length : COUNTRIES.reduce((n, x) => n + Object.keys(CELLS[x.id]).length, 0));
