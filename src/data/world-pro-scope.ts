@@ -4,7 +4,7 @@
 // 표 쪽(/ko/world-pro-scope-map/), 나라별 쪽(/ko/pro-scope-<나라>/), 스킬·MCP가 이 파일 하나를 읽어요.
 // 검증: src/data/world-pro-scope.test.ts.
 
-export const SCOPE_AS_OF = "2026-12-14";
+export const SCOPE_AS_OF = "2026-12-16";
 
 export type CountryId = "kr" | "jp" | "us" | "uk" | "de" | "fr" | "es" | "cn" | "tw" | "sg" | "ca" | "au";
 export type TaskId = "taxFiling" | "taxAdvice" | "audit" | "bookkeeping" | "payroll" | "labor" | "litigation" | "registry" | "visa" | "patent" | "customs" | "realty" | "appraisal" | "adjusting" | "adminDocs" | "finAdvice" | "insSales";
@@ -105,6 +105,8 @@ export const CELLS: Record<CountryId, Row> = {
     appraisal: { s: "licensed", who: ["不動産鑑定士"], ko: "不動産鑑定士가 아니면 감정업자의 업무로 부동산 감정평가를 할 수 없어요.", cite: "不動産の鑑定評価に関する法律第36条第1項", from: "new" },
     insSales: { s: "licensed", who: ["生命保険募集人(登録)", "損害保険代理店(登録)", "少額短期保険募集人", "保険仲立人(登録)"], ko: "법이 정한 사람 말고는 누구도 보험 모집을 할 수 없어요. 생명보험 모집인과 손해보험 대리점은 내각총리대신에게 등록해야 해요.", cite: "保険業法第275条第1項・第276条", from: "new" },
     finAdvice: { s: "licensed", who: ["金融商品取引業者(投資助言・代理業の登録)"], ko: "보수를 받기로 하고 유가증권의 가치나 투자 판단을 조언하는 계약(投資顧問契約)을 맺어 조언하는 일은 등록한 사람만 해요. 누구나 살 수 있는 신문·잡지·책은 빠져요.", cite: "金融商品取引法第2条第8項第11号・第28条第3項・第29条", from: "new" },
+    bookkeeping: { s: "open", who: ["税理士(부수 업무)"], ko: "장부 기장 대행은 税理士만 하는 일(세무 대리·세무 서류 작성·세무 상담)에 들지 않아요. 税理士는 부수 업무로 할 수 있고, 税理士가 아닌 사람에게 막힌 것은 税理士 업무뿐이에요.", cite: "税理士法第2条第1項・第2項・第52条", from: "new" },
+    labor: { s: "licensed", who: ["特定社会保険労務士", "弁護士"], ko: "개별 노동분쟁 알선(노동국 분쟁조정위원회 등)에서 당사자를 대리하는 일은 시험에 붙고 등록에 덧붙인 特定社会保険労務士가 해요. 민간 분쟁해결 절차는 다투는 값이 120만 엔을 넘으면 변호사와 함께 맡은 경우만이에요. 소송 대리는 弁護士 몫이에요.", cite: "社会保険労務士法第2条第1項第1号の4〜6・第2項, 弁護士法第72条", from: "new", gap: "社会保険労務士法第27条(자격 없는 사람 금지)는 이번에 다시 읽지 않았어요." },
     customs: { s: "licensed", who: ["通関業者(財務大臣の許可)"], ko: "通関業을 하려면 재무대신의 허가를 받아야 해요.", cite: "通関業法第3条第1項", from: "new", gap: "허가 없이 한 경우의 벌칙과 通関士를 둬야 하는 규칙은 읽지 못했어요." },
     patent: { s: "licensed", who: ["弁理士", "弁理士法人"], ko: "돈을 받고 특허·실용신안·디자인·상표의 특허청 절차를 대리하는 일은 弁理士만 업으로 해요. 특허료 납부 대리처럼 정령이 뺀 일은 예외예요.", cite: "弁理士法第75条", from: "new" },
   },
@@ -126,6 +128,11 @@ export const CELLS: Record<CountryId, Row> = {
     finAdvice: { s: "licensed", who: ["authorised person (FCA)", "exempt person"], ko: "투자자에게 하는 투자 조언은 규제 대상 활동이고, 인가받았거나 면제된 사람만 규제 대상 활동을 할 수 있어요.", cite: "Financial Services and Markets Act 2000 s.19, Regulated Activities Order 2001 art.53(1)", from: "new", gap: "art.53의 세부 요건과 면제 범위는 읽지 못했어요." },
   },
   de: {
+    audit: { s: "licensed", who: ["Wirtschaftsprüfer", "Wirtschaftsprüfungsgesellschaft", "vereidigter Buchprüfer (mittelgroße GmbH)"], ko: "법정 결산 감사인은 공인회계사(Wirtschaftsprüfer)와 그 법인만 될 수 있어요. 중간 규모 유한회사·인적회사는 vereidigter Buchprüfer도 돼요. 직업 명부에 감사인으로 올라 있어야 해요.", cite: "HGB § 319 Abs. 1", from: "new" },
+    litigation: { s: "partial", who: ["Rechtsanwalt"], ko: "주 법원(Landgericht)과 고등법원, 연방대법원에서는 당사자가 반드시 변호사를 세워야 해요. 그 아래 구법원(Amtsgericht)은 이 조항의 의무가 없어요.", cite: "ZPO § 78 Abs. 1", from: "new", gap: "구법원에서 누가 남을 대리할 수 있는지 정한 ZPO § 79는 읽지 못했어요." },
+    realty: { s: "licensed", who: ["Immobilienmakler (Erlaubnis nach § 34c GewO)"], ko: "업으로 토지·건물·주택 계약을 중개하거나 계약 기회를 알려 주려면 관할 관청의 허가를 받아야 해요.", cite: "GewO § 34c Abs. 1 Nr. 1", from: "new" },
+    insSales: { s: "licensed", who: ["Versicherungsvertreter", "Versicherungsmakler (Erlaubnis der IHK)"], ko: "업으로 보험 계약을 중개하려면 상공회의소(IHK)의 허가를 받아야 해요. 보험회사의 대리인과 고객 편에 서는 중개인 모두 해당해요.", cite: "GewO § 34d Abs. 1", from: "new", gap: "허가가 필요 없는 예외(§ 34d Abs. 6~8)는 읽지 못했어요." },
+    finAdvice: { s: "partial", who: ["Finanzanlagenvermittler (§ 34f GewO)", "Honorar-Finanzanlagenberater (§ 34h GewO)"], ko: "펀드 지분 같은 일부 금융상품만 다루는 투자 자문·중개는 영업법의 허가(§ 34f·§ 34h)로 할 수 있어요. 이 조항은 은행법(KWG)의 예외 범위 안에서만 적용돼요.", cite: "GewO § 34f Abs. 1, § 34h Abs. 1", from: "new", gap: "그 밖의 투자 자문에 필요한 은행법(KWG § 32) 인가 조문은 읽지 못했어요." },
     taxFiling: { s: "licensed", who: ["Steuerberater", "Rechtsanwalt", "Wirtschaftsprüfer", "vereidigter Buchprüfer"], ko: "업으로 세무를 돕는 일은 법이 허락한 사람만 해요. 돈을 받지 않는 도움은 예외지만, 가족이 아닌 사람을 도울 때는 자격자의 지도가 있어야 해요.", cite: "StBerG § 2 Abs. 1, § 3, § 6 Abs. 1 Nr. 2, Abs. 2", from: "new" },
     taxAdvice: { s: "licensed", who: ["Steuerberater", "Rechtsanwalt", "Wirtschaftsprüfer"], ko: "세무 상담도 '세무 도움'에 들어가 같은 사람만 해요.", cite: "StBerG § 2 Abs. 1, § 3", from: "new" },
     bookkeeping: { s: "partial", who: ["Buchhalter (kaufmännische Ausbildung + 3 Jahre)"], ko: "계정과목표 만들기와 일상 거래 기장은 상업 직업교육 시험을 통과하고 3년 넘게(주 16시간 이상) 부기 일을 한 사람이 책임지면 할 수 있어요. 결산과 세금 신고는 여기에 없어요.", cite: "StBerG § 6 Abs. 1 Nr. 1", from: "new" },
