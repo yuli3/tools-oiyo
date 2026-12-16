@@ -110,12 +110,30 @@ export async function renderValues() {
   return lines.join("\n");
 }
 
+/** references/world-scope.md: 주요 12개 나라 전문가 업무 범위 지도(일 × 나라). src/data/world-pro-scope.ts에서 만들어요. */
+export async function renderWorldScope() {
+  const d = await import(pathToFileURL(resolve(root, "src/data/world-pro-scope.ts")).href);
+  const lines = ["# 주요 나라 전문가 업무 범위 지도", "", `GENERATED from tools-oiyo src/data/world-pro-scope.ts. 기준일 ${d.SCOPE_AS_OF}. 채운 칸 ${d.filledCount()}/${d.totalCells}. 웹: https://tools.oiyo.net/ko/world-pro-scope-map/ · MCP get_world_professional_scope`, "",
+    "다른 나라에서 이 일을 누구에게 맡겨야 하는지, 돈을 받고 하려면 어떤 자격·등록이 필요한지 물으면 이 표의 칸과 근거를 함께 적는다. 칸이 없으면 \"미확인\"이라고 말하고 기억으로 채우지 않는다. \"범위만 확인\"은 자격 없는 사람 금지 조문을 읽지 못한 칸이다. 이 표는 남을 대신해 하는 일의 규칙이고, 본인이 직접 하는 규칙은 담고 있지 않다.", ""];
+  for (const c of d.COUNTRIES) {
+    lines.push(`## ${c.name} (${c.id}) ${d.filledCount(c.id)}/${d.TASKS.length}`, "");
+    for (const t of d.TASKS) {
+      const x = d.CELLS[c.id][t.id];
+      if (!x) { lines.push(`- ${t.name}: 미확인`); continue; }
+      lines.push(`- ${t.name}: **${d.STATUS_LABEL[x.s]}**${x.who.length ? ` — ${x.who.join(", ")}` : ""}. ${x.ko} 근거: ${x.cite}${x.gap ? ` · 못 읽은 부분: ${x.gap}` : ""}`);
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const name of LAW_SKILL_LIBS) writeFileSync(resolve(LAW_SKILL_DIR, "scripts", `${name}.mjs`), renderSkillLib(name));
   for (const [d, md] of Object.entries(await renderReferences())) writeFileSync(resolve(LAW_SKILL_DIR, "references", `${d}.md`), md);
   writeFileSync(resolve(LAW_SKILL_DIR, "references", "competencies.md"), await renderCompetencies());
   writeFileSync(resolve(LAW_SKILL_DIR, "references", "practice.md"), await renderPractice());
   writeFileSync(resolve(LAW_SKILL_DIR, "references", "values.md"), await renderValues());
+  writeFileSync(resolve(LAW_SKILL_DIR, "references", "world-scope.md"), await renderWorldScope());
   const out = resolve(root, "public/downloads/oiyo-kr-law-guide-skill.zip");
   mkdirSync(dirname(out), { recursive: true });
   rmSync(out, { force: true });
