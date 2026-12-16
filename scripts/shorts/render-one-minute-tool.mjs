@@ -116,6 +116,136 @@ export const DEMOS = {
       { text: "한 달(4.345주)", caption: "한 달이면 이만큼", hold: 3.4 },
     ],
   },
+  yearend: {
+    no: 7,
+    path: "/ko/year-end-settlement-preview-2026/",
+    name: "연말정산 한곳에",
+    // 화면의 D-day가 게시일 기준이 되도록 시계를 게시일에 맞춘다(자막에 기준일을 적는다).
+    clock: "2026-12-16T19:00:00+09:00",
+    hook: ["연말정산,", "1월에 뭘 언제", "<b>해야 하나요?</b>"],
+    fills: [],
+    shows: [
+      { text: "2026년 지출·납입이 공제에 잡히는 마지막 날", caption: "12월 31일까지 쓴 돈만 올해 공제", hold: 2.6 },
+      { text: "회사가 일괄제공 받을 근로자 명단 등록(홈택스)", caption: "1월 14일, 회사가 명단을 올려요", hold: 2.6 },
+      { text: "근로자가 간소화 자료 일괄제공에 동의", caption: "1월 19일까지 나는 홈택스에서 동의", hold: 2.8 },
+      { text: "부양가족이 자료 제공에 동의", caption: "부양가족도 같은 날까지 동의", hold: 2.4 },
+      { tap: "월세 사는 직장인", text: "지금 챙길 것, 내 상황은?", caption: "내 상황을 누르면", hold: 1.8 },
+      { text: "계약서·이체 내역을 챙겨요", caption: "챙길 것만 골라 보여 줘요", hold: 3.0 },
+    ],
+    outroNote: "D-day는 12월 16일 기준",
+  },
+  pension: {
+    no: 8,
+    path: "/ko/pension-optimizer-calculator/",
+    name: "연금 최적화 계산기",
+    hook: ["올해 환급,", "12월 31일 전에", "<b>더 늘릴 수 있다?</b>"],
+    fills: [],
+    shows: [
+      { text: "올해 세액공제는 약", caption: "예시: IRP 매달 20만 원이면", hold: 3.4 },
+      { text: "한도까지", caption: "한도 남은 만큼 넣으면 더 돌려받아요", hold: 3.8 },
+      { text: "65세 연금 계좌", caption: "노후 연금 계좌도 같이 커져요", hold: 3.0 },
+      { text: "가정을 바꿔 보세요", caption: "넣는 돈을 바꾸면 바로 다시 계산", hold: 2.8 },
+    ],
+    outroNote: "예시 값 기준 · 12월 31일 납입분까지 올해 공제",
+  },
+  dependent: {
+    no: 9,
+    path: "/ko/dependent-deduction-checker/",
+    name: "부양가족 공제 판정기",
+    hook: ["부모님 올리면", "연말정산 세금", "<b>얼마나 줄까?</b>"],
+    fills: [],
+    shows: [
+      { text: "근로소득만 있으면 500만 원까지 괜찮아요", caption: "가족 월급 500만 원까지는 OK", hold: 2.6 },
+      { text: "기본 150만 + 경로우대 100만", caption: "70세 이상 부모님은 100만 더", hold: 2.8 },
+      { text: "명을 올리면 세금이 약", caption: "예시 3명이면 세금이 이만큼 줄어요", hold: 3.2 },
+      { text: "맞벌이면 한 가족은 한 사람만", caption: "맞벌이는 한 사람만 올려요", hold: 2.4 },
+    ],
+    outroNote: "예시 값 기준 추정 · 2026년 귀속",
+  },
+  santa: {
+    no: 10,
+    path: "/ko/secret-santa-generator/",
+    name: "마니또 뽑기",
+    hook: ["송년회 마니또,", "방장도 모르게", "<b>뽑을 수 있다?</b>"],
+    fills: [
+      { label: "모임 이름", text: "우리 팀 송년회", caption: "모임 이름 적고" },
+      { label: "참여자 이름", loose: true, text: "민지\n준호\n서연\n도윤", caption: "이름을 한 줄에 한 명" },
+    ],
+    shows: [
+      { tap: "마니또 뽑기", text: "각 사람에게 자기 링크만 보내 주세요", caption: "뽑기 누르면", hold: 2.8 },
+      { text: "링크 복사", caption: "사람마다 자기 링크만 보내면 끝", hold: 2.8 },
+    ],
+    outroNote: "가입 없이 무료 · 이름은 서버에 저장 안 해요",
+  },
+  // 11~14편 (2026-12-16 마케팅팀 「달력 따라 미리 만들기」): 1월 달력(최저임금 인상·부가세 1/25·피부양자)에 맞춘 편.
+  // comment = 우리 말 한 줄. 유튜브 2026-07 정책(틀 반복 영상은 수익 제외)에 맞춰 편마다 직접 쓴 한마디를 끝 화면에 넣는다.
+  minwage2027: {
+    no: 11,
+    path: "/ko/weekly-holiday-pay-calculator/",
+    name: "주휴수당 계산기",
+    clock: "2027-01-01T09:00:00+09:00",
+    hook: ["2027년 최저시급", "10,700원,", "<b>주휴수당 붙이면 한 달 얼마?</b>"],
+    fills: [
+      { label: "시급", text: "10700", caption: "2027년 최저시급 10,700원" },
+    ],
+    shows: [
+      { text: "2027년 최저시급은 10,700원이에요", caption: "1월 1일부터 오른 시급", hold: 2.4 },
+      { text: "주휴수당(주)", caption: "한 주에 붙는 주휴수당", hold: 2.6 },
+      { text: "한 달(4.345주)", caption: "한 달이면 이만큼", hold: 3.4 },
+    ],
+    outroNote: "2027년 최저시급 10,700원 · 주 40시간 예시",
+    comment: "1월 첫 월급명세서, 시급부터 맞는지 봐요",
+  },
+  taxseason: {
+    no: 12,
+    path: "/ko/tax-season-checklist-2027/",
+    name: "세무 시즌 점검표",
+    clock: "2027-01-05T19:00:00+09:00",
+    hook: ["사장님,", "1~3월 세금 마감", "<b>내 건 언제예요?</b>"],
+    fills: [],
+    shows: [
+      { text: "누구의 할 일을 볼까요?", caption: "내 상황부터 골라요", hold: 1.8 },
+      { tap: "과세 개인사업자", text: "가장 가까운 기한", caption: "과세 개인사업자라면", hold: 2.6 },
+      { text: "기한까지 남은 날", caption: "부가세 2기 확정, 1월 25일", hold: 3.0 },
+      { tap: "법인(12월 결산)", text: "가장 가까운 기한", caption: "법인이면 법인세까지 한 줄로", hold: 2.8 },
+    ],
+    outroNote: "D-day는 1월 5일 기준 · 휴일이면 다음 영업일",
+    comment: "마감 하나 놓치면 가산세, 달력에 먼저 적어요",
+  },
+  vatchoice: {
+    no: 13,
+    path: "/ko/general-vs-simplified-vat-calculator/",
+    name: "일반과세 vs 간이과세 계산기",
+    hook: ["1월 25일 부가세,", "간이과세가 나을까", "<b>일반과세가 나을까?</b>"],
+    fills: [
+      { label: "1년 예상 매출(부가세 포함)", text: "7000만", caption: "1년 매출 7천만 원" },
+      { label: "세금계산서·카드로 산 재료·비용(1년, 부가세 포함)", text: "3000만", caption: "재료·비용 3천만 원" },
+    ],
+    shows: [
+      { text: "1년 부가세 비교", caption: "두 방식을 나란히", hold: 2.8 },
+      { text: "1년 매출에 따라 이렇게 바뀌어요", caption: "4,800만·1억 400만 원이 갈림길", hold: 3.0 },
+      { text: "간이과세자는 1년에 한 번(1월 25일) 신고", exact: false, caption: "간이는 1년에 한 번, 1월 25일", hold: 2.8 },
+    ],
+    outroNote: "소매·음식점 예시 · 추정값 · 부가가치세법 기준",
+    comment: "인테리어·장비 매입이 크면 일반이 유리할 때가 많아요",
+  },
+  hidependent: {
+    no: 14,
+    path: "/ko/health-insurance-dependent-checker/",
+    name: "건강보험 피부양자 점검",
+    hook: ["부모님 건강보험,", "내 밑으로", "<b>계속 올릴 수 있을까?</b>"],
+    fills: [
+      { label: "연간 소득 합계(건강보험법 시행령 제41조①의 소득)", text: "18000000", caption: "부모님 연 소득 1,800만 원" },
+    ],
+    shows: [
+      { text: "조건을 확인하면 피부양자가 될 수 있어요", caption: "관계·동거부터 소득·재산까지", hold: 2.6 },
+      { text: "2천만원 이하예요", caption: "연 소득 2천만 원이 기준선", hold: 2.6 },
+      { text: "5억4천만원 이하이거나", caption: "재산세 과세표준도 같이 봐요", hold: 2.6 },
+      { text: "90일 안에 신고하면", caption: "90일 안에 신고하면 그날로", hold: 2.8 },
+    ],
+    outroNote: "일반 정보 · 자격은 국민건강보험공단이 확인",
+    comment: "연금이 오르면 기준선을 넘을 수 있어요, 해마다 확인",
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
@@ -129,7 +259,8 @@ astro-dev-toolbar{display:none!important}
 #oiyo-full h1 b{font-weight:400;background:#f2c94c;color:#14301f;padding:0 8px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #oiyo-full .tag{font-size:15px;background:#fff2;padding:6px 14px;border-radius:20px;letter-spacing:1px}
 #oiyo-full .url{font-size:24px;background:${ACCENT};padding:12px 18px;border-radius:12px;border:2px solid #fff6}
-#oiyo-full p{font-size:18px;margin:0;opacity:.92;line-height:1.5}`;
+#oiyo-full p{font-size:18px;margin:0;opacity:.92;line-height:1.5}
+#oiyo-full .cmt{font-size:17px;background:#f2c94c;color:#14301f;padding:10px 14px;border-radius:12px;opacity:1;word-break:keep-all}`;
 
 async function setOverlay(page, { caption, full }) {
   await page.evaluate(({ caption, full, css }) => {
@@ -175,6 +306,7 @@ async function render(id, demo, { base, outDir, chromium }) {
     frames.push([file, sec]);
   };
   const tag = `오이요 1분 도구 #${demo.no}`;
+  if (demo.clock) await page.clock.setFixedTime(new Date(demo.clock));
 
   await page.goto(base + demo.path, { waitUntil: "networkidle", timeout: 120000 });
   await page.evaluate(() => localStorage.clear());
@@ -184,7 +316,7 @@ async function render(id, demo, { base, outDir, chromium }) {
   await snap(2.4);
 
   for (const f of demo.fills) {
-    const box = page.getByLabel(f.label, { exact: true }).first();
+    const box = page.getByLabel(f.label, { exact: !f.loose }).first();
     await center(box);
     await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` });
     await snap(0.5);
@@ -200,6 +332,14 @@ async function render(id, demo, { base, outDir, chromium }) {
   }
 
   for (const s of demo.shows) {
+    if (s.tap) {
+      const btn = page.getByRole("button", { name: s.tap, exact: true }).first();
+      await center(btn);
+      await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
+      await snap(0.8);
+      await btn.click();
+      await page.waitForTimeout(300);
+    }
     const el = page.getByText(s.text, { exact: !!s.exact }).first();
     await center(el);
     await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
@@ -209,7 +349,7 @@ async function render(id, demo, { base, outDir, chromium }) {
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await setOverlay(page, {
-    full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료</p>`,
+    full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료${demo.outroNote ? `<br><small>${demo.outroNote}</small>` : ""}</p>${demo.comment ? `<p class="cmt">오이요 한마디 · ${demo.comment}</p>` : ""}`,
   });
   await snap(3.0);
   await browser.close();
