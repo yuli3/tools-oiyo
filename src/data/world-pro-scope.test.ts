@@ -112,3 +112,18 @@ test("공식 원문 주소: 정부 법령·안내 사이트만, 채운 칸에만
   assert.equal(guideAnswer("hire", "fr", "realty").sources.length, 0);
   for (const r of SELF_HELP) for (const ch of r.channels ?? []) if (ch.url) assert.match(ch.url, /^https:\/\//);
 });
+
+test("맡긴 뒤 문제가 생기면: 채운 칸에만, 공식 주소만, 맡기기 답에만", async () => {
+  const { AFTER_HIRE, afterHireFor } = await import("./world-pro-scope.ts");
+  const ok = /^https:\/\/(www\.law\.go\.kr|www\.koreanbar\.or\.kr|www\.ccn\.go\.kr)\//;
+  for (const r of AFTER_HIRE) {
+    assert.match(r.url, ok, r.url);
+    assert.ok(r.what.length > 10 && r.checked);
+  }
+  assert.ok(afterHireFor("kr", "litigation").length >= 3);
+  assert.ok(afterHireFor("kr", "taxFiling").some((r) => r.by === "공정거래위원회"));
+  assert.equal(afterHireFor("fr", "litigation").length, 0);
+  const { guideAnswer } = await import("../lib/scope-guide.ts");
+  assert.ok(guideAnswer("hire", "kr", "litigation").afterHire.length >= 3);
+  assert.equal(guideAnswer("earn", "kr", "litigation").afterHire.length, 0);
+});
