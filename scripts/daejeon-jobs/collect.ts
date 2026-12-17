@@ -26,6 +26,9 @@ import {
   stageOf,
   parseMpmApi,
   parseNts,
+  parseNec,
+  NEC_SITES,
+  necListUrl,
   parseSaeolBoard,
   type Feed,
   type Job,
@@ -300,6 +303,30 @@ const PLANS: Plan[] = [
         parseNts,
       ),
   },
+  {
+    id: "nec",
+    // 17개 시도 선관위 누리집 공지사항(구·시·군 위원회 글 포함)을 2쪽씩. 공정선거지원단·기간제근로자 채용이 여기 올라온다.
+    // 한 누리집이 실패해도 나머지는 읽는다. 모두 실패하면 출처 실패로 지난 공고를 유지한다.
+    run: async () => {
+      const out: Raw[] = [];
+      let fails = 0;
+      for (const s of NEC_SITES) {
+        try {
+          out.push(
+            ...(await many(
+              pages(2).map((p) => necListUrl(s.site, s.menuNo, p)),
+              (h) => parseNec(h, s.site, s.sido),
+            )),
+          );
+        } catch (e) {
+          fails++;
+          console.log(`nec ${s.site}: ${(e as Error).message}`);
+        }
+      }
+      if (fails === NEC_SITES.length) throw new Error("선관위 누리집 모두 실패");
+      return out;
+    },
+  },
 ];
 
 /** 지난번에 쓴 시도별 파일을 모두 읽어 한 목록으로(출처가 실패하면 그 출처의 지난 공고를 쓴다). */
@@ -394,7 +421,6 @@ async function main() {
             "daedeok",
             "donggu",
             "nts",
-            "djnec",
           ].includes(s.id),
       );
     const feed: Feed = { updatedAt, region, sources: srcs, jobs: mine };

@@ -464,8 +464,8 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
           </p>
         ) : sido !== "all" ? (
           <p className="mt-1 text-xs text-muted-foreground">
-            지금은 공공기관(잡알리오)·나라일터·정책브리핑 공고를 근무지로 나눠
-            보여 줘요. 시·군·구청 게시판은 차례로 늘려요.
+            지금은 공공기관(잡알리오)·나라일터·정책브리핑·선거관리위원회 공고를
+            근무지로 나눠 보여 줘요. 시·군·구청 게시판은 차례로 늘려요.
           </p>
         ) : null}
       </div>
