@@ -1,0 +1,32 @@
+---
+// 아이돌봄 서비스 본인부담 계산기 (2026-12-17). 엔진: lib/kr-childcare-service.ts
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import ChildcareService from "../../components/tools/welfare/ChildcareService";
+
+const title = "아이돌봄 서비스 본인부담 계산기 — 소득유형별 시간당·한 달 비용";
+const description = "아이돌봄 서비스(시간제 기본형·종합형, 영아종일제, 질병감염아동)를 한 달 몇 시간 쓰면 정부지원과 내가 낼 돈이 얼마인지 2026년 소득유형(가~마형)별 요금표로 계산해요.";
+const ko = {
+  introTitle: "아이돌봄 신청 전에 한 달 비용부터 봐요",
+  intro: "아이돌봄 서비스는 아이돌봄사가 집으로 찾아와 아이를 돌봐 주는 나라 사업이에요. 2026년 시간당 요금은 시간제 기본형·영아종일제 12,790원, 종합형 16,620원, 질병감염아동 15,340원이고, 기준 중위소득에 따라 가형(75% 이하)부터 마형(250% 초과)까지 정부가 나눠 내요.",
+  howToTitle: "사용 방법",
+  steps: ["쓸 서비스를 골라요.", "정부지원 판정에서 받은 소득유형(가~마형)을 골라요. 모르면 기준 중위소득 비율로 골라요.", "아이 태어난 해와 한 달에 쓸 시간을 넣어요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "원문 요금표", body: "성평등가족부 2026년 고시 값을 그대로 옮겼어요." },
+    { title: "A형·B형", body: "2019년 이후 태어난 아이(A형)와 그 전(B형)의 지원 차이를 반영해요." },
+    { title: "소득유형 비교", body: "가~마형 시간당 본인부담을 막대로 한 번에 봐요." },
+    { title: "메모 복사", body: "한 달 비용 메모를 복사해 가족과 나눠요." },
+  ],
+  disclaimer: "실제 금액은 아이돌봄서비스 누리집의 판정과 결제 내역을 따르세요. 2027년 요금표는 고시되면 다시 맞춰요.",
+};
+const faqs = [
+  { q: "내 소득유형은 어떻게 알아요?", a: "주민센터나 복지로에서 정부지원 신청을 하면 판정 결과로 알려 줘요. 2027년부터는 건강보험료 대신 소득·재산 조사로 판정한다고 아이돌봄서비스 누리집이 2026년 12월 15일 공지했어요." },
+  { q: "A형과 B형은 무엇이에요?", a: "시간제·질병감염아동 서비스는 2019년 1월 1일 이후 태어난 아이(A형)가 2018년 12월 31일 이전 태어난 아이(B형)보다 조금 더 지원을 받아요." },
+  { q: "기관연계 서비스는요?", a: "기관연계는 시간당 19,530원이에요. 원문에 소득유형별 지원 표가 없어 이 계산기에서는 뺐어요." },
+  { q: "어디에 물어봐요?", a: "아이돌봄서비스 누리집(www.idolbom.go.kr) 이용 문의 1577-8136, 우리 동네 서비스제공기관 연결 1577-2514(평일 9~18시)예요. 누리집에도 이용요금 모의계산이 있어요." },
+];
+---
+<KrFinancePage slug="childcare-service-fee-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly group="money">
+  <ChildcareService client:load />
+  <p class="mt-4 text-xs text-muted-foreground">출처: 찾기쉬운 생활법령정보 「서비스 이용요금」(성평등가족부 『2026년 아이돌봄 지원사업 안내』, 「2026년도 아이돌봄서비스 비용 및 지원가구 소득기준」), 아이돌봄 지원법 제20조. <a class="underline" href="/ko/child-support-calculator/">양육비 계산기</a></p>
+</KrFinancePage>
