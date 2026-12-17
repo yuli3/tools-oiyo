@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bucketOf, classify, daysLeft, decodePicks, encodePicks, isJobTitle, isOpen, jobIcs, mergeJobs, mightFit, parseAlio, parseDaedeok, parseDjCity, parseSaeolBoard, stageOf, targetsOf, ymd } from "./daejeon-jobs.ts";
+import { bucketOf, classify, daysLeft, decodePicks, encodePicks, isJobTitle, isOpen, jobIcs, mergeJobs, mightFit, parseAlio, parseDaedeok, parseDjCity, parseNec, necListUrl, NEC_SITES, parseSaeolBoard, stageOf, targetsOf, ymd } from "./daejeon-jobs.ts";
 
 const DJ = `<table class="board_table_list"><tbody><tr>
 <td class="num2 t_end">3065</td><td class="org">[중구]</td><td class="division3">채용정보</td>
@@ -126,4 +126,27 @@ test("인사혁신처 API: 시군구 코드로 시도를 고른다", async () =>
   assert.deepEqual(jobs[1].sidos, ["seoul", "sejong"]);
   assert.deepEqual([jobs[2].sidos, jobs[2].applyStart], [[], undefined]);
   assert.match(jobs[0].url, /empmnsn=401252$/);
+});
+
+test("선관위 공지사항: 구 위원회 이름·근무 시도", () => {
+  // 2026-12-17 dj.nec.go.kr 공지사항 목록의 실제 한 줄 모양
+  const html = `<ul><li> <span class="num">1</span> <span class="title"> <a href="/dj/bbs/B0000265/view.do?nttId=143999&amp;menuNo=700007&amp;category1=dj&amp;category2=&amp;deleteCd=0&amp;pageIndex=1" class="btn_bbsDetail"> <em class="cateItem">[대덕구]</em> [대덕구] 제4회 전국동시조합장선거 공정선거지원단 모집 안내 </a> </span> <span class="fileDown"> <a href="/dj/cmmn/file/fileDown.do?atchFileId=x&amp;fileSn=1" title="공고.pdf 다운로드"><img src="/images/n24/common/icon_file_pdf.png" alt="pdf파일"></a> </span> <span class="date">2026-11-25</span> </li>
+<li> <span class="num">2</span> <span class="title"> <a href="/dj/bbs/B0000265/view.do?nttId=140001&amp;menuNo=700007" class="btn_bbsDetail"> <em class="cateItem">[대전광역시]</em> 대전광역시선거관리위원회 기간제근로자 [행정지원전문직(비서)] 채용 공고 </a> </span> <span class="date">2026-06-01</span> </li>
+<li> <span class="num">3</span> <span class="title"> <a href="/dj/bbs/B0000265/view.do?nttId=140002&amp;menuNo=700007" class="btn_bbsDetail"> <em class="cateItem">[유성구]</em> 공정선거지원단 최종합격자 안내 </a> </span> <span class="date">2026-12-16</span> </li></ul>`;
+  const r = parseNec(html, "dj", "daejeon");
+  assert.equal(r.length, 3);
+  assert.equal(r[0].org, "대전광역시 대덕구선거관리위원회");
+  assert.equal(r[0].title, "제4회 전국동시조합장선거 공정선거지원단 모집 안내");
+  assert.equal(r[0].url, "https://dj.nec.go.kr/dj/bbs/B0000265/view.do?nttId=143999&menuNo=700007&category1=dj&category2=&deleteCd=0&pageIndex=1");
+  assert.equal(r[0].postedAt, "2026-11-25");
+  assert.equal(r[1].org, "대전광역시선거관리위원회");
+  assert.equal(isJobTitle(r[2].title), false, "합격자 안내는 모집 공고가 아님");
+  const j = classify(r[0]);
+  assert.deepEqual(j.sidos, ["daejeon"]);
+  assert.equal(j.district, "대덕구");
+  const g = classify(parseNec(html.replace("[대덕구]", "[수원시장안구]"), "gg", "gyeonggi")[0]);
+  assert.deepEqual(g.sidos, ["gyeonggi"]);
+  assert.match(g.org, /^경기도 수원시장안구선거관리위원회$/);
+  assert.equal(necListUrl("jg", "2000641", 2), "https://jg.nec.go.kr/jg/bbs/B0000265/list.do?menuNo=2000641&pageIndex=2");
+  assert.equal(NEC_SITES.length, 16);
 });

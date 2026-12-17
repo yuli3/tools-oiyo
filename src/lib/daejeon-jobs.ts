@@ -8,6 +8,7 @@ export type Bucket = "A" | "B" | "C" | "D";
 export type Target = "청년" | "어르신" | "저소득" | "장애인" | "누구나";
 import { fieldsOf } from "./job-fields.ts";
 import {
+  SIDO,
   SIDO_BY_CODE,
   regionOf,
   sidosOfAreaCodes,
@@ -29,7 +30,7 @@ export type SourceId =
   | "daedeok"
   | "donggu"
   | "nts"
-  | "djnec";
+  | "nec";
 
 export interface Job {
   id: string;
@@ -102,9 +103,9 @@ export const SOURCE_NAMES: Record<SourceId, { name: string; home: string }> = {
     name: "국세청 공고 (대전청·대전 세무서)",
     home: "https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122",
   },
-  djnec: {
-    name: "대전시 선거관리위원회 공고",
-    home: "https://dj.nec.go.kr/dj/bbs/B0000270/list.do?menuNo=700010",
+  nec: {
+    name: "선거관리위원회 공지사항 (17개 시도·구시군 선관위 채용)",
+    home: "https://www.nec.go.kr/site/nec/main.do",
   },
 };
 
@@ -341,7 +342,6 @@ const DAEJEON_ONLY = new Set<SourceId>([
   "daedeok",
   "donggu",
   "nts",
-  "djnec",
 ]);
 
 /** 근무 시도와 시군구. place는 잡알리오 근무지 칸처럼 출처가 따로 준 근무지 글. */
@@ -660,6 +660,65 @@ export function parseNts(html: string): Raw[] {
   return out;
 }
 
+/** 시도 선거관리위원회 누리집(https://{site}.nec.go.kr/{site}/). 채용은 「알림 > 공지사항」(B0000265)에 올라온다.
+ *  menuNo는 누리집마다 다르다(2026-12-17 각 누리집 메뉴에서 확인). 광주·전남은 통합 뒤 jg 하나로 바뀌었다. */
+export const NEC_SITES: { site: string; sido: SidoCode; menuNo: string }[] = [
+  { site: "su", sido: "seoul", menuNo: "200007" },
+  { site: "bs", sido: "busan", menuNo: "300007" },
+  { site: "dg", sido: "daegu", menuNo: "400007" },
+  { site: "ic", sido: "incheon", menuNo: "500007" },
+  { site: "jg", sido: "gwangju-jeonnam", menuNo: "2000641" },
+  { site: "dj", sido: "daejeon", menuNo: "700007" },
+  { site: "us", sido: "ulsan", menuNo: "800007" },
+  { site: "sj", sido: "sejong", menuNo: "900007" },
+  { site: "gg", sido: "gyeonggi", menuNo: "1000007" },
+  { site: "gw", sido: "gangwon", menuNo: "1100007" },
+  { site: "cb", sido: "chungbuk", menuNo: "1200007" },
+  { site: "cn", sido: "chungnam", menuNo: "1300007" },
+  { site: "jb", sido: "jeonbuk", menuNo: "1400007" },
+  { site: "gb", sido: "gyeongbuk", menuNo: "1600007" },
+  { site: "gn", sido: "gyeongnam", menuNo: "1700007" },
+  { site: "jj", sido: "jeju", menuNo: "1800007" },
+];
+export function necListUrl(site: string, menuNo: string, page: number): string {
+  return `https://${site}.nec.go.kr/${site}/bbs/B0000265/list.do?menuNo=${menuNo}&pageIndex=${page}`;
+}
+
+/** 선관위 공지사항 목록: <span class="title"><a href="…view.do?nttId=…"><em class="cateItem">[유성구]</em> 제목</a></span> … <span class="date">YYYY-MM-DD</span>
+ *  [유성구]처럼 구·시·군 위원회 이름이 붙고, 시도 위원회 글은 [대전광역시]처럼 시도 이름이 붙는다. 근무 시도는 누리집으로 정한다. */
+export function parseNec(html: string, site: string, sido: SidoCode): Raw[] {
+  const out: Raw[] = [];
+  const sidoName = SIDO_BY_CODE[sido].name;
+  const re =
+    /<span class="title">\s*<a href="([^"]*view\.do\?nttId=(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<span class="date">([^<]+)<\/span>/g;
+  for (const m of html.matchAll(re)) {
+    const inner = m[3];
+    const cate = text(inner.match(/<em[^>]*>([\s\S]*?)<\/em>/)?.[1] ?? "")
+      .replace(/^\[|\]$/g, "")
+      .trim();
+    // 제목 앞에 "[동구]"를 한 번 더 적은 글이 있다.
+    const title = text(inner.replace(/<em[^>]*>[\s\S]*?<\/em>/, ""))
+      .replace(/^(\[[^\]]+\]\s*)+/, "")
+      .trim();
+    const postedAt = ymd(m[4]);
+    if (!title || !postedAt) continue;
+    const local = cate && !SIDO.some((s) => s.name === cate || s.short === cate);
+    const org = local
+      ? `${sidoName} ${cate}선거관리위원회`
+      : `${sidoName}선거관리위원회`;
+    out.push({
+      source: "nec",
+      url: new URL(unescapeHtml(m[1]), `https://${site}.nec.go.kr/`).toString(),
+      org,
+      title,
+      postedAt,
+      idKey: `${site}-${m[2]}`,
+      place: sidoName,
+    });
+  }
+  return out;
+}
+
 // ---------- 합치기 ----------
 
 const norm = (s: string) =>
@@ -677,7 +736,7 @@ export function mergeJobs(list: Job[]): Job[] {
     alio: 1,
     gojobs: 1,
     nts: 1,
-    djnec: 1,
+    nec: 1,
     djcity: 2,
     koreakr: 3,
   };
