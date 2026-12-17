@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-17T10:12:26.081Z",
+ "updatedAt": "2026-12-17T22:12:55.097Z",
  "counts": {
-  "seoul": 283,
-  "busan": 145,
-  "daegu": 63,
-  "incheon": 108,
-  "gwangju-jeonnam": 72,
-  "daejeon": 150,
-  "ulsan": 16,
-  "sejong": 59,
-  "gyeonggi": 202,
-  "gangwon": 74,
-  "chungbuk": 75,
-  "chungnam": 79,
-  "jeonbuk": 63,
-  "gyeongbuk": 65,
-  "gyeongnam": 96,
+  "seoul": 244,
+  "busan": 143,
+  "daegu": 60,
+  "incheon": 103,
+  "gwangju-jeonnam": 68,
+  "daejeon": 137,
+  "ulsan": 15,
+  "sejong": 53,
+  "gyeonggi": 190,
+  "gangwon": 70,
+  "chungbuk": 71,
+  "chungnam": 75,
+  "jeonbuk": 60,
+  "gyeongbuk": 61,
+  "gyeongnam": 94,
   "jeju": 20,
-  "etc": 242,
-  "all": 1777
+  "etc": 238,
+  "all": 1670
  },
  "sources": [
   {
@@ -33,14 +33,14 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 360
+   "count": 315
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 1109
+   "count": 1039
   },
   {
    "id": "koreakr",
@@ -74,6 +74,13 @@
    "id": "nts",
    "name": "국세청 공고 (대전청·대전 세무서)",
    "url": "https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2206&bbsId=1122",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "id": "nec",
+   "name": "선거관리위원회 공지사항 (17개 시도·구시군 선관위 채용)",
+   "url": "https://www.nec.go.kr/site/nec/main.do",
    "ok": true,
    "count": 0
   }
