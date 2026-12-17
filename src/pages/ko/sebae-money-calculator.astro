@@ -1,0 +1,31 @@
+---
+// 세뱃돈 계산기 (2026-12-17). 엔진: lib/sebae-money.ts
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import SebaeMoney from "../../components/tools/life/SebaeMoney";
+
+const title = "세뱃돈 계산기 — 조카·부모님 몇 명에 얼마, 신권 몇 장 바꿀까";
+const description = "세뱃돈 줄 사람을 묶음별로 넣으면 모두 얼마가 드는지, 은행에서 5만·1만·5천·1천 원권을 몇 장 바꿔야 하는지 계산해요. 예산을 넘으면 같은 비율로 줄여 주고, 한국은행 명절 신권 교환 한도도 알려 줘요.";
+const ko = {
+  introTitle: "설 전에 봉투 수와 바꿀 지폐부터 정해요",
+  intro: "미취학·초등·중고등·대학생·부모님처럼 묶음을 만들고 사람 수와 한 사람 몫을 넣으면 합계와 권종별 장수가 나와요. 한국은행은 설·추석 전 일정 기간 신권(제조화폐)을 바꿔 주는데, 서울 본부 기준 1인 하루 한도는 5만 원권과 1만 원권 각 100만 원, 5천 원권 50만 원, 1천 원권 20만 원이에요.",
+  howToTitle: "사용 방법",
+  steps: ["줄 사람을 묶음으로 넣어요(이름은 마음대로 바꿔도 돼요).", "한 사람에게 줄 금액을 넣어요. '3만'처럼 써도 돼요.", "예산을 넣으면 넘는지 보고, 같은 비율로 줄일 수 있어요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "권종별 장수", body: "한 사람 몫을 큰 지폐부터 나눠 은행에서 바꿀 장수를 알려 줘요." },
+    { title: "예산 맞추기", body: "예산을 넘으면 모두에게 같은 비율로 줄여 1천 원 단위로 맞춰요." },
+    { title: "신권 교환 한도", body: "한국은행 서울 본부 하루 한도를 넘는 권종을 알려 줘요." },
+    { title: "메모 복사", body: "누구에게 얼마인지 목록을 복사해 가족과 나눠요." },
+  ],
+  disclaimer: "세뱃돈 금액에 정해진 기준은 없어요. 넣은 금액은 예시예요. 신권 교환 기간·한도는 명절마다 한국은행과 은행이 알려요.",
+};
+const faqs = [
+  { q: "신권은 어디서 바꿔요?", a: "한국은행 본부·지역본부가 설 연휴 전 일정 기간 신권을 바꿔 줘요. 2026년 추석은 9월 16~23일이었어요. 2027년 설 기간은 한국은행 공지를 보세요. 가까운 은행 창구에서도 바꿀 수 있지만 수량이 적을 수 있어요." },
+  { q: "한 번에 얼마까지 바꿀 수 있어요?", a: "한국은행 서울 본부 기준 1인 하루 5만 원권 100만 원, 1만 원권 100만 원, 5천 원권 50만 원, 1천 원권 20만 원이에요. 지역 본부마다 달라요." },
+  { q: "예산이 모자라면요?", a: "예산을 넣고 '같은 비율로 줄이기'를 누르면 각 묶음 금액을 같은 비율로 줄여 1천 원 단위로 맞춰요." },
+];
+---
+<KrFinancePage slug="sebae-money-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly group="everyday">
+  <SebaeMoney client:load />
+  <p class="mt-4 text-xs text-muted-foreground">출처: 한국은행 「화폐교환 한도」(2026-12-17 확인). <a class="underline" href="/ko/gift-limit-checker/">청탁금지법 선물 한도 확인</a> · <a class="underline" href="/ko/annual-leave-combo-2027/">2027 연차 꿀조합 계산기</a></p>
+</KrFinancePage>
