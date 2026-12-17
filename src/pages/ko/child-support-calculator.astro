@@ -1,0 +1,32 @@
+---
+// 양육비 계산기 (2026-12-17). 엔진: lib/kr-child-support.ts
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import ChildSupport from "../../components/tools/welfare/ChildSupport";
+
+const title = "양육비 계산기 — 2021 양육비 산정기준표로 비양육자가 낼 몫";
+const description = "자녀 만 나이와 부모 두 사람의 세전 월소득을 넣으면 서울가정법원 2021 양육비 산정기준표의 표준양육비와, 소득 비율로 나눈 비양육자 몫을 계산해요. 자녀가 여럿이면 각각 더해요.";
+const ko = {
+  introTitle: "표준양육비를 소득 비율로 나눠요",
+  intro: "서울가정법원 산정기준표는 자녀 나이(6구간)와 부모 합산 세전 월소득(11구간)이 만나는 칸에 자녀 1명당 표준양육비를 적어 둬요. 여기에 지역·자녀 수·치료비 같은 사정을 더하거나 빼 총액을 정하고, 같이 살지 않는 부모는 자기 소득 비율만큼 내요. 표의 최고액은 15~18세, 1,200만 원 이상 구간의 월 288만 3천 원이에요.",
+  howToTitle: "사용 방법",
+  steps: ["자녀 만 나이를 넣어요. 여럿이면 '자녀 더하기'를 눌러요.", "두 부모의 한 달 세전소득을 넣어요. 근로·사업·임대·이자·연금 소득을 모두 더한 금액이에요.", "전문가 모드에서 가산·감산 %를 넣고 산정기준표 칸을 확인해요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "산정기준표 그대로", body: "6개 나이 구간 × 11개 소득 구간 평균과 범위를 옮겨 두었어요." },
+    { title: "자녀 여럿", body: "자녀마다 나이 구간의 표준양육비를 더해요." },
+    { title: "소득 비율", body: "비양육자 소득 ÷ 합산 소득만큼 총액을 나눠요." },
+    { title: "메모 복사", body: "구간과 계산 과정을 복사해 상담 때 보여 줄 수 있어요." },
+  ],
+  disclaimer: "산정기준표는 법적 구속력이 없는 가이드라인이에요. 실제 금액은 합의나 가정법원이 재산·지역·자녀 수·치료비·교육비 등을 보고 정해요.",
+};
+const faqs = [
+  { q: "소득은 세전이에요, 세후예요?", a: "세전이에요. 근로소득, 사업소득, 부동산 임대소득, 이자, 정부보조금, 연금을 모두 더한 순수입 총액이에요." },
+  { q: "자녀가 한 명이면 더 받나요?", a: "표준양육비는 자녀 2명인 4인 가구 기준이라, 자녀가 1명이면 가산, 3명 이상이면 감산을 고려해요. 몇 %인지는 법원이 사정을 보고 정해요." },
+  { q: "양육비를 안 주면요?", a: "가정법원에 이행명령을 신청하고, 3기 이상 안 주면 감치를 신청할 수 있어요. 양육비이행관리원이 상담과 추심을 도와요." },
+  { q: "이 표는 언제 바뀌어요?", a: "지금 표는 2021년 12월 공표, 2022년 3월 시행이에요. 서울가정법원이 새 표를 내면 바꿀게요." },
+];
+---
+<KrFinancePage slug="child-support-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <ChildSupport client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 민법 제837조, 서울가정법원 「2021년 양육비 산정기준표」. <a class="underline" href="/ko/divorce-family-law-guide/">가사·이혼 법령 길잡이</a> · <a class="underline" href="/ko/benefit-rights-toolkit/">생활 지원금·노동권 도구 모음</a></p>
+</KrFinancePage>
