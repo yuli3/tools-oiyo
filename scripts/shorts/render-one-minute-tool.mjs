@@ -299,6 +299,25 @@ export const DEMOS = {
     outroNote: "예시 값 기준 추정 · 2026년 귀속 · 들어오는 날은 회사 급여일마다 달라요",
     comment: "2월분 월급명세서에서 소득세 칸을 확인해요",
   },
+  // #18 LH(lh.or.kr) 3인 이하 도시근로자 월평균소득 100%=7,533,763원 공식 대조 확인 완료 (2026-12-18).
+  tukgong: {
+    no: 18,
+    path: "/ko/special-supply-eligibility-checker/",
+    name: "청약 특별공급 자격 점검",
+    hook: ["청약 가점이 낮다면,", "특별공급은", "<b>우리 집 소득으로 될까?</b>"],
+    fills: [
+      { label: "우리 집 한 달 소득(세전, 부부 합산)", text: "700만", caption: "3인 맞벌이, 월 700만 원 예시" },
+    ],
+    shows: [
+      { text: "소득 비율", exact: true, caption: "도시근로자 평균소득의 몇 %?", hold: 2.6 },
+      { text: "100% 기준(월)", exact: true, caption: "가구원 수별 100% 기준선", hold: 2.4 },
+      { text: "에 넣을 수 있어요", caption: "넣을 수 있는 유형과 단계", hold: 2.8 },
+      { text: "생애최초", exact: true, caption: "신혼·신생아·생애최초까지 한 번에", hold: 2.6 },
+      { text: "평생 한 번만 당첨될 수 있고", caption: "특별공급은 평생 한 번", hold: 3.0 },
+    ],
+    outroNote: "3인·맞벌이·민영 예시 · LH 3인 이하 100% 7,533,763원 · 실제 기준은 모집공고문",
+    comment: "넣기 전에 모집공고문 소득표부터 확인해요",
+  },
   withhold120: {
     no: 19,
     path: "/ko/simplified-withholding-tax-calculator/",
