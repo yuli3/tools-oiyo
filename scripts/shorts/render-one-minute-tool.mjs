@@ -246,6 +246,93 @@ export const DEMOS = {
     outroNote: "일반 정보 · 자격은 국민건강보험공단이 확인",
     comment: "연금이 오르면 기준선을 넘을 수 있어요, 해마다 확인",
   },
+  // #15~#20 배치 (2026-W51, company-brain projects/content-factory/batches/2026-W51/one-minute-tool-15-20.json; #18 tukgong은 공식 출처 숫자 확인 전 보류)
+  youthtax: {
+    no: 15,
+    path: "/ko/sme-youth-income-tax-reduction-calculator/",
+    name: "중소기업 청년 소득세 감면 계산기",
+    hook: ["중소기업 취업 청년,", "소득세 90%를", "<b>5년 동안 깎아 준다?</b>"],
+    fills: [
+      { label: "1년 연봉(식대 등 비과세 빼고)", text: "3600만", caption: "연봉 3,600만 원" },
+    ],
+    shows: [
+      { text: "1년에 약", caption: "1년에 이만큼 덜 내요", hold: 3.0 },
+      { text: "감면 전 세금", exact: true, caption: "감면 전과 후를 나란히", hold: 2.6 },
+      { text: "끝나는 달", exact: true, caption: "취업일부터 5년이 되는 달까지", hold: 2.6 },
+      { text: "이렇게 신청해요", exact: true, caption: "회사에 감면 신청서를 내면 끝", hold: 2.8 },
+      { text: "대기업·공공기관", caption: "대기업·금융 등은 빠져요", hold: 2.4 },
+    ],
+    outroNote: "만 29세·연봉 3,600만 원 예시 · 추정 · 조세특례제한법 제30조",
+    comment: "신청서를 내야 월급에서 덜 떼요, 입사하면 바로",
+  },
+  subpoints: {
+    no: 16,
+    path: "/ko/subscription-points-calculator/",
+    name: "청약가점 계산기",
+    hook: ["청약 가점,", "84점 만점에", "<b>내 점수는 몇 점?</b>"],
+    fills: [],
+    shows: [
+      { text: "청약통장 가입 기간", exact: true, caption: "예시: 통장 5년이면 7점", hold: 2.4 },
+      { text: "무주택 기간", exact: true, caption: "무주택 5년이면 12점", hold: 2.4 },
+      { tap: "+", text: "부양가족 수", exact: true, caption: "부양가족 1명마다 5점씩", hold: 1.8 },
+      { tap: "+", text: "부양가족 수", exact: true, caption: "2명이면 15점", hold: 1.8 },
+      { text: "총 청약가점", caption: "84점 만점에 내 점수는?", hold: 2.8 },
+      { text: "항목별 점수", caption: "무주택 32·부양가족 35·통장 17점 만점", hold: 3.0 },
+    ],
+    outroNote: "통장·무주택 5년, 부양가족 2명 예시 · 주택공급에 관한 규칙 별표1",
+    comment: "30세 전 미혼이면 무주택 기간은 30세부터 세요",
+  },
+  refundday: {
+    no: 17,
+    path: "/ko/year-end-settlement-calculator/",
+    name: "연말정산 계산기",
+    hook: ["연말정산 환급,", "언제, 얼마나", "<b>들어올까?</b>"],
+    fills: [
+      { label: "1년 연봉(식대 같은 비과세는 빼고)", text: "4000만", caption: "연봉 4천만 원" },
+    ],
+    shows: [
+      { text: "연말정산으로 약", caption: "예시: 카드 1,500만 원 쓴 경우", hold: 3.2 },
+      { text: "올해 확정된 세금", exact: true, caption: "1년 치 세금이 확정되고", hold: 2.6 },
+      { text: "이미 뗀 세금과 비교하면", caption: "매달 미리 뗀 세금과 비교해요", hold: 3.0 },
+      { text: "2월 급여에서", caption: "더 냈으면 2월분 월급에서 돌려줘요", hold: 3.4 },
+    ],
+    outroNote: "예시 값 기준 추정 · 2026년 귀속 · 들어오는 날은 회사 급여일마다 달라요",
+    comment: "2월분 월급명세서에서 소득세 칸을 확인해요",
+  },
+  withhold120: {
+    no: 19,
+    path: "/ko/simplified-withholding-tax-calculator/",
+    name: "간이세액표 계산기",
+    hook: ["매달 떼는 소득세,", "80%·120%로", "<b>바꿀 수 있다?</b>"],
+    fills: [
+      { label: "월급여액(비과세·학자금 제외)", text: "3000000", caption: "월급 300만 원(비과세 빼고)" },
+    ],
+    shows: [
+      { text: "이번 달 뗄 소득세", exact: true, caption: "간이세액표 그대로 찾은 소득세", hold: 2.6 },
+      { tap: "120%", text: "이번 달 뗄 소득세", exact: true, caption: "120%를 고르면 매달 더 떼고", hold: 2.4 },
+      { text: "80%:", caption: "80·100·120% 한눈에 비교", hold: 2.8 },
+      { text: "이렇게 나왔어요", exact: true, caption: "표 구간과 계산 순서까지", hold: 2.2 },
+      { text: "80%를 고르면 매달 덜 떼고", caption: "80%면 연말정산 때 덜 돌려받아요", hold: 3.0 },
+    ],
+    outroNote: "1인 가구 예시 · 소득세법 시행령 제194조",
+    comment: "1년 세금은 같아요, 미리 떼느냐 나중에 내느냐만 달라요",
+  },
+  seolleave: {
+    no: 20,
+    path: "/ko/annual-leave-combo-2027/",
+    name: "2027 연차 꿀조합 계산기",
+    hook: ["2027 설 연휴,", "연차 딱 하루로", "<b>며칠 쉴 수 있을까?</b>"],
+    fills: [],
+    shows: [
+      { text: "설 당일(2/7)이 일요일이라", caption: "설 2/7이 일요일, 2/9는 대체공휴일", hold: 3.0 },
+      { text: "2/5(금) ~ 2/9(화)", caption: "2/5(금) 하루 쓰면 닷새 연휴", hold: 3.0 },
+      { text: "연속으로 쉴 수 있어요", caption: "연차 3일이면 추석엔 열흘", hold: 2.6 },
+      { text: "2027년 한눈에 보기", caption: "1년 공휴일·주말을 한 장에", hold: 2.4 },
+      { text: "연차를 며칠 쓰면 최장 며칠 쉬나요", caption: "연차 일수별 가장 긴 연휴", hold: 2.8 },
+    ],
+    outroNote: "공휴일: 우주항공청 2027년 월력요항 · 5인 이상 사업장 기준",
+    comment: "연차는 회사 승인부터, 설 전에 미리 말해 둬요",
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
@@ -298,7 +385,8 @@ async function render(id, demo, { base, outDir, chromium }) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const frames = [];
-  const browser = await chromium.launch();
+  // Allow reusing an already-cached Chromium binary (e.g. Mac ms-playwright cache) without redownloading (2026-12-18).
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined);
   const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, locale: "ko-KR" });
   const snap = async (sec) => {
     const file = join(dir, `f${String(frames.length).padStart(3, "0")}.png`);
@@ -359,7 +447,7 @@ async function render(id, demo, { base, outDir, chromium }) {
   writeFileSync(join(dir, "frames.txt"), list.join("\n"));
   const total = frames.reduce((a, [, s]) => a + s, 0);
   const wav = join(dir, "bed.wav");
-  execFileSync("python3", [join(here, "music-bed.py"), wav, "--seconds", total.toFixed(2), "--seed", String(demo.no + 10)], { stdio: "ignore" });
+  execFileSync(process.env.PYTHON_BIN || "python3", [join(here, "music-bed.py"), wav, "--seconds", total.toFixed(2), "--seed", String(demo.no + 10)], { stdio: "ignore" });
   const out = join(outDir, `${id}.mp4`);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "frames.txt"), "-i", wav,
     "-vf", "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
