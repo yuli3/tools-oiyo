@@ -16,6 +16,7 @@ import { bizTools } from "../data/biz-tools";
 import { welfareTools } from "../data/welfare-tools";
 import { lawGuides } from "../data/law-guides";
 import { SIMPLE_UI, simpleHref } from '../data/simple-calculators';
+import { LIFE_THEMES, keywordsForSlug } from '../data/life-themes';
 
 // 2026-10-17: 카드 설명의 법정 수치는 SSOT에서 읽고, blog.oiyo.net과 겹치지 않는
 // 고유 계산기와 2026-10-19 이관한 파일 도구를 정본 주소로 안내해요.
@@ -131,6 +132,39 @@ const tools = [
     category: "캘린더/행정",
     badge: "B2A 연동",
   },
+  // 2026-12-19: 노후 대비·연말정산 테마 도구도 홈 검색과 분야 목록에서 바로 찾을 수 있게 연결해요.
+  {
+    id: "national-pension-estimate-calculator",
+    title: "국민연금 예상 수령액 계산기",
+    desc: "가입기간과 기준소득월액으로 만 65세 이후 받을 예상 국민연금 월 수령액을 계산해요.",
+    href: "/ko/national-pension-estimate-calculator/",
+    category: "노후·연금",
+    badge: "한국어",
+  },
+  {
+    id: "national-pension-early-deferred-calculator",
+    title: "국민연금 조기·연기 수령 손익분기 계산기",
+    desc: "조기노령연금(-30%)·정상·연기연금(+36%)의 누적 수령액이 역전되는 나이를 비교해요.",
+    href: "/ko/national-pension-early-deferred-calculator/",
+    category: "노후·연금",
+    badge: "한국어",
+  },
+  {
+    id: "basic-pension-calculator",
+    title: "2026 기초연금 수급자격·금액 계산기",
+    desc: "소득인정액 기준으로 만 65세 기초연금 대상 여부와 단독·부부 예상 월 지급액을 확인해요.",
+    href: "/ko/basic-pension-calculator/",
+    category: "노후·연금",
+    badge: "2026 기준",
+  },
+  {
+    id: "year-end-settlement-consult-prep",
+    title: "연말정산 증빙·세무 상담 준비 체크리스트",
+    desc: "홈택스 간소화에 자동 조회되지 않는 영수증과 제출 서류를 빠짐없이 점검해요.",
+    href: "/ko/year-end-settlement-consult-prep/",
+    category: "세금·대출·저축",
+    badge: "한국어",
+  },
 ];
 
 // 2026-11-30 UI 감사: 분야별 개수를 칩에 보여 주려고 분류 규칙을 위로 올렸어요.
@@ -143,7 +177,7 @@ function groupOf(tool: { id: string }) {
   else if (tool.id === "business-day" || tool.id === "tax-calendar" || utilityCatalog.some((t) => t.slug === tool.id && t.group === "time")) group = "calendar";
   else if (tool.id === "lotto" || tool.id === "menu-roulette" || utilityCatalog.some((t) => t.slug === tool.id && t.group === "calc")) group = "living";
   else if (krHealthTools.some((t) => t.slug === tool.id) || utilityCatalog.some((t) => t.slug === tool.id && t.group === "health")) group = "health";
-  else if (tool.id === "personal-rehabilitation" || krFinanceTools.some((t) => t.slug === tool.id) || bizTools.some((t) => t.slug === tool.id) || welfareTools.some((t) => t.slug === tool.id) || lawGuides.some((t) => t.slug === tool.id) || utilityCatalog.some((t) => t.slug === tool.id && t.group === "money")) group = "money";
+  else if (tool.id === "personal-rehabilitation" || ["national-pension-estimate-calculator", "national-pension-early-deferred-calculator", "basic-pension-calculator", "year-end-settlement-consult-prep"].includes(tool.id) || krFinanceTools.some((t) => t.slug === tool.id) || bizTools.some((t) => t.slug === tool.id) || welfareTools.some((t) => t.slug === tool.id) || lawGuides.some((t) => t.slug === tool.id) || utilityCatalog.some((t) => t.slug === tool.id && t.group === "money")) group = "money";
   else if (["image-converter", "pdf-merge-split", "qr-code-generator", "monitor-ppi-calculator", ...utilityCatalog.map((t) => t.slug)].includes(tool.id)) group = "utility";
   return group;
 }
@@ -193,7 +227,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           inputmode="search"
           autocomplete="off"
           aria-keyshortcuts="/"
-          placeholder="🔍 실수령액, 퇴직금, 연말정산…"
+          placeholder="🔍 노후대비, 청년지원금, 연말정산, 실수령액…"
           class="min-h-14 w-full rounded-2xl border-2 border-primary/40 bg-card px-5 text-lg shadow-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring md:pr-24"
         />
         <kbd class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground md:block" aria-hidden="true">/ 로 찾기</kbd>
@@ -211,6 +245,74 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
         <a href="/ko/law-guide/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">법령 길잡이</a>
         <a href="/ko/litigation-cost-calculator/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">소송비용 계산기</a>
         <a href="/ko/public-jobs/" class="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">공공기관 채용·일자리</a>
+      </div>
+    </section>
+
+    {/* WHY 2026-12-19: 개별 계산기 이름을 모르는 사용자와 AI 비서를 위해 노후 대비·청년 혜택·연말정산 3대 생활 테마를 단일 SSOT(life-themes.ts)에서 노출해요. */}
+    <section aria-labelledby="life-themes-heading" class="mb-4 rounded-2xl border border-border bg-card p-4">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="life-themes-heading" class="text-sm font-bold text-foreground">막연한 고민으로 바로 찾기 · 3대 생활 테마</h2>
+          <p class="mt-0.5 text-xs text-muted-foreground">노후 대비, 청년 지원금, 연말정산처럼 검색하거나 테마를 골라 순서대로 계산해 보세요.</p>
+        </div>
+        <a href="/data/ai-themes.json" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 비서용 테마 JSON</a>
+      </div>
+      <div class="grid gap-3 md:grid-cols-3">
+        {LIFE_THEMES.map((theme) => (
+          <article class="flex flex-col justify-between rounded-xl border border-border bg-background p-3.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">{theme.badge}</span>
+                <span class="text-xs font-semibold text-muted-foreground tabular-nums">{theme.tools.length}개 도구</span>
+              </div>
+              <h3 class="mt-2 text-base font-bold text-foreground">{theme.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{theme.intent}</p>
+              <ul class="mt-2.5 space-y-1">
+                {theme.tools.slice(0, 4).map((item) => (
+                  <li>
+                    <a href={item.href} class="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline">
+                      <span class="text-muted-foreground">{item.stepLabel.split(" · ")[0]}</span>
+                      <span>{item.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {theme.tools.length > 4 && (
+                <details class="mt-1">
+                  <summary class="inline-flex min-h-11 cursor-pointer items-center text-xs font-bold text-primary">나머지 {theme.tools.length - 4}개 도구 더 보기</summary>
+                  <ul class="mt-1 space-y-1">
+                    {theme.tools.slice(4).map((item) => (
+                      <li>
+                        <a href={item.href} class="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline">
+                          <span class="text-muted-foreground">{item.stepLabel.split(" · ")[0]}</span>
+                          <span>{item.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
+              <button
+                type="button"
+                data-theme-query={theme.keywords[0]}
+                class="inline-flex min-h-11 items-center rounded-lg border border-primary/40 bg-primary/10 px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                검색으로 모아보기
+              </button>
+              <button
+                type="button"
+                data-copy-prompt={theme.aiPrompt}
+                data-copy-label="AI 프롬프트 복사"
+                data-copied-label="복사됨!"
+                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                AI 프롬프트 복사
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -252,6 +354,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           MCP 주소 복사
         </button>
         <a href="https://github.com/yuli3/oiyo-skills" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 스킬 45종</a>
+        <a href="/data/ai-themes.json" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 테마 JSON</a>
         <a href="/llms.txt" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">llms.txt</a>
         <a href="https://api.oiyo.net/docs" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">API·MCP 문서</a>
         <a href="https://apify.com/oiyo/api-oiyo" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Apify</a>
@@ -331,10 +434,12 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     <div class="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" id="tools-grid">
       {tools.map((tool, idx) => {
         const group = groupOf(tool);
+        const extraKeywords = keywordsForSlug(tool.id).join(" ");
         return (
           <a
             href={tool.href}
             data-group={group}
+            data-keywords={extraKeywords || undefined}
             class:list={[
               "tool-card group flex-col justify-between rounded-xl border border-border bg-card p-4 transition sm:p-5 hover:border-primary/60 hover:shadow-sm",
               idx >= 24 ? "hidden" : "flex",
@@ -413,7 +518,8 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       const chosung = (t: string) => t.replace(/[가-힣]/g, (c) => CHO[Math.floor((c.charCodeAt(0) - 0xac00) / 588)]);
       const choHay = new Map<HTMLElement, string>();
       cards.forEach((card) => {
-        const text = (card.textContent || "").toLowerCase().replace(/\s+/g, " ");
+        const kw = card.getAttribute("data-keywords") || "";
+        const text = `${card.textContent || ""} ${kw}`.toLowerCase().replace(/\s+/g, " ");
         haystack.set(card, text + " " + text.replace(/ /g, ""));
         choHay.set(card, chosung(text).replace(/ /g, ""));
       });
@@ -529,6 +635,41 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           }
         });
       }
+
+      document.querySelectorAll<HTMLButtonElement>("[data-theme-query]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const query = btn.dataset.themeQuery || "";
+          if (!search) return;
+          // 테마 검색은 전체 분야에서 찾도록 필터를 초기화해요.
+          filter = "all";
+          buttons.forEach((b) => {
+            const on = b.getAttribute("data-filter") === "all";
+            b.setAttribute("aria-pressed", String(on));
+            b.classList.toggle("border-primary", on); b.classList.toggle("bg-primary", on); b.classList.toggle("text-primary-foreground", on); b.classList.toggle("font-bold", on);
+            b.classList.toggle("border-border", !on); b.classList.toggle("bg-card", !on); b.classList.toggle("text-muted-foreground", !on); b.classList.toggle("font-medium", !on);
+          });
+          search.value = query;
+          apply();
+          grid?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>("[data-copy-prompt]").forEach((btn) => {
+        let resetTimer: number | undefined;
+        btn.addEventListener("click", async () => {
+          const promptText = btn.dataset.copyPrompt || "";
+          try {
+            await navigator.clipboard.writeText(promptText);
+            const copied = btn.dataset.copiedLabel || "복사됨!";
+            btn.textContent = copied;
+            if (mcpStatus) mcpStatus.textContent = `AI 비서 프롬프트 ${copied}`;
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => { btn.textContent = btn.dataset.copyLabel || "AI 프롬프트 복사"; }, 1800);
+          } catch {
+            window.prompt("AI 비서 프롬프트", promptText);
+          }
+        });
+      });
     </script>
   </div>
 </Layout>
