@@ -752,12 +752,12 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
           )}
 
           <ul className="space-y-3">
-            {list.map((j) => {
+            {list.flatMap((j, idx) => {
               const d = daysLeft(j, today);
               const want = picks.want.includes(j.id);
               const can = canOf(j);
               const isHidden = hidden(j);
-              return (
+              const nodes = [
                 <li
                   key={j.id}
                   className={`rounded-md border p-3 ${d !== undefined && d <= 2 && d >= 0 ? "border-primary" : "border-border"} ${isHidden ? "opacity-60" : ""} bg-background`}
@@ -887,8 +887,20 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
                       ‘{j.kind}’ 종류를 접어 두었어요.
                     </p>
                   )}
-                </li>
-              );
+                </li>,
+              ];
+              // 2026-12-19 OIYO 결 A2: 긴 목록은 20줄마다 인피드 광고 자리를 하나씩 둔다.
+              if ((idx + 1) % 20 === 0 && idx + 1 < list.length) {
+                nodes.push(
+                  <li
+                    key={`ad-after-${idx + 1}`}
+                    data-public-jobs-ad-anchor
+                    aria-hidden="true"
+                    className="list-none"
+                  />,
+                );
+              }
+              return nodes;
             })}
           </ul>
 

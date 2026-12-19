@@ -37,7 +37,7 @@ const active = !noindex;
   var main=document.getElementById("main-content");
   if(!main)return;
   var wrap=document.createElement("aside");
-  wrap.className="mx-auto my-8 max-w-4xl min-h-72 rounded-2xl border border-border bg-card/60 p-3 shadow-xs";
+  wrap.className="oiyo-ad-slot-display mx-auto my-8 max-w-4xl rounded-xl border-y border-dashed border-border bg-muted/40 px-2 py-3";
   wrap.setAttribute("data-manual-ad","tools-result-end");
   wrap.setAttribute("aria-label",cfg.label);
   var tag=document.createElement("p");
@@ -63,21 +63,38 @@ const active = !noindex;
     main.appendChild(wrap);
   }
   var units=[wrap];
-  // 2026-11-06: only an explicit catalog anchor may receive a second unit.
-  // Keep a full reading interval before the existing end slot; never infer a calculator boundary.
+  function buildInfeed(markerName){
+    var slot=document.createElement("aside");
+    slot.className="oiyo-ad-slot-infeed mx-auto my-6 max-w-4xl rounded-xl border-y border-dashed border-border bg-muted/40 px-2 py-3";
+    slot.setAttribute("data-manual-ad",markerName);
+    slot.setAttribute("aria-label",cfg.label);
+    var st=document.createElement("p");
+    st.className="mb-1 text-center text-xs text-muted-foreground";
+    st.textContent=cfg.label;
+    var si=document.createElement("ins");
+    si.className="adsbygoogle block";
+    si.setAttribute("data-ad-client",cfg.client);
+    si.setAttribute("data-ad-slot",cfg.guideSlot);
+    si.setAttribute("data-ad-format","auto");
+    si.setAttribute("data-full-width-responsive","true");
+    slot.appendChild(st);slot.appendChild(si);
+    if("MutationObserver" in window){
+      new MutationObserver(function(){
+        if(si.getAttribute("data-ad-status")==="unfilled")slot.hidden=true;
+      }).observe(si,{attributes:true,attributeFilter:["data-ad-status"]});
+    }
+    return slot;
+  }
+  // 2026-11-06 / 2026-12-19 OIYO 결 A2: explicit hub anchor after the first tool bundle (140px desktop / 160px mobile).
+  // Keep a full reading interval before the existing end slot; max 2 body ads on non-list pages.
   var guideAnchor=main.querySelector("[data-tools-guide-ad-anchor]");
   if(guideAnchor&&main.querySelectorAll("#tools-grid .tool-card").length>=48&&wrap.getBoundingClientRect().top-guideAnchor.getBoundingClientRect().top>=480){
-    var guide=wrap.cloneNode(true);
-    guide.setAttribute("data-manual-ad","tools-guide-end");
-    var guideIns=guide.querySelector("ins.adsbygoogle");
-    guideIns.setAttribute("data-ad-slot",cfg.guideSlot);
+    var guide=buildInfeed("tools-guide-end");
     guideAnchor.parentNode.replaceChild(guide,guideAnchor);
     units.push(guide);
-    if("MutationObserver" in window)new MutationObserver(function(){if(guideIns.getAttribute("data-ad-status")==="unfilled")guide.hidden=true}).observe(guideIns,{attributes:true,attributeFilter:["data-ad-status"]});
   }
   function fill(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}el.setAttribute("data-manual-ad-requested","1")}
-  if(!("IntersectionObserver" in window)){units.forEach(fill);return}
-  var io=new IntersectionObserver(function(entries){
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting)return;
       var el=e.target;
@@ -85,7 +102,26 @@ const active = !noindex;
       fill(el);
       io.unobserve(el);
     });
-  },{rootMargin:"300px 0px"});
-  units.forEach(function(unit){io.observe(unit)});
+  },{rootMargin:"300px 0px"}):null;
+  function register(unit){
+    if(io)io.observe(unit);
+    else fill(unit);
+  }
+  units.forEach(register);
+  // 2026-12-19 OIYO 결 A2 (public-jobs long list): hydrate dynamically rendered 20-row markers.
+  function hydrateJobAnchors(){
+    var anchors=main.querySelectorAll("[data-public-jobs-ad-anchor]:not([data-ad-hydrated])");
+    for(var i=0;i<anchors.length;i++){
+      var a=anchors[i];
+      a.setAttribute("data-ad-hydrated","1");
+      var slot=buildInfeed("public-jobs-infeed");
+      a.appendChild(slot);
+      register(slot);
+    }
+  }
+  hydrateJobAnchors();
+  if("MutationObserver" in window){
+    new MutationObserver(hydrateJobAnchors).observe(main,{childList:true,subtree:true});
+  }
 })()`} />
 )}
