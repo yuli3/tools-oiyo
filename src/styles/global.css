@@ -169,3 +169,15 @@ html.simple-xl {
 html[data-ad-anchor] { scroll-padding-bottom: calc(var(--ad-anchor-h, 0px) + 16px); }
 html[data-ad-anchor] body { padding-bottom: var(--ad-anchor-h, 0px); }
 html[data-ad-anchor] [data-anchor-aware] { transform: translateY(calc(-1 * var(--ad-anchor-h, 0px))); }
+
+/* 2026-12-19 OIYO 결 광고 자리(A1·A2·A4): 카드-인-카드 없이 배경 띠와 점선으로 구분하고,
+   광고 로드 전 높이를 미리 잡아 CLS를 막는다. 휴대폰 본문 하단은 A4 앵커 여백 72px을 확보한다. */
+.oiyo-ad-slot-display { min-height: 280px; }
+.oiyo-ad-slot-infeed { min-height: 160px; }
+@media (min-width: 768px) {
+  .oiyo-ad-slot-display { min-height: 250px; }
+  .oiyo-ad-slot-infeed { min-height: 140px; }
+}
+@media (max-width: 767px) {
+  #main-content { padding-bottom: 72px; }
+}
