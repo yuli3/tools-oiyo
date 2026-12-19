@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T22:12:50.945Z",
+ "updatedAt": "2026-12-19T02:13:11.657Z",
  "counts": {
   "seoul": 247,
   "busan": 132,
@@ -14,11 +14,11 @@
   "chungbuk": 68,
   "chungnam": 72,
   "jeonbuk": 56,
-  "gyeongbuk": 62,
+  "gyeongbuk": 61,
   "gyeongnam": 89,
   "jeju": 22,
-  "etc": 242,
-  "all": 1627
+  "etc": 241,
+  "all": 1625
  },
  "sources": [
   {
