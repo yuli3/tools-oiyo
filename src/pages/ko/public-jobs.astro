@@ -34,5 +34,46 @@ const faqs = [
 ---
 <KrFinancePage slug="public-jobs" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly group="everyday">
   <PublicJobs client:load pagePath="/ko/public-jobs/" />
+  {/* WHY 2026-12-19: 하루 4회 수집되는 정적 JSON 피드를 AI 비서가 읽어 맞춤 공고 추천·지원 체크리스트·자소서 초안을 도울 수 있게 개방해요. 실제 지원서 제출은 원문 공고에서 본인이 진행해요. */}
+  <section aria-labelledby="jobs-ai-helper-heading" class="mt-6 border-t border-border pt-4">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <h2 id="jobs-ai-helper-heading" class="text-sm font-bold text-foreground">내 AI 비서(ChatGPT·Claude·Gemini)로 맞춤 공고·지원 준비하기</h2>
+        <p class="text-xs leading-relaxed text-muted-foreground">하루 4회 갱신되는 지역별 공공일자리 JSON을 AI 비서에 넘겨 내 조건에 맞는 공고 추리기, 제출서류 체크리스트, 자기소개서 초안 작성을 바로 맡길 수 있어요. 실제 지원서 제출은 원문 공고에서 직접 진행하세요.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="copy-jobs-ai-prompt"
+          data-prompt="내 거주 지역(시·도/시군구), 나이, 희망 직종·근무형태를 바탕으로 https://tools.oiyo.net/data/public-jobs/index.json 과 해당 지역 JSON(/data/public-jobs/{region}.json)을 읽어 마감 임박순 맞춤 공고 TOP 5를 추려 주고, 각 공고의 원문 링크·자격요건 확인 포인트·제출서류 체크리스트·자기소개서 초안 방향을 정리해 줘. (실제 지원서 제출은 내가 원문 공고에서 직접 진행할게.)"
+          class="inline-flex min-h-11 items-center rounded-lg border border-primary bg-primary px-3.5 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          AI 지원 준비 프롬프트 복사
+        </button>
+        <a href="/data/public-jobs/index.json" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">지역별 JSON 색인</a>
+        <a href="/data/ai-themes.json" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 테마 JSON</a>
+      </div>
+    </div>
+    <span id="jobs-ai-copy-status" class="sr-only" aria-live="polite"></span>
+    <script>
+      const jobsPromptBtn = document.querySelector<HTMLButtonElement>("#copy-jobs-ai-prompt");
+      const jobsPromptStatus = document.querySelector<HTMLElement>("#jobs-ai-copy-status");
+      if (jobsPromptBtn) {
+        let timer: number | undefined;
+        jobsPromptBtn.addEventListener("click", async () => {
+          const text = jobsPromptBtn.dataset.prompt || "";
+          try {
+            await navigator.clipboard.writeText(text);
+            jobsPromptBtn.textContent = "복사됨!";
+            if (jobsPromptStatus) jobsPromptStatus.textContent = "AI 지원 준비 프롬프트가 복사되었어요.";
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => { jobsPromptBtn.textContent = "AI 지원 준비 프롬프트 복사"; }, 1800);
+          } catch {
+            window.prompt("AI 비서 프롬프트", text);
+          }
+        });
+      }
+    </script>
+  </section>
   <p class="mt-4 text-xs text-muted-foreground">함께 보기: <a class="underline" href="/ko/unemployment-benefits-calculator/">실업급여 계산기</a> · <a class="underline" href="/ko/benefit-rights-toolkit/">지원금·노동권 도구 모음</a> · <a class="underline" href="https://www.seniorro.or.kr/" rel="noopener" target="_blank">노인일자리 여기</a></p>
 </KrFinancePage>

@@ -19,7 +19,8 @@ export type LifeThemeId =
   | "year-end-tax"
   | "housing-moving"
   | "career-exit"
-  | "family-parenting";
+  | "family-parenting"
+  | "public-jobs";
 
 export interface LifeTheme {
   id: LifeThemeId;
@@ -634,6 +635,97 @@ export const LIFE_THEMES: LifeTheme[] = [
       },
     ],
   },
+  {
+    id: "public-jobs",
+    badge: "취업 · 일자리",
+    title: "공공일자리 · 취업 · 지원 준비",
+    intent:
+      "하루 4번 모은 전국 17개 시·도 공공기관·지자체 채용 JSON을 AI 비서와 함께 걸러 내 조건에 맞는 공고와 지원 체크리스트·자소서 초안을 바로 준비해요.",
+    userQuestions: [
+      "우리 지역에서 지금 지원할 수 있는 공공기관·지자체 채용 공고가 뭐가 있어?",
+      "내 나이와 경력 조건으로 마감 임박한 공공일자리 TOP 5를 추려 줄래?",
+      "고른 공고의 자격요건·제출서류 체크리스트와 자기소개서 초안을 만들어 줘",
+      "취업·이직 과정에서 받을 수 있는 실업급여·청년 소득세 감면·지원금은 뭐가 있지?",
+    ],
+    keywords: [
+      "일자리",
+      "공공일자리",
+      "채용",
+      "취업",
+      "구직",
+      "공공기관채용",
+      "지자체채용",
+      "잡알리오",
+      "나라일터",
+      "공정선거지원단",
+      "시니어일자리",
+      "자기소개서",
+      "이력서",
+      "지원준비",
+    ],
+    aiPrompt:
+      "내 거주 지역(시·도/시군구), 나이, 희망 직종·근무형태를 바탕으로 https://tools.oiyo.net/data/public-jobs/index.json 과 해당 지역 JSON(/data/public-jobs/{region}.json)을 읽어 마감 임박순 맞춤 공고 TOP 5를 추려 주고, 각 공고의 원문 링크·자격요건 확인 포인트·제출서류 체크리스트·자기소개서 초안 방향을 정리해 줘. (실제 지원서 제출은 내가 원문 공고에서 직접 진행할게.)",
+    tools: [
+      {
+        slug: "public-jobs",
+        href: "/ko/public-jobs/",
+        title: "전국 공공일자리 한눈에 (하루 4회 갱신)",
+        stepLabel: "1단계 · 공고 탐색",
+        summary: "전국 17개 시·도 공공기관·국가기관·지자체·선관위 채용을 마감순으로 모아 보여 줘요.",
+        keywords: ["공공일자리", "공공기관채용", "잡알리오", "나라일터", "지자체채용"],
+      },
+      {
+        slug: "job-desk",
+        href: "/ko/job-desk/",
+        title: "구직·이직 준비 데스크",
+        stepLabel: "2단계 · 지원 관리",
+        summary: "지원 일정·서류·면접 준비와 관련 법령·급여 계산 도구를 한 번에 정리해요.",
+        keywords: ["구직준비", "이직준비", "취업체크리스트", "채용일정"],
+      },
+      {
+        slug: "unemployment-benefits-calculator",
+        href: "/ko/unemployment-benefits-calculator/",
+        title: "2026 실업급여(구직급여) 모의 계산기",
+        stepLabel: "3단계 · 구직 급여",
+        summary: "구직 기간 동안 받을 1일 구직급여액과 총 수급 기간·금액을 계산해요.",
+        keywords: ["실업급여", "구직급여", "구직활동", "고용보험"],
+        skillId: "kr-unemployment-benefit",
+      },
+      {
+        slug: "sme-youth-income-tax-reduction-calculator",
+        href: "/ko/sme-youth-income-tax-reduction-calculator/",
+        title: "중소기업 취업 청년 소득세 90% 감면 계산기",
+        stepLabel: "4단계 · 취업 감면",
+        summary: "취업 후 놓치기 쉬운 청년 소득세 90% 감면(연 최대 200만 원)을 확인해요.",
+        keywords: ["청년취업", "소득세감면", "중기청", "취업혜택"],
+        skillId: "kr-youth-sme-tax",
+      },
+      {
+        slug: "benefit-finder",
+        href: "/ko/benefit-finder/",
+        title: "정부 지원금·복지 혜택 통합 찾기",
+        stepLabel: "5단계 · 구직 지원금",
+        summary: "취업 준비·구직 기간에 신청 가능한 정부 지원금과 감면 혜택을 함께 찾아요.",
+        keywords: ["취업지원금", "구직지원금", "국민취업지원제도", "정부지원"],
+      },
+      {
+        slug: "job-exit-consult-prep",
+        href: "/ko/job-exit-consult-prep/",
+        title: "퇴사·이직 노무 상담 준비서",
+        stepLabel: "6단계 · 권리 점검",
+        summary: "이전 직장 임금·퇴직금·실업급여 이직확인서 이슈가 있을 때 상담 메모를 정리해요.",
+        keywords: ["이직확인서", "노무상담", "퇴사분쟁", "임금체불"],
+      },
+      {
+        slug: "midyear-leaver-year-end-settlement",
+        href: "/ko/midyear-leaver-year-end-settlement/",
+        title: "중도퇴사자·이직자 연말정산 가이드",
+        stepLabel: "7단계 · 입사 후 정산",
+        summary: "새 직장 입사 시 전 직장 원천징수영수증 합산과 공제 누락을 점검해요.",
+        keywords: ["이직자연말정산", "원천징수영수증", "중도입사", "중도퇴사"],
+      },
+    ],
+  },
 ];
 
 // 테마 6종 밖의 인기 도구에도 일상 검색어(다중 키워드)를 연결해 홈 검색 적중률을 높여요.
@@ -702,7 +794,38 @@ export function aiThemesJson() {
     llmsTxt: "https://tools.oiyo.net/llms.txt",
     skillsRepo: "https://github.com/yuli3/oiyo-skills",
     description:
-      "한국 사용자의 막연한 생활 질문(노후 대비, 청년 혜택·지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아)을 검증된 결정론적 OIYO 계산기 묶음·스킬·MCP로 연결하는 AI 비서용 테마 색인입니다.",
+      "한국 사용자의 막연한 생활 질문(노후 대비, 청년 혜택·지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리·취업)을 검증된 결정론적 OIYO 계산기 묶음·공공일자리 JSON·스킬·MCP로 연결하는 AI 비서용 테마 색인입니다.",
+    publicJobsFeeds: {
+      pageUrl: "https://tools.oiyo.net/ko/public-jobs/",
+      indexUrl: "https://tools.oiyo.net/data/public-jobs/index.json",
+      allUrl: "https://tools.oiyo.net/data/public-jobs/all.json",
+      regionUrlTemplate: "https://tools.oiyo.net/data/public-jobs/{region}.json",
+      regions: [
+        "seoul",
+        "busan",
+        "daegu",
+        "incheon",
+        "gwangju-jeonnam",
+        "daejeon",
+        "ulsan",
+        "sejong",
+        "gyeonggi",
+        "gangwon",
+        "chungbuk",
+        "chungnam",
+        "jeonbuk",
+        "gyeongbuk",
+        "gyeongnam",
+        "jeju",
+        "etc",
+      ],
+      refreshScheduleKst: ["07:00", "11:00", "15:00", "19:00"],
+      aiAssistantWorkflow: [
+        "1) index.json에서 최신 갱신 시각과 지역별 공고 건수를 확인합니다.",
+        "2) 사용자 거주 시·도 JSON(/data/public-jobs/{region}.json)에서 마감일·근무지·기관·직종을 필터링해 추천 공고를 추립니다.",
+        "3) 각 공고의 원문 URL·자격요건 확인 포인트·제출서류 체크리스트·자기소개서 초안을 만들어 주되, 실제 본인인증 및 지원서 제출은 사용자가 원문 공고에서 직접 진행하도록 안내합니다.",
+      ],
+    },
     usageForAiAssistants: [
       "사용자가 막연한 생활 고민을 물으면 themes[].keywords와 themes[].userQuestions로 맞는 테마를 먼저 고릅니다.",
       "선택한 테마의 tools[]를 stepLabel 순서대로 안내하거나, 동일 계산 엔진을 https://api.oiyo.net/mcp 또는 해당 skillId로 호출합니다.",
