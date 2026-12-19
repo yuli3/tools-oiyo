@@ -9,7 +9,8 @@
 - [Korean Reference Values Ledger (기준값 원본 장부)](https://tools.oiyo.net/ko/kr-values-ledger/): Minimum wage and social-insurance rates with the statute or notice each value comes from, the date checked, and a per-value cite URL. JSON: https://tools.oiyo.net/data/kr-values.json
 - [OIYO B2A API & MCP Docs](https://api.oiyo.net/docs): Programmatic deterministic endpoints and MCP integration (`https://api.oiyo.net/mcp`).
 - [OpenAPI Specification](https://api.oiyo.net/openapi.json): Machine-readable API schema.
-- [AI Assistant Life-Goal Theme Suites (JSON)](https://tools.oiyo.net/data/ai-themes.json): Maps vague Korean life questions (`retirement`, `youth-benefits`, `year-end-tax`, `housing-moving`, `career-exit`, `family-parenting`) to ordered OIYO calculators, OIYO Skills (`https://github.com/yuli3/oiyo-skills`), and MCP endpoints.
+- [AI Assistant Life-Goal Theme Suites (JSON)](https://tools.oiyo.net/data/ai-themes.json): Maps vague Korean life questions (`retirement`, `youth-benefits`, `year-end-tax`, `housing-moving`, `career-exit`, `family-parenting`, `public-jobs`) to ordered OIYO calculators, OIYO Skills (`https://github.com/yuli3/oiyo-skills`), and MCP endpoints.
+- [Korea Public Jobs Machine Feeds (4x Daily JSON)](https://tools.oiyo.net/data/public-jobs/index.json): Live public-sector job postings across 17 Korean regions (`/data/public-jobs/{region}.json`, `/data/public-jobs/all.json`) so AI assistants can filter matching jobs, summarize eligibility/deadlines, and draft application checklists (actual submission stays on the official posting URL).
 
 ## Dec 2026 – Jan 2027 Year-End Tax & 2027 Holiday Planners
 - [Korea 2026 Year-End Tax Preview (2026 연말정산 미리보기)](https://tools.oiyo.net/ko/year-end-settlement-preview-2026/): Preview 2026 Korean year-end settlement deductions and estimated refund.
