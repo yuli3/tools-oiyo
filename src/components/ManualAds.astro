@@ -21,7 +21,9 @@ const payload = JSON.stringify({
   client: "ca-pub-9541920090543312",
   // 2026-10-18: separate Tools revenue from Blog's article-end ad unit.
   slot: "1685510894",
-  guideSlot: "1174356495",
+  // 2026-12-20 OIYO 결 A2: Claude가 AdSense에서 생성한 전용 인피드 광고 단위.
+  guideSlot: "8734765201",
+  guideLayoutKey: "-gw-3+1f-3d+2z",
   label: adLabels[locale],
 });
 
@@ -75,8 +77,8 @@ const active = !noindex;
     si.className="adsbygoogle block";
     si.setAttribute("data-ad-client",cfg.client);
     si.setAttribute("data-ad-slot",cfg.guideSlot);
-    si.setAttribute("data-ad-format","auto");
-    si.setAttribute("data-full-width-responsive","true");
+    si.setAttribute("data-ad-format","fluid");
+    si.setAttribute("data-ad-layout-key",cfg.guideLayoutKey);
     slot.appendChild(st);slot.appendChild(si);
     if("MutationObserver" in window){
       new MutationObserver(function(){
