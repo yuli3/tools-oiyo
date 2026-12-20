@@ -77,7 +77,7 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
           </div>
         ))}
 
-        <div aria-live="polite" className="mt-6 rounded-lg border border-border bg-background p-4">
+        <div aria-live="polite" className="mt-6 border-t-2 border-primary bg-muted/40 px-4 py-5">
           <p className="flex items-center gap-2 text-sm text-muted-foreground">{sw(a.status)}{a.statusLabel}</p>
           <h3 className="mt-1 text-xl font-bold leading-snug">{a.title}</h3>
           {a.whoLabel && a.who.length > 0 && (
@@ -89,9 +89,9 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
           <p className="mt-3 leading-7">{a.body}</p>
           {a.caution && <p className="mt-2 text-sm leading-6">{a.caution}</p>}
           {a.selfHelp.length > 0 && (
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-3 divide-y divide-border border-t border-border">
               {a.selfHelp.map((r) => (
-                <li key={r.url} className="rounded-md border border-border p-3">
+                <li key={r.url} className="py-3">
                   <a className="font-semibold text-primary underline underline-offset-4 break-words" href={r.url} target="_blank" rel="noopener noreferrer"
                     onClick={() => track("scope_self_open", { country, task, by: r.by })}>{r.name}</a>
                   <span className="text-sm text-muted-foreground"> · {r.by}{r.free ? " · 무료" : ""}</span>
@@ -130,9 +130,9 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
           {a.boundary.length > 0 && (
             <div className="mt-3">
               <p className="text-sm font-semibold text-muted-foreground">법원이 그은 선</p>
-              <ul className="mt-1 space-y-2">
+              <ul className="mt-1 divide-y divide-border border-t border-border">
                 {a.boundary.map((b) => (
-                  <li key={b.caseNo} className="rounded-md border border-border p-3 text-sm">
+                  <li key={b.caseNo} className="py-3 text-sm">
                     <a className="font-semibold text-primary underline underline-offset-4" href={b.url} target="_blank" rel="noopener noreferrer"
                       onClick={() => track("scope_boundary_open", { country, task, case: b.caseNo })}>{b.court} {b.date} {b.caseNo}</a>
                     <p className="mt-1 leading-6">{b.ko}</p>
@@ -145,9 +145,9 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
             <div className="mt-3">
               <p className="text-sm font-semibold text-muted-foreground">맡긴 뒤 문제가 생기면</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">한국소비자원에 들어온 법률서비스 피해 구제 신청은 사건 방치, 상담과 다른 계약, 보수 다툼이 많았어요 (<a className="underline underline-offset-4" href={AFTER_HIRE_WHY.url} target="_blank" rel="noopener noreferrer">법률신문 보도</a>). 계약 전에 착수금·성공보수·환불 조건을 글로 받아 두세요.</p>
-              <ul className="mt-2 space-y-3">
+              <ul className="mt-2 divide-y divide-border border-t border-border">
                 {a.afterHire.map((r) => (
-                  <li key={r.url + r.name} className="rounded-md border border-border p-3">
+                  <li key={r.url + r.name} className="py-3">
                     <a className="font-semibold text-primary underline underline-offset-4 break-words" href={r.url} target="_blank" rel="noopener noreferrer"
                       onClick={() => track("scope_after_open", { country, task, by: r.by })}>{r.name}</a>
                     <span className="text-sm text-muted-foreground"> · {r.by}</span>

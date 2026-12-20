@@ -1,5 +1,5 @@
 {
-  "baseline": 80,
+  "baseline": 67,
   "updated": "2026-12-20",
-  "note": "OIYO 결 E4+E6: lowered from 87 after flattening ring-size-converter, shoe-size-converter, and SecretSanta"
+  "note": "OIYO 결 E5+E6: lowered from 80 after flattening military-service-calculator, ScopeGuide, and parental-leave-calculator"
 }
