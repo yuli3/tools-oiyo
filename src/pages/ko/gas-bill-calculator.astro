@@ -21,14 +21,14 @@ import SavingsQuickLinks from "../../components/SavingsQuickLinks.astro";
               <input type="radio" name="usageType" value="heating" checked class="text-primary" />
               <div>
                 <span class="text-xs font-bold text-foreground block">주택용 난방 (개별난방)</span>
-                <span class="text-[11px] text-muted-foreground">22.5268 원/MJ (보일러 난방+온수)</span>
+                <span class="text-xs text-muted-foreground">22.5268 원/MJ (보일러 난방+온수)</span>
               </div>
             </label>
             <label class="flex items-center gap-2 p-3 rounded-lg border border-border cursor-pointer hover:bg-muted/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
               <input type="radio" name="usageType" value="cooking" class="text-primary" />
               <div>
                 <span class="text-xs font-bold text-foreground block">주택용 취사 (가스레인지)</span>
-                <span class="text-[11px] text-muted-foreground">22.5268 원/MJ (취사도 같은 단가)</span>
+                <span class="text-xs text-muted-foreground">22.5268 원/MJ (취사도 같은 단가)</span>
               </div>
             </label>
           </div>
@@ -92,7 +92,7 @@ import SavingsQuickLinks from "../../components/SavingsQuickLinks.astro";
       <div class="rounded-xl border border-border bg-muted/40 p-5 text-xs text-muted-foreground leading-relaxed mb-8">
         <p class="font-bold text-foreground mb-1">api.oiyo.net B2A 무비용 연동 엔드포인트</p>
         <p class="mb-2">에너지 시뮬레이션 및 가스 요금 계산 API를 무료로 직접 호출할 수 있어요.</p>
-        <code class="block rounded bg-background p-2.5 font-mono text-[11px] text-foreground border border-border break-all">
+        <code class="block rounded bg-background p-2.5 font-mono text-xs text-foreground border border-border break-all">
           GET https://api.oiyo.net/v1/energy/kr/gas-bill?usageM3=50&type=heating
         </code>
       </div>
