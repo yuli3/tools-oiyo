@@ -1,6 +1,6 @@
 {
-  "nested": 805,
+  "nested": 394,
   "small": 0,
   "updated": "2026-12-20",
-  "note": "OIYO 결 8절: Claude 재빌드 실측(805)으로 기준선 하향, ChartFrame+dev 도구 평탄화 추가 반영"
+  "note": "OIYO 결 9절: Claude 재빌드 실측(394)으로 기준선 하향, TaxCalendar(84)+shoe(56)+MouseTest(30)+biz/common(24) 평탄화 추가 반영 (~200곳 이하 목표)"
 }

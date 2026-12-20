@@ -44,7 +44,7 @@ export function TextField({ label, value, onChange, placeholder }: { label: stri
 /** 결과를 문장으로: 쉬운 모드에서 가장 먼저 읽는 칸 */
 export function Verdict({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div aria-live="polite" className="rounded-md border border-primary bg-background px-4 py-4">
+    <div aria-live="polite" className="border-t-2 border-primary bg-muted/40 px-4 py-4">
       <p className="text-xs font-semibold text-muted-foreground">{title}</p>
       <div className="mt-1 text-base leading-7 text-foreground">{children}</div>
     </div>
@@ -96,7 +96,7 @@ export const uid = () => Math.random().toString(36).slice(2, 8);
 /** 금액·비율이 아닌 값(일수, 점수 등)용 슬라이더. 금액·비율은 ../viz/AssumptionSlider를 써요. */
 export function RangeField({ label, value, min, max, step = 1, onChange, format }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; format: (v: number) => string }) {
   return (
-    <label className="block rounded-md border border-border bg-background px-3 py-2">
+    <label className="block border-t border-border py-2">
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-sm text-muted-foreground">{label}</span>
         <span className="font-mono text-sm font-semibold text-foreground">{format(value)}</span>

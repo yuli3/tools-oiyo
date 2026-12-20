@@ -213,10 +213,10 @@ export default function TaxCalendar({ locale }: Props) {
                     href={e.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+                    className={`group border-l-4 px-2.5 py-1.5 text-left transition-colors ${
                       e.kind === 'national'
-                        ? 'border-border bg-muted hover:border-primary'
-                        : 'border-warning bg-background hover:border-primary'
+                        ? 'border-l-primary bg-muted hover:bg-muted/80'
+                        : 'border-l-warning bg-background hover:bg-muted/40'
                     }`}
                     title={e.note[lang]}
                   >
