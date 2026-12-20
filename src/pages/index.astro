@@ -132,6 +132,39 @@ const tools = [
     category: "캘린더/행정",
     badge: "B2A 연동",
   },
+  // WHY 2026-12-20 OIYO 결 E8: 허브 누락 도구 4건 등록(장애인연금·문화누리카드·기후동행패스·세뱃돈).
+  {
+    id: "disability-pension-calculator",
+    title: "장애인연금 계산기 2026",
+    desc: "만 나이, 배우자, 기초생활·차상위 여부, 소득과 재산을 넣으면 2026년 장애인연금 소득인정액과 기초·부가급여 월 수령액을 계산해요.",
+    href: "/ko/disability-pension-calculator/",
+    category: "생활 지원금·복지",
+    badge: "2026 기준",
+  },
+  {
+    id: "culture-nuri-card-checker",
+    title: "문화누리카드 남은 돈·마감 확인",
+    desc: "태어난 해와 올해 쓴 돈을 넣으면 남은 지원금, 12월 31일 마감 카운트다운, 2027 자동재충전(5만 원 이상 사용) 조건을 알려 줘요.",
+    href: "/ko/culture-nuri-card-checker/",
+    category: "생활 지원금·복지",
+    badge: "마감 확인",
+  },
+  {
+    id: "climate-pass-checker",
+    title: "기후동행패스 환급·자격 확인기",
+    desc: "서울 거주·만 나이·교통비를 넣으면 모두의카드(K-패스) 연계 기후동행패스 환급금과 제대군인·따릉이 할인 조건을 확인해요.",
+    href: "/ko/climate-pass-checker/",
+    category: "생활·교통",
+    badge: "교통비 환급",
+  },
+  {
+    id: "sebae-money-calculator",
+    title: "세뱃돈 계산기",
+    desc: "조카·부모님 묶음별 금액을 넣으면 합계, 은행에서 바꿀 5만·1만·5천·1천 원권 장수, 한국은행 명절 신권 교환 한도를 알려 줘요.",
+    href: "/ko/sebae-money-calculator/",
+    category: "생활·명절",
+    badge: "설날 준비",
+  },
 ];
 
 // WHY 2026-12-19: 6대 생활 테마(LIFE_THEMES)에 속한 기존 검증 계산기가 홈 목록에 빠져 있으면
@@ -237,17 +270,17 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     </section>
 
     {/* WHY 2026-12-19: 개별 계산기 이름을 모르는 사용자와 AI 비서를 위해 6대 생활 테마를 단일 SSOT(life-themes.ts)에서 노출해요. */}
-    <section aria-labelledby="life-themes-heading" class="mb-4 rounded-2xl border border-border bg-card p-4">
+    <section aria-labelledby="life-themes-heading" class="mb-4 border-t-2 border-primary bg-muted/40 px-4 py-5">
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 id="life-themes-heading" class="text-sm font-bold text-foreground">막연한 고민으로 바로 찾기 · 7대 생활 테마</h2>
-          <p class="mt-0.5 text-xs text-muted-foreground">노후 대비, 청년 지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리 테마별 도구 묶음을 바로 실행해요.</p>
+          <h2 id="life-themes-heading" class="text-base font-bold text-foreground">막연한 고민으로 바로 찾기 · 7대 생활 테마</h2>
+          <p class="mt-0.5 text-sm text-muted-foreground">노후 대비, 청년 지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리 테마별 도구 묶음을 바로 실행해요.</p>
         </div>
-        <a href="/data/ai-themes.json" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-background px-3 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">AI 비서용 테마 JSON</a>
+        <a href="/data/ai-themes.json" class="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-primary underline underline-offset-4">AI 비서용 테마 JSON</a>
       </div>
-      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-x-6 gap-y-4 md:grid-cols-2 lg:grid-cols-3">
         {LIFE_THEMES.map((theme) => (
-          <article class="flex flex-col justify-between rounded-xl border border-border bg-background p-3.5">
+          <article class="flex flex-col justify-between border-t border-border pt-3">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">{theme.badge}</span>
@@ -311,7 +344,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
     </a>
 
     {/* WHY 2026-12-12: 12월~1월 검색·AI 유입 피크인 2026 연말정산·2027 신년 연휴 도구를 홈 상단에서 1클릭으로 연결해요. */}
-    <section aria-labelledby="seasonal-hub-heading" class="mb-4 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+    <section aria-labelledby="seasonal-hub-heading" class="mb-4 border-l-4 border-primary bg-muted/40 px-4 py-3.5">
       <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <h2 id="seasonal-hub-heading" class="text-xs font-bold text-primary">12월~1월 특집 · 2026 연말정산 &amp; 2027 신년 준비</h2>
         <span class="text-xs text-muted-foreground">입력값은 브라우저에서만 계산돼요</span>
@@ -435,22 +468,15 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
             ]}
           >
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-                  {tool.category}
-                </span>
-                <span class="rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
-                  {tool.badge}
-                </span>
-              </div>
-              <h2 class="mt-2 text-base font-bold sm:mt-3 text-foreground group-hover:text-primary transition-colors">
+              <p class="text-sm font-medium text-muted-foreground">{tool.category}</p>
+              <h2 class="mt-1 text-base font-bold sm:mt-1.5 text-foreground group-hover:text-primary transition-colors">
                 {tool.title}
               </h2>
-              <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:mt-2 sm:line-clamp-none sm:text-xs">
+              <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:mt-2 sm:line-clamp-none">
                 {tool.desc}
               </p>
             </div>
-            <div class="mt-4 hidden items-center gap-1 text-xs font-bold text-primary sm:flex">
+            <div class="mt-3 hidden items-center gap-1 text-sm font-bold text-primary sm:flex">
               <span>도구 바로가기</span>
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
             </div>
