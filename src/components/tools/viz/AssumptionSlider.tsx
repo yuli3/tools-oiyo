@@ -27,13 +27,13 @@ export default function AssumptionSlider({ label, unit, value, range, onChange, 
   const { lang, currency } = useVizCtx();
   const TAG_LABEL = { example: t.tagExample, guess: t.tagGuess } as const;
   return (
-    <div className="rounded-md border border-border bg-background px-3 py-2">
+    <div className="border-t border-border py-3">
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor={id} className="text-sm text-muted-foreground">
           {label}
           {tag && <span className="ml-2 rounded-sm bg-warning px-1 text-xs font-semibold text-warning-foreground">{TAG_LABEL[tag]}</span>}
         </label>
-        <output htmlFor={id} className="shrink-0 font-mono text-sm font-semibold text-foreground">
+        <output htmlFor={id} className="shrink-0 font-mono text-sm font-semibold tabular-nums text-foreground">
           {formatUnit(unit, value, mode, lang, currency)}
         </output>
       </div>
