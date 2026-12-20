@@ -171,13 +171,14 @@ html[data-ad-anchor] body { padding-bottom: var(--ad-anchor-h, 0px); }
 html[data-ad-anchor] [data-anchor-aware] { transform: translateY(calc(-1 * var(--ad-anchor-h, 0px))); }
 
 /* 2026-12-19 OIYO 결 광고 자리(A1·A2·A4): 카드-인-카드 없이 배경 띠와 점선으로 구분하고,
-   광고 로드 전 높이를 미리 잡아 CLS를 막는다. 휴대폰 본문 하단은 A4 앵커 여백 72px을 확보한다. */
-.oiyo-ad-slot-display { min-height: 280px; }
-.oiyo-ad-slot-infeed { min-height: 160px; }
+   2026-12-20 검토 반영: 높이를 바깥 띠가 아닌 광고 칸(ins)에 걸어 라벨·여백 때문에 CLS가 나지 않게 한다.
+   A2는 인피드 전용 slot ID가 발급되기 전까지 임시로 휴대폰 280px를 예약한다(인피드 ID 대기). */
+.oiyo-ad-slot-display > ins.adsbygoogle { min-height: 280px; }
+.oiyo-ad-slot-infeed > ins.adsbygoogle { min-height: 280px; }
 @media (min-width: 768px) {
-  .oiyo-ad-slot-display { min-height: 250px; }
-  .oiyo-ad-slot-infeed { min-height: 140px; }
+  .oiyo-ad-slot-display > ins.adsbygoogle { min-height: 250px; }
+  .oiyo-ad-slot-infeed > ins.adsbygoogle { min-height: 140px; }
 }
 @media (max-width: 767px) {
-  #main-content { padding-bottom: 72px; }
+  html:not([data-ad-anchor]) #main-content { padding-bottom: 72px; }
 }

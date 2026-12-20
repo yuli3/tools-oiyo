@@ -895,7 +895,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
                   <li
                     key={`ad-after-${idx + 1}`}
                     data-public-jobs-ad-anchor
-                    aria-hidden="true"
+                    role="presentation"
                     className="list-none"
                   />,
                 );
