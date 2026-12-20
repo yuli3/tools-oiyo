@@ -35,6 +35,8 @@ jobs:
       - name: Quartile convention and parser regression
         run: node --experimental-strip-types --test src/lib/quartile.test.ts
       - run: npm run build
+      - name: OIYO 결 rendered-HTML ratchet
+        run: python3 scripts/audit-gyeol-rendered.py dist
       - name: Eligibility scope HTML
         run: node --test scripts/eligibility-scope-html.test.mjs
       - name: Height travel six-locale HTML

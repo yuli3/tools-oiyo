@@ -5,21 +5,29 @@
      (원본 ~/coding/shared/tokens/oiyo-light.css)을 그대로 쓰고, 사이트 색 하나만 다르다.
      tools 의 사이트 색은 청록(185°) — 지면 위 대비 5.65:1, 그 위 밝은 글자 6.27:1.
      muted-foreground 는 원본(0.520)보다 어두운 0.47 — bg-muted 위 작은 글자도 AA 를 지키려고. */
-  /* 2026-12-01 세운: 배경도 사이트마다. 공통 녹색 지면 대신 사이트 색(청록, 185°) 쪽으로 아주 옅게 물들인 지면. 밝기는 그대로라 글자 대비(15:1)는 같다. 색 감사는 첫 :root만 원본과 비교한다. */
-  --color-background: oklch(0.951 0.012 185);
-  --color-foreground: oklch(0.207 0.020 138.8);
-  --color-card: oklch(0.986 0.005 185);
-  --color-card-foreground: oklch(0.207 0.020 138.8);
-  --color-primary: oklch(0.47 0.085 185);
-  --color-primary-strong: oklch(0.41 0.085 185);
-  --color-primary-foreground: oklch(0.986 0.022 118);
-  --color-muted: oklch(0.926 0.019 185);
-  --color-muted-foreground: oklch(0.47 0.028 132.3);
-  --color-accent: oklch(0.915 0.036 185);
-  --color-surface-subtle: oklch(0.966 0.018 185);
-  --color-border: oklch(0.857 0.026 185);
-  --color-input: oklch(0.857 0.026 185);
-  --color-ring: oklch(0.60 0.07 185);
+  /* 2026-12-20 OIYO 결 색 토큰(tools.oiyo.net 열, company-brain oiyo-gyeol-design-system.md 2절). */
+  --color-background: #EEF5F4;
+  --color-foreground: #16231F;
+  --color-card: #F8FCFB;
+  --color-card-foreground: #16231F;
+  --color-primary: #17675F;
+  --color-primary-strong: #0F4F48;
+  --color-primary-foreground: #F8FCFB;
+  --color-muted: #DCEAE7;
+  --color-muted-foreground: #46605A;
+  --color-accent: #DCEAE7;
+  --color-surface-subtle: #F3F8F7;
+  --color-border: #CFE0DC;
+  --color-input: #CFE0DC;
+  --color-ring: #17675F;
+  --color-ad-slot: #E1ECEA;
+  --color-ad-slot-line: #A9C4BF;
+  --color-link: #0F4F48;
+  --color-dark: #16231F;
+  --color-dark-foreground: #D4E3E0;
+  /* 2026-12-20 OIYO 결 3절: 글자 최소 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
   --color-warning: oklch(0.7 0.16 75);
   --color-warning-foreground: oklch(0.2 0.05 75);
   --color-destructive: oklch(0.6 0.22 25);
