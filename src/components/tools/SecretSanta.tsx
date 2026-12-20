@@ -229,9 +229,9 @@ export default function SecretSanta({ lang }: { lang: SantaLang }) {
         <textarea className={input + " min-h-40 py-2 leading-relaxed"} value={raw} placeholder={t.namesPh} onChange={(e) => setRaw(e.target.value)} />
       </label>
 
-      <fieldset className="space-y-2 rounded-xl border border-border bg-card p-3">
-        <legend className="px-1 text-sm font-semibold text-foreground">{t.exTitle}</legend>
-        <p className="text-xs text-muted-foreground">{t.exHint}</p>
+      <fieldset className="space-y-2 border-t border-border pt-3">
+        <legend className="pr-2 text-sm font-semibold text-foreground">{t.exTitle}</legend>
+        <p className="text-sm text-muted-foreground">{t.exHint}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {[exA, exB].map((v, i) => (
             <select key={i} aria-label={t.exPick} className={input} value={v} onChange={(e) => (i ? setExB : setExA)(e.target.value)}>

@@ -1,5 +1,5 @@
 {
-  "baseline": 87,
+  "baseline": 80,
   "updated": "2026-12-20",
-  "filesWithNested": 40
+  "note": "OIYO 결 E4+E6: lowered from 87 after flattening ring-size-converter, shoe-size-converter, and SecretSanta"
 }
