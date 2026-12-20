@@ -100,7 +100,7 @@ export default function MouseTest({ locale }: { locale: Locale }) {
         onContextMenu={(e) => e.preventDefault()}
         onAuxClick={(e) => e.preventDefault()}
         onWheel={onWheel}
-        className="flex min-h-56 touch-none select-none flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed border-border bg-muted/40 p-4 text-center"
+        className="flex min-h-56 touch-none select-none flex-col items-center justify-center gap-4 border-t-2 border-dashed border-border bg-muted/40 p-4 text-center"
       >
         <p className="text-base font-semibold text-foreground">{tx.pad}</p>
         <p className="text-xs text-muted-foreground">{tx.padTouch}</p>
@@ -108,7 +108,7 @@ export default function MouseTest({ locale }: { locale: Locale }) {
           {BUTTON_KEYS.map((k) => (
             <li
               key={k}
-              className={"rounded-md border px-2 py-2 text-sm " + (held.has(k) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground")}
+              className={"rounded-md px-2 py-2 text-sm " + (held.has(k) ? "bg-primary text-primary-foreground" : "bg-background text-foreground")}
             >
               <span className="block font-semibold">{tx[k]}</span>
               <span className="block tabular-nums">{stats[k].presses}</span>
