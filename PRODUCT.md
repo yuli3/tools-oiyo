@@ -29,7 +29,7 @@ Astro 정적 빌드 + React 섬(client:load). Cloudflare Pages. GA4·AdSense 사
 ## Capabilities and Constraints
 
 - 공용 프레임은 `src/components/ToolShell.astro` 하나다: H1 → 설명(+관할) → 도구 → 근거·해설 → 관련 도구.
-- 도구 컴포넌트는 `ToolPanel`로 감싸도 겉 카드가 생기지 않는다. 카드는 입력 묶음·결과 묶음처럼 의미 있는 단위에만 한 겹 쓴다.
+- 도구 컴포넌트는 `ToolPanel`로 감싸도 겉 카드가 생기지 않는다. 묶음은 배경 띠와 1px 선으로 나누고 카드 안에 카드를 두지 않는다(OIYO 결).
 - 관련 도구는 `RelatedLinkList`(구분선 + h2 + 목록, 12개 넘으면 접기)로만 보여 준다.
 - 기존 URL은 동결한다. 디자인 변경이 slug·canonical·JSON-LD를 바꾸지 않는다.
 
@@ -50,6 +50,6 @@ SOUL.md가 이긴다: 올리브/그린 primary 토큰, 본문은 시스템 고�
 
 1. 첫 화면에 입력이 보인다.
 2. 결과 옆에 기준일과 출처가 있다.
-3. 한 화면에 카드는 한 겹이다.
+3. 묶음은 배경 띠와 1px 선으로 나누고 카드 안에 카드를 두지 않는다(OIYO 결).
 4. 같은 종류의 도구는 같은 순서로 읽힌다.
 5. 추정치는 "추정"이라고 쓴다.

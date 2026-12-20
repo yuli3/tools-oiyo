@@ -23,6 +23,8 @@ jobs:
       - run: npm run type-check
       - name: shadcn lint
         run: npm run lint:shadcn
+      - name: Nested cards ratchet (OIYO 결)
+        run: npm run audit:nested-cards
       # 2026-11-30: CI에 연결 안 된 테스트 파일을 막는다(그때 빌드 결과를 읽는 5개가 한 번도 돌지 않았다).
       - name: Test wiring (every test file runs in CI)
         run: node scripts/check-test-wiring.mjs
