@@ -14,7 +14,7 @@ export default function ChartFrame({ title, caption, table, children }: Props) {
   const [head, ...rows] = table;
   const t = useVizText();
   return (
-    <figure className="rounded-md border border-border bg-background px-3 py-3">
+    <figure className="border-t border-border pt-3">
       <figcaption>
         <span className="block text-sm font-semibold text-foreground">{title}</span>
         {caption && <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{caption}</span>}

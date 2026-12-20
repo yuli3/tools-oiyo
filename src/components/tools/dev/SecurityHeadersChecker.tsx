@@ -45,7 +45,7 @@ export default function SecurityHeadersChecker({ locale }: { locale: Locale }) {
         </div>
         <ul className="space-y-2">
           {r.checks.map((c) => (
-            <li key={c.id} className="flex gap-3 rounded-md border border-border bg-background px-3 py-2 text-sm">
+            <li key={c.id} className="flex gap-3 border-t border-border py-2.5 text-sm">
               <span className={"w-12 shrink-0 font-semibold " + (c.status === "pass" ? "text-success" : c.status === "warn" ? "text-foreground" : "text-destructive")}>{ST(c.status, lang)}</span>
               <span className="min-w-0">
                 <span className="block text-foreground">{INFO[c.id][lang][0]}</span>

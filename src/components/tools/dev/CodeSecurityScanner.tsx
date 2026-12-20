@@ -77,7 +77,7 @@ export default function CodeSecurityScanner({ locale }: { locale: Locale }) {
         )}
         <ul className="space-y-2">
           {findings.map((f, i) => (
-            <li key={i} className="rounded-md border border-border bg-background px-3 py-2 text-sm">
+            <li key={i} className="border-t border-border py-2.5 text-sm">
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className={"font-semibold " + (f.severity === "critical" || f.severity === "high" ? "text-destructive" : "text-foreground")}>{SEV[f.severity][lang]}</span>
                 <span className="text-foreground">{RULE[f.id][lang][0]}</span>

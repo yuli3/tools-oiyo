@@ -116,7 +116,7 @@ export default function JsonSchemaValidator({ locale }: { locale: Locale }) {
             {result.issues.length > 0 && (
               <ul className="space-y-2">
                 {result.issues.map((i, k) => (
-                  <li key={k} className="rounded-md border border-border bg-background px-3 py-2 text-sm">
+                  <li key={k} className="border-t border-border py-2.5 text-sm">
                     <code className="break-all font-mono text-xs text-muted-foreground">{i.path || "/"}</code>
                     <span className="block text-foreground">{explain(i, lang)}</span>
                   </li>

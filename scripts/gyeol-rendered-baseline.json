@@ -1,6 +1,6 @@
 {
-  "nested": 1553,
+  "nested": 805,
   "small": 0,
   "updated": "2026-12-20",
-  "note": "OIYO 결 최종 래칫: tools nested 3294->1553, <=12px small text 0"
+  "note": "OIYO 결 8절: Claude 재빌드 실측(805)으로 기준선 하향, ChartFrame+dev 도구 평탄화 추가 반영"
 }
