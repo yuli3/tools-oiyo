@@ -15,6 +15,7 @@
    - Tailwind 4 시맨틱 테마 토큰 및 shadcn 디자인 시스템을 준수합니다.
    - 모바일 320px 완벽 반응형 및 클라이언트 사이드 즉각 반응 UI.
    - 화면 기준은 `PRODUCT.md`(impeccable product-schema, SOUL 우선)예요. 새 도구 페이지는 `ToolShell` 프레임과 `RelatedLinkList`를 쓰고, 카드는 한 겹만 둬요(2026-11-03).
+   - 화면을 만들거나 고칠 때는 company-brain OIYO 결 규격을 따른다(세운 2026-12-20, 모든 새 작업 포함). 카드 안에 카드 금지, 광고는 A1~A4 자리만. (`npm run audit:nested-cards` 래칫 통과 필수)
 
 ## 쉬운 설명 + 가정 변화 시각화 (2026-11-14)
 
