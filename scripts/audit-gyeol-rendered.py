@@ -8,7 +8,8 @@ from html.parser import HTMLParser
 VOID = {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 BOX_TAGS = {"div","section","article","aside","li","details","fieldset","figure","a","form","nav","ul","ol","label"}
 PAD = re.compile(r"(^|\s)(p|px|py)-(2|2\.5|3|4|5|6|8)(\s|$)")
-SMALL = re.compile(r"(^|\s)(text-xs|text-\[(9|10|11|12)px\])(\s|$)")
+# 2026-12-20: --text-xs is now 0.8125rem (13px), so only count <=12px arbitrary values and <0.75rem.
+SMALL = re.compile(r"(^|\s)(text-\[(?:[0-9]|1[0-2])(?:\.\d+)?px\]|text-\[0?\.[0-6]\d*rem\]|text-\[0?\.7[0-4]\d*rem\])(\s|$)")
 
 def is_card(tag, cls):
     if tag not in BOX_TAGS or not cls or re.search(r"(^|\s)inline-(flex|block)(\s|$)", cls):
