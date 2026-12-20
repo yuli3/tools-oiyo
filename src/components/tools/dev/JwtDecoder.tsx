@@ -34,7 +34,7 @@ const TIME_CLAIMS = ["iat", "nbf", "exp"] as const;
 
 function Finding({ f, lang }: { f: JwtFinding; lang: Lang }) {
   return (
-    <li className="flex gap-3 rounded-md border border-border bg-background px-3 py-2 text-sm">
+    <li className="flex gap-3 border-t border-border py-2.5 text-sm">
       <span className={"w-10 shrink-0 font-semibold " + (f.level === "high" ? "text-destructive" : f.level === "medium" ? "text-foreground" : "text-muted-foreground")}>{LEVEL[f.level][lang]}</span>
       <span className="min-w-0 text-foreground">
         {MSG[f.id][lang]}

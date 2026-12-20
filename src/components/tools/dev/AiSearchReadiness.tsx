@@ -68,7 +68,7 @@ export default function AiSearchReadiness({ locale }: { locale: Locale }) {
         </div>
         <ul className="space-y-2">
           {res.checks.map((c) => (
-            <li key={c.id} className="flex gap-3 rounded-md border border-border bg-background px-3 py-2 text-sm">
+            <li key={c.id} className="flex gap-3 border-t border-border py-2.5 text-sm">
               <span className={"w-12 shrink-0 font-semibold " + (c.status === "pass" ? "text-success" : c.status === "warn" ? "text-foreground" : "text-destructive")}>{statusText(c.status, lang)}</span>
               <span className="min-w-0">
                 <span className="block text-foreground">{LABELS[c.id][lang][0]}{c.detail ? <span className="break-all text-muted-foreground"> · {c.detail}</span> : null}</span>
