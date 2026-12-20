@@ -138,7 +138,7 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
 
         <div
           ref={resultRef}
-          className="scroll-mt-4 space-y-4 rounded-md border border-border bg-card px-4 py-4"
+          className="scroll-mt-4 space-y-4 border-t-2 border-primary bg-muted/50 px-4 py-5"
         >
           <div ref={headRef} className="scroll-mt-24 space-y-4">
           <PlainSummary
@@ -154,7 +154,7 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
                   <dt className="text-muted-foreground">{m.label}</dt>
                   <dd
                     className={
-                      "font-mono text-xl font-bold " +
+                      "font-mono text-xl font-bold tabular-nums " +
                       (m.tone === "primary"
                         ? "text-primary"
                         : "text-foreground")

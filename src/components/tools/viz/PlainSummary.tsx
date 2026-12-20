@@ -34,7 +34,7 @@ export function AskAdviser({ items, title: given }: { items: string[]; title?: s
   const t = useVizText();
   const title = given ?? t.askTitle;
   return (
-    <section aria-label={title} className="rounded-md bg-muted px-3 py-3">
+    <section aria-label={title} className="border-l-4 border-primary bg-background/70 px-4 py-3">
       <h2 className="text-sm font-semibold text-foreground">{title}</h2>
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-foreground">
         {items.map((x) => (
