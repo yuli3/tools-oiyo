@@ -52,7 +52,7 @@ import Layout from "../../components/Layout.astro";
         </div>
 
         <!-- Result Summary -->
-        <div class="rounded-xl border border-primary/30 bg-primary/5 p-5 space-y-4">
+        <div class="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-4">
           <div class="flex items-baseline justify-between border-b border-primary/20 pb-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-primary block">전역 예정일</span>
@@ -61,7 +61,7 @@ import Layout from "../../components/Layout.astro";
               </span>
             </div>
             <div class="text-right">
-              <span id="resDischargeDate" class="text-2xl sm:text-3xl font-black text-foreground">2027-09-01</span>
+              <span id="resDischargeDate" class="text-2xl sm:text-3xl font-black tabular-nums text-foreground">2027-09-01</span>
             </div>
           </div>
 
@@ -69,43 +69,43 @@ import Layout from "../../components/Layout.astro";
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1 text-muted-foreground">
               <span>복무 진행률</span>
-              <span id="resProgressText" class="text-primary font-bold">0%</span>
+              <span id="resProgressText" class="text-primary font-bold tabular-nums">0%</span>
             </div>
             <div class="w-full bg-muted h-2.5 rounded-full overflow-hidden">
               <div id="resProgressBar" class="bg-primary h-full w-0 transition-all duration-300"></div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
-            <div class="bg-card p-2 rounded-lg border border-border">
-              <span class="text-muted-foreground block text-[11px]">총 복무일</span>
-              <span id="resTotalDays" class="font-bold text-foreground">549 일</span>
+          <div class="grid grid-cols-3 divide-x divide-border text-center text-xs pt-1">
+            <div class="px-2 py-2">
+              <span class="text-muted-foreground block text-xs">총 복무일</span>
+              <span id="resTotalDays" class="font-bold tabular-nums text-foreground">549 일</span>
             </div>
-            <div class="bg-card p-2 rounded-lg border border-border">
-              <span class="text-muted-foreground block text-[11px]">현재 복무일</span>
-              <span id="resServedDays" class="font-bold text-foreground">0 일</span>
+            <div class="px-2 py-2">
+              <span class="text-muted-foreground block text-xs">현재 복무일</span>
+              <span id="resServedDays" class="font-bold tabular-nums text-foreground">0 일</span>
             </div>
-            <div class="bg-card p-2 rounded-lg border border-border">
-              <span class="text-muted-foreground block text-[11px]">남은 복무일</span>
-              <span id="resRemainingDays" class="font-bold text-primary">549 일</span>
+            <div class="px-2 py-2">
+              <span class="text-muted-foreground block text-xs">남은 복무일</span>
+              <span id="resRemainingDays" class="font-bold tabular-nums text-primary">549 일</span>
             </div>
           </div>
 
           <!-- Promotions -->
           <div class="border-t border-primary/20 pt-3">
             <span class="text-xs font-bold text-muted-foreground block mb-2">계급별 진급 예정일</span>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs">
-              <div class="bg-card p-2 rounded-lg border border-border">
-                <span class="text-muted-foreground block text-[11px]">일병</span>
-                <span id="resPromoPfc" class="font-semibold text-foreground text-[11px]">-</span>
+            <div class="grid grid-cols-3 divide-x divide-border text-center text-xs">
+              <div class="px-2 py-2">
+                <span class="text-muted-foreground block text-xs">일병</span>
+                <span id="resPromoPfc" class="font-semibold tabular-nums text-foreground text-xs">-</span>
               </div>
-              <div class="bg-card p-2 rounded-lg border border-border">
-                <span class="text-muted-foreground block text-[11px]">상병</span>
-                <span id="resPromoCpl" class="font-semibold text-foreground text-[11px]">-</span>
+              <div class="px-2 py-2">
+                <span class="text-muted-foreground block text-xs">상병</span>
+                <span id="resPromoCpl" class="font-semibold tabular-nums text-foreground text-xs">-</span>
               </div>
-              <div class="bg-card p-2 rounded-lg border border-border">
-                <span class="text-muted-foreground block text-[11px]">병장</span>
-                <span id="resPromoSgt" class="font-semibold text-foreground text-[11px]">-</span>
+              <div class="px-2 py-2">
+                <span class="text-muted-foreground block text-xs">병장</span>
+                <span id="resPromoSgt" class="font-semibold tabular-nums text-foreground text-xs">-</span>
               </div>
             </div>
           </div>
