@@ -76,15 +76,15 @@ const familyHref = (item: (typeof FAMILY)[number]) => {
   <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/20">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-60 focus:rounded-lg focus:border-2 focus:border-primary focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-foreground focus:shadow-md">{a11y.skip}</a>
     <!-- Header -->
-    <header data-site-header class="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md px-4 py-3 sm:px-8">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <a href={home} class="flex items-center gap-1.5 text-lg font-black tracking-tight text-foreground sm:text-xl">
+    <header data-site-header class="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md px-3 sm:px-8">
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 sm:h-16">
+        <div class="flex shrink-0 items-center gap-2">
+          <a href={home} class="inline-flex min-h-11 items-center gap-1.5 text-lg font-black tracking-tight text-foreground sm:text-xl">
             <span>OIYO</span><span aria-hidden="true" class="size-2 rounded-full bg-primary"></span><span class="text-primary font-bold">tools</span>
           </a>
         </div>
-        <nav class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-semibold text-muted-foreground">
-          <a href={home} class="inline-flex min-h-11 items-center hover:text-primary transition-colors">{copy.all}</a>
+        <nav class="flex min-w-0 items-center gap-1.5 sm:gap-3 text-xs font-semibold text-muted-foreground">
+          <a href={home} class="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap px-1.5 hover:text-primary transition-colors">{copy.all}</a>
           <button
             type="button"
             data-text-scale-toggle
@@ -95,9 +95,9 @@ const familyHref = (item: (typeof FAMILY)[number]) => {
             aria-pressed="false"
             aria-label={a11y.onLabel}
             title={a11y.onLabel}
-            class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-2.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-2.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
           >{a11y.big}</button>
-          {availableLocales.length > 1 && <label class="flex items-center gap-2">{copy.language}<select class="min-h-11 rounded-lg border border-border bg-background px-2" data-locale-switch aria-label={copy.language}>
+          {availableLocales.length > 1 && <label class="flex shrink-0 items-center gap-1.5"><span class="sr-only sm:not-sr-only">{copy.language}</span><select class="min-h-11 min-w-11 rounded-lg border border-border bg-background px-2 text-sm" data-locale-switch aria-label={copy.language}>
             {availableLocales.map(lang => <option value={`/${lang}/${pageSlug}/`} selected={lang === locale}>{lang.toUpperCase()}</option>)}
           </select></label>}
         </nav>
