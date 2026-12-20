@@ -100,7 +100,7 @@ const DsrCalculator: React.FC = () => {
                 </div>
 
                 {/* Results */}
-                <div className="flex-1 p-4 sm:p-6 bg-card rounded-2xl border border-primary/30 shadow-sm flex flex-col justify-center items-center text-center">
+                <div className="flex-1 border-t-2 border-primary bg-muted/40 px-4 py-5 sm:px-6 flex flex-col justify-center items-center text-center">
                     <div className="mb-6">
                         <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest">나의 DSR 지수</span>
                         <div className={`text-6xl font-black mt-2 ${dsr > 40 ? 'text-destructive' : 'text-primary'}`}>
@@ -122,7 +122,7 @@ const DsrCalculator: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 w-full">
-                        <div className="p-4 rounded-xl bg-card border border-border">
+                        <div className="border-t border-border pt-4">
                             <span className="text-xs text-muted-foreground block mb-1">DSR 40% 기준 대출 가능 최대 금액</span>
                             <span className="text-xl font-bold text-primary">
                                 {maxLoan > 0 ? (

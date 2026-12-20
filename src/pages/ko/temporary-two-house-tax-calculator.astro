@@ -95,8 +95,8 @@ import RelatedTools from "../../components/RelatedTools.astro";
       </div>
     </div>
 
-    <!-- Simulator Verdict Card -->
-    <div id="verdictCard" class="rounded-xl border border-primary/20 bg-primary/5 p-6 space-y-5 mt-6">
+    <!-- Simulator Verdict Band -->
+    <div id="verdictCard" class="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-5 mt-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/60 pb-4">
         <div>
           <h2 id="verdictTitle" class="text-lg font-black text-foreground">
@@ -108,25 +108,25 @@ import RelatedTools from "../../components/RelatedTools.astro";
         </div>
         <div class="text-right">
           <span class="text-xs font-bold text-muted-foreground block">처분 잔여 기한</span>
-          <span id="remainingDaysDisplay" class="text-2xl sm:text-3xl font-black text-primary">
+          <span id="remainingDaysDisplay" class="text-2xl sm:text-3xl font-black tabular-nums text-primary">
             D-일
           </span>
         </div>
       </div>
 
       <!-- 3 Major Checkpoints -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="rounded-lg bg-card p-3 border border-border">
+      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border border-t border-border pt-3 text-xs">
+        <div class="py-2 sm:px-3">
           <span class="text-muted-foreground block mb-1">1. 신규주택 1년 경과 취득</span>
           <span id="check1" class="font-bold text-success">✓ 충족</span>
         </div>
 
-        <div class="rounded-lg bg-card p-3 border border-border">
+        <div class="py-2 sm:px-3">
           <span class="text-muted-foreground block mb-1">2. 종전주택 2년 보유/거주</span>
           <span id="check2" class="font-bold text-success">✓ 충족</span>
         </div>
 
-        <div class="rounded-lg bg-card p-3 border border-border">
+        <div class="py-2 sm:px-3">
           <span id="check3Title" class="text-muted-foreground block mb-1">3. 3년 이내 종전주택 매도</span>
           <span id="check3" class="font-bold text-success">✓ 유효</span>
         </div>

@@ -262,7 +262,7 @@ export default function SecretSanta({ lang }: { lang: SantaLang }) {
       {error && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-foreground">{error}</p>}
 
       {result && (
-        <section aria-live="polite" className="space-y-3 rounded-xl border border-primary bg-primary/10 p-4">
+        <section aria-live="polite" className="space-y-3 border-t-2 border-primary bg-muted/40 px-4 py-5">
           <div role="tablist" className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted p-1">
             {(["links", "phone"] as const).map((k) => (
               <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)}
@@ -275,9 +275,9 @@ export default function SecretSanta({ lang }: { lang: SantaLang }) {
           {tab === "links" ? (
             <>
               <p className="text-sm text-foreground">{t.linksHint}</p>
-              <ul className="space-y-2">
+              <ul className="divide-y divide-border border-t border-border">
                 {result.map((a) => (
-                  <li key={a.giver} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background p-2">
+                  <li key={a.giver} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                     <span className="font-semibold text-foreground break-all">{a.giver}</span>
                     <span className="flex gap-2">
                       <button type="button" className="min-h-11 rounded-md border border-border px-3 text-sm text-foreground hover:bg-muted" onClick={() => copy(a)}>
