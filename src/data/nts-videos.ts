@@ -18,10 +18,29 @@ const familyTransfer: OfficialVideoRef[] = [
   { id: 'SryuyOkVRgs', title: '가족 간 송금, 무조건 증여세 낼까?' },
   { id: '6NKwQEoWeIg', title: '부모님 카드 대신 쓰면 증여세 낼까? 엄카 과세 기준 총정리!' },
 ];
+const incorporation: OfficialVideoRef[] = [
+  { id: 'oC9SjOFunoE', title: '개인사업자 VS 법인사업자, 세금은 누가 더 적게 낼까?[택스시그널]' },
+  { id: 'mDqjcEGPNbA', title: '개인으로 벌까, 법인으로 벌까? 소득에 따라 달라지는 세금!' },
+];
 
 export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
-  'year-end-settlement-preview-2026': yearEnd,
-  'year-end-settlement-calculator': yearEnd,
+  // 2026-12-21 주간: 12월 연말정산 체크리스트·프리랜서·대학생·AI 챗봇 영상(국세청 12-14~12-18).
+  'year-end-settlement-preview-2026': [
+    { id: 'LX9Ntm3PYfI', title: '연말정산 혜택부터 12월 31일 전 체크리스트까지 [국세매거진]' },
+    { id: 'seSK0N_IAes', title: '연말정산 전에 꼭 확인하세요! 놓치기 쉬운 체크리스트 TOP 5[국세매거진]' },
+    yearEnd[0],
+    yearEnd[3],
+  ],
+  'year-end-settlement-calculator': [
+    { id: 'LX9Ntm3PYfI', title: '연말정산 혜택부터 12월 31일 전 체크리스트까지 [국세매거진]' },
+    { id: 'sOlUb1zVtho', title: '프리랜서도 연말정산을 한다고?! 국세청 AI 챗봇 활용법까지! [국세매거진]' },
+    { id: 'ujTwp_GuSv0', title: '2026 국세청과 함께하는 연말정산[대학생 편]' },
+    yearEnd[2],
+  ],
+  'year-end-settlement-consult-prep': [
+    { id: 'fMt9B9BPmm0', title: '연말정산 궁금증, 이제 AI 챗봇에게 물어보세요![국세매거진]' },
+    { id: 'sOlUb1zVtho', title: '프리랜서도 연말정산을 한다고?! 국세청 AI 챗봇 활용법까지! [국세매거진]' },
+  ],
   'midyear-leaver-year-end-settlement': yearEnd.slice(0, 2),
   'monthly-rent-tax-credit-calculator': [{ id: 'kAbfKTjVujg', title: '월세 내고 있다면 꼭 확인하세요! 놓치기 쉬운 월세 세액공제·소득공제' }],
   'gift-tax-calculator': gift,
@@ -69,6 +88,13 @@ export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
   'overseas-stock-vs-etf-tax-calculator': [
     { id: 'VUC78AyVzDQ', title: '주식 양도소득세, 기본공제 빠뜨렸다면? 세금 환급받는 방법!' },
     { id: 'C9ZtImBBg8o', title: '연금저축 깨기 전에 잠깐! 중도해지 세금부터 주식 양도소득세 환급까지 [국세매거진]' },
+  ],
+  // 2026-12-21 주간: 개인 vs 법인(택스시그널 12-17), 2027 상용근로 간이지급명세서 매월 제출(12-16).
+  'incorporation-calculator': incorporation,
+  'incorporation-conversion-calculator': incorporation,
+  'withholding-statement-penalty-calculator': [
+    { id: 'LcQBrNELbiQ', title: '2027년부터 바뀝니다! 상용근로자 소득자료 매월 제출(사업자 편)' },
+    { id: 'Eq9R-NklTvU', title: '2027년부터 바뀝니다! 상용근로자 소득자료 매월 제출(근로자 편)' },
   ],
   'housing-rental-income-tax-calculator': [{ id: 'wJQY93blKJw', title: '주택임대 분리과세 홈택스 신고' }],
 };
