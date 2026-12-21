@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "items": [
   {
    "deadline": "2026-12-24",
@@ -354,6 +354,17 @@
    "found": "2026-12-17"
   },
   {
+   "deadline": "2027-01-08",
+   "deadlineNote": "2027-01-08 (금)",
+   "name": "DEEPX NPU Physical AI Challenge 2027 (Make it Real) ((주)딥엑스)",
+   "prize": "3천만~5천만 원",
+   "field": "AI, 코딩",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112961",
+   "note": "확인 필요: 목록에 대상 없음",
+   "found": "2026-12-21"
+  },
+  {
    "deadline": "2027-01-10",
    "deadlineNote": "2027-01-10 (일)",
    "name": "2027 제 2회 Superb AI X BDAI Vision AI 해커톤 (비디에이아이(BDAI))",
@@ -409,6 +420,61 @@
    "found": "2026-12-17"
   },
   {
+   "deadline": "2027-01-11",
+   "deadlineNote": "2027-01-11 (월)",
+   "name": "[총상금 1,000만원] GenRank.com 개발·영상 공모전 2027 (주식회사 어크로스)",
+   "prize": "총상금 1,000만원",
+   "field": "코딩, 영상",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/371996",
+   "note": "확인 필요: 목록에 대상 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-11",
+   "deadlineNote": "2027-01-11 (월)",
+   "name": "GenRank.com 개발·영상 공모전 2027 (주식회사 어크로스)",
+   "prize": "1천만~3천만 원",
+   "field": "게임, 코딩, 영상",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112974",
+   "note": "규칙 통과: 일반인 가능, 상금 있음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-11",
+   "deadlineNote": "2027-01-11 (월)",
+   "name": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전 ((주)아캐인)",
+   "prize": "1천만 원 이하",
+   "field": "AI, 영상",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993",
+   "note": "규칙 통과: 일반인 가능, 상금 있음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-11",
+   "deadlineNote": "2027-01-11 (월)",
+   "name": "왕건카레 AI 숏폼 공모전 (왕건카레)",
+   "prize": "1천만 원 이하",
+   "field": "AI, 영상",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112965",
+   "note": "규칙 통과: 일반인 가능, 상금 있음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-12",
+   "deadlineNote": "2027-01-12 (화)",
+   "name": "영월문화관광재단 CI 로고 디자인 공모전 (링커리어)",
+   "prize": "미확인",
+   "field": "디자인",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/372183",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
+  },
+  {
    "deadline": "2027-01-13",
    "deadlineNote": "2027-01-13 (수)",
    "name": "제 20회 토요타 드림 카 아트 콘테스트 (한국토요타자동차)",
@@ -418,6 +484,28 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112944",
    "note": "확인 필요: 목록에 대상 없음",
    "found": "2026-12-17"
+  },
+  {
+   "deadline": "2027-01-15",
+   "deadlineNote": "2027-01-15 (금)",
+   "name": "[주한 네덜란드 대사관] 네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전 (주한 네덜란드 대사관)",
+   "prize": "미확인",
+   "field": "디자인",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/372178",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-15",
+   "deadlineNote": "2027-01-15 (금)",
+   "name": "[주한이스라엘대사관] 마스코트 캐릭터 공모전 (주한이스라엘대사관)",
+   "prize": "미확인",
+   "field": "디자인",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/372177",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
   },
   {
    "deadline": "2027-01-15",
@@ -442,6 +530,39 @@
    "found": "2026-12-17"
   },
   {
+   "deadline": "2027-01-15",
+   "deadlineNote": "2027-01-15 (금)",
+   "name": "제15회 디아스포라영화제 출품작 공모 (인천광역시)",
+   "prize": "미확인",
+   "field": "영상",
+   "site": "콘테스트코리아",
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180016",
+   "note": "확인 필요: 목록에 상금 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-17",
+   "deadlineNote": "2027-01-17 (일)",
+   "name": "2026-2027년 강원국제개발협력센터 SDGs 사진 공모전「물의 증언」 (강원국제개발협력센터)",
+   "prize": "미확인",
+   "field": "코딩",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/371896",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-17",
+   "deadlineNote": "2027-01-17 (일)",
+   "name": "대성 AI영상광고 공모전 (대성쎌틱에너시스 × 대성히트에너시스)",
+   "prize": "1천만~3천만 원",
+   "field": "코딩, 영상",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113011",
+   "note": "규칙 통과: 일반인 가능, 상금 있음",
+   "found": "2026-12-21"
+  },
+  {
    "deadline": "2027-01-18",
    "deadlineNote": "2027-01-18 (월) 무렵(미국 01/17 마감)",
    "name": "Syntax Hacks 2026 (Syntax Hacks Team)",
@@ -451,6 +572,28 @@
    "url": "https://syntax-hacks-2026.devpost.com/",
    "note": "규칙 통과: 개인·온라인 참가",
    "found": "2026-12-17"
+  },
+  {
+   "deadline": "2027-01-19",
+   "deadlineNote": "2027-01-19 (화) 무렵(미국 01/18 마감)",
+   "name": "Cosmo Hacks 2026 (Cosmo Hacks)",
+   "prize": "$ 700",
+   "field": "코딩",
+   "site": "Devpost",
+   "url": "https://cosmohacks.devpost.com/",
+   "note": "규칙 통과: 개인·온라인 참가",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-22",
+   "deadlineNote": "2027-01-22 (금)",
+   "name": "[키움증권] 제 1회 AI 트레이딩 에이전트 해커톤 참가자 모집 (키움증권)",
+   "prize": "미확인",
+   "field": "AI, 코딩",
+   "site": "링커리어",
+   "url": "https://linkareer.com/activity/371394",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
   },
   {
    "deadline": "2027-01-22",
@@ -486,6 +629,17 @@
    "found": "2026-12-10"
   },
   {
+   "deadline": "2027-01-29",
+   "deadlineNote": "2027-01-29 (금)",
+   "name": "2027 DOAM OPEN CALL: 도암갤러리 기획 공모 (도암갤러리)",
+   "prize": "미확인",
+   "field": "디자인, 아이디어",
+   "site": "콘테스트코리아",
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612160003",
+   "note": "확인 필요: 목록에 상금·대상 없음",
+   "found": "2026-12-21"
+  },
+  {
    "deadline": "2027-01-31",
    "deadlineNote": "2027-01-31 (일)",
    "name": "2026 미미홈 꾸미기 콘테스트 (미미홈꾸) ((주)미미월드)",
@@ -495,6 +649,39 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112034",
    "note": "규칙 통과: 일반인 가능, 상금 있음",
    "found": "2026-12-10"
+  },
+  {
+   "deadline": "2027-01-31",
+   "deadlineNote": "2027-01-31 (일)",
+   "name": "남이섬 AI 영상광고 숏폼 겨울 공모전 (주식회사남이섬)",
+   "prize": "미확인",
+   "field": "AI, 영상",
+   "site": "콘테스트코리아",
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180014",
+   "note": "확인 필요: 목록에 상금 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-31",
+   "deadlineNote": "2027-01-31 (일)",
+   "name": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모 (대한중환자의학회)",
+   "prize": "1천만 원 이하",
+   "field": "영상",
+   "site": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112964",
+   "note": "확인 필요: 목록에 대상 없음",
+   "found": "2026-12-21"
+  },
+  {
+   "deadline": "2027-01-31",
+   "deadlineNote": "2027-01-31 (일)",
+   "name": "첫선 — 제1회 AI 창작·메이커 등단전 (첫선 by 실속플러스)",
+   "prize": "미확인",
+   "field": "AI, 코딩",
+   "site": "콘테스트코리아",
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612120001",
+   "note": "확인 필요: 목록에 상금 없음",
+   "found": "2026-12-21"
   },
   {
    "deadline": "2027-02-01",
@@ -572,6 +759,17 @@
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612040009",
    "note": "확인 필요: 목록에 상금 없음",
    "found": "2026-12-14"
+  },
+  {
+   "deadline": "2027-03-12",
+   "deadlineNote": "2027-03-12 (금) 무렵(미국 03/11 마감)",
+   "name": "Nebius AI Builder Hackathon (nebius)",
+   "prize": "$ 50,000",
+   "field": "AI, 코딩",
+   "site": "Devpost",
+   "url": "https://nebiusaibuilderhackathon.devpost.com/",
+   "note": "규칙 통과: 개인·온라인 참가",
+   "found": "2026-12-21"
   },
   {
    "deadline": "2027-03-31",
