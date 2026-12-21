@@ -1,0 +1,148 @@
+---
+// 2026-12-21: 「세무사무소에서 꼭 깔아야 하는 AI 스킬·MCP 총정리」 (세운 요청 제목, 마케팅팀 화제 모음 편).
+// 우리 MCP·스킬과 공식 창구를 한 장에 모으고, 시즌별로 어디에 쓰는지 잇는다. 새 계산은 없다(기존 도구·MCP 안내만).
+// 자격 명칭을 도구 이름으로 쓰지 않는다(AGENTS.md 「법령 길잡이와 자격 명칭」). 세무사무소는 읽는 사람이지 도구 이름이 아니다.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+
+const AS_OF = "2026-12-21";
+const title = "세무사무소 AI 스킬·MCP 총정리 (2026년 12월)";
+const description = "세무사무소에서 AI에 바로 붙여 쓸 수 있는 MCP 연결 주소와 Claude 스킬, 국세청·법제처 공식 창구를 한 장에 모았어요. 1월 부가세·연말정산부터 5월 종합소득세까지 시즌별로 어디에 쓰는지, 설치법과 주의할 점까지 정리했어요.";
+
+const install = [
+  {
+    name: "OIYO 계산 MCP",
+    what: "부가세·원천세·연말정산·가산세·법인세·불복 기한 같은 계산과 기한을 AI가 도구로 불러 써요. 결과에 근거 조문과 기준일이 함께 와요.",
+    how: "https://api.oiyo.net/mcp",
+    kind: "MCP 주소",
+    note: "무료, 로그인 없음. 공식 MCP Registry 이름 io.github.yuli3/oiyo-calculations",
+  },
+  {
+    name: "Claude 스킬: 법령 길잡이",
+    what: "세금 불복·수정신고, 가산세, 장부·외부감사 같은 상담 전에 결론을 바꾸는 질문을 먼저 묻고, 근거 조문·D-day·무료 공공 창구·자격사에게 맡길 일을 나눠 정리해요.",
+    how: "/downloads/oiyo-kr-law-guide-skill.zip",
+    kind: "스킬 내려받기",
+  },
+  {
+    name: "Claude 스킬: 한국 세무 자문 보조",
+    what: "비상장주식 평가·가업상속공제·법인전환·DCF 상담 입력을 먼저 묻고 같은 공식으로 계산해 상담 메모를 써요. 세무 프로그램 내보내기 자료를 정리하는 스크립트도 들어 있어요.",
+    how: "/downloads/oiyo-kr-tax-advisor-skill.zip",
+    kind: "스킬 내려받기",
+  },
+  {
+    name: "Claude 스킬: 소상공인 부가세 길잡이",
+    what: "간이·일반과세 판정, 매입세액 공제, 신고 기한을 고객 눈높이로 설명할 때 써요.",
+    how: "/downloads/oiyo-small-business-vat-guide-skill.zip",
+    kind: "스킬 내려받기",
+  },
+];
+
+const mcpTools: [string, string][] = [
+  ["get_kr_business_tax_calendar", "사업자 세금 신고 달력"],
+  ["calculate_kr_vat_credits", "부가세 매입세액 공제"],
+  ["compare_kr_general_vs_simplified_vat", "간이 vs 일반과세 비교"],
+  ["calculate_kr_year_end_settlement", "연말정산 계산"],
+  ["estimate_kr_midyear_leaver_settlement", "중도퇴사자 연말정산 추정"],
+  ["calculate_kr_simplified_withholding_tax", "간이세액표 원천세"],
+  ["check_kr_withholding_statement", "지급명세서 기한·가산세"],
+  ["calculate_kr_tax_penalty", "국세 가산세"],
+  ["check_kr_income_tax_filing_mistakes", "종합소득세 신고 전 실수 점검"],
+  ["compare_kr_bookkeeping_vs_estimate", "장부 vs 추계 신고 비교"],
+  ["calculate_kr_corporate_tax", "법인세·세무조정 한도"],
+  ["analyze_journal_entries", "전표 이상 징후 분석"],
+  ["find_kr_appeal_deadlines", "불복 기한"],
+];
+
+const seasons = [
+  { when: "1월", what: "부가세 2기 확정신고(1/25 무렵), 연말정산 준비", links: [["/ko/vat-credit-calculator/", "부가세 공제"], ["/ko/general-vs-simplified-vat-calculator/", "간이 vs 일반"], ["/ko/year-end-settlement-preview-2026/", "연말정산 미리보기"]] },
+  { when: "2~3월", what: "연말정산, 지급명세서 제출, 법인세 결산", links: [["/ko/withholding-statement-penalty-calculator/", "지급명세서 기한·가산세"], ["/ko/corporate-tax-adjustment-calculator/", "법인세·세무조정"], ["/ko/journal-entry-analytics/", "전표 분석"]] },
+  { when: "매월", what: "원천세 신고, 기한 넘긴 신고의 가산세", links: [["/ko/simplified-withholding-tax-calculator/", "원천세"], ["/ko/tax-penalty-calculator/", "가산세"]] },
+  { when: "5월", what: "종합소득세 신고", links: [["/ko/income-tax-filing-mistake-check/", "신고 전 실수 점검"], ["/ko/bookkeeping-vs-estimate-calculator/", "장부 vs 추계"]] },
+  { when: "언제든", what: "고지·처분에 대한 이의신청·심판 기한", links: [["/ko/appeal-deadline-calculator/", "불복 기한"], ["/ko/law-guide/", "법령 길잡이"]] },
+];
+
+const official = [
+  ["국세청 홈택스", "https://hometax.go.kr/", "신고·조회 원본. 국세청은 2026-08-12 발표에서 홈택스 AI 검색과 AI 전화상담을 생성형 AI 서비스로 소개했어요."],
+  ["국세청 발표 (2026-08-12)", "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353951", "홈택스 AI 검색·AI 전화상담과 2026~2028 AI 전환 계획"],
+  ["국세법령정보시스템", "https://taxlaw.nts.go.kr/", "세법 조문·예규·판례 원문"],
+  ["국가법령정보센터", "https://www.law.go.kr/", "법령 원문과 개정 이력"],
+  ["국가법령정보 공동활용(법제처 Open API)", "https://open.law.go.kr/", "법령 검색 API 키(OC) 발급처. 아래 법령 MCP가 이 키를 써요."],
+];
+
+const clients = [
+  ["Claude (웹·데스크톱)", "설정의 Customize → Connectors → Add custom connector에 MCP 주소를 넣어요. Free 요금제는 커스텀 커넥터 1개까지예요.", "https://claude.com/docs/connectors/custom/remote-mcp"],
+  ["Claude 스킬 올리기", "스킬 zip은 Claude 설정의 스킬 메뉴에서 올려요. Claude Code는 압축을 풀어 ~/.claude/skills/ 에 둬요.", "https://support.claude.com/en/articles/11175166-about-custom-skills"],
+  ["Claude Code", "터미널에서 claude mcp add --transport http oiyo https://api.oiyo.net/mcp", "https://code.claude.com/docs/en/mcp-quickstart"],
+  ["ChatGPT", "개발자 모드를 켠 뒤 앱(커넥터)으로 MCP 주소를 추가해요. 요금제·관리자 설정에 따라 메뉴가 달라요.", "https://developers.openai.com/api/docs/guides/developer-mode"],
+];
+---
+<KrFinancePage slug="tax-office-ai-kit" locale="ko" title={title} description={description} koOnly>
+  <p class="text-sm leading-6 text-muted-foreground">정리 기준일 {AS_OF}. 모델과 메뉴 이름은 자주 바뀌니, 설치법은 각 회사의 공식 문서를 같이 보세요.</p>
+
+  <section class="mt-6">
+    <h2 class="text-lg font-bold text-foreground">먼저 깔 것 네 가지</h2>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+      {install.map((t) => (
+        <li class="rounded-md border border-border bg-background p-4">
+          <p class="text-base font-semibold text-foreground">{t.name}</p>
+          <p class="mt-1 text-sm leading-6 text-muted-foreground">{t.what}</p>
+          {t.how.startsWith("https://")
+            ? <pre class="mt-3 overflow-x-auto rounded-md border border-border bg-muted px-3 py-2 text-xs"><code class="break-all">{t.how}</code></pre>
+            : <p class="mt-3"><a href={t.how} download class="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">{t.kind}</a></p>}
+          {t.note && <p class="mt-2 text-xs text-muted-foreground break-all">{t.note}</p>}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-sm leading-6 text-muted-foreground">법령 원문을 AI가 직접 찾게 하려면 커뮤니티가 만든 <a class="underline" href="https://github.com/chrisryugj/korean-law-mcp" rel="noopener" target="_blank">korean-law-mcp</a>를 더할 수 있어요. 법제처 Open API 키가 필요하고, 정부가 운영하는 공식 서버는 아니에요.</p>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">시즌별로 이렇게 써요</h2>
+    <ul class="mt-3 space-y-3">
+      {seasons.map((s) => (
+        <li class="rounded-md border border-border bg-background p-4">
+          <p class="text-sm"><strong class="text-foreground">{s.when}</strong> <span class="text-muted-foreground">· {s.what}</span></p>
+          <p class="mt-2 flex flex-wrap gap-2">{s.links.map(([href, label]) => <a href={href} class="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm text-foreground hover:bg-muted">{label}</a>)}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-2 text-xs text-muted-foreground">정확한 신고 기한은 해마다 휴일에 따라 바뀌어요. <a class="underline" href="/ko/tax-calendar/">세금 신고 달력</a>에서 확인하세요.</p>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">MCP로 부를 수 있는 세무 도구</h2>
+    <p class="mt-2 text-sm leading-6 text-muted-foreground">AI에게 "이 고객 지급명세서 늦게 내면 가산세 얼마야?"처럼 물으면 아래 도구를 골라 계산해요. 전체 목록은 <a class="underline" href="https://api.oiyo.net/docs">api.oiyo.net/docs</a>에 있어요.</p>
+    <ul class="mt-3 space-y-1 text-sm text-muted-foreground">
+      {mcpTools.map(([name, label]) => <li><code class="text-foreground break-all">{name}</code> · {label}</li>)}
+    </ul>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">AI 프로그램별 설치법 (공식 문서)</h2>
+    <ul class="mt-3 space-y-3">
+      {clients.map(([name, body, href]) => (
+        <li class="text-sm leading-6"><a class="font-semibold text-foreground underline underline-offset-4" href={href} rel="noopener" target="_blank">{name}</a><br /><span class="text-muted-foreground break-all">{body}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">공식 창구</h2>
+    <ul class="mt-3 space-y-3">
+      {official.map(([name, href, body]) => (
+        <li class="text-sm leading-6"><a class="font-semibold text-foreground underline underline-offset-4" href={href} rel="noopener" target="_blank">{name}</a><br /><span class="text-muted-foreground">{body}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold text-foreground">쓰기 전에 꼭 지킬 것</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+      <li>고객 주민등록번호·계좌번호·홈택스 비밀번호는 AI 대화창에 넣지 마세요. 계산에는 금액과 날짜만 있으면 돼요.</li>
+      <li>AI 결과는 검토용 초안이에요. 신고서 작성과 세무대리는 자격사의 일이고, 최종 판단은 원문 법령과 최신 해석으로 확인하세요.</li>
+      <li>커넥터는 믿을 수 있는 곳의 주소만 추가하고, 쓰지 않는 도구는 꺼 두세요. Anthropic 공식 문서도 같은 점을 권해요.</li>
+      <li>국회를 통과하지 않은 세법개정안은 OIYO 계산에 반영하지 않아요.</li>
+    </ul>
+  </section>
+
+  <p class="mt-8 text-sm text-muted-foreground">더 보기: <a class="underline" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a> · <a class="underline" href="/ko/bookkeeping-data-bridge/">세무 프로그램 자료 정리</a> · <a class="underline" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline" href="/ko/pro-office/">실무 오피스</a></p>
+</KrFinancePage>
