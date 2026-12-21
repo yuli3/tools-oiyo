@@ -352,6 +352,22 @@ export const DEMOS = {
     outroNote: "공휴일: 우주항공청 2027년 월력요항 · 5인 이상 사업장 기준",
     comment: "연차는 회사 승인부터, 설 전에 미리 말해 둬요",
   },
+  aikit: {
+    no: 21,
+    path: "/ko/tax-office-ai-kit/",
+    name: "세무사무소 AI 스킬·MCP 총정리",
+    hook: ["세무사무소에서", "꼭 깔아야 하는", "<b>AI 스킬·MCP는?</b>"],
+    fills: [],
+    shows: [
+      { text: "먼저 깔 것 네 가지", exact: true, caption: "깔 것은 딱 네 가지", hold: 2.4 },
+      { text: "https://api.oiyo.net/mcp", exact: true, caption: "주소 하나면 계산 MCP 연결", hold: 2.8 },
+      { text: "시즌별로 이렇게 써요", exact: true, caption: "1월 부가세부터 5월 종소세까지", hold: 2.8 },
+      { text: "MCP로 부를 수 있는 세무 도구", exact: true, caption: "가산세·원천세·연말정산을 AI가 계산", hold: 2.8 },
+      { text: "쓰기 전에 꼭 지킬 것", exact: true, caption: "고객 주민번호는 넣지 마세요", hold: 2.6 },
+    ],
+    outroNote: "무료 · 로그인 없음 · 결과는 검토용 초안",
+    comment: "설치는 공식 문서 링크를 같이 보세요",
+  },
 };
 
 const overlayCss = `@font-face{font-family:OiyoShort;src:url(${font}) format("woff2")}
