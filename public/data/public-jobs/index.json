@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-21T02:13:22.375Z",
+ "updatedAt": "2026-12-21T06:13:19.024Z",
  "counts": {
-  "seoul": 251,
-  "busan": 136,
+  "seoul": 266,
+  "busan": 139,
   "daegu": 60,
-  "incheon": 104,
+  "incheon": 110,
   "gwangju-jeonnam": 63,
-  "daejeon": 139,
-  "ulsan": 14,
+  "daejeon": 141,
+  "ulsan": 15,
   "sejong": 50,
-  "gyeonggi": 180,
-  "gangwon": 67,
-  "chungbuk": 69,
-  "chungnam": 74,
-  "jeonbuk": 55,
+  "gyeonggi": 191,
+  "gangwon": 71,
+  "chungbuk": 71,
+  "chungnam": 77,
+  "jeonbuk": 56,
   "gyeongbuk": 66,
-  "gyeongnam": 89,
-  "jeju": 22,
-  "etc": 241,
-  "all": 1651
+  "gyeongnam": 96,
+  "jeju": 23,
+  "etc": 236,
+  "all": 1702
  },
  "sources": [
   {
@@ -33,14 +33,14 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 311
+   "count": 326
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 1011
+   "count": 1048
   },
   {
    "id": "koreakr",
@@ -61,7 +61,7 @@
    "name": "서구청 채용공고",
    "url": "https://www.seogu.go.kr/prog/saeolGosi/05/kor/sub04_02_05/list.do",
    "ok": true,
-   "count": 17
+   "count": 16
   },
   {
    "id": "daedeok",
