@@ -91,6 +91,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/canada-express-entry-crs-calculator/", title: "Express Entry CRS score (new points from 3 Nov 2026)", who: "public", mcp: "calculate_ca_crs_score" },
     { href: "/en/canada-federal-minimum-wage-check/", title: "Federal minimum wage check", who: "public", mcp: "check_ca_minimum_wage" },
     { href: "/en/canada-ei-maternity-parental-calculator/", title: "EI maternity and parental benefits", who: "public", mcp: "calculate_ca_ei_parental" },
+    { href: "/en/canada-corporate-tax-small-business-calculator/", title: "Federal corporate tax (small business deduction)", who: "pro", mcp: "calculate_ca_corporate_tax" },
   ],
   AU: [
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
@@ -105,6 +106,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/australia-skilled-visa-points-calculator/", title: "Skilled visa points (subclass 189 table)", who: "public", mcp: "calculate_au_skilled_points" },
     { href: "/en/australia-national-minimum-wage-check/", title: "National Minimum Wage check", who: "public", mcp: "check_au_minimum_wage" },
     { href: "/en/australia-parental-leave-pay-calculator/", title: "Parental Leave Pay", who: "public", mcp: "calculate_au_parental_leave_pay" },
+    { href: "/en/australia-company-tax-rate-calculator/", title: "Company tax: 25% or 30%", who: "pro", mcp: "calculate_au_company_tax" },
   ],
 };
 const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "australia-parental-leave-pay-calculator": "labor", "canada-ei-maternity-parental-calculator": "labor", "australia-national-minimum-wage-check": "labor", "canada-federal-minimum-wage-check": "labor", "canada-oas-pension-outside-canada-calculator": "admin", "canada-tax-residency-status-check": "tax", "australia-tax-residency-tests-check": "tax", "canada-express-entry-crs-calculator": "admin", "australia-skilled-visa-points-calculator": "admin", "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };
@@ -127,7 +129,7 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/ja/japan-overtime-calculator/", title: "日本の残業・深夜・法定休日手当を計算", who: "public" },
     { href: "/ja/japan-fixed-overtime-comparison/", title: "固定残業代と実際の時間外手当を比較", who: "public" },
   ] },
-  SG: { tax: [
+  SG: { tax: [{ href: "/en/singapore-corporate-tax-ya2026-calculator/", title: "Corporate tax YA 2026", who: "pro", mcp: "calculate_sg_corporate_tax" }, 
     { href: "/en/singapore-tax-calendar-2026/", title: "Singapore tax calendar 2026: IRAS due dates", who: "pro", mcp: "get_sg_tax_calendar" },
     { href: "/en/singapore-gst-registration-threshold-check/", title: "GST registration: S$1 million threshold check", who: "public", mcp: "calculate_sg_gst_registration" },
     { href: "/en/singapore-bsd-absd-stamp-duty-calculator/", title: "Stamp duty: BSD and ABSD", who: "public", mcp: "calculate_sg_stamp_duty" },
@@ -137,7 +139,7 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     { href: "/en/singapore-incomplete-month-calculator/", title: "Singapore incomplete-month salary calculator", who: "public" },
   ] },
   TW: {
-    tax: [{ href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }, { href: "/zh/taiwan-nhi-supplementary-premium-calculator/", title: "二代健保補充保費試算", who: "public", mcp: "calculate_tw_nhi_supplementary_premium" }, { href: "/zh/taiwan-house-land-income-tax-2-calculator/", title: "房地合一稅 2.0 試算", who: "public", mcp: "calculate_tw_house_land_tax" }],
+    tax: [{ href: "/zh/taiwan-profit-seeking-enterprise-income-tax/", title: "營利事業所得稅試算", who: "pro", mcp: "calculate_tw_corporate_tax" }, { href: "/zh/taiwan-tax-agent-scope/", title: "誰可以代理報稅？記帳士、會計師的業務範圍與免費稅務諮詢", who: "public" }, { href: "/zh/taiwan-nhi-supplementary-premium-calculator/", title: "二代健保補充保費試算", who: "public", mcp: "calculate_tw_nhi_supplementary_premium" }, { href: "/zh/taiwan-house-land-income-tax-2-calculator/", title: "房地合一稅 2.0 試算", who: "public", mcp: "calculate_tw_house_land_tax" }],
     labor: [{ href: "/zh/taiwan-parental-leave-allowance-2026/", title: "育嬰留職停薪津貼試算", who: "public", mcp: "calculate_tw_parental_leave_allowance" }, { href: "/zh/taiwan-minimum-wage-2027/", title: "最低工資核對（116年起30,900元）", who: "public", mcp: "check_tw_minimum_wage" }, 
       { href: "/zh/taiwan-employer-labor-health-insurance-cost/", title: "雇主勞健保與勞退成本試算", who: "pro", mcp: "calculate_tw_employer_cost" },
       { href: "/zh/taiwan-annual-leave-calculator/", title: "台灣特休天數與週年制日曆", who: "public" },

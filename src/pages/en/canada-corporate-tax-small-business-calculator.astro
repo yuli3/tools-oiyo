@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaCorporateTax as T } from '../../components/tools/world/CorpTax2';
+// Country × domain fill 2026-12-23, corporate tax. Engine: lib/world-corporate-tax-2-2026.ts
+const c = {
+  "introTitle": "How much federal tax will my corporation pay?",
+  "intro": "Type your corporation's taxable income. A Canadian-controlled private corporation pays 9% on income up to its small business limit and 15% on the rest; the limit shrinks with large taxable capital or passive income.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rates",
+      "body": "38% basic, 28% after the abatement, 15% net after the general rate reduction; 9% with the small business deduction."
+    },
+    {
+      "title": "Business limit",
+      "body": "$500,000, reduced by the greater of A × 0.225% × (taxable capital − $10M) ÷ $90,000 and A ÷ $500,000 × 5 × (investment income − $50,000)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose CCPC or other.",
+    "Type taxable income.",
+    "Add taxable capital and prior-year investment income if large."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is provincial tax included?",
+      "answer": "No. Each province adds its own rates on top."
+    },
+    {
+      "question": "We have associated corporations",
+      "answer": "They share one $500,000 limit. Type your share."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. File with the CRA using your own figures."
+};
+const sources: [string, string][] = [
+  [
+    "canada.ca: Corporation tax rates (2026-10-21)",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html"
+  ],
+  [
+    "Income Tax Act, section 125",
+    "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-corporate-tax-small-business-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca and laws-lois.justice.gc.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuCompanyTax as T } from '../../components/tools/world/CorpTax2';
+// Country × domain fill 2026-12-23, corporate tax. Engine: lib/world-corporate-tax-2-2026.ts
+const c = {
+  "introTitle": "Does my company pay 25% or 30%?",
+  "intro": "Base rate entities pay 25%. Type your taxable income, aggregated turnover and passive income share to see the rate and the tax.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Base rate entity",
+      "body": "Aggregated turnover under $50 million and 80% or less of assessable income is base rate entity passive income: 25% from 2021-22 onwards."
+    },
+    {
+      "title": "Other companies",
+      "body": "30%."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type taxable income.",
+    "Type aggregated turnover.",
+    "Type the passive income share."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What counts as passive income?",
+      "answer": "Things like dividends, interest, rent and royalties; see the ATO definition."
+    },
+    {
+      "question": "Are franking credits covered?",
+      "answer": "No."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. Check with the ATO for your company."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Company tax rates 2025-26 (24 June 2026)",
+    "https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates/tax-rates-2025-26"
+  ],
+  [
+    "ATO: Company tax rate changes (4 September 2026)",
+    "https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes"
+  ]
+];
+---
+<DebtReliefPage slug="australia-company-tax-rate-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
