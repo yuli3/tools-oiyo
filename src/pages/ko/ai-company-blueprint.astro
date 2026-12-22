@@ -1,0 +1,34 @@
+---
+// AI 회사 설계도 (2026-12-22). 세운: "대시보드, 데이터베이스, AI native 회사 같은 구조도 각자 쓰는 AI에서 생성하기 쉽게.
+// 도구·스킬·MCP·플러그인·API를 공개해서 사람들이 쉽게 전환하도록."
+// 엔진: lib/company-blueprint.ts (Claude 스킬 oiyo-ai-company-builder, api MCP build_ai_company_blueprint와 같은 코드)
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import CompanyBlueprint from "../../components/tools/practice/CompanyBlueprint";
+
+const title = "AI 회사 설계도 — 가게 데이터베이스·대시보드·AI 직원 구조를 내 AI로 만들기";
+const description = "업종과 정리하고 싶은 일을 고르면 표와 칸, 대시보드 숫자와 수식, AI 직원 역할과 사장님 승인선, 쓰던 엑셀에서 옮겨 오는 순서를 설계도로 만들어 줘요. ChatGPT·Claude·Gemini에 붙여 넣으면 구글 시트·노션·에어테이블·SQLite·Supabase에 그대로 만들어지고, 같은 설계도를 Claude 스킬·MCP·API로도 무료로 쓸 수 있어요.";
+const ko = {
+  introTitle: "어느 AI에서나 같은 설계도로",
+  intro: "대시보드나 데이터베이스를 처음부터 짜려면 무슨 표가 필요한지부터 막혀요. 가게에 맞는 표·칸·숫자·역할을 먼저 정해 두면, 쓰는 AI에게 붙여 넣기만 해도 원하는 프로그램에 만들어져요. 나중에 다른 프로그램으로 옮길 때도 같은 설계도를 다시 쓰면 돼요.",
+  howToTitle: "사용 방법",
+  steps: ["업종·규모·정리하고 싶은 일·만들 것·만들 곳을 골라요.", "만들기 문장을 복사해 쓰는 AI에 붙여 넣어요.", "꾸러미(설계도.json·SQL·CSV)는 보관해 두고 다른 프로그램으로 옮길 때 다시 써요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "데이터베이스", body: "표 13종에서 가게에 필요한 것만, 관계와 선택지까지." },
+    { title: "대시보드", body: "오늘 볼 숫자를 시트 수식과 SQL로 같이 줘요." },
+    { title: "AI 직원 구조", body: "역할·읽는 표·언제·먼저 묻는 일(승인선)." },
+    { title: "공개", body: "같은 설계도를 Claude 스킬·MCP·API로 무료." },
+  ],
+  disclaimer: "표·대시보드·역할을 정하는 설계도예요. 계정을 연결하거나 대신 만들지 않고, 특정 서비스를 소개하지 않아요. 세금·노무·계약은 판단하지 않아요. 고른 내용은 서버로 보내지 않아요.",
+};
+const faqs = [
+  { q: "어느 AI에서 쓸 수 있나요?", a: "만들기 문장은 글이라 ChatGPT·Claude·Gemini 등 어느 대화형 AI에나 붙여 넣을 수 있어요. 시트·노션 같은 프로그램에 연결된 AI라면 직접 만들어 주고, 연결이 없으면 만드는 순서와 수식을 알려 줘요. Claude는 스킬을, MCP를 쓰는 AI는 api.oiyo.net/mcp를 붙여 같은 설계도를 도구로 부를 수 있어요." },
+  { q: "쓰던 엑셀이나 다른 서비스에서 옮길 수 있나요?", a: "'옮겨 오기'를 고르면 내보내기 → 칸 대응표 → 합계 맞춰 보기 → 2주 같이 쓰기 순서와, 옛 표 머리글을 붙여 넣으면 새 표의 어느 칸인지 맞춰 주는 문장을 줘요. 손님 연락처 같은 개인정보 줄은 AI에 붙이지 마세요." },
+  { q: "AI 직원에게 무엇까지 맡겨도 되나요?", a: "초안과 정리부터 시작하세요. 돈이 나가는 일, 처음 보내는 메시지와 광고성 메시지, 가격·근무표·계약 확정, 신고, 개인정보 내보내기는 사장님 승인 뒤에 하게 설계도에 적어 둬요." },
+  { q: "수식이 내 프로그램에서 안 돼요.", a: "수식은 구글 시트, SQL은 SQLite 기준이에요. 만들기 문장에 '안 되면 같은 뜻으로 고쳐서 알려 줘'가 들어 있으니 AI에게 오류 문구를 그대로 보여 주세요." },
+];
+---
+<KrFinancePage slug="ai-company-blueprint" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <CompanyBlueprint client:load />
+  <p class="mt-4 text-sm text-muted-foreground">먼저 무엇을 AI에 맡길지 고르려면 <a class="underline" href="/ko/shop-ai-helper/">우리 가게 AI 도입 도우미</a>부터 보세요. · <a class="underline" href="/ko/my-books-desk/">내 사업 자료 작업대</a> · <a class="underline" href="/ko/second-brain-setup/">제2의 뇌 세팅 꾸러미</a></p>
+</KrFinancePage>
