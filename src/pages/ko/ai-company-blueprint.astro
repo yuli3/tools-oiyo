@@ -5,21 +5,20 @@
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import CompanyBlueprint from "../../components/tools/practice/CompanyBlueprint";
 
-const title = "AI 회사 설계도 — 가게 데이터베이스·대시보드·AI 직원 구조를 내 AI로 만들기";
-const description = "업종과 정리하고 싶은 일을 고르면 표와 칸, 대시보드 숫자와 수식, AI 직원 역할과 사장님 승인선, 쓰던 엑셀에서 옮겨 오는 순서를 설계도로 만들어 줘요. ChatGPT·Claude·Gemini에 붙여 넣으면 구글 시트·노션·에어테이블·SQLite·Supabase에 그대로 만들어지고, 같은 설계도를 Claude 스킬·MCP·API로도 무료로 쓸 수 있어요.";
+const title = "AI 회사 설계도 — 사장님은 결정만, 나머지는 AI 비서가";
+const description = "자영업자용 AI 비서 설계도. 가게 데이터베이스, 업무 흐름도, 달력, 대시보드, 손익분기점·RFM·SWOT 경영 점검을 한 문장에 담아 쓰는 AI에 맡겨요.";
 const ko = {
-  introTitle: "어느 AI에서나 같은 설계도로",
-  intro: "대시보드나 데이터베이스를 처음부터 짜려면 무슨 표가 필요한지부터 막혀요. 가게에 맞는 표·칸·숫자·역할을 먼저 정해 두면, 쓰는 AI에게 붙여 넣기만 해도 원하는 프로그램에 만들어져요. 나중에 다른 프로그램으로 옮길 때도 같은 설계도를 다시 쓰면 돼요.",
-  howToTitle: "사용 방법",
-  steps: ["업종·규모·정리하고 싶은 일·만들 것·만들 곳을 골라요.", "만들기 문장을 복사해 쓰는 AI에 붙여 넣어요.", "꾸러미(설계도.json·SQL·CSV)는 보관해 두고 다른 프로그램으로 옮길 때 다시 써요."],
-  highlightsTitle: "주요 특징",
+  introTitle: "사장님은 결정만, 정리는 AI 비서가",
+  intro: "가게를 고르면 AI 비서에게 맡길 일과 데이터베이스가 한 번에 짜여요.",
+  howToTitle: "쓰는 순서",
+  steps: ["하는 일과 덜고 싶은 일을 골라요.", "문장을 복사해 쓰는 AI에 붙여 넣어요.", "AI가 올린 일에 결정만 해요."],
+  highlightsTitle: "무엇이 만들어지나요",
   highlights: [
-    { title: "데이터베이스", body: "표 13종에서 가게에 필요한 것만, 관계와 선택지까지." },
-    { title: "대시보드", body: "오늘 볼 숫자를 시트 수식과 SQL로 같이 줘요." },
-    { title: "AI 직원 구조", body: "역할·읽는 표·언제·먼저 묻는 일(승인선)." },
-    { title: "공개", body: "같은 설계도를 Claude 스킬·MCP·API로 무료." },
+    { title: "데이터베이스", body: "매출·재고·예약 같은 표" },
+    { title: "업무 흐름과 달력", body: "언제 AI가 일하고 언제 사장님이 정하는지" },
+    { title: "경영 점검", body: "손익분기점·상품 포트폴리오·단골 분석(RFM)·SWOT·앤소프" },
   ],
-  disclaimer: "표·대시보드·역할을 정하는 설계도예요. 계정을 연결하거나 대신 만들지 않고, 특정 서비스를 소개하지 않아요. 세금·노무·계약은 판단하지 않아요. 고른 내용은 서버로 보내지 않아요.",
+  disclaimer: "고른 내용은 서버로 보내지 않아요. 세금·노무·계약은 판단하지 않아요.",
 };
 const faqs = [
   { q: "어느 AI에서 쓸 수 있나요?", a: "만들기 문장은 글이라 ChatGPT·Claude·Gemini 등 어느 대화형 AI에나 붙여 넣을 수 있어요. 시트·노션 같은 프로그램에 연결된 AI라면 직접 만들어 주고, 연결이 없으면 만드는 순서와 수식을 알려 줘요. Claude는 스킬을, MCP를 쓰는 AI는 api.oiyo.net/mcp를 붙여 같은 설계도를 도구로 부를 수 있어요." },

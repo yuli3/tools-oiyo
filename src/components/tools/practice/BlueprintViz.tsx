@@ -75,7 +75,7 @@ export function DashboardMock({ kpis, hasSales }: { kpis: Kpi[]; hasSales: boole
   const max = Math.max(...WEEKS);
   const table = [["칸", "예시 값", "계산"], ...kpis.map((k) => [k.label, EXAMPLE[k.id] ?? "", k.plain])];
   return (
-    <ChartFrame title="대시보드 시안 (예시 숫자)" caption="AI가 만들어 줄 첫 화면 모습이에요. 숫자는 예시이고, 실제로는 사장님 표에서 계산돼요." table={table}>
+    <ChartFrame title="매일 볼 숫자" caption="예시 숫자예요." table={table}>
       <ul className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">
         {kpis.slice(0, 6).map((k) => (
           <li key={k.id} className="border-b border-r border-border p-3">

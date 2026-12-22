@@ -250,6 +250,77 @@ export function pickOrg(input: BlueprintInput, tables: Table[]): Role[] {
     .map(({ pains: _p, ...r }) => ({ ...r, reads: r.reads.filter((t) => have.has(t)), writes: r.writes.filter((t) => have.has(t)) }));
 }
 
+/** 업무 흐름 한 줄: 신호 → AI 비서 → 사장님(결정) → 결과. 화면 흐름도와 만들기 문장이 같이 써요. */
+export interface Flow {
+  role: string;
+  label: string;
+  signal: string;
+  ai: string;
+  /** 사장님이 하는 결정 한 가지 */
+  owner: string;
+  done: string;
+  /** 0 일 ~ 6 토. 빈 배열이면 필요할 때 */
+  days: number[];
+}
+
+const DAILY = [0, 1, 2, 3, 4, 5, 6];
+const FLOWS: Flow[] = [
+  { role: "chief", label: "한 주 시작", signal: "월요일 아침", ai: "숫자 요약", owner: "할 일 고르기", done: "담당에게 배정", days: [1] },
+  { role: "front", label: "손님 응대", signal: "새 문의·리뷰", ai: "답장 초안", owner: "보내기 확인", done: "답장 끝", days: DAILY },
+  { role: "books", label: "장부", signal: "통장·카드 내역", ai: "장부 정리", owner: "빠진 증빙 찾기", done: "남은 돈 확인", days: [5] },
+  { role: "promo", label: "홍보", signal: "이번 주 소식", ai: "글 초안", owner: "올리기 확인", done: "글 올림", days: [1] },
+  { role: "stock", label: "재고", signal: "최소 양 아래", ai: "발주서 초안", owner: "발주 확인", done: "발주 끝", days: [2] },
+  { role: "people", label: "근무표", signal: "가능한 시간", ai: "근무표 초안", owner: "근무표 확정", done: "직원 공유", days: [4] },
+  { role: "docs", label: "문서", signal: "필요한 안내", ai: "문서 초안", owner: "내용 확정", done: "안내 게시", days: [] },
+];
+
+export function pickFlows(org: Role[]): Flow[] {
+  const ids = new Set(org.map((r) => r.id));
+  return FLOWS.filter((f) => ids.has(f.role));
+}
+
+export type MethodStage = "find" | "look" | "choose" | "grow";
+export const METHOD_STAGES: { id: MethodStage; label: string }[] = [
+  { id: "find", label: "문제 찾기" },
+  { id: "look", label: "나눠 보기" },
+  { id: "choose", label: "먼저 할 일" },
+  { id: "grow", label: "키우기" },
+];
+
+export interface Method {
+  id: "tree" | "breakeven" | "products" | "regulars" | "priority" | "swot" | "ansoff";
+  stage: MethodStage;
+  /** 사장님 말로 쓴 질문 */
+  question: string;
+  /** 기법 이름 */
+  name: string;
+  /** 읽는 표 */
+  tables: string[];
+  /** 표에 없어서 따로 물어야 하는 것 */
+  needs?: string;
+  /** AI에게 시키는 말 */
+  ask: string;
+}
+
+/** 경영 기법. 이름을 몰라도 질문으로 고르고, 계산과 정리는 AI가 표를 읽고 해요. */
+export const METHODS: Method[] = [
+  { id: "tree", stage: "find", question: "매출이 왜 달라졌지?", name: "로직 트리", tables: ["sales"], needs: "손님 수(결제 건수)", ask: "매출을 손님 수 × 한 번에 쓰는 돈으로 나누고, 지난달과 견줘 어느 쪽이 달라졌는지 나무 그림으로 보여 줘." },
+  { id: "breakeven", stage: "find", question: "하루 몇 명 와야 남지?", name: "손익분기점", tables: ["sales", "expenses"], needs: "한 번에 쓰는 돈, 한 달 영업일", ask: "지출을 매달 나가는 돈과 팔 때마다 드는 돈으로 나눠 손익분기점(하루 손님 수)을 계산하고 그래프로 보여 줘." },
+  { id: "products", stage: "look", question: "뭘 밀고 뭘 뺄까?", name: "상품 포트폴리오", tables: ["products"], needs: "상품별 판매 수", ask: "상품을 팔린 수와 남는 돈으로 네 칸에 나누고, 칸마다 할 일을 하나씩 제안해 줘." },
+  { id: "regulars", stage: "look", question: "누구를 다시 부를까?", name: "RFM 단골 분석", tables: ["customers"], needs: "방문 횟수", ask: "메시지에 동의한 단골만 마지막 방문과 방문 횟수로 나누고, 먼저 안부를 전할 묶음을 표시해 줘." },
+  { id: "priority", stage: "choose", question: "무엇부터 맡길까?", name: "우선순위 매트릭스", tables: ["tasks"], ask: "할 일을 효과와 쉬움으로 네 칸에 나누고, 이번 주에 할 일 두 가지만 골라 줘." },
+  { id: "swot", stage: "grow", question: "우리 가게 무기는?", name: "SWOT", tables: ["reviews", "sales"], needs: "근처 경쟁 가게", ask: "강점·약점은 우리 표에서, 기회·위협은 나에게 물어서 네 칸을 채우고, 강점으로 기회를 잡는 일 하나를 제안해 줘." },
+  { id: "ansoff", stage: "grow", question: "다음엔 어디로 넓힐까?", name: "앤소프 매트릭스", tables: ["products", "customers"], ask: "지금 상품·새 상품과 지금 손님·새 손님 네 칸에 할 수 있는 일을 하나씩 넣고, 위험이 작은 것부터 순서를 매겨 줘." },
+];
+
+/** 손익분기점: 매달 나가는 돈 ÷ (한 번에 쓰는 돈 − 팔 때 드는 돈). 남는 게 없으면 null. */
+export function breakEven(i: { fixed: number; ticket: number; costPct: number; days: number }) {
+  const unit = i.ticket * (1 - i.costPct / 100);
+  if (!(unit > 0) || !(i.days > 0) || !(i.fixed >= 0)) return null;
+  const month = Math.ceil(i.fixed / unit);
+  return { unit, month, day: Math.ceil(month / i.days), sales: month * i.ticket };
+}
+
 const SQL_TYPE: Record<FieldType, string> = { text: "TEXT", number: "REAL", money: "INTEGER", date: "DATE", time: "TEXT", bool: "BOOLEAN", select: "TEXT", ref: "INTEGER" };
 
 export function toSql(tables: Table[], dialect: "sqlite" | "postgres" = "sqlite"): string {
@@ -286,9 +357,12 @@ export function fieldsText(tables: Table[], target: Target): string {
   return tables.map((t) => [`### ${t.label} (${t.id})`, t.purpose, ...t.fields.map((fl) => `- ${fl.label} (${fl.key}): ${TYPE_WORD[target][fl.type]}${fl.options ? ` [${fl.options.join(", ")}]` : ""}${fl.ref ? ` → ${TABLES[fl.ref].label}` : ""}${fl.required ? ", 꼭 채움" : ""}${fl.personal ? ", 개인정보" : ""}`)].join("\n")).join("\n\n");
 }
 
+export const dayText = (days: number[]) => (days.length === 7 ? "매일" : days.length ? days.map((d) => "일월화수목금토"[d] + "요일").join("·") : "필요할 때");
+
 export function buildPrompt(input: BlueprintInput, tables: Table[], target: Target): string {
   const name = input.shopName?.trim() || `우리 ${INDUSTRIES[input.industry].noun}`;
   const dash = pickDashboard(tables);
+  const flows = (input.builds ?? []).includes("org") ? pickFlows(pickOrg(input, tables)) : [];
   const how: Record<Target, string> = {
     sheets: "표마다 시트 한 장을 만들고 첫 줄에 칸 이름을 넣어 줘. 드롭다운 칸은 데이터 확인으로 목록을 걸고, 체크박스 칸은 체크박스로 해 줘. 맨 앞에 '대시보드' 시트를 만들고 아래 숫자 칸을 수식으로 넣어 줘.",
     notion: "표마다 데이터베이스를 만들고 칸 종류를 아래대로 맞춰 줘. 관계 칸은 서로 이어 줘. '대시보드' 페이지에 각 데이터베이스의 필터 보기와 숫자 칸(롤업·수식)을 넣어 줘.",
@@ -312,6 +386,15 @@ export function buildPrompt(input: BlueprintInput, tables: Table[], target: Targ
     "## 대시보드 숫자",
     ...dash.kpis.map((k) => `- ${k.label}: ${k.plain}${target === "sheets" ? `\n  수식: ${k.sheets}` : target === "sqlite" || target === "supabase" ? `\n  SQL: ${k.sql}` : ""}`),
     ...(dash.charts.length ? ["", "## 그래프", ...dash.charts.map((c) => `- ${c.label}: ${c.how}`)] : []),
+    ...(flows.length ? ["", "## 비서가 도는 순서 (신호 → AI → 사장님 → 결과)", ...flows.map((f) => `- ${f.label}: ${f.signal} → ${f.ai} → [사장님] ${f.owner} → ${f.done}${f.days.length ? ` (${dayText(f.days)})` : ""}`)] : []),
+    "",
+    "## 경영 점검 (내가 질문하면 이 방법으로)",
+    ...METHODS.map((m) => `- "${m.question}" ${m.name}: ${m.ask}${m.needs ? ` 표에 없는 것(${m.needs})은 먼저 물어봐.` : ""}`),
+    "",
+    "## 나에게 말하는 법",
+    "- 나는 결정만 해. 내가 할 일은 한 번에 세 개까지만 알려 줘.",
+    "- 긴 글 대신 표·흐름도·달력·그래프로 먼저 보여 주고, 자세한 설명은 내가 물을 때만 해 줘.",
+    ...(flows.length ? ["- 승인이 필요한 일은 할 일 표에 '승인 기다림'으로 올려 줘."] : []),
     "",
     "## 지킬 것",
     "- 개인정보 칸(이름·동의)은 꼭 필요한 것만 두고, 주민등록번호·카드번호·비밀번호 칸은 만들지 마.",
@@ -368,15 +451,16 @@ export function buildBlueprint(input: BlueprintInput) {
   const tables = pickTables(full);
   const dashboard = pickDashboard(tables);
   const org = builds.includes("org") ? pickOrg(full, tables) : [];
+  const flows = pickFlows(org);
   const move = builds.includes("move") ? movePlan(full, tables) : null;
   const prompt = buildPrompt(full, tables, target);
   const files: { path: string; content: string }[] = [
     { path: "만들기-문장.md", content: prompt + "\n" },
-    { path: "설계도.json", content: JSON.stringify({ asOf: BLUEPRINT_AS_OF, source: "https://tools.oiyo.net/ko/ai-company-blueprint/", target, tables, dashboard, org, gates: org.length ? GATES : [] }, null, 2) + "\n" },
+    { path: "설계도.json", content: JSON.stringify({ asOf: BLUEPRINT_AS_OF, source: "https://tools.oiyo.net/ko/ai-company-blueprint/", target, tables, dashboard, org, flows, methods: METHODS, gates: org.length ? GATES : [] }, null, 2) + "\n" },
     { path: "schema.sql", content: toSql(tables, target === "supabase" ? "postgres" : "sqlite") },
     ...tables.map((t) => ({ path: `표/${t.label}.csv`, content: toCsvHeader(t) })),
   ];
   if (org.length) files.push({ path: "AI-직원-구조.md", content: orgText(org) + "\n" });
   if (move) files.push({ path: "옮겨-오기.md", content: ["# 옮겨 오기", "", ...move.steps.map((s, i) => `${i + 1}. ${s}`), "", "## 옮기기 문장", "", move.prompt, ""].join("\n") });
-  return { builds, target, tables, dashboard, org, move, prompt, files };
+  return { builds, target, tables, dashboard, org, flows, move, prompt, files };
 }

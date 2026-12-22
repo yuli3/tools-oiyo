@@ -7,6 +7,11 @@ description: Use when a small business owner (자영업자·소상공인·1인 �
 
 사장님이 **무엇을 AI에 먼저 맡길지** 고르고, **표·대시보드·AI 직원 구조**를 쓰는 AI에서 바로 만들게 돕는다. 웹 도구와 같은 코드다: https://tools.oiyo.net/ko/shop-ai-helper/ · https://tools.oiyo.net/ko/ai-company-blueprint/ 기준일은 2026-12-22(설계도 JSON의 `asOf`).
 
+## 말하는 법
+
+- 사장님에게는 **결정할 것만** 짧게 묻는다. 나머지 정리·표 만들기·계산은 맡아서 한다.
+- 그림이 먼저다(흐름도, 달력, 차트, 표). 설명은 물을 때만 자세히 한다.
+
 ## 1. 욕구를 확인한다 (한 번에 묻기)
 
 업종(`industry`), 규모(`size`), 덜고 싶은 일(`pains`), 손님 만나는 곳(`channels`), AI 경험(`level`), 한 달 예산(`budget`). 값 목록은 `node scripts/builder.mjs`로 본다. 이미 말한 것은 다시 묻지 않는다.
@@ -43,6 +48,8 @@ node scripts/builder.mjs write     '<같은 JSON>' <만들 폴더>
 
 - `builds`: `db` 표, `dashboard` 숫자·그래프, `org` AI 직원 구조와 승인선, `move` 쓰던 것에서 옮겨 오기(`from`에 쓰던 것 이름).
 - `target`에 맞춰 직접 만들 수 있으면(시트·노션·DB 도구가 연결돼 있으면) `prompt`대로 만들고, 아니면 `prompt`를 사용자에게 주어 쓰는 AI에 붙여 넣게 한다.
+- `flows`는 신호 → AI 비서 → 사장님 결정 → 결과 순서의 흐름도로, `days`(요일 1~5는 월~금)는 달력으로 그린다.
+- `methods`는 경영 점검 일곱 가지(로직 트리, 손익분기점, 상품 포트폴리오, RFM, 우선순위, SWOT, 앤소프)다. 사장님 질문(`question`)에 맞는 하나만 골라 `ask`대로 그림 하나로 보여 준다. `needs`가 표에 없으면 먼저 묻고, 숫자를 지어내지 않는다.
 - `write`는 만들기 문장, 설계도.json, schema.sql, 표마다 CSV, AI 직원 구조, 옮겨 오기 순서를 폴더에 쓴다. 이미 있는 파일은 덮어쓰지 않는다. 사용자 폴더에 쓰기 전에 허락을 받는다.
 
 ## 지킬 경계

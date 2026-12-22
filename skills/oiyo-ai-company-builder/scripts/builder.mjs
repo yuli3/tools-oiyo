@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { BUDGETS, CHANNELS, INDUSTRIES, LEVELS, PAINS, SIZES, buildKit, clarify, promptFor } from "./shop-ai-helper.mjs";
-import { BUILDS, TARGETS, buildBlueprint } from "./company-blueprint.mjs";
+import { BUILDS, METHODS, TARGETS, buildBlueprint } from "./company-blueprint.mjs";
 
 const [cmd, json, folder] = process.argv.slice(2);
 const print = (x) => console.log(JSON.stringify(x, null, 2));
@@ -29,7 +29,7 @@ if (cmd === "ask") {
   });
 } else if (cmd === "blueprint") {
   const bp = buildBlueprint(input());
-  print({ builds: bp.builds, target: bp.target, tables: bp.tables, dashboard: bp.dashboard, org: bp.org, move: bp.move, prompt: bp.prompt, files: bp.files.map((f) => f.path) });
+  print({ builds: bp.builds, target: bp.target, tables: bp.tables, dashboard: bp.dashboard, org: bp.org, flows: bp.flows, methods: METHODS, move: bp.move, prompt: bp.prompt, files: bp.files.map((f) => f.path) });
 } else if (cmd === "write") {
   if (!folder) throw new Error("만들 폴더를 적어 주세요.");
   const bp = buildBlueprint(input());

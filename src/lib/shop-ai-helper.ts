@@ -93,6 +93,8 @@ export const FORMS: Record<Form, { label: string; what: string; where: string }>
 export interface UseCase {
   id: string;
   title: string;
+  /** 그림 안에 쓰는 짧은 이름 */
+  short: string;
   pains: Pain[];
   industries?: Industry[];
   channels?: Channel[];
@@ -115,6 +117,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "review-reply",
     title: "리뷰 답글 초안",
+    short: "리뷰 답글",
     pains: ["review"],
     channels: ["delivery", "booking", "online"],
     form: "assistant",
@@ -130,6 +133,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "inquiry-faq",
     title: "자주 묻는 질문 답변집과 자동응답",
+    short: "문의 자동응답",
     pains: ["inquiry"],
     channels: ["kakao", "booking", "sns", "online"],
     form: "automation",
@@ -145,6 +149,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "promo-post",
     title: "이번 주 홍보 글 세 가지",
+    short: "홍보 글",
     pains: ["promo"],
     channels: ["sns", "kakao", "store"],
     form: "assistant",
@@ -160,6 +165,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "menu-board",
     title: "메뉴판·가격표·외국어 안내",
+    short: "메뉴판",
     pains: ["promo", "docs"],
     industries: ["food", "beauty", "stay", "retail", "lesson"],
     form: "assistant",
@@ -175,6 +181,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "sales-dashboard",
     title: "매출·지출 한 장 대시보드",
+    short: "매출 대시보드",
     pains: ["money"],
     form: "sheet",
     difficulty: 2,
@@ -189,6 +196,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "stock-order",
     title: "재고·발주 표와 부족 알림",
+    short: "발주 알림",
     pains: ["stock"],
     industries: ["food", "retail", "online", "beauty"],
     form: "sheet",
@@ -203,6 +211,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "booking-noshow",
     title: "예약 확인 문자와 노쇼 줄이기",
+    short: "예약 확인",
     pains: ["noshow", "inquiry"],
     industries: ["food", "beauty", "lesson", "stay", "service"],
     channels: ["booking", "kakao"],
@@ -219,6 +228,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "tax-calendar",
     title: "세금 기한 달력과 AI에게 묻기",
+    short: "세금 달력",
     pains: ["tax"],
     form: "automation",
     difficulty: 1,
@@ -233,6 +243,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "staff-schedule",
     title: "근무표와 주휴수당 점검",
+    short: "근무표",
     pains: ["staff"],
     form: "sheet",
     difficulty: 2,
@@ -249,6 +260,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "price-margin",
     title: "원가·마진과 가격 시나리오",
+    short: "원가·마진",
     pains: ["price", "money"],
     form: "sheet",
     difficulty: 2,
@@ -263,6 +275,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "regulars",
     title: "단골 명단과 다시 오게 하는 메시지",
+    short: "단골 안부",
     pains: ["repeat"],
     channels: ["kakao", "store", "booking"],
     form: "sheet",
@@ -279,6 +292,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "docs-contract",
     title: "안내문·환불 규정·계약서 초안",
+    short: "안내문",
     pains: ["docs"],
     form: "assistant",
     difficulty: 1,
@@ -294,6 +308,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "weekly-brief",
     title: "월요일 아침 가게 브리핑",
+    short: "월요일 브리핑",
     pains: ["money", "review", "stock", "repeat"],
     form: "sheet",
     difficulty: 3,
@@ -307,6 +322,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "product-desc",
     title: "상품 상세설명·옵션 문구",
+    short: "상품 설명",
     pains: ["promo"],
     industries: ["online", "retail"],
     channels: ["online"],
@@ -323,6 +339,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "onboarding-manual",
     title: "새 직원 교육 매뉴얼",
+    short: "직원 교육표",
     pains: ["staff"],
     form: "assistant",
     difficulty: 1,
@@ -337,6 +354,7 @@ export const USE_CASES: UseCase[] = [
   {
     id: "support-apply",
     title: "스마트기술·AI 지원사업 확인",
+    short: "지원사업",
     pains: ["inquiry", "staff", "noshow"],
     form: "device",
     difficulty: 3,
