@@ -1,0 +1,164 @@
+---
+// 2026-12-22: 「거래처 엑셀에서 검토서까지, AI로 한 바퀴」 따라 하기 (마케팅팀 사무소 쇼츠 3편과 짝).
+// 가상 거래처 파일로 MarkItDown → OIYO 계산 MCP → 법제처 OPEN LAW MCP → Anthropic 문서 스킬을 실제로 돌린 기록이다.
+// 세운 12-22 규칙: 설명은 흐름도·표 먼저, 글은 보조. 새 계산은 없다(기존 가산세 계산과 조문 안내만).
+// 숫자는 2026-07-01 시행 국세기본법 제47조의4①1호(납부일의 전날까지) 기준. 법제처 MCP 대조일 2026-12-22.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+
+const AS_OF = "2026-12-22";
+const title = "거래처 엑셀에서 검토서까지, AI로 한 바퀴 (따라 하기)";
+const description = "가상 거래처의 매출·매입 엑셀을 MarkItDown으로 읽히고, 가산세를 계산 MCP로 구한 뒤 법제처 OPEN LAW MCP로 조문을 대조해 워드 검토서와 엑셀 계산표까지 만든 과정을 흐름도와 표로 따라 해요.";
+
+const flow = [
+  { n: "1", what: "엑셀·워드 → 글", tool: "MarkItDown", who: "Microsoft 오픈소스", ours: false, href: "https://github.com/microsoft/markitdown" },
+  { n: "2", what: "가산세 계산", tool: "OIYO 계산 MCP", who: "저희가 만든 것", ours: true, href: "/ko/tax-office-ai-kit/" },
+  { n: "3", what: "조문 원문 대조", tool: "법제처 OPEN LAW MCP", who: "공식", ours: false, href: "https://www.law.go.kr/lawmcp" },
+  { n: "4", what: "워드 검토서·엑셀 계산표", tool: "문서 스킬 (docx·xlsx)", who: "Anthropic", ours: false, href: "https://github.com/anthropics/skills" },
+];
+
+const setup: [string, string, string, string][] = [
+  ["MarkItDown", "파이썬이 있는 컴퓨터에서", "pip install 'markitdown[all]'", "https://github.com/microsoft/markitdown"],
+  ["OIYO 계산 MCP", "Claude 설정 → 커넥터 → 커스텀 커넥터 추가", "https://api.oiyo.net/mcp", "https://claude.com/docs/connectors/custom/remote-mcp"],
+  ["법제처 OPEN LAW MCP", "같은 메뉴에 공식 주소 추가 (키·로그인 없음)", "https://www.law.go.kr/lawmcp", "https://www.law.go.kr/lawmcp"],
+  ["문서 스킬", "Claude 앱은 파일 만들기 기능에 들어 있어요. Claude Code는 공식 저장소에서", "anthropics/skills → skills/docx, skills/xlsx", "https://github.com/anthropics/skills"],
+];
+
+const md = `| 구분 | 월 | 공급가액 | 세액 |
+| --- | --- | --- | --- |
+| 매출 | 7 | 8000000 | 800000 |
+| 매출 | 8 | 8500000 | 850000 |
+| … |  |  |  |
+| 합계 매출 |  | 50000000 | 5000000 |
+| 합계 매입 |  | 20000000 | 2000000 |
+| 납부세액 |  |  | 3000000 |`;
+
+const timeline: [string, string, string][] = [
+  ["01-25", "법정 신고·납부기한", "기한"],
+  ["01-26 ~ 01-31", "납부지연 6일 (납부일의 전날까지)", "지연"],
+  ["02-01", "기한후신고·납부", "낸 날"],
+  ["02-25", "1개월 이내 50% 감면 마지막 날", "감면 끝"],
+];
+
+const compare: [string, string, string][] = [
+  ["납부지연 일수", "7일", "6일"],
+  ["납부지연가산세", "4,620원", "3,960원"],
+  ["무신고가산세 (50% 감면 후)", "300,000원", "300,000원"],
+  ["합계", "304,620원", "303,960원"],
+];
+
+const cites: [string, string][] = [
+  ["국세기본법 제47조의2①", "무신고가산세: 무신고 납부세액의 20%"],
+  ["국세기본법 제47조의4①1호", "납부지연: 법정납부기한 다음 날부터 납부일의 전날까지 (2026-07-01 시행)"],
+  ["국세기본법 시행령 제27조의4", "1일 10만분의 22"],
+  ["국세기본법 제48조②2호가목", "1개월 이내 기한후신고: 무신고가산세 50% 감면"],
+];
+
+const files: [string, string, string][] = [
+  ["/downloads/office-ai-workflow/example-sales.xlsx", "넣은 파일", "가상 거래처 매출·매입 엑셀"],
+  ["/downloads/office-ai-workflow/example-memo.docx", "넣은 파일", "거래처 요청 메모 워드"],
+  ["/downloads/office-ai-workflow/example-review.docx", "나온 파일", "가산세 검토서 워드"],
+  ["/downloads/office-ai-workflow/example-calc.xlsx", "나온 파일", "가산세 계산표 엑셀 (수식)"],
+];
+---
+<KrFinancePage slug="office-ai-workflow" locale="ko" title={title} description={description} koOnly>
+  <p class="text-sm leading-6 text-muted-foreground">실행일 {AS_OF} · 거래처와 숫자는 모두 가상 예시예요.</p>
+
+  <section class="mt-6" aria-labelledby="flow-h">
+    <h2 id="flow-h" class="text-lg font-bold text-foreground">흐름 한눈에</h2>
+    <ol class="mt-4">
+      {flow.map((s, i) => (
+        <li class="relative flex gap-4 pb-6">
+          {i < flow.length - 1 && <span aria-hidden="true" class="absolute left-4.75 top-11 bottom-0 w-0.5 bg-border"></span>}
+          <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">{s.n}</span>
+          <div class="pt-1">
+            <p class="text-base font-semibold text-foreground">{s.what}</p>
+            <p class="mt-1 text-sm text-muted-foreground"><a class="underline underline-offset-4" href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined} target={s.href.startsWith("http") ? "_blank" : undefined}>{s.tool}</a>
+              <span class={s.ours ? "ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground" : "ml-2 rounded-full border border-primary px-2 py-0.5 text-xs font-semibold text-primary"}>{s.who}</span></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mt-4" aria-labelledby="setup-h">
+    <h2 id="setup-h" class="text-lg font-bold text-foreground">준비 (한 번만)</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full min-w-lg text-left text-sm">
+        <thead class="border-b border-border text-muted-foreground"><tr><th class="py-2 pr-3 font-medium">도구</th><th class="py-2 pr-3 font-medium">어디서</th><th class="py-2 font-medium">넣을 것</th></tr></thead>
+        <tbody>
+          {setup.map(([name, where, what, href]) => (
+            <tr class="border-b border-border align-top">
+              <td class="py-3 pr-3"><a class="font-semibold text-foreground underline underline-offset-4" href={href} rel="noopener" target="_blank">{name}</a></td>
+              <td class="py-3 pr-3 text-muted-foreground">{where}</td>
+              <td class="py-3"><code class="break-all text-foreground">{what}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-8" aria-labelledby="s1-h">
+    <h2 id="s1-h" class="text-lg font-bold text-foreground">1 · 엑셀을 AI가 읽는 표로</h2>
+    <pre class="mt-3 overflow-x-auto border-l-4 border-primary bg-muted px-4 py-3 text-xs leading-6"><code>$ markitdown example-sales.xlsx
+
+{md}</code></pre>
+    <p class="mt-2 text-sm text-muted-foreground">실제 출력에서 줄 일부를 줄였어요. 납부세액 3,000,000원 · 기한 1/25 · 낸 날 2/1.</p>
+  </section>
+
+  <section class="mt-8" aria-labelledby="s2-h">
+    <h2 id="s2-h" class="text-lg font-bold text-foreground">2 · 날짜를 먼저 그려요</h2>
+    <ol class="mt-4 grid grid-cols-4 border-t-4 border-primary text-center text-sm">
+      {timeline.map(([d, what, tag]) => (
+        <li class="px-1 pt-3">
+          <p class="font-semibold text-foreground">{tag}</p>
+          <p class="mt-1 tabular-nums text-foreground">{d}</p>
+          <p class="mt-1 text-xs leading-5 text-muted-foreground">{what}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mt-8" aria-labelledby="s3-h">
+    <h2 id="s3-h" class="text-lg font-bold text-foreground">3 · 계산 MCP 첫 답 vs 원문 대조</h2>
+    <p class="mt-2 text-sm leading-6 text-muted-foreground">계산 MCP가 먼저 7일로 셌어요. 법제처 MCP의 <code>compare_law_versions</code>로 2026-06-30과 07-01 조문을 비교하니, 납부지연 기간 끝이 「납부일까지」에서 「납부일의 전날까지」로 바뀌어 있었어요. 저희 계산기도 이 기준으로 고쳤어요.</p>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full min-w-md text-sm tabular-nums">
+        <thead class="border-b border-border text-muted-foreground"><tr><th class="py-2 pr-3 text-left font-medium">항목</th><th class="py-2 pr-3 text-right font-medium">첫 답</th><th class="py-2 text-right font-medium text-primary">원문 반영</th></tr></thead>
+        <tbody>
+          {compare.map(([k, a, b], i) => (
+            <tr class={i === compare.length - 1 ? "font-bold" : "border-b border-border"}>
+              <td class="py-2 pr-3">{k}</td><td class="py-2 pr-3 text-right text-muted-foreground">{a}</td><td class="py-2 text-right text-primary">{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="mt-5 text-sm font-semibold text-foreground">대조한 조문</h3>
+    <ul class="mt-2 space-y-2 text-sm leading-6">
+      {cites.map(([c, body]) => <li><a class="font-semibold text-foreground underline underline-offset-4" href="https://www.law.go.kr/법령/국세기본법" rel="noopener" target="_blank">{c}</a> <span class="text-muted-foreground">· {body}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="mt-8" aria-labelledby="s4-h">
+    <h2 id="s4-h" class="text-lg font-bold text-foreground">4 · 검토서와 계산표</h2>
+    <p class="mt-2 text-sm leading-6 text-muted-foreground">문서 스킬로 결론 표·날짜 표·근거 조문 표가 들어간 워드 검토서와, 수식으로 다시 계산되는 엑셀 계산표를 만들었어요. 계산표도 303,960원이 나와요.</p>
+    <img class="mt-3 w-full max-w-md border border-border" src="/images/office-ai-workflow/review-page.webp" width="910" height="1003" loading="lazy" alt="가산세 검토서 첫 장: 결론 표(가산세 합계 303,960원), 날짜 표, 근거 조문 표" />
+    <h3 class="mt-5 text-sm font-semibold text-foreground">예시 파일 내려받기</h3>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      {files.map(([href, kind, label]) => <li><a href={href} download class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 text-sm text-foreground hover:bg-muted"><span class="text-xs text-muted-foreground">{kind}</span>{label}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="mt-8" aria-labelledby="warn-h">
+    <h2 id="warn-h" class="text-lg font-bold text-foreground">쓰기 전에</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+      <li>거래처 이름·주민등록번호·계좌번호는 지우고 넣어요. 계산에는 금액과 날짜만 있으면 돼요.</li>
+      <li>AI 계산은 원문 조문으로 한 번 더 대조해요. 이번처럼 개정을 놓친 답이 나올 수 있어요.</li>
+      <li>세금계산서·영수증 가산세처럼 따로 붙는 가산세는 이 예시에 없어요. 세무조사 통지 뒤 신고는 감면이 없어요.</li>
+      <li>신고와 최종 판단은 자격사의 일이에요.</li>
+    </ul>
+  </section>
+
+  <p class="mt-8 text-sm text-muted-foreground">더 보기: <a class="underline" href="/ko/tax-office-ai-kit/">세무사무소 AI 스킬·MCP 총정리</a> · <a class="underline" href="/ko/tax-penalty-calculator/">가산세 계산기</a> · <a class="underline" href="/ko/law-guide/">법령 길잡이</a></p>
+</KrFinancePage>
