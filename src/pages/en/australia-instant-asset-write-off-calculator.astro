@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuDepreciation as T } from '../../components/tools/world/Depreciation2';
+// Country × domain fill 2026-12-23, depreciation. Engine: lib/world-depreciation-2-2026.ts
+const c = {
+  "introTitle": "Can I write this asset off now?",
+  "intro": "Type the cost of the asset and your aggregated turnover. Under $20,000 it is written off in the year you start using it; otherwise it goes into the small business pool.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Instant asset write-off",
+      "body": "Aggregated turnover under $10 million, asset costing less than $20,000, first used or installed ready for use in the year. Permanent from 1 July 2026."
+    },
+    {
+      "title": "Small business pool",
+      "body": "15% in the first year, 30% after. A pool balance under $20,000 at year end is written off."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the asset cost.",
+    "Type aggregated turnover.",
+    "Add the pool balance at the start if you have one."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is the $20,000 per asset?",
+      "answer": "Yes, the limit applies to each asset."
+    },
+    {
+      "question": "Our turnover is $10 million or more",
+      "answer": "General depreciation over the effective life applies; it is not computed here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. Check with the ATO for your business."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: $20,000 instant asset write-off here to stay (4 September 2026)",
+    "https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/20000-instant-asset-writeoff-iawo-here-to-stay"
+  ]
+];
+---
+<DebtReliefPage slug="australia-instant-asset-write-off-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

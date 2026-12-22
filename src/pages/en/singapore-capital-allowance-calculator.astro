@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgCapitalAllowance as T } from '../../components/tools/world/Depreciation2';
+// Country × domain fill 2026-12-23, depreciation. Engine: lib/world-depreciation-2-2026.ts
+const c = {
+  "introTitle": "How fast can I write off this asset?",
+  "intro": "Pick the kind of asset and type its cost. The tool shows the allowance for each Year of Assessment.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "1 year",
+      "body": "Computers, prescribed automation equipment, and low-value assets costing not more than $5,000 (total $30,000 per YA): 100%."
+    },
+    {
+      "title": "3 years",
+      "body": "Any qualifying asset: 1/3 of the cost each year."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the kind of asset.",
+    "Type the cost.",
+    "For low-value assets, type what you already claimed this YA."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Can I spread it over the working life?",
+      "answer": "Yes, under the Sixth Schedule; that method is not computed here."
+    },
+    {
+      "question": "What about hire purchase?",
+      "answer": "Allowances follow the principal and deposit paid; not computed here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. IRAS decides the final claim."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS: Capital Allowances",
+    "https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-capital-allowance-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="iras.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
