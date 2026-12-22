@@ -45,7 +45,7 @@ const num = (s                    ) => {
   return Number(t);
 };
 
-function normDate(raw        )                {
+export function normDate(raw        )                {
   const m = raw.trim().match(/^(\d{4})[-./년\s]*(\d{1,2})[-./월\s]*(\d{1,2})(?:일)?(?=$|[T\s])/);
   if (!m) return null;
   const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
@@ -53,7 +53,7 @@ function normDate(raw        )                {
   return Number.isFinite(utc.getTime()) && utc.toISOString().slice(0, 10) === iso ? iso : null;
 }
 
-function splitLine(line        )           {
+export function splitLine(line        )           {
   const cells = line.includes("\t") ? line.split("\t") : line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
   return cells.map((c) => c.trim().replace(/^"|"$/g, ""));
 }
