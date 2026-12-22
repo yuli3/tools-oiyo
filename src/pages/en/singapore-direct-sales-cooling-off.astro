@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgCancellationPeriod as T } from '../../components/tools/world/CoolingOff2';
+// Country × domain fill 2026-12-23, cooling-off. Engine: lib/world-cooling-off-2-2026.ts
+const c = {
+  "introTitle": "Can I still cancel this contract?",
+  "intro": "Type the day the contract was entered into, and the day you got the consumer information notice if it came later.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Cancellation period",
+      "body": "5 days, excluding Saturdays, Sundays and public holidays, after the day the contract was entered into, or the later day you got the consumer information notice."
+    },
+    {
+      "title": "Contracts covered",
+      "body": "Direct sales (an unsolicited visit to your home or workplace), time share and long-term holiday products."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the contract date.",
+    "Add the notice date if it was later.",
+    "Read the last day."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Are public holidays counted?",
+      "answer": "They are not skipped here; a holiday in the period gives you an extra day."
+    },
+    {
+      "question": "Does it cover online shopping?",
+      "answer": "No, only the contracts listed in the regulations."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information. CASE can help if the seller refuses."
+};
+const sources: [string, string][] = [
+  [
+    "Singapore Statutes Online: Consumer Protection (Fair Trading) (Cancellation of Contracts) Regulations 2009, reg. 4",
+    "https://sso.agc.gov.sg/SL/CPFTA2003-RG1"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-direct-sales-cooling-off" c={c} sources={sources} sourcesTitle="Sources" checked="sso.agc.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

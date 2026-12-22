@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaOntarioCoolingOff as T } from '../../components/tools/world/CoolingOff2';
+// Country × domain fill 2026-12-23, cooling-off. Engine: lib/world-cooling-off-2-2026.ts
+const c = {
+  "introTitle": "Can I still cancel this contract?",
+  "intro": "Type the day you received the written copy of a contract you signed at home. The tool shows the last day to cancel.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Cooling-off",
+      "body": "Contracts signed in your home: cancel for any reason within 10 days of receiving a written copy."
+    },
+    {
+      "title": "Refund",
+      "body": "For most contracts the company has 15 days to return your money."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the day you got the written copy.",
+    "Read the last day.",
+    "Cancel by email or registered mail."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Does it cover online purchases?",
+      "answer": "No. Internet and remote agreements have their own rules, not covered here."
+    },
+    {
+      "question": "I live outside Ontario",
+      "answer": "Other provinces have their own laws."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information. Contact Consumer Protection Ontario if the business refuses."
+};
+const sources: [string, string][] = [
+  [
+    "ontario.ca: Your rights when signing or cancelling a contract",
+    "https://www.ontario.ca/page/your-rights-when-signing-or-cancelling-contract"
+  ]
+];
+---
+<DebtReliefPage slug="ontario-contract-cooling-off-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ontario.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
