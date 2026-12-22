@@ -166,7 +166,7 @@ function BreakEven() {
             <line x1={x(0)} x2={x(max)} y1={y(cost(0))} y2={y(cost(max))} strokeWidth="2" className="stroke-muted-foreground" />
             <line x1={x(0)} x2={x(max)} y1={y(0)} y2={y(ticket * max * days)} strokeWidth="2.5" className="stroke-primary" />
             <line x1={x(r.day)} x2={x(r.day)} y1="10" y2="146" strokeDasharray="3 3" className="stroke-foreground" />
-            <text x={x(max) - 2} y={y(ticket * max * days) + 26} textAnchor="end" className="fill-foreground text-xs font-semibold">남는 돈</text>
+            <text x={x(max) - 2} y={y(cost(max)) + 40} textAnchor="end" className="fill-foreground text-xs font-semibold">색칠한 곳 = 남는 돈</text>
             <text x="8" y={y(cost(0)) - 24} className="fill-muted-foreground text-xs">나가는 돈 {man(fixed)}</text>
             <text x={x(r.day)} y="161" textAnchor="middle" className="fill-foreground text-xs font-semibold">하루 {r.day}명</text>
           </svg>
