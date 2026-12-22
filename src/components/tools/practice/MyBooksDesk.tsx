@@ -3,10 +3,11 @@
 // 쉬운 설명: 파일 올리기 → 확인할 거래만 → 요약 복사. 전문가: 모든 거래와 계정 바꾸기, 표 내려받기.
 // 계산: lib/my-books-desk.ts (분류 규칙은 장부 입력 자료 정리기와 같은 코드). 파일은 브라우저 안에서만 읽고 서버로 보내지 않아요.
 import { useMemo, useRef, useState } from "react";
-import { DESK_AS_OF, DESK_MAX_FILES, DESK_SAMPLE_BANK, DESK_SAMPLE_CARD, buildDesk, deskLinesCsv, deskReportText, detectSource, rowsToText, type Cell } from "../../../lib/my-books-desk";
+import { DESK_AS_OF, DESK_MAX_FILES, DESK_SAMPLE_BANK, DESK_SAMPLE_CARD, buildDesk, deskLinesCsv, deskReportText, detectSource } from "../../../lib/my-books-desk";
 import type { Source } from "../../../lib/bookkeeping-bridge-2026";
 import CompareBars from "../viz/CompareBars";
 import ModeToggle from "../viz/ModeToggle";
+import { readTableFile } from "./readTableFile";
 import { track } from "../viz/track";
 import { useAdvisoryMode } from "../viz/useAdvisoryMode";
 
@@ -22,36 +23,6 @@ interface Loaded {
   name: string;
   text: string;
   source: Source;
-}
-
-/** 은행 CSV는 EUC-KR(완성형)로 저장된 것이 많아요. UTF-8로 읽다 깨지면 EUC-KR로 다시 읽어요. */
-function decode(buf: ArrayBuffer): string {
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(buf);
-  } catch {
-    return new TextDecoder("euc-kr").decode(buf);
-  }
-}
-
-/** 은행이 .xls 이름으로 주는 파일 가운데 상당수는 사실 HTML 표예요. 그 표를 칸으로 읽어요. */
-function htmlTableRows(html: string): Cell[][] {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  return [...doc.querySelectorAll("tr")].map((tr) => [...tr.querySelectorAll("th,td")].map((td) => td.textContent ?? ""));
-}
-
-async function readFile(file: File): Promise<string> {
-  const buf = await file.arrayBuffer();
-  const head = new Uint8Array(buf.slice(0, 4));
-  // xlsx는 zip이라 "PK"로 시작해요.
-  if (head[0] === 0x50 && head[1] === 0x4b) {
-    const { readSheet } = await import("read-excel-file/browser");
-    return rowsToText((await readSheet(file)) as Cell[][]);
-  }
-  // 옛 엑셀(.xls) 바이너리. 읽는 코드를 넣지 않았어요(크고 오래된 형식).
-  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error("옛 엑셀(.xls) 형식은 읽지 못해요. 엑셀에서 열어 .xlsx나 CSV로 다시 저장해 올리거나, 표를 복사해 아래에 붙여 넣어 주세요.");
-  const text = decode(buf);
-  if (/<table[\s>]/i.test(text)) return rowsToText(htmlTableRows(text));
-  return text;
 }
 
 export default function MyBooksDesk() {
@@ -87,7 +58,7 @@ export default function MyBooksDesk() {
     for (const file of [...list]) {
       try {
         if (file.size > 20_000_000) throw new Error("20MB보다 큰 파일은 읽지 않아요.");
-        ok.push({ name: file.name, text: await readFile(file) });
+        ok.push({ name: file.name, text: await readTableFile(file) });
       } catch (e) {
         bad.push(`${file.name}: ${e instanceof Error && /[가-힣]/.test(e.message) ? e.message : "파일을 읽지 못했어요. CSV나 .xlsx로 저장해 다시 올려 주세요."}`);
       }

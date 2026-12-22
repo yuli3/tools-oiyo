@@ -82,6 +82,7 @@ export const lawGuides: { slug: string; domain?: DomainId; title: string; descri
   { slug: "shop-ai-helper", title: "우리 가게 AI 도입 도우미", description: "업종과 덜고 싶은 일을 고르면 리뷰 답글·문의 자동응답·매출 대시보드·재고·예약·근무표 같은 AI 활용법을 가게에 맞는 순서로 제안하고, 대시보드 시안과 AI 비서 지침·문장 템플릿·구글 시트 표를 무료로 만들어 줘요." },
   { slug: "ai-company-blueprint", title: "AI 회사 설계도", description: "업종과 정리하고 싶은 일을 고르면 데이터베이스 표·칸, 대시보드 숫자와 수식, AI 직원 역할과 승인선, 엑셀에서 옮겨 오는 순서를 설계도로 만들고, ChatGPT·Claude·Gemini에 붙여 넣어 구글 시트·노션·에어테이블·SQLite·Supabase에 만들게 해 줘요. Claude 스킬·MCP·API로도 무료예요." },
   { slug: "my-books-desk", title: "내 사업 자료 작업대", description: "통장·카드 거래내역 파일(CSV·엑셀)을 여러 개 올리면 계정과목을 자동 추천하고, 달별 들어온 돈·나간 돈·쓴 곳, 과세기간별 카드 매입세액 공제 후보와 증빙 확인, 연도별 경비 합계를 정리해요. 무료이고 파일은 브라우저 밖으로 나가지 않아요." },
+  { slug: "business-partner-check", title: "거래처 휴폐업 점검", description: "세금계산서 목록이나 거래처 엑셀을 올리면 국세청 상태를 100곳씩 조회해 폐업 뒤 거래·휴업·간이과세·없는 번호를 골라 줘요. 점검표와 물어볼 문자도 무료로 만들어요." },
   { slug: "bookkeeping-data-bridge", title: "장부 입력 자료 정리기", description: "통장·카드 내역을 붙여 넣으면 계정과목 추천, 차변·대변 분개, 카드 매입세액과 불공제, 3만 원 초과 증빙 확인을 하고 세무 프로그램 엑셀 업로드 순서로 CSV를 만들어요." },
   { slug: "journal-entry-analytics", title: "전표 데이터 분석기", description: "벤포드 분포, 주말 입력, 중복, 결재 한도 바로 아래 금액을 찾아 먼저 볼 전표를 정리해요. 데이터는 브라우저 밖으로 나가지 않아요." },
   { slug: "insurance-premium-basics", title: "보험료 계산 원리", description: "나이·보험기간·보험금과 예정이율·사업비·위험률을 바꾸며 정기보험 보험료가 어떻게 만들어지는지 워터폴 그래프로 봐요." },
