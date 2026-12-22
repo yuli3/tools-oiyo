@@ -7,6 +7,7 @@ import { BLUEPRINT_AS_OF, BUILDS, GATES, LADDER, TABLES, TARGETS, buildBlueprint
 import { INDUSTRIES, PAINS, SIZES, rankUseCases, type Industry, type Pain, type Size } from "../../../lib/shop-ai-helper";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
+import { copyText, saveBlob } from "./copyText";
 import { AccessMatrix, DashboardMock, LadderSteps, OrgChart, TableMap } from "./BlueprintViz";
 import { FlowLanes, MethodDesk, WorkCalendar } from "./OwnerDesk";
 
@@ -68,6 +69,7 @@ export default function CompanyBlueprint() {
   const [view, setView] = useState<View>("flow");
   const [from, setFrom] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const bp = useMemo(
     () => buildBlueprint({ industry, size, pains, channels: ["store"], level: "some", budget: "free", builds, target, shopName, from }),
@@ -75,25 +77,19 @@ export default function CompanyBlueprint() {
   );
 
   const copy = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1500);
-      track("blueprint_copy", { tool_id: "ai-company-blueprint", what: key, target }, true);
-    } catch {
-      setCopied(null);
-    }
+    const ok = await copyText(text);
+    setCopyFailed(!ok);
+    setCopied(ok ? key : null);
+    if (!ok) return;
+    setTimeout(() => setCopied(null), 1500);
+    track("blueprint_copy", { tool_id: "ai-company-blueprint", what: key, target }, true);
   };
   const download = async () => {
     const { strToU8, zipSync } = await import("fflate");
     const entries: Record<string, Uint8Array> = {};
     for (const f of bp.files) entries[`AI-회사-설계도/${f.path}`] = strToU8((f.path.endsWith(".csv") ? "\uFEFF" : "") + f.content);
     const blob = new Blob([zipSync(entries, { level: 6 }) as BlobPart], { type: "application/zip" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `ai-company-blueprint-${target}.zip`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    saveBlob(blob, `ai-company-blueprint-${target}.zip`);
     track("blueprint_download", { tool_id: "ai-company-blueprint", industry, size, target, builds: bp.builds.join(",") }, true);
   };
 
@@ -130,6 +126,7 @@ export default function CompanyBlueprint() {
           ))}
         </ol>
         <button type="button" onClick={() => void copy("prompt", bp.prompt)} className="min-h-14 w-full rounded-md bg-primary px-4 text-base font-semibold text-primary-foreground">{copied === "prompt" ? "복사했어요. 쓰는 AI에 붙여 넣으세요" : "AI 비서에게 맡길 문장 복사"}</button>
+            {copyFailed && <p role="alert" className="text-center text-sm font-semibold text-foreground">이 브라우저가 복사를 막았어요. 아래 「맡길 문장 보기」에서 글을 길게 눌러 복사해 주세요.</p>}
         <p className="text-center text-sm text-muted-foreground">ChatGPT·Claude·Gemini에 붙여 넣으면 끝. 만들기는 AI가 해요.</p>
       </section>
 

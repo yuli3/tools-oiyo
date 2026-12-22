@@ -9,6 +9,7 @@ import {
 } from "../../../lib/shop-ai-helper";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
+import { copyText, saveBlob } from "./copyText";
 import { PriorityChart } from "./OwnerDesk";
 
 const options = <T extends string>(o: Record<T, { label: string }>) => (Object.keys(o) as T[]).map((value) => ({ value, label: o[value].label }));
@@ -48,6 +49,7 @@ export default function ShopAiHelper() {
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const input: Input = { industry, size, channels, level, budget, pains, shopName, tone };
   const ask = clarify(input);
@@ -66,25 +68,19 @@ export default function ShopAiHelper() {
     }
   };
   const copy = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1500);
-      track("shop_ai_copy", { tool_id: "shop-ai-helper", what: key }, true);
-    } catch {
-      setCopied(null);
-    }
+    const ok = await copyText(text);
+    setCopyFailed(!ok);
+    setCopied(ok ? key : null);
+    if (!ok) return;
+    setTimeout(() => setCopied(null), 1500);
+    track("shop_ai_copy", { tool_id: "shop-ai-helper", what: key }, true);
   };
   const download = async () => {
     const { strToU8, zipSync } = await import("fflate");
     const entries: Record<string, Uint8Array> = {};
     for (const f of kit.files) entries[`우리가게-AI/${f.path}`] = strToU8((f.path.endsWith(".csv") ? "\uFEFF" : "") + f.content);
     const blob = new Blob([zipSync(entries, { level: 6 }) as BlobPart], { type: "application/zip" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `shop-ai-kit-${industry}.zip`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    saveBlob(blob, `shop-ai-kit-${industry}.zip`);
     track("shop_ai_download", { tool_id: "shop-ai-helper", industry, size, form: kit.pick.form }, true);
   };
 
@@ -214,6 +210,7 @@ export default function ShopAiHelper() {
           <section aria-labelledby="sa-kit" className="space-y-3">
             <h3 id="sa-kit" className="text-lg font-semibold text-foreground">AI 비서에게 맡기기</h3>
             <button type="button" onClick={() => void copy("instructions", kit.instructions)} className="min-h-14 w-full rounded-md bg-primary px-4 text-base font-semibold text-primary-foreground">{copied === "instructions" ? "복사했어요. 쓰는 AI에 붙여 넣으세요" : "우리 가게 비서 지침 복사"}</button>
+            {copyFailed && <p role="alert" className="text-center text-sm font-semibold text-foreground">이 브라우저가 복사를 막았어요. 아래 「지침 미리 보기」에서 글을 길게 눌러 복사해 주세요.</p>}
             <div className="grid grid-cols-2 gap-2 text-center text-sm font-semibold">
               <button type="button" onClick={() => void download()} className="min-h-11 rounded-md border border-border px-2 text-foreground hover:bg-muted">표까지 받기(zip)</button>
               <a href="/ko/ai-company-blueprint/" className="flex min-h-11 items-center justify-center rounded-md border border-border px-2 text-foreground hover:bg-muted">데이터베이스로 짜기</a>
