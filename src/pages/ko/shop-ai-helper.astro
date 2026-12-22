@@ -1,0 +1,34 @@
+---
+// 우리 가게 AI 도입 도우미 (2026-12-22). 세운: "소규모 자영업자가 본인 장사·사업에 AX를 하려고 한다면.
+// 사업자의 욕구 확인, 불명확하면 되묻기, 여러 가지 제안, 시안, 템플릿·사용사례 보여주기."
+// 엔진: lib/shop-ai-helper.ts, 화면: components/tools/practice/ShopAiHelper.tsx
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import ShopAiHelper from "../../components/tools/practice/ShopAiHelper";
+
+const title = "우리 가게 AI 도입 도우미 — 자영업자 AI 활용 제안·대시보드 시안·템플릿";
+const description = "업종과 덜고 싶은 일을 고르면 리뷰 답글, 문의 자동응답, 매출 대시보드, 재고·예약·근무표 같은 AI 활용법을 가게에 맞는 순서로 제안하고, 한 장 대시보드 시안과 AI 비서 지침, 바로 쓰는 문장 템플릿, 구글 시트 표를 무료로 만들어 줘요.";
+const ko = {
+  introTitle: "AI를 어디에 먼저 쓸지 모를 때",
+  intro: "작은 가게는 AI 대시보드나 비싼 장비보다, 매일 반복되는 답장·정리 한두 가지를 덜어내는 데서 시작하는 게 빨라요. 가게 상황과 고민을 고르면, 모자란 정보는 되묻고, 해 볼 일을 순서대로 제안해요.",
+  howToTitle: "사용 방법",
+  steps: ["업종·규모·손님 만나는 곳·AI 경험·예산을 골라요.", "덜고 싶은 일을 골라요. 모르겠으면 비워 두면 질문 네 개로 같이 찾아요.", "제안을 눌러 문장 템플릿을 복사하고, 대시보드 시안과 꾸러미(AI 지침·계획·표)를 받아요."],
+  highlightsTitle: "주요 특징",
+  highlights: [
+    { title: "되묻기", body: "고민이 비었거나 너무 많으면 결론을 바꾸는 질문부터 해요." },
+    { title: "16가지 활용법", body: "리뷰·문의·홍보·재고·예약·세금 기한·근무표·원가·단골·문서." },
+    { title: "대시보드 시안", body: "고른 고민으로 오늘 볼 숫자 칸을 골라 보여 줘요." },
+    { title: "AI 비서 지침", body: "ChatGPT·Claude·Gemini에 그대로 붙여 넣는 가게 지침." },
+  ],
+  disclaimer: "AI 도입 순서를 고르는 도구예요. 특정 유료 서비스를 소개하지 않고, 세금·노무·계약을 판단하지 않아요. 시간 절약은 추정이고 사용 예는 가상 예시예요. 고른 내용은 서버로 보내지 않아요.",
+};
+const faqs = [
+  { q: "꼭 돈을 내는 AI를 써야 하나요?", a: "아니에요. 제안의 대부분은 무료 요금제의 대화형 AI와 구글 시트로 시작할 수 있어요. 키오스크·서빙로봇 같은 장비는 소상공인시장진흥공단 스마트상점 기술보급사업처럼 비용 일부를 지원하는 공고가 있으니 소상공인24에서 그해 공고를 먼저 확인하세요." },
+  { q: "AI 대시보드를 만들어야 하나요?", a: "처음부터 만들 필요는 없어요. 매출·지출·예약·재고 표를 한 장에 적고, 그 표를 AI에게 보여 주며 요약을 시키는 것만으로 대시보드 역할을 해요. 꾸러미의 CSV를 구글 시트로 열면 바로 시작할 수 있어요." },
+  { q: "손님 정보를 AI에 넣어도 되나요?", a: "손님 이름·전화번호·주소는 지우고 넣으세요. 단골에게 광고성 메시지를 보내려면 미리 동의를 받아야 해요(정보통신망법 제50조). 자세한 기준은 개인정보보호위원회 안내를 보세요." },
+  { q: "AI가 세금이나 계약을 판단해 주나요?", a: "아니에요. 기한을 알려 주고 공식 창구로 안내하는 데까지 써요. 신고와 계약의 최종 판단은 홈택스·고용노동부 같은 공식 창구와 전문가에게 확인하세요." },
+];
+---
+<KrFinancePage slug="shop-ai-helper" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <ShopAiHelper client:load />
+  <p class="mt-4 text-sm text-muted-foreground">더 보기: <a class="underline" href="/ko/my-books-desk/">내 사업 자료 작업대</a> · <a class="underline" href="/ko/second-brain-setup/">제2의 뇌 세팅 꾸러미</a> · <a class="underline" href="/ko/business-must-do-checklist/">사업자 필수 할 일</a> · <a class="underline" href="/ko/tax-calendar/">세금 신고 달력</a></p>
+</KrFinancePage>
