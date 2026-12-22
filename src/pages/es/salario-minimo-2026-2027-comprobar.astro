@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { EsSmi as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "¿Mi sueldo llega al salario mínimo?",
+  "intro": "El SMI se compara en cómputo anual: en 2026 son 17.094 € (1.221 € al mes en 14 pagas) y en 2027 18.004 € (1.286 €). Si trabaja menos que la jornada completa, el mínimo se cobra a prorrata.",
+  "formulaTitle": "Reglas aplicadas",
+  "formulas": [
+    {
+      "title": "2026",
+      "body": "1.221 €/mes en 14 pagas, 40,70 €/día, 17.094 € al año (Real Decreto 126/2026)."
+    },
+    {
+      "title": "2027",
+      "body": "1.286 €/mes en 14 pagas, 42,87 €/día, 18.004 € al año (Real Decreto 1013/2026)."
+    },
+    {
+      "title": "Tiempo parcial",
+      "body": "«Si se realizase jornada inferior se percibirá a prorrata»."
+    }
+  ],
+  "howToTitle": "Cómo usarlo",
+  "steps": [
+    "Elija el año.",
+    "Escriba su salario bruto anual, pagas extra incluidas.",
+    "Si trabaja a tiempo parcial, indique el porcentaje de jornada."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Y si cobro en 12 pagas?",
+      "answer": "Compare el total anual: 17.094 € en 2026 equivalen a 1.424,50 € al mes en 12 pagas."
+    },
+    {
+      "question": "¿Mi convenio puede pagar más?",
+      "answer": "Sí, y suele hacerlo. Aquí solo se compara con el SMI."
+    },
+    {
+      "question": "¿Se guarda lo que escribo?",
+      "answer": "No. El cálculo se hace en su navegador."
+    }
+  ],
+  "disclaimer": "Información general. Para su caso, consulte a la Inspección de Trabajo o a su representación sindical."
+};
+const sources: [string, string][] = [
+  [
+    "La Moncloa: SMI 2027 (19/11/2026)",
+    "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/trabajo14/Paginas/2023/140223-salario-minimo-interprofesional.aspx"
+  ],
+  [
+    "INAP: Salario mínimo interprofesional para 2026 (Real Decreto 126/2026)",
+    "https://laadministracionaldia.inap.es/noticia.asp?id=1263296"
+  ]
+];
+---
+<DebtReliefPage slug="salario-minimo-2026-2027-comprobar" c={c} sources={sources} sourcesTitle="Fuentes" checked="lamoncloa.gob.es e inap.es leídos el 23/12/2026">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwMinWage as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "我的薪水有沒有達到最低工資？",
+  "intro": "116年（2027年）1月1日起，最低工資調為月薪30,900元、時薪205元。選日期、輸入月薪或時薪，就能看到差額。",
+  "formulaTitle": "使用的金額",
+  "formulas": [
+    {
+      "title": "115年（2026年）",
+      "body": "月薪29,500元、時薪196元。"
+    },
+    {
+      "title": "116年（2027年）1月1日起",
+      "body": "月薪30,900元（+4.745%）、時薪205元（+4.59%），行政院已核定。"
+    }
+  ],
+  "howToTitle": "使用方式",
+  "steps": [
+    "選擇日期。",
+    "選擇月薪或時薪。",
+    "輸入金額看差額。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "加班費算不算？",
+      "answer": "這裡不判斷，請以勞動部說明為準。"
+    },
+    {
+      "question": "輸入的內容會被保存嗎？",
+      "answer": "不會，只在您的瀏覽器計算。"
+    }
+  ],
+  "disclaimer": "一般說明，不是法律意見。可洽勞動部或地方勞工局。"
+};
+const sources: [string, string][] = [
+  [
+    "勞動部：最低工資審議會決議（115-09-24）",
+    "https://www.mol.gov.tw/1607/1632/1633/99195/"
+  ],
+  [
+    "行政院：核定116年最低工資（115-10-14）",
+    "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/f64a5c43-ba27-48fe-8827-150818b8b1b7"
+  ]
+];
+---
+<DebtReliefPage slug="taiwan-minimum-wage-2027" c={c} sources={sources} sourcesTitle="資料來源" checked="mol.gov.tw、ey.gov.tw 於2026-12-23閱讀">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrSmic as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "Mon salaire atteint-il le SMIC ?",
+  "intro": "Le SMIC a été revalorisé deux fois en 2026 : 12,02 € brut de l'heure au 1er janvier, puis 12,51 € au 1er décembre. Saisissez votre salaire et vos heures pour voir le minimum qui s'applique à la date choisie.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "SMIC horaire",
+      "body": "12,02 € du 1er janvier au 30 novembre 2026 ; 12,51 € depuis le 1er décembre 2026. Mayotte : 9,33 € puis 9,71 €."
+    },
+    {
+      "title": "Minimum mensuel",
+      "body": "SMIC horaire × heures par semaine × 52 ÷ 12. Pour 35 h : 1 897,35 € brut depuis le 1er décembre 2026."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Choisissez la date.",
+    "Saisissez votre salaire horaire ou mensuel brut.",
+    "Indiquez vos heures par semaine si vous êtes à temps partiel."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Pourquoi deux montants en 2026 ?",
+      "answer": "Le SMIC a été augmenté au 1er décembre 2026, un mois avant sa revalorisation annuelle automatique."
+    },
+    {
+      "question": "Ma convention collective prévoit plus ?",
+      "answer": "Les minimums de branche ne sont pas vérifiés ici. Ils sont souvent plus élevés que le SMIC."
+    },
+    {
+      "question": "Ce que je saisis est-il enregistré ?",
+      "answer": "Non. Le calcul se fait dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale. En cas de litige, adressez-vous à l'inspection du travail ou au conseil de prud'hommes."
+};
+const sources: [string, string][] = [
+  [
+    "service-public.gouv.fr : Salaire minimum (26/11/2026)",
+    "https://www.service-public.gouv.fr/particuliers/actualites/A17008"
+  ],
+  [
+    "info.gouv.fr : Le SMIC revalorisé au 1er janvier 2026",
+    "https://www.info.gouv.fr/actualite/le-smic-revalorise-au-1er-janvier-2026"
+  ]
+];
+---
+<DebtReliefPage slug="smic-2026-verifier-salaire-minimum" c={c} sources={sources} sourcesTitle="Sources" checked="service-public.gouv.fr et info.gouv.fr lus le 23/12/2026">
+  <T client:load />
+</DebtReliefPage>

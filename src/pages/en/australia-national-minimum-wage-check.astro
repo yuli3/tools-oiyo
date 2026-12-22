@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuMinWage as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "Am I paid at least the National Minimum Wage?",
+  "intro": "From the first full pay period on or after 1 July 2026 the National Minimum Wage is $26.44 an hour, or $1,004.90 for a 38-hour week. Casuals get at least $33.05 including the 25% loading. Most workers are covered by an award with a higher rate.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "National Minimum Wage",
+      "body": "$26.44 an hour; $1,004.90 a week for 38 hours."
+    },
+    {
+      "title": "Casual",
+      "body": "$33.05 an hour, including the 25% casual loading."
+    },
+    {
+      "title": "Awards",
+      "body": "Award minimum wages rose 4.75% from 1 July 2026. They are not calculated here."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the date.",
+    "Choose casual or not.",
+    "Type your hourly rate."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "I am covered by an award",
+      "answer": "Your award rate is probably higher. Use the Fair Work pay guides for your award."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser."
+    }
+  ],
+  "disclaimer": "General information. Contact the Fair Work Ombudsman (13 13 94) for your situation."
+};
+const sources: [string, string][] = [
+  [
+    "Fair Work Ombudsman: Minimum wage increase starts today (1 Jul 2026)",
+    "https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release"
+  ]
+];
+---
+<DebtReliefPage slug="australia-national-minimum-wage-check" c={c} sources={sources} sourcesTitle="Sources" checked="fairwork.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

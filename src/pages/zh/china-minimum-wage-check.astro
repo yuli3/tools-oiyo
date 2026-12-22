@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnMinWage as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "我的工资够不够当地最低工资？",
+  "intro": "比较最低工资时，加班工资、中班夜班高温等津贴和法定福利都要先剔除。选择地区或输入当地标准，再输入工资，就能看到差额。",
+  "formulaTitle": "依据",
+  "formulas": [
+    {
+      "title": "适用哪种标准",
+      "body": "全日制用月最低工资标准，非全日制用小时最低工资标准（第五条）。"
+    },
+    {
+      "title": "剔除项目",
+      "body": "延长工作时间工资；中班、夜班、高温、低温、井下、有毒有害等津贴；法定福利待遇（第十二条）。"
+    },
+    {
+      "title": "责任",
+      "body": "责令限期补发，并可责令按所欠工资的1至5倍支付赔偿金（第十三条）。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "选择全日制或非全日制。",
+    "选择地区，或输入当地标准。",
+    "输入应发工资和其中的加班费、津贴。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "其他城市的标准在哪里看？",
+      "answer": "各省级政府公布，人社部网站汇总全国各地区最低工资标准情况。"
+    },
+    {
+      "question": "个人缴纳的社保算不算？",
+      "answer": "各地口径不同，请看当地公布的说明。这里不判断。"
+    },
+    {
+      "question": "输入的内容会保存吗？",
+      "answer": "不会，只在您的浏览器里计算。"
+    }
+  ],
+  "disclaimer": "一般说明，不是法律意见。具体请咨询当地劳动保障监察机构（12333）。"
+};
+const sources: [string, string][] = [
+  [
+    "中国政府网：最低工资规定（劳动和社会保障部令第21号）",
+    "https://www.gov.cn/gongbao/content/2004/content_62936.htm"
+  ],
+  [
+    "人力资源和社会保障部",
+    "https://www.mohrss.gov.cn/"
+  ]
+];
+---
+<DebtReliefPage slug="china-minimum-wage-check" c={c} sources={sources} sourcesTitle="来源" checked="gov.cn 公报原文于2026-12-23阅读">
+  <T client:load />
+</DebtReliefPage>
