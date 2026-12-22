@@ -17,13 +17,13 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>
@@ -53,7 +53,7 @@ export function TwSupplement() {
           <NumberField label="當月支付薪資總額" value={x.totalSalary} onChange={(v) => upd({ totalSalary: v })} suffix="元" step={10_000} />
           <NumberField label="受僱者當月投保金額總額" value={x.totalInsured} onChange={(v) => upd({ totalInsured: v })} suffix="元" step={10_000} />
         </div>
-        <p>（{nt(x.totalSalary)} − {nt(x.totalInsured)}）× 2.11% ＝ <span className="font-mono font-semibold">{nt(e.premium)}</span></p>
+        <p>（{nt(x.totalSalary)} − {nt(x.totalInsured)}）× 2.11% ＝ <span className="tabular-nums font-semibold">{nt(e.premium)}</span></p>
       </section>
       <Note />
     </div>
@@ -77,7 +77,7 @@ export function TwEmployerCost() {
       </div>
       <dl className="grid gap-x-4 gap-y-1 rounded-md border border-border bg-card px-4 py-3 text-sm sm:grid-cols-2">
         {([["勞保與就業保險", r.parts.labor], ["健保", r.parts.health], ["勞工退休金", r.parts.pension], ["職災保險", r.parts.injury]] as const).map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-mono">{nt(v)}</dd></div>
+          <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="tabular-nums">{nt(v)}</dd></div>
         ))}
       </dl>
       <Card title={`一年大約 ${nt(r.cost * 12)}`} items={r.items} />

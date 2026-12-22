@@ -83,7 +83,7 @@ export default function IdealWeightCalculator({ locale }: Props) {
         <>
           <div className="mt-6 rounded-md border border-primary bg-muted px-3 py-4 text-center">
             <p className="text-xs font-medium text-muted-foreground">{t.healthyRange}</p>
-            <p className="mt-1 font-mono text-2xl font-bold text-primary">{r(lowBmi)}–{r(highBmi)} {t.kg}</p>
+            <p className="mt-1 tabular-nums text-2xl font-bold text-primary">{r(lowBmi)}–{r(highBmi)} {t.kg}</p>
             <p className="mt-1 text-xs text-muted-foreground">{t.rangeHint}</p>
           </div>
           <p className="mt-4 mb-2 text-sm font-medium text-muted-foreground">{t.formulas}</p>
@@ -91,7 +91,7 @@ export default function IdealWeightCalculator({ locale }: Props) {
             {rows.map((row) => (
               <div key={row.label} className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
                 <span className="text-muted-foreground">{row.label}</span>
-                <span className="font-mono font-semibold text-foreground">{r(row.value)} {t.kg}</span>
+                <span className="tabular-nums font-semibold text-foreground">{r(row.value)} {t.kg}</span>
               </div>
             ))}
           </div>

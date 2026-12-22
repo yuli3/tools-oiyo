@@ -13,7 +13,7 @@ export default function TwScope() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">在 Claude 中使用同樣的計算：<a href="/downloads/oiyo-tw-tax-guide-skill.zip" className="text-primary underline underline-offset-4">「臺灣稅務與會計指南」技能（zip）</a>，或 MCP 伺服器 <span className="break-all font-mono">https://api.oiyo.net/mcp</span> 的 <code>*_tw_*</code> 工具。</p>
+      <p className="text-sm">在 Claude 中使用同樣的計算：<a href="/downloads/oiyo-tw-tax-guide-skill.zip" className="text-primary underline underline-offset-4">「臺灣稅務與會計指南」技能（zip）</a>，或 MCP 伺服器 <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span> 的 <code>*_tw_*</code> 工具。</p>
     </div>
   );
 }

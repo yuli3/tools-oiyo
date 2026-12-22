@@ -76,7 +76,7 @@ export default function MidYearLeaver() {
         <section className="rounded-xl border p-4" aria-labelledby="ml-drivers">
           <h2 id="ml-drivers" className="text-base font-semibold">차이를 만든 항목</h2>
           <ul className="mt-2 space-y-1 text-sm">
-            {r.drivers.map((d) => (<li key={d.label} className="flex justify-between gap-3"><span>{d.label}</span><span className="font-mono">+{won(d.amount)}</span></li>))}
+            {r.drivers.map((d) => (<li key={d.label} className="flex justify-between gap-3"><span>{d.label}</span><span className="tabular-nums">+{won(d.amount)}</span></li>))}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">소득공제는 과세표준을, 세액공제는 세금을 줄인 금액이에요.</p>
         </section>
@@ -87,7 +87,7 @@ export default function MidYearLeaver() {
         <dl className="mt-3 grid grid-cols-3 gap-x-4 gap-y-1">
           <dt className="text-muted-foreground"></dt><dd className="font-medium">회사 정산</dd><dd className="font-medium">5월 신고</dd>
           {([["근로소득금액", "earnedIncome"], ["과세표준", "taxBase"], ["산출세액", "calculatedTax"], ["세액공제 합계", "totalCredits"], ["결정세액", "finalTax"], ["지방소득세", "localTax"]] as const).map(([l, k]) => (
-            <Fragment key={k}><dt className="text-muted-foreground">{l}</dt><dd className="text-right font-mono">{won(r.company[k])}</dd><dd className="text-right font-mono">{won(r.may[k])}</dd></Fragment>
+            <Fragment key={k}><dt className="text-muted-foreground">{l}</dt><dd className="text-right tabular-nums">{won(r.company[k])}</dd><dd className="text-right tabular-nums">{won(r.may[k])}</dd></Fragment>
           ))}
         </dl>
       </details>

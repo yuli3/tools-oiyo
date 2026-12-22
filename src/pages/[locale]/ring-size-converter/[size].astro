@@ -146,18 +146,18 @@ const structuredData = {
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
         <div class="border-l-4 border-primary bg-background/70 px-4 py-3">
           <p class="text-sm font-semibold text-muted-foreground">{t.diam}</p>
-          <p class="mt-1 font-mono text-3xl font-black tabular-nums text-foreground">{mm(d.diameter)}</p>
+          <p class="mt-1 tabular-nums text-3xl font-black  text-foreground">{mm(d.diameter)}</p>
         </div>
         <div class="border-l-4 border-primary bg-background/70 px-4 py-3">
           <p class="text-sm font-semibold text-muted-foreground">{t.circ}</p>
-          <p class="mt-1 font-mono text-3xl font-black tabular-nums text-foreground">{mm(d.circumference)}</p>
+          <p class="mt-1 tabular-nums text-3xl font-black  text-foreground">{mm(d.circumference)}</p>
         </div>
       </div>
       <div class="mt-4 grid grid-cols-3 divide-x divide-border border-t border-border pt-3">
         {cards.map((c) => (
           <div class="px-2 py-2 text-center">
             <p class="text-sm font-semibold text-muted-foreground">{c.k}</p>
-            <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">{c.v}</p>
+            <p class="mt-1 tabular-nums text-2xl font-bold  text-foreground">{c.v}</p>
             {c.sub && <p class="mt-1 text-sm text-muted-foreground">{c.sub}</p>}
           </div>
         ))}
@@ -202,12 +202,12 @@ const structuredData = {
               const name = ko ? `${p.value}호` : `US ${p.value}`;
               return (
                 <tr class={current ? "bg-primary/10 font-bold" : ""}>
-                  <td class="py-2 pr-3 font-mono">{current ? name : <a class="text-primary underline-offset-4 hover:underline" href={`/${locale}/ring-size-converter/${p.slug}/`}>{name}</a>}</td>
-                  <td class="py-2 pr-3 font-mono">{mm(r.diameter)}</td>
-                  <td class="py-2 pr-3 font-mono">{mm(r.circumference)}</td>
-                  <td class="py-2 pr-3 font-mono">{ko ? r.us : r.uk}</td>
-                  <td class="py-2 pr-3 font-mono">{r.eu}</td>
-                  <td class="py-2 font-mono">{ko ? r.uk : r.jp}</td>
+                  <td class="py-2 pr-3 tabular-nums">{current ? name : <a class="text-primary underline-offset-4 hover:underline" href={`/${locale}/ring-size-converter/${p.slug}/`}>{name}</a>}</td>
+                  <td class="py-2 pr-3 tabular-nums">{mm(r.diameter)}</td>
+                  <td class="py-2 pr-3 tabular-nums">{mm(r.circumference)}</td>
+                  <td class="py-2 pr-3 tabular-nums">{ko ? r.us : r.uk}</td>
+                  <td class="py-2 pr-3 tabular-nums">{r.eu}</td>
+                  <td class="py-2 tabular-nums">{ko ? r.uk : r.jp}</td>
                 </tr>
               );
             })}

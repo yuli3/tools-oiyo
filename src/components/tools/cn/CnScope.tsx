@@ -13,7 +13,7 @@ export default function CnScope() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">在 Claude 中使用同样的计算：<a href="/downloads/oiyo-cn-tax-guide-skill.zip" className="text-primary underline underline-offset-4">“中国税务与会计指南”技能（zip）</a>，或 MCP 服务器 <span className="break-all font-mono">https://api.oiyo.net/mcp</span> 的 <code>*_cn_*</code> 工具。</p>
+      <p className="text-sm">在 Claude 中使用同样的计算：<a href="/downloads/oiyo-cn-tax-guide-skill.zip" className="text-primary underline underline-offset-4">“中国税务与会计指南”技能（zip）</a>，或 MCP 服务器 <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span> 的 <code>*_cn_*</code> 工具。</p>
     </div>
   );
 }

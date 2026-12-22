@@ -39,7 +39,7 @@ const category = slug === 'data-storage-converter' ? 'data' : slug.replace('-con
       <section class="mt-6 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <h2 class="text-lg font-bold text-foreground">{valueLinks.title}</h2>
         <ul class="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
-          {valueLinks.links.map((l) => <li><a class="font-mono text-primary underline-offset-4 hover:underline" href={l.href}>{l.label}</a></li>)}
+          {valueLinks.links.map((l) => <li><a class="tabular-nums text-primary underline-offset-4 hover:underline" href={l.href}>{l.label}</a></li>)}
         </ul>
       </section>
     )}

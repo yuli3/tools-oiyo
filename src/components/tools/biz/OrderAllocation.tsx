@@ -102,9 +102,9 @@ export default function OrderAllocation() {
         <table className="w-full text-sm">
           <thead><tr className="text-left text-muted-foreground"><th className="py-1">받는 곳</th>{r.options.map((o) => <th key={o.key} className="py-1">{o.label}</th>)}</tr></thead>
           <tbody>
-            <tr className="border-t border-border"><td className="py-1">{s.newOrder.name}</td>{r.options.map((o) => <td key={o.key} className="py-1 font-mono">{o.newQty.toLocaleString("ko-KR")}</td>)}</tr>
+            <tr className="border-t border-border"><td className="py-1">{s.newOrder.name}</td>{r.options.map((o) => <td key={o.key} className="py-1 tabular-nums">{o.newQty.toLocaleString("ko-KR")}</td>)}</tr>
             {s.existing.map((e) => (
-              <tr key={e.name} className="border-t border-border"><td className="py-1">{e.name}</td>{r.options.map((o) => <td key={o.key} className="py-1 font-mono">{(o.rows.find((x) => x.name === e.name)?.delivered ?? 0).toLocaleString("ko-KR")}</td>)}</tr>
+              <tr key={e.name} className="border-t border-border"><td className="py-1">{e.name}</td>{r.options.map((o) => <td key={o.key} className="py-1 tabular-nums">{(o.rows.find((x) => x.name === e.name)?.delivered ?? 0).toLocaleString("ko-KR")}</td>)}</tr>
             ))}
           </tbody>
         </table>

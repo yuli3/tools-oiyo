@@ -1,5 +1,5 @@
 {
-  "baseline": 46,
+  "baseline": 42,
   "updated": "2026-12-20",
-  "note": "OIYO 결 mega-flatten: lowered from 67 after flattening length/weight converters, temporary-two-house, DsrCalculator, health-insurance, and SecretSanta"
+  "filesWithNested": 26
 }

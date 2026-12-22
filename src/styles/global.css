@@ -28,6 +28,13 @@
   /* 2026-12-20 OIYO 결 3절: 글자 최소 13px. */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.25rem;
+  /* 2026-12-22 「여러 사람이 만든 느낌」 줄이기: 모서리 둥글기가 md·lg·xl·2xl·3xl로 제각각이라 상자 하나의 값(8px)으로 맞춰요.
+     알약(rounded-full)과 작은 것(rounded-sm·rounded)은 그대로. */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.5rem;
   --color-warning: oklch(0.7 0.16 75);
   --color-warning-foreground: oklch(0.2 0.05 75);
   --color-destructive: oklch(0.6 0.22 25);
@@ -189,3 +196,22 @@ html[data-ad-anchor] [data-anchor-aware] { transform: translateY(calc(-1 * var(-
 @media (max-width: 767px) {
   html:not([data-ad-anchor]) #main-content { padding-bottom: 72px; }
 }
+
+/* 2026-12-22 OIYO 결 한 겹 (세운: 카드 인 카드·누더기·여러 담당자 느낌 지양).
+   도구 컴포넌트 682개가 저마다 상자를 그려서, 테두리 상자 안의 테두리 상자는 화면에서 가는 윗선 하나로 바꿔요.
+   안쪽이 색 띠(bg-muted 등)면 띠는 남기고 테두리만 지워요. 흰 상자(bg-card·bg-background·bg-white)는 바탕을 비워요.
+   입력칸·버튼·링크·알약·요약줄은 건드리지 않아요. 새 화면은 처음부터 한 겹으로 짜요(이 규칙은 안전망). */
+[data-tool-shell] :is(div, section, article, aside, li, fieldset, details, figure, form, dl, ul, ol)[class~="border"]:is([class*="rounded"]):not([class~="rounded-full"], [class~="rounded-none"])
+  :is(div, section, article, aside, li, fieldset, details, figure, form, dl, ul, ol, p)[class~="border"]:is([class*="rounded"]):not([class~="rounded-full"], [class~="rounded-none"], [data-keep-box]) {
+  border-color: transparent;
+  border-top-color: var(--color-border);
+  border-radius: 0;
+  --tw-shadow: 0 0 #0000;
+}
+[data-tool-shell] :is(div, section, article, aside, li, fieldset, details, figure, form, dl, ul, ol)[class~="border"]:is([class*="rounded"]):not([class~="rounded-full"], [class~="rounded-none"])
+  :is(div, section, article, aside, li, fieldset, details, figure, form, dl, ul, ol, p)[class~="border"]:is([class*="rounded"]):is([class~="bg-card"], [class~="bg-background"], [class~="bg-white"], [class*="bg-white/"], [class*="bg-card/"], [class*="bg-background/"]):not([data-keep-box]) {
+  background-color: transparent;
+}
+/* 그림자는 쓰지 않아요(결 = 띠와 가는 선). 포커스 링은 --tw-ring-shadow라 그대로예요. */
+[data-tool-shell] :is([class~="shadow-sm"], [class~="shadow"], [class~="shadow-md"], [class~="shadow-lg"], [class~="shadow-xl"], [class~="shadow-2xl"]) { --tw-shadow: 0 0 #0000; }
+[data-tool-shell] { font-variant-numeric: tabular-nums; }

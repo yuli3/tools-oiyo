@@ -47,7 +47,7 @@ export default function CnDepreciation() {
             <li key={s.year} className="flex items-center gap-2">
               <span className="w-14 shrink-0">第{s.year}年</span>
               <progress className="h-2 w-full accent-(--primary)" max={max} value={s.amount} aria-label={`第${s.year}年`} />
-              <span className="w-24 shrink-0 text-right font-mono">{Math.round(s.amount).toLocaleString("zh-CN")}</span>
+              <span className="w-24 shrink-0 text-right tabular-nums">{Math.round(s.amount).toLocaleString("zh-CN")}</span>
             </li>
           ))}
         </ul>

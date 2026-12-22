@@ -77,11 +77,11 @@ export default function JpSaiseiCalculator() {
           <div className="rounded-xl border border-border bg-background p-3" aria-live="polite">
             {r.eligible ? (
               <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-                <dt className="text-muted-foreground">法定の最低弁済額（§231）</dt><dd className="text-right font-mono">{yen(r.legalMinimum)}</dd>
-                {r.salaryMinimum > 0 && <><dt className="text-muted-foreground">可処分所得の2年分（§241）</dt><dd className="text-right font-mono">{yen(r.salaryMinimum)}</dd></>}
-                <dt className="font-semibold">返済総額の目安</dt><dd className="text-right font-mono text-base font-bold">{yen(r.plan)}</dd>
-                <dt className="text-muted-foreground">3年（36回）なら月</dt><dd className="text-right font-mono">{yen(r.monthly36)}</dd>
-                <dt className="text-muted-foreground">5年（60回）なら月</dt><dd className="text-right font-mono">{yen(r.monthly60)}</dd>
+                <dt className="text-muted-foreground">法定の最低弁済額（§231）</dt><dd className="text-right tabular-nums">{yen(r.legalMinimum)}</dd>
+                {r.salaryMinimum > 0 && <><dt className="text-muted-foreground">可処分所得の2年分（§241）</dt><dd className="text-right tabular-nums">{yen(r.salaryMinimum)}</dd></>}
+                <dt className="font-semibold">返済総額の目安</dt><dd className="text-right tabular-nums text-base font-bold">{yen(r.plan)}</dd>
+                <dt className="text-muted-foreground">3年（36回）なら月</dt><dd className="text-right tabular-nums">{yen(r.monthly36)}</dd>
+                <dt className="text-muted-foreground">5年（60回）なら月</dt><dd className="text-right tabular-nums">{yen(r.monthly60)}</dd>
               </dl>
             ) : (
               <p className="text-sm">5,000万円を超えるため個人再生（小規模・給与所得者等）は使えません（民事再生法 §221①）。通常の民事再生や自己破産を専門家に相談してください。</p>

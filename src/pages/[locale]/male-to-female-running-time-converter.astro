@@ -97,9 +97,9 @@ const sources = {
             {RECORDS.map((row) => (
               <tr class="border-b border-border/60 align-top">
                 <td class="py-2 pr-3 text-foreground">{table.names[row.id]}</td>
-                <td class="py-2 pr-3"><span class="font-mono text-foreground">{formatTime(row.men.seconds)}</span><br /><span class="text-xs text-muted-foreground">{row.men.athlete} · {row.men.date}</span></td>
-                <td class="py-2 pr-3"><span class="font-mono text-foreground">{formatTime(row.women.seconds)}</span><br /><span class="text-xs text-muted-foreground">{row.women.athlete} · {row.women.date}</span></td>
-                <td class="py-2 font-mono text-foreground">+{((ratioFor(row.id) - 1) * 100).toFixed(1)}%</td>
+                <td class="py-2 pr-3"><span class="tabular-nums text-foreground">{formatTime(row.men.seconds)}</span><br /><span class="text-xs text-muted-foreground">{row.men.athlete} · {row.men.date}</span></td>
+                <td class="py-2 pr-3"><span class="tabular-nums text-foreground">{formatTime(row.women.seconds)}</span><br /><span class="text-xs text-muted-foreground">{row.women.athlete} · {row.women.date}</span></td>
+                <td class="py-2 tabular-nums text-foreground">+{((ratioFor(row.id) - 1) * 100).toFixed(1)}%</td>
               </tr>
             ))}
           </tbody>

@@ -54,15 +54,15 @@ export default function HealthInsuranceLeaverSettlement() {
             <p className="text-sm text-muted-foreground">
               {r.total === 0 ? "정산할 금액이 없습니다" : owe ? "퇴사월 급여에서 더 떼는 금액 (근로자분)" : "퇴사자에게 돌려주는 금액 (근로자분)"}
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(Math.abs(r.total))} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(Math.abs(r.total))} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">건강보험</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.health)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.health)}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">장기요양</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.care)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.care)}</dd>
               </div>
             </dl>
             <p className="mt-3 text-sm text-muted-foreground">사업주도 같은 금액을 정산하므로, 사업장 전체로는 {won(Math.abs(r.total) * 2)}이 {owe ? "추가로 고지" : "환급 또는 다음 고지에서 차감"}됩니다.</p>

@@ -268,7 +268,7 @@ export default function LawGuide({ domain: fixed }: { domain?: DomainId }) {
               <label htmlFor="law-delay" className="text-sm text-muted-foreground">
                 며칠 뒤에 움직이면?
               </label>
-              <span className="font-mono text-sm font-semibold text-foreground">{delay === 0 ? "오늘" : `${delay}일 뒤`}</span>
+              <span className="tabular-nums text-sm font-semibold text-foreground">{delay === 0 ? "오늘" : `${delay}일 뒤`}</span>
             </div>
             <input
               id="law-delay"
@@ -439,7 +439,7 @@ export default function LawGuide({ domain: fixed }: { domain?: DomainId }) {
                         <span className="block text-muted-foreground">{m.cite}</span>
                       </td>
                       {MATRIX_COLS.map((k) => (
-                        <td key={k} className="p-1 text-center font-mono">
+                        <td key={k} className="p-1 text-center tabular-nums">
                           {m.who[k] === "yes" ? "○" : m.who[k] === "partial" ? "△" : "–"}
                         </td>
                       ))}

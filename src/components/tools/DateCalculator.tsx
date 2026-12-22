@@ -114,11 +114,11 @@ export default function DateCalculator({ locale }: Props) {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className="rounded-md border border-primary bg-muted px-3 py-3 text-center">
                 <p className="text-xs font-medium text-muted-foreground">{t.totalDays}</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-primary">{absDays}</p>
+                <p className="mt-1 tabular-nums text-2xl font-bold text-primary">{absDays}</p>
               </div>
               <div className="rounded-md border border-border bg-background px-3 py-3 text-center">
                 <p className="text-xs font-medium text-muted-foreground">{t.between}</p>
-                <p className="mt-1 font-mono text-lg font-bold text-foreground">{weeks} {t.weeks} {remDays} {t.days}</p>
+                <p className="mt-1 tabular-nums text-lg font-bold text-foreground">{weeks} {t.weeks} {remDays} {t.days}</p>
               </div>
             </div>
           )}

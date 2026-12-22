@@ -69,7 +69,7 @@ export default function FinalGradeCalculator({ locale }: Props) {
         <>
           <div className="mt-6 rounded-md border border-primary bg-muted px-3 py-4 text-center">
             <p className="text-xs font-medium text-muted-foreground">{t.needed}</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-primary">
+            <p className="mt-1 tabular-nums text-3xl font-bold text-primary">
               {Math.max(0, needed).toFixed(1)}{t.pct}
             </p>
           </div>

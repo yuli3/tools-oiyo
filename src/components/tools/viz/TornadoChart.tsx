@@ -34,7 +34,7 @@ export default function TornadoChart({ bars, mode, format, delta = 0.2, limit = 
           <li key={b.key}>
             <div className="flex items-baseline justify-between gap-2 text-xs">
               <span className="text-foreground">{mode === "easy" ? b.plain : b.label}</span>
-              <span className="shrink-0 font-mono text-muted-foreground">±{format(b.span / 2)}</span>
+              <span className="shrink-0 tabular-nums text-muted-foreground">±{format(b.span / 2)}</span>
             </div>
             <BarTrack
               marker={x(base)}

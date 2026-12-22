@@ -80,7 +80,7 @@ export default function SilsonGenerationCalculator() {
         ) : (
           <div className="rounded-lg border border-border bg-card px-5 py-5">
             <p className="text-sm text-muted-foreground">{GENERATION_LABEL[mine]} 예상 보험금</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(me.payout)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(me.payout)} /></p>
             <ResultSteps
               steps={[
                 ...me.lines.map((l) => `${l.label} ${won(l.base)} − 공제 ${won(l.deductible)} (${l.rule})`),
@@ -112,8 +112,8 @@ export default function SilsonGenerationCalculator() {
                 {results.map((r) => (
                   <tr key={r.generation} className={r.generation === mine ? "bg-muted font-semibold text-foreground" : "text-foreground"}>
                     <td className="py-2 pr-3">{GENERATION_LABEL[r.generation].split(" ")[0]}</td>
-                    <td className="py-2 pr-3 font-mono">{won(r.deductible)}</td>
-                    <td className="py-2 font-mono">{won(r.payout)}</td>
+                    <td className="py-2 pr-3 tabular-nums">{won(r.deductible)}</td>
+                    <td className="py-2 tabular-nums">{won(r.payout)}</td>
                   </tr>
                 ))}
               </tbody>

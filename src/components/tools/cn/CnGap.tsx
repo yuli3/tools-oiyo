@@ -14,13 +14,13 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value, good }: { label: string; value: string; good?: boolean }) => (
-  <div className={`rounded-md border px-4 py-3 ${good ? "border-primary bg-card" : "border-border bg-background"}`}>
+  <div className={`rounded-md px-4 py-3 ${good ? "border-l-4 border-primary bg-muted" : "bg-muted/60"}`}>
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>

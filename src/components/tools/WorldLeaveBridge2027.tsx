@@ -132,7 +132,7 @@ export default function WorldLeaveBridge2027({ country }: { country: Country }) 
         <span className="text-sm font-medium text-muted-foreground">{t.leaveLabel}</span>
         <div className="mt-1 flex items-center gap-3">
           <input type="range" min={1} max={10} value={budget} onChange={(e) => { setBudget(Number(e.target.value)); setPicked(null); touch(); }} className="min-h-11 flex-1 accent-primary" aria-label={t.leaveLabel} />
-          <span className="w-20 text-right font-mono text-lg font-bold text-foreground">{t.unit(budget)}</span>
+          <span className="w-20 text-right tabular-nums text-lg font-bold text-foreground">{t.unit(budget)}</span>
         </div>
       </label>
 

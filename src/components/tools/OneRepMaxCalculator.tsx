@@ -73,7 +73,7 @@ export default function OneRepMaxCalculator({ locale }: Props) {
         <>
           <div className="mt-6 rounded-md border border-primary bg-muted px-3 py-4 text-center">
             <p className="text-xs font-medium text-muted-foreground">{t.estimated} ({t.average})</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-primary">{r(avg)}</p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-primary">{r(avg)}</p>
             <p className="mt-1 text-xs text-muted-foreground">{t.epley} {r(epley)} · {t.brzycki} {r(brzycki)}</p>
           </div>
           <p className="mt-4 mb-2 text-sm font-medium text-muted-foreground">{t.percentages}</p>
@@ -81,7 +81,7 @@ export default function OneRepMaxCalculator({ locale }: Props) {
             {PCT_TABLE.map((row) => (
               <div key={row.pct} className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
                 <span className="text-muted-foreground">{row.pct}{t.pct} · {row.reps} {t.reps1}</span>
-                <span className="font-mono font-semibold text-foreground">{r(avg * (row.pct / 100))}</span>
+                <span className="tabular-nums font-semibold text-foreground">{r(avg * (row.pct / 100))}</span>
               </div>
             ))}
           </div>

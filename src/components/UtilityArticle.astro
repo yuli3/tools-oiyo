@@ -11,30 +11,40 @@ const { c, mono = false } = Astro.props;
   <h2 class="text-xl font-bold">{c.introTitle}</h2>
   <p class="mt-3 leading-7 text-muted-foreground">{c.intro}</p>
 </section>
-<section class="mt-8">
-  <h2 class="text-lg font-bold">{c.formulaTitle}</h2>
-  <div class="mt-3 grid gap-3 md:grid-cols-3">
-    {c.formulas.map((item) => (
-      <article class="rounded-xl border border-border bg-card p-4">
-        <h3 class="font-semibold">{item.title}</h3>
-        <p class:list={["mt-2 text-sm leading-6", mono ? "font-mono text-primary" : "text-muted-foreground"]}>{item.body}</p>
-      </article>
-    ))}
-  </div>
-</section>
+<!-- 2026-12-22 OIYO 결: 카드 3장·노란 상자 대신 가는 선으로만 나눠요. 읽는 순서 = 무엇인지 → 쓰는 법 → 알아 둘 점 → 질문 → 참고. -->
 <section class="mt-8">
   <h2 class="text-lg font-bold">{c.howToTitle}</h2>
-  <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">{c.steps.map((s) => <li class="leading-7">{s}</li>)}</ol>
+  {/* 2026-12-22 세운 「설명은 글보다 도표·차트」: 쓰는 순서를 번호 원과 잇는 선으로 그린 흐름도로 보여 줘요. 휴대폰은 세로, 넓은 화면은 가로. */}
+  <ol class="mt-4 grid gap-0 sm:auto-cols-fr sm:grid-flow-col sm:gap-4">
+    {c.steps.map((s, i) => (
+      <li class="relative flex gap-3 pb-5 sm:flex-col sm:pb-0">
+        {i < c.steps.length - 1 && <span aria-hidden="true" class="absolute top-10 bottom-0 left-5 w-px bg-border sm:top-5 sm:right-0 sm:bottom-auto sm:left-12 sm:h-px sm:w-auto"></span>}
+        <span aria-hidden="true" class="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground tabular-nums">{i + 1}</span>
+        <span class="pt-2 leading-6 text-foreground sm:pt-0">{s}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+<section class="mt-8">
+  <h2 class="text-lg font-bold">{c.formulaTitle}</h2>
+  <dl class="mt-3 divide-y divide-border border-y border-border">
+    {c.formulas.map((item) => (
+      <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+        <dt class="font-semibold">{item.title}</dt>
+        <dd class:list={["mt-1 text-sm leading-6 sm:col-span-2 sm:mt-0", mono ? "tabular-nums text-foreground" : "text-muted-foreground"]}>{item.body}</dd>
+      </div>
+    ))}
+  </dl>
 </section>
 <section class="mt-8">
   <h2 class="text-lg font-bold">{c.faqTitle}</h2>
-  <div class="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
+  <div class="mt-3 divide-y divide-border border-y border-border">
     {c.faqs.map((faq) => (
-      <details class="p-4">
-        <summary class="min-h-11 cursor-pointer font-semibold">{faq.question}</summary>
-        <p class="mt-2 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center font-semibold">{faq.question}</summary>
+        <p class="pb-3 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
       </details>
     ))}
   </div>
 </section>
-<p class="mt-6 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm leading-6">{c.disclaimer}</p>
+<p class="mt-6 text-sm leading-6 text-muted-foreground">{c.disclaimer}</p>

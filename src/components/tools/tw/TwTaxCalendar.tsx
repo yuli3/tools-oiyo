@@ -29,7 +29,7 @@ export default function TwTaxCalendar() {
         <ol className="space-y-3">
           {forMode(r.events, mode).map((e) => (
             <li key={e.id}>
-              <p className="font-semibold text-foreground"><span className="font-mono">{e.from ? `${e.from} → ` : ""}{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `還有${e.daysLeft}天` : `已過${-e.daysLeft}天`}</span>}</p>
+              <p className="font-semibold text-foreground"><span className="tabular-nums">{e.from ? `${e.from} → ` : ""}{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `還有${e.daysLeft}天` : `已過${-e.daysLeft}天`}</span>}</p>
               <p>{e.label} <span className="text-xs text-muted-foreground">（{e.cite}{e.computed ? "，依週末推算" : ""}）</span></p>
             </li>
           ))}

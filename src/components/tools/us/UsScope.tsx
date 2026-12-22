@@ -13,7 +13,7 @@ export default function UsScope() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">Use the same math in Claude: <a href="/downloads/oiyo-us-tax-guide-skill.zip" className="text-primary underline underline-offset-4">US tax and accounting guide skill (zip)</a>, or the <code>*_us_*</code> tools on the MCP server <span className="break-all font-mono">https://api.oiyo.net/mcp</span>.</p>
+      <p className="text-sm">Use the same math in Claude: <a href="/downloads/oiyo-us-tax-guide-skill.zip" className="text-primary underline underline-offset-4">US tax and accounting guide skill (zip)</a>, or the <code>*_us_*</code> tools on the MCP server <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span>.</p>
     </div>
   );
 }

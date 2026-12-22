@@ -317,7 +317,7 @@ export default function UniversalConverter({ locale }: Props) {
             </div>
             <label className={labelCls}>{t.baseInput}</label>
             <input className={inputCls} value={baseVal} placeholder={t.basePlaceholder} onChange={(e) => setBaseVal(e.target.value)} />
-            <div className="mt-3 rounded-lg bg-muted px-3 py-2 font-mono text-sm font-semibold text-primary min-h-10">
+            <div className="mt-3 rounded-lg bg-muted px-3 py-2 tabular-nums text-sm font-semibold text-primary min-h-10">
               {baseVal === "" ? "—" : baseResult === null ? t.invalid : baseResult}
             </div>
           </div>
@@ -343,7 +343,7 @@ export default function UniversalConverter({ locale }: Props) {
             <label className={labelCls}>{t.romanInput}</label>
             <input type="date" className={inputCls} value={dateStr} onChange={(e) => setDateStr(e.target.value)} />
             <label className={labelCls}>{t.romanResult}</label>
-            <div className="mt-1 rounded-lg bg-muted px-3 py-2 font-mono text-sm font-semibold text-primary min-h-10">
+            <div className="mt-1 rounded-lg bg-muted px-3 py-2 tabular-nums text-sm font-semibold text-primary min-h-10">
               {dateStr ? (romanResult ?? t.invalid) : "—"}
             </div>
           </div>

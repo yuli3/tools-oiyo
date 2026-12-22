@@ -326,7 +326,7 @@ export default function PomodoroTimer({ locale }: Props) {
             />
           </svg>
           <div className="z-10 flex flex-col items-center gap-1">
-            <span className={`text-4xl font-mono font-bold ${colors.text}`}>
+            <span className={`text-4xl tabular-nums font-bold ${colors.text}`}>
               {mm}:{ss}
             </span>
             <span className="text-xs text-muted-foreground">{t[mode]}</span>

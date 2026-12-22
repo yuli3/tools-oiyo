@@ -40,7 +40,7 @@ export default function ApartmentCheck() {
         <p className="text-lg font-semibold text-foreground">의무관리대상 {r.mandatory.mandatory ? `이에요(${r.mandatory.reasons.join(", ")})` : "이 아니에요"}</p>
         <p className="mt-1 text-muted-foreground">{r.mandatory.note}</p>
         <ul className="mt-3 space-y-2">
-          {r.items.map((i) => <li key={i.id} className={i.passed ? "text-muted-foreground line-through" : "text-foreground"}><span className="font-mono">{i.date}</span> {i.label}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({i.cite})</span>}</li>)}
+          {r.items.map((i) => <li key={i.id} className={i.passed ? "text-muted-foreground line-through" : "text-foreground"}><span className="tabular-nums">{i.date}</span> {i.label}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({i.cite})</span>}</li>)}
         </ul>
         <p className="mt-2 text-muted-foreground">하자를 발견하면 기간이 끝나기 전에 관리주체·사업주체에 서면으로 보수를 청구하세요. 청구를 받은 쪽은 15일 안에 보수하거나 계획을 알려야 해요(제37조).</p>
       </div>

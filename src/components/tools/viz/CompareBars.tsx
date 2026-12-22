@@ -23,7 +23,7 @@ export default function CompareBars({ title, caption, items, format }: { title: 
                 {i.label}
                 {i.current && t.now}
               </span>
-              <span className="font-mono text-foreground">{format(i.value)}</span>
+              <span className="tabular-nums text-foreground">{format(i.value)}</span>
             </div>
             <BarTrack segments={[{ from: 0, to: (Math.abs(i.value) / max) * 100, tone: i.current ? "primary" : "muted" }]} />
           </li>

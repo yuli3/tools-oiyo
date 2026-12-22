@@ -40,7 +40,7 @@ export default function CourtDeposit() {
       {!x.criminal && <ChoiceChips<Ground> legend="공탁 사유" value={x.ground} options={(Object.keys(GROUNDS) as Ground[]).map((g) => ({ value: g, label: GROUNDS[g] }))} onChange={(v) => upd({ ground: v })} />}
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">공탁금 이자 약 {won(r.interest)} ({r.days}일, 연 {Math.round(r.rate * 10000) / 100}%)</p>
-        {r.lapseOn && <p className="mt-1 text-foreground">찾지 않으면 <span className="font-mono">{r.lapseOn}</span>쯤 청구권이 없어져요. {r.lapseRule}</p>}
+        {r.lapseOn && <p className="mt-1 text-foreground">찾지 않으면 <span className="tabular-nums">{r.lapseOn}</span>쯤 청구권이 없어져요. {r.lapseRule}</p>}
         <ul className="mt-2 space-y-2">{r.items.map((i, k) => <li key={k} className={TONE[i.tone]}>{i.text}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({i.cite})</span>}</li>)}</ul>
       </div>
       <p className="text-xs leading-5 text-muted-foreground">{DEPOSIT_NOTE} 기준일 {DEPOSIT_AS_OF}. 입력값은 서버로 보내지 않아요.</p>

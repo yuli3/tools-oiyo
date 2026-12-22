@@ -22,7 +22,7 @@ export default function YearEndPreview2026() {
           <ol className="space-y-3 rounded-md border border-border bg-card px-4 py-4 text-sm">
             {(mode === "easy" ? forMode(events, mode).concat(events.filter((e) => e.date == null).slice(0, 1)) : events).map((e) => (
               <li key={e.id}>
-                <p className="font-semibold"><span className="font-mono">{e.date ?? "날짜 공지 전"}</span><span className="ml-2 font-normal text-muted-foreground">{dday(e.daysLeft)}</span></p>
+                <p className="font-semibold"><span className="tabular-nums">{e.date ?? "날짜 공지 전"}</span><span className="ml-2 font-normal text-muted-foreground">{dday(e.daysLeft)}</span></p>
                 <p>{e.label}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({e.cite})</span>}</p>
                 {e.note && <p className="text-xs text-muted-foreground">{e.note}</p>}
               </li>

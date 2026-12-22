@@ -32,7 +32,7 @@ export default function UkTaxCalendar() {
         <ol className="space-y-3">
           {forMode(r.events, mode).map((e) => (
             <li key={e.id}>
-              <p className="font-semibold text-foreground"><span className="font-mono">{e.date ?? "Date to check"}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `${e.daysLeft} days left` : `${-e.daysLeft} days ago`}</span>}</p>
+              <p className="font-semibold text-foreground"><span className="tabular-nums">{e.date ?? "Date to check"}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `${e.daysLeft} days left` : `${-e.daysLeft} days ago`}</span>}</p>
               <p>{e.label} <span className="text-xs text-muted-foreground">({e.cite})</span></p>
             </li>
           ))}

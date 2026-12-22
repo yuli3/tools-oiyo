@@ -79,7 +79,7 @@ export default function LeaveBridge2027() {
         <span className="text-sm font-medium text-muted-foreground">한 번에 쓸 수 있는 연차</span>
         <div className="mt-1 flex items-center gap-3">
           <input type="range" min={1} max={10} value={budget} onChange={(e) => onBudget(Number(e.target.value))} className="min-h-11 flex-1 accent-primary" aria-label="연차 일수" />
-          <span className="w-12 text-right font-mono text-lg font-bold text-foreground">{budget}일</span>
+          <span className="w-12 text-right tabular-nums text-lg font-bold text-foreground">{budget}일</span>
         </div>
       </label>
 

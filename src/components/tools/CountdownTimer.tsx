@@ -246,7 +246,7 @@ const Stopwatch: React.FC<{ t: Labels }> = ({ t }) => {
     <div className="flex flex-col gap-6">
       {/* Display */}
       <div className="rounded-3xl bg-foreground p-4 sm:p-8 text-center select-none">
-        <p className="font-mono text-4xl sm:text-6xl font-black text-background tracking-tight">
+        <p className="tabular-nums text-4xl sm:text-6xl font-black text-background tracking-tight">
           {fmtStopwatch(elapsed)}
         </p>
         <p className="text-xs font-medium text-background/60 mt-2">{t.spaceHint}</p>
@@ -293,7 +293,7 @@ const Stopwatch: React.FC<{ t: Labels }> = ({ t }) => {
           </div>
           <div className="divide-y divide-border max-h-52 overflow-y-auto">
             {[...laps].reverse().map(lap => (
-              <div key={lap.lapNum} className="grid grid-cols-3 px-4 py-2.5 text-sm font-mono">
+              <div key={lap.lapNum} className="grid grid-cols-3 px-4 py-2.5 text-sm tabular-nums">
                 <span className="text-xs font-bold text-muted-foreground">{t.lapNum} {lap.lapNum}</span>
                 <span className="text-center font-medium">{fmtStopwatch(lap.lapMs)}</span>
                 <span className="text-right text-muted-foreground">{fmtStopwatch(lap.totalMs)}</span>
@@ -448,7 +448,7 @@ const Countdown: React.FC<{ t: Labels }> = ({ t }) => {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center select-none">
-            <p className={`font-mono text-3xl font-black ${finished ? "text-destructive animate-pulse" : ""}`}>
+            <p className={`tabular-nums text-3xl font-black ${finished ? "text-destructive animate-pulse" : ""}`}>
               {fmtCountdown(displayMs)}
             </p>
             {finished && <p className="text-xs font-black text-destructive mt-1">🔔</p>}

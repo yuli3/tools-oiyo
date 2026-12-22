@@ -50,7 +50,7 @@ export default function DisabilityBenefitEn() {
         )}
         {r.capped && <p className="mt-1 text-warning">Your average wage was replaced by the 2026 {r.capped === "max" ? `maximum of ${krw(WAGE_CAP_2026.max)}` : `minimum of ${krw(WAGE_CAP_2026.min)}`} a day.</p>}
         {r.advance.length > 0 && <p className="mt-1 text-muted-foreground">Pension advance (on request): {r.advance.map((a) => `half of the first ${a.years} year${a.years > 1 ? "s" : ""}, ${krw(a.amount)}`).join(" · ")}</p>}
-        {r.claimBy && <p className="mt-1 text-foreground">Claim by <span className="font-mono">{r.claimBy}</span> (5 years)</p>}
+        {r.claimBy && <p className="mt-1 text-foreground">Claim by <span className="tabular-nums">{r.claimBy}</span> (5 years)</p>}
       </div>
       {rows.length > 0 && (
         <VizLangProvider value={{ lang: "en", currency: "KRW" }}>

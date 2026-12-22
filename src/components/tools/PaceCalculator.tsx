@@ -89,15 +89,15 @@ export default function PaceCalculator({ locale }: Props) {
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             <div className="flex items-baseline justify-between rounded-md border border-border bg-background px-3 py-2">
               <span className="text-sm text-muted-foreground">{t.speed}</span>
-              <span className="font-mono font-semibold text-foreground">{speedKmh.toFixed(2)} km/h</span>
+              <span className="tabular-nums font-semibold text-foreground">{speedKmh.toFixed(2)} km/h</span>
             </div>
             <div className="flex items-baseline justify-between rounded-md border border-border bg-background px-3 py-2">
               <span className="text-sm text-muted-foreground">{t.speed}</span>
-              <span className="font-mono font-semibold text-foreground">{speedMph.toFixed(2)} mph</span>
+              <span className="tabular-nums font-semibold text-foreground">{speedMph.toFixed(2)} mph</span>
             </div>
             <div className="flex items-baseline justify-between rounded-md border border-border bg-background px-3 py-2">
               <span className="text-sm text-muted-foreground">{t.paceMile}</span>
-              <span className="font-mono font-semibold text-foreground">{fmtMS(paceSecPerMile)} /mi</span>
+              <span className="tabular-nums font-semibold text-foreground">{fmtMS(paceSecPerMile)} /mi</span>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export default function PaceCalculator({ locale }: Props) {
             {DISTANCES.map(([label, km]) => (
               <div key={label} className="flex items-baseline justify-between rounded-md border border-border bg-background px-3 py-2">
                 <span className="text-sm text-muted-foreground">{({Half: {ko:"하프",en:"Half marathon",ja:"ハーフ",zh:"半程马拉松",fr:"Semi-marathon",es:"Media maratón"},Full:{ko:"마라톤",en:"Marathon",ja:"マラソン",zh:"马拉松",fr:"Marathon",es:"Maratón"}})[label as "Half"|"Full"]?.[locale] ?? label}</span>
-                <span className="font-mono font-semibold text-foreground">{fmtHMS(paceSecPerKm * km)}</span>
+                <span className="tabular-nums font-semibold text-foreground">{fmtHMS(paceSecPerKm * km)}</span>
               </div>
             ))}
           </div>

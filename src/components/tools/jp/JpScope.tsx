@@ -13,7 +13,7 @@ export default function JpScope() {
         </li>
       ))}
     </ul>
-    <p className="text-sm">Claude で同じ計算を使う: <a href="/downloads/oiyo-jp-tax-guide-skill.zip" className="text-primary underline underline-offset-4">日本の税務・会計ガイド スキル（zip）</a>、MCP は <span className="break-all font-mono">https://api.oiyo.net/mcp</span> の <code>*_jp_*</code> ツール。</p>
+    <p className="text-sm">Claude で同じ計算を使う: <a href="/downloads/oiyo-jp-tax-guide-skill.zip" className="text-primary underline underline-offset-4">日本の税務・会計ガイド スキル（zip）</a>、MCP は <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span> の <code>*_jp_*</code> ツール。</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
     <div className="mt-3 overflow-x-auto">
       <table className="w-full text-right text-xs sm:text-sm">
         <thead><tr className="text-muted-foreground">{head.map((h) => <th key={h} className="py-1 pl-2 font-medium first:pl-0 first:text-left">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-border text-foreground">{r.map((c, j) => <td key={j} className="py-1 pl-2 font-mono first:pl-0 first:text-left">{typeof c === "number" ? won(c) : c}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-border text-foreground">{r.map((c, j) => <td key={j} className="py-1 pl-2 tabular-nums first:pl-0 first:text-left">{typeof c === "number" ? won(c) : c}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

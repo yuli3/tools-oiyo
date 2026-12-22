@@ -38,7 +38,7 @@ export default function FranchiseCheck() {
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">{list.some((i) => i.tone === "warn") ? "확인할 점이 있어요" : "기한을 날짜순으로 정리했어요"}</p>
         <ul className="mt-2 space-y-2">
-          {list.map((i) => <li key={i.id} className={TONE[i.tone]}>{i.date && <span className="font-mono">{i.date} </span>}{i.label}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({i.cite})</span>}</li>)}
+          {list.map((i) => <li key={i.id} className={TONE[i.tone]}>{i.date && <span className="tabular-nums">{i.date} </span>}{i.label}{mode === "expert" && <span className="text-xs text-muted-foreground"> ({i.cite})</span>}</li>)}
         </ul>
       </div>
       {rows.length > 0 && <DeadlineChart title="앞으로 남은 가맹계약 기한" caption="넣은 날짜로 센 기한 중 아직 지나지 않은 것만 그려요." rows={rows} />}

@@ -273,11 +273,11 @@ export default function UnlistedShareValuation() {
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-muted-foreground">1주당 평가액</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.perShare)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.perShare)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">{easy ? "값을 알고 싶은 주식 전체" : "보유 주식 평가액"}</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.total)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.total)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">
@@ -289,7 +289,7 @@ export default function UnlistedShareValuation() {
                 "순손익가치 / 순자산가치"
               )}
             </dt>
-            <dd className="font-mono text-base font-semibold text-foreground">
+            <dd className="tabular-nums text-base font-semibold text-foreground">
               {money(r.incomeValue)} / {money(r.assetValue)}
             </dd>
           </div>

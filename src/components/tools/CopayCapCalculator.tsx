@@ -98,12 +98,12 @@ export default function CopayCapCalculator() {
             {result.refund > 0 ? (
               <>
                 <p className="mt-1 text-sm text-muted-foreground">돌려받을 수 있는 금액(추정)</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(result.refund)} /></p>
+                <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(result.refund)} /></p>
               </>
             ) : (
               <>
                 <p className="mt-1 text-sm text-muted-foreground">아직 상한액에 닿지 않았어요. 남은 금액</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(result.remaining)} /></p>
+                <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(result.remaining)} /></p>
               </>
             )}
             <ResultSteps
@@ -138,8 +138,8 @@ export default function CopayCapCalculator() {
               {CAP_GROUPS.map((g) => (
                 <tr key={g} className={g === group ? "bg-muted font-semibold text-foreground" : "text-foreground"}>
                   <td className="py-2 pr-3">{CAP_GROUP_LABEL[g]}</td>
-                  <td className="py-2 pr-3 font-mono">{man(COPAY_CAP_2026[g].general)}</td>
-                  <td className="py-2 font-mono">{man(COPAY_CAP_2026[g].longStay)}</td>
+                  <td className="py-2 pr-3 tabular-nums">{man(COPAY_CAP_2026[g].general)}</td>
+                  <td className="py-2 tabular-nums">{man(COPAY_CAP_2026[g].longStay)}</td>
                 </tr>
               ))}
             </tbody>

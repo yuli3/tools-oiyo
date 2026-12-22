@@ -30,7 +30,7 @@ export default function UsTaxCalendar() {
         <ol className="space-y-3">
           {forMode(r.events, mode).map((e) => (
             <li key={e.id}>
-              <p className="font-semibold text-foreground"><span className="font-mono">{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `${e.daysLeft} days left` : `${-e.daysLeft} days ago`}</span>}</p>
+              <p className="font-semibold text-foreground"><span className="tabular-nums">{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `${e.daysLeft} days left` : `${-e.daysLeft} days ago`}</span>}</p>
               <p>{e.label}{e.date !== e.nominal && <span className="text-muted-foreground"> (normally {e.nominal}; moved for a weekend or legal holiday)</span>} <span className="text-xs text-muted-foreground">({e.cite})</span></p>
             </li>
           ))}

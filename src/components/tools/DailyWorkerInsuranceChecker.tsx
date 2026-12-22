@@ -81,18 +81,18 @@ export default function DailyWorkerInsuranceChecker() {
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{row.reason}</p>
-                  {row.employeeDeduction > 0 && <p className="mt-1 font-mono text-sm text-foreground">근로자 부담 약 {won(row.employeeDeduction)}</p>}
+                  {row.employeeDeduction > 0 && <p className="mt-1 tabular-nums text-sm text-foreground">근로자 부담 약 {won(row.employeeDeduction)}</p>}
                 </li>
               ))}
             </ul>
             <dl className="mt-2 grid grid-cols-2 gap-3 border-t border-border pt-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">4대보험 근로자 부담 합계</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(deductions)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(deductions)}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">원천세 (소득세+지방세, 한 달)</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(monthTax)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(monthTax)}</dd>
               </div>
             </dl>
             <ResultSteps

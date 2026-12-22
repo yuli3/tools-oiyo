@@ -51,7 +51,7 @@ export default function UsPenalty() {
         <ChoiceChips<Kind> legend="Notice type" value={x.kind} options={[{ value: "deficiency", label: "Notice of deficiency (90-day letter)" }, { value: "cdp", label: "Collection due process notice" }]} onChange={(v) => upd({ kind: v })} />
         {x.kind === "deficiency" && <ChoiceChips<YN> legend="Addressed to you outside the United States?" value={x.abroad} options={[{ value: "y", label: "Yes" }, { value: "n", label: "No" }]} onChange={(v) => upd({ abroad: v })} />}
         <DateField label="Date on the notice" value={x.notice} onChange={(v) => upd({ notice: v })} />
-        {ap.length > 0 && <ul className="space-y-2">{ap.map((a) => <li key={a.id}><span className="font-mono font-semibold">{a.date}</span> {a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>}
+        {ap.length > 0 && <ul className="space-y-2">{ap.map((a) => <li key={a.id}><span className="tabular-nums font-semibold">{a.date}</span> {a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>}
         <p className="text-xs text-muted-foreground">The last day printed on a notice of deficiency controls if it is later.</p>
       </section>
       <p className="text-xs leading-5 text-muted-foreground">{US_TAX_NOTE} As of {US_TAX_AS_OF}.</p>

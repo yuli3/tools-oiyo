@@ -61,7 +61,7 @@ export default function SimplifiedPdfImport({ onApply, note }: { onApply: (fill:
           <>
             <p className="text-sm text-muted-foreground">{res.year ? `${res.year}년 귀속 · ` : ""}서식 {res.forms.length}종 · {res.people}명 자료</p>
             <ul className="grid gap-1 text-sm sm:grid-cols-2">
-              {rows.map(([k, v]) => <li key={k} className="flex justify-between gap-2 rounded-md bg-background px-3 py-1"><span>{LABEL[k]}</span><span className="font-mono font-semibold tabular-nums">{won(v)}</span></li>)}
+              {rows.map(([k, v]) => <li key={k} className="flex justify-between gap-2 rounded-md bg-background px-3 py-1"><span>{LABEL[k]}</span><span className="tabular-nums font-semibold ">{won(v)}</span></li>)}
             </ul>
             <button type="button" onClick={() => { onApply(withZeros(res.fill)); setDone(true); }} className="min-h-11 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground">{done ? "칸에 넣었어요" : "이 금액을 계산기 칸에 넣기"}</button>
             {note && <p className="text-xs text-foreground">{note}</p>}

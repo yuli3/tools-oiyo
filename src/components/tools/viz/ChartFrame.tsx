@@ -39,7 +39,7 @@ export default function ChartFrame({ title, caption, table, children }: Props) {
               {rows.map((r, i) => (
                 <tr key={i} className="border-t border-border">
                   {r.map((c, j) => (
-                    <td key={j} className="p-1 font-mono text-muted-foreground">
+                    <td key={j} className="p-1 tabular-nums text-muted-foreground">
                       {c}
                     </td>
                   ))}

@@ -155,7 +155,7 @@ export default function BlackFridayCart({ lang }: { lang: WL }) {
                 <NumberField label={t.sale} value={Math.round(it.pct * 100)} onChange={(v) => setItem(i, { pct: v / 100 })} suffix="%" step={5} min={0} />
                 <div className="flex flex-col justify-end text-sm text-muted-foreground">
                   <span>→</span>
-                  <span className="font-mono text-base font-semibold text-foreground">{m(salePrice(it))}</span>
+                  <span className="tabular-nums text-base font-semibold text-foreground">{m(salePrice(it))}</span>
                 </div>
               </div>
             </li>
@@ -201,7 +201,7 @@ export default function BlackFridayCart({ lang }: { lang: WL }) {
             {[[t.pay, m(r.total)], [t.saved, m(r.saved)], [t.eff, pc(r.effective)]].map(([k, v]) => (
               <div key={k} className="rounded-lg border border-border bg-background p-2">
                 <dt className="text-xs text-muted-foreground">{k}</dt>
-                <dd className="mt-1 font-mono text-base font-bold text-foreground sm:text-lg">{v}</dd>
+                <dd className="mt-1 tabular-nums text-base font-bold text-foreground sm:text-lg">{v}</dd>
               </div>
             ))}
           </dl>

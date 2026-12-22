@@ -15,7 +15,7 @@ export default function SelfRegistration() {
   const upd = (p: Partial<typeof x>) => { setX({ ...x, ...p }); track("tool_calculate", { tool_id: TOOL_ID }, true); };
   const calc = (price: number) => selfRegistrationCost({ price: price * 10_000, standardPrice: (x.price ? (x.standard * price) / x.price : x.standard) * 10_000, metro: x.metro, houses: x.houses, regulated: x.regulated, over85: x.over85, method: x.method, bondDiscount: x.discount / 100, other: x.other * 10_000, agentFee: x.agent * 10_000 });
   const r = selfRegistrationCost({ price: x.price * 10_000, standardPrice: x.standard * 10_000, metro: x.metro, houses: x.houses, regulated: x.regulated, over85: x.over85, method: x.method, bondDiscount: x.discount / 100, other: x.other * 10_000, agentFee: x.agent * 10_000 });
-  const row = (label: string, v: number, note = "") => <li className="flex justify-between gap-3"><span>{label}{note && <span className="text-xs text-muted-foreground"> {note}</span>}</span><span className="font-mono">{won(v)}</span></li>;
+  const row = (label: string, v: number, note = "") => <li className="flex justify-between gap-3"><span>{label}{note && <span className="text-xs text-muted-foreground"> {note}</span>}</span><span className="tabular-nums">{won(v)}</span></li>;
   return (
     <CurveShell
       toolId={TOOL_ID}

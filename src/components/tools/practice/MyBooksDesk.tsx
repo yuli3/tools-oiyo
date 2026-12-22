@@ -217,7 +217,7 @@ export default function MyBooksDesk() {
               ].map(([k, v]) => (
                 <div key={k} className="rounded-md border border-border bg-background p-3">
                   <p className="text-xs text-muted-foreground">{k}</p>
-                  <p className="font-mono text-base font-semibold text-foreground">{v}</p>
+                  <p className="tabular-nums text-base font-semibold text-foreground">{v}</p>
                 </div>
               ))}
             </div>
@@ -232,13 +232,13 @@ export default function MyBooksDesk() {
                 <li key={m.month} className="rounded-md border border-border bg-background p-3 text-sm">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-semibold text-foreground">{m.month.replace("-", "년 ")}월</p>
-                    <p className="font-mono font-semibold text-foreground">{m.net >= 0 ? "+" : "−"}{won(Math.abs(m.net))}</p>
+                    <p className="tabular-nums font-semibold text-foreground">{m.net >= 0 ? "+" : "−"}{won(Math.abs(m.net))}</p>
                   </div>
                   <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted-foreground sm:grid-cols-4">
-                    <div><dt>들어온 돈</dt><dd className="font-mono text-foreground">{won(m.bankIn)}</dd></div>
-                    <div><dt>나간 돈</dt><dd className="font-mono text-foreground">{won(m.bankOut)}</dd></div>
-                    <div><dt>카드로 쓴 돈</dt><dd className="font-mono text-foreground">{won(m.cardUse)}</dd></div>
-                    <div><dt>쓴 돈(경비 후보)</dt><dd className="font-mono text-foreground">{won(m.spend)}</dd></div>
+                    <div><dt>들어온 돈</dt><dd className="tabular-nums text-foreground">{won(m.bankIn)}</dd></div>
+                    <div><dt>나간 돈</dt><dd className="tabular-nums text-foreground">{won(m.bankOut)}</dd></div>
+                    <div><dt>카드로 쓴 돈</dt><dd className="tabular-nums text-foreground">{won(m.cardUse)}</dd></div>
+                    <div><dt>쓴 돈(경비 후보)</dt><dd className="tabular-nums text-foreground">{won(m.spend)}</dd></div>
                   </dl>
                   {m.top.length > 0 && <p className="mt-2 text-xs text-muted-foreground">많이 쓴 곳: {m.top.map((t) => `${t.account} ${won(t.amount)}`).join(" · ")}</p>}
                 </li>
@@ -260,7 +260,7 @@ export default function MyBooksDesk() {
                   <li key={key} className="rounded-md border border-border bg-background p-3 text-sm">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-semibold text-foreground">{l.date} · {l.memo || "(내용 없음)"}</p>
-                      <p className="font-mono text-foreground">{l.outflow ? "−" : "+"}{won(l.amount)}{l.vat ? ` (부가세 ${won(l.vat)})` : ""}</p>
+                      <p className="tabular-nums text-foreground">{l.outflow ? "−" : "+"}{won(l.amount)}{l.vat ? ` (부가세 ${won(l.vat)})` : ""}</p>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <span>{l.source === "card" ? "카드" : "통장"}</span>
@@ -291,10 +291,10 @@ export default function MyBooksDesk() {
                 <li key={v.period} className="rounded-md border border-border bg-background p-3 text-sm">
                   <p className="font-semibold text-foreground">{v.period}</p>
                   <dl className="mt-2 space-y-1 text-xs text-muted-foreground">
-                    <div className="flex justify-between gap-2"><dt>카드 매입세액 공제 후보 ({v.cardN}건)</dt><dd className="font-mono text-foreground">{won(v.cardVat)}</dd></div>
-                    <div className="flex justify-between gap-2"><dt>공제되지 않는 카드 사용 ({v.nondeductibleN}건)</dt><dd className="font-mono text-foreground">{won(v.nondeductibleAmount)}</dd></div>
-                    <div className="flex justify-between gap-2"><dt>세금계산서를 받았는지 볼 계좌이체 ({v.invoiceCheckN}건)</dt><dd className="font-mono text-foreground">{won(v.invoiceCheckAmount)}</dd></div>
-                    <div className="flex justify-between gap-2"><dt>매출 대금으로 보이는 입금 ({v.inflowN}건)</dt><dd className="font-mono text-foreground">{won(v.inflowAmount)}</dd></div>
+                    <div className="flex justify-between gap-2"><dt>카드 매입세액 공제 후보 ({v.cardN}건)</dt><dd className="tabular-nums text-foreground">{won(v.cardVat)}</dd></div>
+                    <div className="flex justify-between gap-2"><dt>공제되지 않는 카드 사용 ({v.nondeductibleN}건)</dt><dd className="tabular-nums text-foreground">{won(v.nondeductibleAmount)}</dd></div>
+                    <div className="flex justify-between gap-2"><dt>세금계산서를 받았는지 볼 계좌이체 ({v.invoiceCheckN}건)</dt><dd className="tabular-nums text-foreground">{won(v.invoiceCheckAmount)}</dd></div>
+                    <div className="flex justify-between gap-2"><dt>매출 대금으로 보이는 입금 ({v.inflowN}건)</dt><dd className="tabular-nums text-foreground">{won(v.inflowAmount)}</dd></div>
                   </dl>
                 </li>
               ))}
@@ -311,14 +311,14 @@ export default function MyBooksDesk() {
                 <li key={y.year} className="rounded-md border border-border bg-background p-3 text-sm">
                   <p className="font-semibold text-foreground">{y.year}년</p>
                   <dl className="mt-2 space-y-1 text-xs text-muted-foreground">
-                    <div className="flex justify-between gap-2"><dt>매출 대금으로 보이는 입금</dt><dd className="font-mono text-foreground">{won(y.salesLike)}</dd></div>
-                    <div className="flex justify-between gap-2"><dt>쓴 돈(경비 후보)</dt><dd className="font-mono text-foreground">{won(y.spend)}</dd></div>
-                    {y.unclassifiedN > 0 && <div className="flex justify-between gap-2"><dt>계정을 못 정한 지출 ({y.unclassifiedN}건)</dt><dd className="font-mono text-foreground">{won(y.unclassifiedAmount)}</dd></div>}
+                    <div className="flex justify-between gap-2"><dt>매출 대금으로 보이는 입금</dt><dd className="tabular-nums text-foreground">{won(y.salesLike)}</dd></div>
+                    <div className="flex justify-between gap-2"><dt>쓴 돈(경비 후보)</dt><dd className="tabular-nums text-foreground">{won(y.spend)}</dd></div>
+                    {y.unclassifiedN > 0 && <div className="flex justify-between gap-2"><dt>계정을 못 정한 지출 ({y.unclassifiedN}건)</dt><dd className="tabular-nums text-foreground">{won(y.unclassifiedAmount)}</dd></div>}
                   </dl>
                   {!easy && (
                     <ul className="mt-2 space-y-0.5 border-t border-border pt-2 text-xs text-muted-foreground">
                       {y.spendByAccount.map((a) => (
-                        <li key={a.account} className="flex justify-between gap-2"><span>{a.account} ({a.n}건)</span><span className="font-mono text-foreground">{won(a.amount)}</span></li>
+                        <li key={a.account} className="flex justify-between gap-2"><span>{a.account} ({a.n}건)</span><span className="tabular-nums text-foreground">{won(a.amount)}</span></li>
                       ))}
                     </ul>
                   )}

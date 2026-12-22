@@ -70,7 +70,7 @@ export default function HeartRateCalculator({ locale }: Props) {
         <>
           <div className="mt-6 rounded-md border border-primary bg-muted px-3 py-4 text-center">
             <p className="text-xs font-medium text-muted-foreground">{t.maxHr}</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-primary">{r(maxHr)} <span className="text-sm font-normal text-muted-foreground">{t.bpm}</span></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-primary">{r(maxHr)} <span className="text-sm font-normal text-muted-foreground">{t.bpm}</span></p>
             <p className="mt-1 text-xs text-muted-foreground">{t.method}</p>
           </div>
           <p className="mt-4 mb-2 text-sm font-medium text-muted-foreground">{t.zones}</p>
@@ -78,7 +78,7 @@ export default function HeartRateCalculator({ locale }: Props) {
             {ZONES.map(([lo, hi], i) => (
               <div key={i} className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
                 <span className="text-muted-foreground">{t.zoneNames[i]}</span>
-                <span className="font-mono font-semibold text-foreground">{r(zoneBpm(lo))}–{r(zoneBpm(hi))} {t.bpm}</span>
+                <span className="tabular-nums font-semibold text-foreground">{r(zoneBpm(lo))}–{r(zoneBpm(hi))} {t.bpm}</span>
               </div>
             ))}
           </div>

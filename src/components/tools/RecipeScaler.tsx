@@ -73,7 +73,7 @@ export default function RecipeScaler({ locale }: Props) {
         </label>
         <div className="flex flex-col justify-end">
           <span className="text-sm font-medium text-muted-foreground">{t.factor}</span>
-          <span className="mt-1 font-mono text-lg font-bold text-primary">{factor === null ? "—" : `×${round(factor)}`}</span>
+          <span className="mt-1 tabular-nums text-lg font-bold text-primary">{factor === null ? "—" : `×${round(factor)}`}</span>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export default function RecipeScaler({ locale }: Props) {
             <input type="number" inputMode="decimal" aria-label={t.amount} value={it.amount} onChange={(e) => update(i, "amount", e.target.value)} className={inputCls} />
             <input aria-label={t.unit} value={it.unit} onChange={(e) => update(i, "unit", e.target.value)} className={inputCls} />
             <span className="flex items-center gap-2">
-              <span className="font-mono font-semibold text-foreground">
+              <span className="tabular-nums font-semibold text-foreground">
                 {recipeAmount(it.amount, factor) !== null ? `${recipeAmount(it.amount, factor)} ${it.unit}` : "—"}
               </span>
               <button type="button" onClick={() => remove(i)} aria-label={t.remove} className="text-muted-foreground hover:text-destructive">

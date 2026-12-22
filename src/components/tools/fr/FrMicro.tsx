@@ -40,7 +40,7 @@ export default function FrMicro() {
       <ChoiceChips<YN> legend="Option pour le versement libératoire ?" value={x.vl} options={[{ value: "y", label: "Oui" }, { value: "n", label: "Non" }]} onChange={(v) => upd({ vl: v })} />
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">Environ {eur(r.net)} restent sur {eur(x.ca)} (estimation), {Math.round(r.rate * 100)} % de prélèvements</p>
-        <ul className="mt-3 space-y-2">{bars.map((b) => <li key={b.l}><div className="flex justify-between gap-2"><span>{b.l}</span><span className="font-mono">{eur(b.v)}</span></div><progress className="mt-1 h-2 w-full accent-(--primary)" max={Math.max(1, x.ca)} value={b.v} aria-label={b.l} /></li>)}</ul>
+        <ul className="mt-3 space-y-2">{bars.map((b) => <li key={b.l}><div className="flex justify-between gap-2"><span>{b.l}</span><span className="tabular-nums">{eur(b.v)}</span></div><progress className="mt-1 h-2 w-full accent-(--primary)" max={Math.max(1, x.ca)} value={b.v} aria-label={b.l} /></li>)}</ul>
         <Items items={r.items} />
       </div>
       <p className="text-xs leading-5 text-muted-foreground">{FR_TAX_NOTE} À jour au {FR_TAX_AS_OF}.</p>

@@ -73,11 +73,11 @@ export default function NumberSorter({ locale }: { locale: Locale }) {
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <h3 className="font-semibold text-foreground">{t.result}</h3>
-          <p className="mt-3 min-h-12 break-words rounded-lg bg-muted px-3 py-2 font-mono text-sm font-semibold text-primary">{data.sorted.length ? data.sorted.map(formatNumber).join(", ") : t.empty}</p>
+          <p className="mt-3 min-h-12 break-words rounded-lg bg-muted px-3 py-2 tabular-nums text-sm font-semibold text-primary">{data.sorted.length ? data.sorted.map(formatNumber).join(", ") : t.empty}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <h3 className="font-semibold text-foreground">{t.stats}</h3>
-          <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">{statItems.map(([label, value]) => <div key={label} className="rounded-lg bg-background p-3"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-all font-mono text-sm font-bold text-foreground">{value}</dd></div>)}</dl>
+          <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">{statItems.map(([label, value]) => <div key={label} className="rounded-lg bg-background p-3"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-all tabular-nums text-sm font-bold text-foreground">{value}</dd></div>)}</dl>
         </div>
       </div>
     </ToolPanel>

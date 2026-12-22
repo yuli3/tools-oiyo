@@ -53,7 +53,7 @@ export default function JpConsumptionTax() {
           <ul className="mt-3 space-y-2">
             {r.methods.map((m) => (
               <li key={m.id} className={m.id === r.best ? "font-semibold text-success" : m.ok ? "text-foreground" : "text-muted-foreground"}>
-                {m.label}: <span className="font-mono">{yen(m.tax)}</span> <span className="text-xs">（{m.ok ? "使える" : "使えない"}・{m.why}）</span>
+                {m.label}: <span className="tabular-nums">{yen(m.tax)}</span> <span className="text-xs">（{m.ok ? "使える" : "使えない"}・{m.why}）</span>
               </li>
             ))}
           </ul>

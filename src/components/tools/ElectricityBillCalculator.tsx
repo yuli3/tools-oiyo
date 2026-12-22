@@ -97,19 +97,19 @@ export default function ElectricityBillCalculator() {
           ) : (
             <div className="rounded-md border border-border bg-background px-4 py-4">
               <p className="text-sm text-muted-foreground">예상 청구액 ({SEASON_LABEL[season]}, {bill.tier}단계)</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(bill.total)} /></p>
+              <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(bill.total)} /></p>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <dt className="text-muted-foreground">전기요금계</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(bill.subtotal)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(bill.subtotal)}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">부가세</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(bill.vat)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(bill.vat)}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">전력기금</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(bill.fund)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(bill.fund)}</dd>
                 </div>
               </dl>
               {nextLimit !== undefined && (
@@ -155,7 +155,7 @@ export default function ElectricityBillCalculator() {
         {bill && withAppliance && (
           <div aria-live="polite" className="mt-4 rounded-md border border-border bg-background px-4 py-3">
             <p className="text-sm text-muted-foreground">이 기기 때문에 늘어나는 요금</p>
-            <p className="mt-1 font-mono text-2xl font-bold text-foreground">+{won(added)}</p>
+            <p className="mt-1 tabular-nums text-2xl font-bold text-foreground">+{won(added)}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {watts}W × {hours}시간 × {days}일 = {kwhText(extraKwh)}. 사용량이 {kwh}kWh에서 {kwhText(kwh + extraKwh)}로 늘어 청구액이 {won(bill.total)}에서 {won(withAppliance.total)}이 됩니다
               {withAppliance.tier > bill.tier ? `. ${withAppliance.tier}단계로 넘어갔습니다.` : "."}

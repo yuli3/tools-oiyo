@@ -99,7 +99,7 @@ export function RangeField({ label, value, min, max, step = 1, onChange, format 
     <label className="block border-t border-border py-2">
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-sm text-muted-foreground">{label}</span>
-        <span className="font-mono text-sm font-semibold text-foreground">{format(value)}</span>
+        <span className="tabular-nums text-sm font-semibold text-foreground">{format(value)}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, value))} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 h-11 w-full cursor-pointer accent-primary" />
     </label>

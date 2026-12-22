@@ -17,13 +17,13 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>
@@ -95,7 +95,7 @@ export function SgCalendar() {
       <ol className="divide-y divide-border rounded-md border border-border bg-card text-sm">
         {r.rows.map((d) => (
           <li key={d.date + d.what} className={`flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:gap-4 ${d.passed ? "text-muted-foreground" : "text-foreground"}`}>
-            <span className="w-28 shrink-0 font-mono font-semibold">{day(d.date)}</span>
+            <span className="w-28 shrink-0 tabular-nums font-semibold">{day(d.date)}</span>
             <span className="flex-1">{d.what}</span>
             <span className="text-xs text-muted-foreground">{TYPE_LABEL[d.type]}{d.passed ? " · passed" : ""}</span>
           </li>

@@ -43,7 +43,7 @@ export default function IpDeadlines() {
             <ul className="mt-2 space-y-2">
               {list.map((d) => (
                 <li key={d.id} className={(d.daysLeft ?? 0) < 0 ? "text-muted-foreground line-through" : "text-foreground"}>
-                  <span className="font-mono">{d.due}</span> {d.label} {(d.daysLeft ?? 0) >= 0 ? `(D-${d.daysLeft})` : "(지남)"}{d.shifted ? " · 휴일이라 미뤄짐" : ""}
+                  <span className="tabular-nums">{d.due}</span> {d.label} {(d.daysLeft ?? 0) >= 0 ? `(D-${d.daysLeft})` : "(지남)"}{d.shifted ? " · 휴일이라 미뤄짐" : ""}
                   {(mode === "expert" || d.note) && <span className="block text-xs text-muted-foreground">{mode === "expert" ? d.cite : ""}{mode === "expert" && d.note ? " · " : ""}{d.note ?? ""}</span>}
                 </li>
               ))}

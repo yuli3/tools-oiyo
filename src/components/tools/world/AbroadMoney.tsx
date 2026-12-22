@@ -16,27 +16,27 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>
 );
 const Note = () => <p className="text-xs leading-5 text-muted-foreground">{ABROAD_NOTE} What you type stays in your browser. Updated: {ABROAD_AS_OF}.</p>;
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
-  <section className="space-y-3 rounded-md border border-border bg-card px-4 py-4">
-    <h2 className="text-base font-semibold text-foreground"><span className="mr-2 font-mono text-muted-foreground">{n}</span>{title}</h2>
+  <section className="space-y-3 border-t border-border pt-4">
+    <h2 className="text-base font-semibold text-foreground"><span className="mr-2 tabular-nums text-muted-foreground">{n}</span>{title}</h2>
     {children}
   </section>
 );
 const Bar = ({ label, value, max, unit }: { label: string; value: number; max: number; unit?: string }) => (
   <div>
-    <div className="flex justify-between gap-3 text-sm"><span className="text-muted-foreground">{label}</span><span className="font-mono font-semibold text-foreground">{value.toLocaleString("en-US")} / {max.toLocaleString("en-US")}{unit ? ` ${unit}` : ""}</span></div>
+    <div className="flex justify-between gap-3 text-sm"><span className="text-muted-foreground">{label}</span><span className="tabular-nums font-semibold text-foreground">{value.toLocaleString("en-US")} / {max.toLocaleString("en-US")}{unit ? ` ${unit}` : ""}</span></div>
     <progress className="mt-1 h-2 w-full" value={Math.min(value, max)} max={max || 1} aria-label={`${label}: ${value} of ${max}`} />
   </div>
 );
@@ -69,7 +69,7 @@ export function AuResidency() {
         {x.domicile === "y" && <ChoiceChips<YN> legend="Is your permanent place of abode outside Australia?" value={x.permanentAbroad} options={YES_NO} onChange={(v) => upd({ permanentAbroad: v })} />}
         <ChoiceChips<YN> legend="Are you an Australian Government employee overseas in the CSS or PSS super scheme (or their spouse or child under 16)?" value={x.cwSuper} options={YES_NO} onChange={(v) => upd({ cwSuper: v })} />
       </Step>
-      <div className="rounded-md border border-border bg-card px-4 py-4"><Bar label="Days against half the income year" value={r.days} max={183} unit="days" /></div>
+      <div className="py-1"><Bar label="Days against half the income year" value={r.days} max={183} unit="days" /></div>
       <Card title={title} items={r.items} />
       <Note />
     </div>
@@ -90,7 +90,7 @@ export function CaResidency() {
         <ChoiceChips<YN> legend="Are you a resident of another country under its tax treaty with Canada?" value={x.treaty} options={YES_NO} onChange={(v) => upd({ treaty: v })} />
         {x.ties === "n" && <ChoiceChips<YN> legend="Did you live abroad as a government employee, Canadian Forces member or on a Global Affairs Canada program?" value={x.gov} options={YES_NO} onChange={(v) => upd({ gov: v })} />}
       </Step>
-      <div className="rounded-md border border-border bg-card px-4 py-4"><Bar label="Days against the 183-day line" value={r.days} max={183} unit="days" /></div>
+      <div className="py-1"><Bar label="Days against the 183-day line" value={r.days} max={183} unit="days" /></div>
       <Card title={title} items={r.items} />
       <Note />
     </div>
@@ -114,7 +114,7 @@ export function UsFeie() {
         <Big label="You can exclude" value={usd(r.exclusion)} />
         <Big label="Still taxable" value={usd(r.stillTaxable)} />
       </div>
-      <div className="rounded-md border border-border bg-card px-4 py-4"><Bar label="Income against your maximum ($)" value={Math.round(x.income)} max={r.prorated} /></div>
+      <div className="py-1"><Bar label="Income against your maximum ($)" value={Math.round(x.income)} max={r.prorated} /></div>
       <Card title={`Maximum for your days: ${usd(r.prorated)}`} items={r.items} />
       <Note />
     </div>
@@ -168,7 +168,7 @@ export function UkStatePensionAbroad() {
         <Big label="Yearly increase there" value={r.increases ? "Yes" : "No"} />
         <Big label="Years counted toward the 10-year minimum" value={String(r.totalForEligibility)} />
       </div>
-      <div className="rounded-md border border-border bg-card px-4 py-4"><Bar label="Years against the minimum" value={r.totalForEligibility} max={10} unit="years" /></div>
+      <div className="py-1"><Bar label="Years against the minimum" value={r.totalForEligibility} max={10} unit="years" /></div>
       <Card title={r.increases ? "Your pension usually goes up each year there" : "Your pension is frozen while you live there"} items={r.items} />
       <Note />
     </div>
@@ -193,7 +193,7 @@ export function CaOasAbroad() {
         <Big label="OAS a month, at most" value={cad(r.monthly)} />
         <Big label={r.afterTax == null ? "Non-resident tax" : "After non-resident tax"} value={r.afterTax == null ? (x.outside === "y" ? "Up to 25%" : "None") : cad(r.afterTax)} />
       </div>
-      <div className="rounded-md border border-border bg-card px-4 py-4"><Bar label="Years against the full 40" value={Math.min(40, r.years)} max={40} unit="years" /></div>
+      <div className="py-1"><Bar label="Years against the full 40" value={Math.min(40, r.years)} max={40} unit="years" /></div>
       <Card title={r.eligible ? `You meet the ${r.minimumYears}-year minimum` : `Under the ${r.minimumYears}-year minimum`} items={r.items} />
       <Note />
     </div>

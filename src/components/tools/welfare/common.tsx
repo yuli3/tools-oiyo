@@ -89,7 +89,7 @@ export function ResultCard({ headline, reasons, easy, stats, children }: { headl
         {stats.map((s) => (
           <div key={s.label}>
             <dt className="text-muted-foreground">{s.label}</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{s.value}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{s.value}</dd>
           </div>
         ))}
       </dl>

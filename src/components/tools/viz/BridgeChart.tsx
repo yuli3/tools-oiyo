@@ -28,7 +28,7 @@ export default function BridgeChart({ title, caption, steps, format }: Props) {
           <li key={i}>
             <div className="flex items-baseline justify-between gap-2 text-xs">
               <span className={b.kind === "total" ? "font-semibold text-foreground" : "text-muted-foreground"}>{b.label}</span>
-              <span className={"font-mono " + (b.kind === "total" ? "font-semibold text-foreground" : "text-muted-foreground")}>
+              <span className={"tabular-nums " + (b.kind === "total" ? "font-semibold text-foreground" : "text-muted-foreground")}>
                 {b.kind === "total" ? format(b.value) : `${b.value >= 0 ? "+" : "−"}${format(Math.abs(b.value))}`}
               </span>
             </div>

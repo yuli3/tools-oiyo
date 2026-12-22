@@ -81,19 +81,19 @@ export default function YouthFutureSavingsCalculator() {
           ) : (
             <div className="rounded-md border border-border bg-background px-4 py-4">
               <p className="text-sm text-muted-foreground">3년 만기 예상 수령액 ({KIND_LABEL[kind]}, 세금 없음)</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
+              <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <dt className="text-muted-foreground">낸 원금</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(r.principal)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(r.principal)}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">이자</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(r.interest)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(r.interest)}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">정부기여금</dt>
-                  <dd className="font-mono font-semibold text-foreground">{won(r.contribution)}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{won(r.contribution)}</dd>
                 </div>
               </dl>
               <p className="mt-3 text-sm text-muted-foreground">

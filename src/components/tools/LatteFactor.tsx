@@ -47,12 +47,12 @@ export default function LatteFactor({ locale }: { locale: Locale }) {
         <label className="block text-sm font-medium">{t.rate}<input className={field} inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
       </section>
       <section className="rounded-2xl border border-border bg-muted p-4">
-        <p className="flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.monthly}</span><span className="font-mono font-bold">{money(rows[0].monthly)}</span></p>
+        <p className="flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.monthly}</span><span className="tabular-nums font-bold">{money(rows[0].monthly)}</span></p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {rows.map((row) => (
             <div key={row.y} className="min-w-0 rounded-xl border border-border bg-background p-3">
               <p className="text-sm font-semibold">{t.after.replace('{n}', String(row.y))}</p>
-              <p className="truncate font-mono text-xl font-extrabold text-primary">{money(row.total)}</p>
+              <p className="truncate tabular-nums text-xl font-extrabold text-primary">{money(row.total)}</p>
               <p className="mt-1 truncate text-xs text-muted-foreground">{t.paid} {money(row.principal)} · {t.growth} {money(row.growth)}</p>
             </div>
           ))}

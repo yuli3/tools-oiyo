@@ -147,23 +147,23 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
             hasExample={s.hasExample}
             hasGuess={s.hasGuess}
           />
+          {/* 2026-12-22 OIYO 결 3절 「숫자는 하나만 크게」: 첫 지표만 크게, 나머지는 한 줄 작은 값. */}
           {metrics.length > 0 && (
-            <dl className="grid gap-3 text-sm sm:grid-cols-3">
-              {metrics.map((m, i) => (
-                <div key={i}>
-                  <dt className="text-muted-foreground">{m.label}</dt>
-                  <dd
-                    className={
-                      "font-mono text-xl font-bold tabular-nums " +
-                      (m.tone === "primary"
-                        ? "text-primary"
-                        : "text-foreground")
-                    }
-                  >
-                    {m.value}
-                  </dd>
+            <dl className="space-y-3 text-sm">
+              <div>
+                <dt className="text-muted-foreground">{metrics[0].label}</dt>
+                <dd className="text-3xl font-bold tabular-nums text-primary">{metrics[0].value}</dd>
+              </div>
+              {metrics.length > 1 && (
+                <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-3">
+                  {metrics.slice(1).map((m, i) => (
+                    <div key={i}>
+                      <dt className="text-muted-foreground">{m.label}</dt>
+                      <dd className="text-base font-semibold tabular-nums text-foreground">{m.value}</dd>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </dl>
           )}
           </div>

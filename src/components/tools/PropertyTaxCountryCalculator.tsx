@@ -22,9 +22,9 @@ const fmt = (locale: string, currency: string, n: number, digits = 0) =>
 
 function Result({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-md border border-border bg-background px-4 py-3">
+    <div className="rounded-md bg-muted/60 px-4 py-3">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+      <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
       {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
     </div>
   );
@@ -94,7 +94,7 @@ function China() {
   const yuan = (n: number) => fmt("zh-CN", "CNY", n, 2);
   return (
     <>
-      <div className="rounded-md border border-border bg-background px-4 py-3">
+      <div className="rounded-md bg-muted/60 px-4 py-3">
         <p className="text-base font-bold text-foreground">中国目前没有普遍征收的个人住房持有税</p>
         <p className="mt-1 text-sm text-muted-foreground">《房产税暂行条例》第5条对个人所有的非营业用房产免征房产税。只有2011年起的上海、重庆两地试点对部分个人住房征税。下面按上海试点（沪府发〔2011〕3号）计算；重庆试点主要针对独栋别墅和高档住房，规则不同。</p>
       </div>

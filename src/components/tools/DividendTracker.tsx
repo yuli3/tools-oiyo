@@ -126,7 +126,7 @@ export default function DividendTracker({ locale }: { locale: Locale }) {
               <label className="block text-sm font-medium">{t.tax}<input className={field} inputMode="decimal" value={h.taxPct} onChange={(e) => set(h.id, 'taxPct', e.target.value)} /></label>
               <label className="col-span-2 block text-sm font-medium sm:col-span-1">{t.exDate}<input className={field} type="date" value={h.exDate} onChange={(e) => set(h.id, 'exDate', e.target.value)} /></label>
             </div>
-            <p className="mt-3 flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.annualNet}</span><span className="font-mono font-bold">{fmt(c.net)}</span></p>
+            <p className="mt-3 flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.annualNet}</span><span className="tabular-nums font-bold">{fmt(c.net)}</span></p>
           </section>
         );
       })}
@@ -140,8 +140,8 @@ export default function DividendTracker({ locale }: { locale: Locale }) {
       <section className="rounded-2xl border border-border bg-muted p-4">
         <p className="text-sm font-semibold">{t.total}</p>
         <dl className="mt-2 space-y-1 text-sm">
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.annualGross}</dt><dd className="font-mono">{fmt(totals.gross)}</dd></div>
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.annualNet}</dt><dd className="font-mono text-lg font-extrabold text-primary">{fmt(totals.net)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.annualGross}</dt><dd className="tabular-nums">{fmt(totals.gross)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.annualNet}</dt><dd className="tabular-nums text-lg font-extrabold text-primary">{fmt(totals.net)}</dd></div>
         </dl>
       </section>
       {totals.net > 0 && (
@@ -165,7 +165,7 @@ export default function DividendTracker({ locale }: { locale: Locale }) {
           <ol className="mt-3 space-y-2">
             {top.map((x) => (
               <li key={x.ticker} className="text-sm">
-                <div className="flex flex-wrap justify-between gap-x-3"><span className="font-semibold">{x.ticker}</span><span className="font-mono">{fmt(x.net)} · {x.share.toFixed(1)}%</span></div>
+                <div className="flex flex-wrap justify-between gap-x-3"><span className="font-semibold">{x.ticker}</span><span className="tabular-nums">{fmt(x.net)} · {x.share.toFixed(1)}%</span></div>
                 <div className="mt-1 h-2 rounded-full bg-muted"><div className="h-2 w-(--bar-w) rounded-full bg-primary" style={{ '--bar-w': `${x.share}%` } as CSSProperties} /></div>
               </li>
             ))}
@@ -182,7 +182,7 @@ export default function DividendTracker({ locale }: { locale: Locale }) {
               <div key={r.id} style={HISTORY_COLS} className="grid grid-cols-(--cols) items-end gap-2">
                 <label className="block text-xs font-medium">{t.year}<input className={field} inputMode="numeric" value={r.year} onChange={(e) => setH(r.id, 'year', e.target.value)} /></label>
                 <label className="block text-xs font-medium">{t.amount}<input className={field} inputMode="decimal" value={r.amount} onChange={(e) => setH(r.id, 'amount', e.target.value)} /></label>
-                <span className={`min-h-11 py-3 font-mono text-xs ${row?.change == null ? 'text-muted-foreground' : row.change >= 0 ? 'text-primary' : 'text-destructive'}`} aria-label={t.yoy}>{row?.change == null ? t.noPrev : `${row.change >= 0 ? '+' : ''}${row.change.toFixed(1)}%`}</span>
+                <span className={`min-h-11 py-3 tabular-nums text-xs ${row?.change == null ? 'text-muted-foreground' : row.change >= 0 ? 'text-primary' : 'text-destructive'}`} aria-label={t.yoy}>{row?.change == null ? t.noPrev : `${row.change >= 0 ? '+' : ''}${row.change.toFixed(1)}%`}</span>
                 <button type="button" aria-label={t.remove} onClick={() => setHistory((h) => h.filter((x) => x.id !== r.id))} className="size-11 rounded-full text-muted-foreground">✕</button>
               </div>
             );

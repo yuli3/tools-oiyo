@@ -78,7 +78,7 @@ export default function MonitorPpiCalculator({ locale = 'ko' }: { locale?: PpiLo
           ].map(([label, value]) => (
             <div key={label} className="min-w-0 rounded-xl border border-border bg-background p-4">
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="mt-1 break-words font-mono text-xl font-semibold text-foreground">{value}</dd>
+              <dd className="mt-1 break-words tabular-nums text-xl font-semibold text-foreground">{value}</dd>
             </div>
           ))}
         </dl>

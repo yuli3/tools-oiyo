@@ -91,7 +91,7 @@ export default function UnitConverter({ locale, category }: Props) {
                 className={`flex items-baseline justify-between rounded-md border border-border px-3 py-2 ${u.key === from ? "bg-muted" : "bg-background"}`}
               >
                 <span className="text-sm text-muted-foreground">{symbolOf(u.key, u.symbol, locale)}</span>
-                <span className="font-mono font-semibold text-foreground">
+                <span className="tabular-nums font-semibold text-foreground">
                   {roundReadable(convertUnit(cat, n, from, u.key)).toLocaleString()}
                 </span>
               </div>

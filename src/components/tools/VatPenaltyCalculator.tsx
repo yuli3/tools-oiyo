@@ -116,7 +116,7 @@ export default function VatPenaltyCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">예상 가산세 합계</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(r.total)} /></p>
             <ul className="mt-4 divide-y divide-border text-sm">
               {r.lines.map((line) => (
                 <li key={line.id} className="flex items-baseline justify-between gap-3 py-2">
@@ -124,7 +124,7 @@ export default function VatPenaltyCalculator() {
                     {line.label}
                     {line.relief > 0 && <span className="ml-1 text-xs">(감면 {won(line.relief)})</span>}
                   </span>
-                  <span className="font-mono font-semibold text-foreground">{won(line.amount)}</span>
+                  <span className="tabular-nums font-semibold text-foreground">{won(line.amount)}</span>
                 </li>
               ))}
             </ul>

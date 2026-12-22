@@ -34,7 +34,7 @@ export default function StatuteLimitationsCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">소멸시효가 끝나는 날</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{r.expiry}</p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground">{r.expiry}</p>
             <p className="mt-2 text-sm font-semibold text-foreground">
               {left > 0 ? `오늘(${today})부터 ${left}일 남았어요.` : left === 0 ? "오늘이 마지막 날이에요." : `${-left}일 전에 끝났어요.`}
             </p>

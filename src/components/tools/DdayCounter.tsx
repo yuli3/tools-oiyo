@@ -181,7 +181,7 @@ const DdayCard: React.FC<CardProps> = ({ event, locale, onDelete }) => {
         <p className="text-sm font-bold truncate">{event.name}</p>
         <p className="text-xs text-muted-foreground">{event.date}</p>
         {isWithin7 && liveMs !== null && liveMs > 0 && (
-          <p className="text-xs font-mono font-bold text-destructive">
+          <p className="text-xs tabular-nums font-bold text-destructive">
             {formatCountdown(liveMs)}
           </p>
         )}

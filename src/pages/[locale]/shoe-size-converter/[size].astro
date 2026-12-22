@@ -156,27 +156,27 @@ const structuredData = {
       <div class="mt-6 grid grid-cols-2 divide-border border-t border-border pt-4 sm:grid-cols-4 sm:divide-x">
         <div class="px-2 py-2 text-center">
           <span class="text-sm font-semibold text-muted-foreground">{t.menLabel}</span>
-          <p class="mt-1 font-mono text-2xl font-black tabular-nums text-primary">{d.menUs}</p>
+          <p class="mt-1 tabular-nums text-2xl font-black  text-primary">{d.menUs}</p>
         </div>
 
         <div class="px-2 py-2 text-center">
           <span class="text-sm font-semibold text-muted-foreground">{t.womenLabel}</span>
-          <p class="mt-1 font-mono text-2xl font-black tabular-nums text-primary">{d.womenBrannock} <span class="text-sm font-normal text-muted-foreground">/ {d.womenRetail}</span></p>
+          <p class="mt-1 tabular-nums text-2xl font-black  text-primary">{d.womenBrannock} <span class="text-sm font-normal text-muted-foreground">/ {d.womenRetail}</span></p>
         </div>
 
         <div class="px-2 py-2 text-center">
           <span class="text-sm font-semibold text-muted-foreground">{t.ukLabel}</span>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">{d.uk}</p>
+          <p class="mt-1 tabular-nums text-2xl font-bold  text-foreground">{d.uk}</p>
         </div>
 
         <div class="px-2 py-2 text-center">
           <span class="text-sm font-semibold text-muted-foreground">{t.euLabel}</span>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">{d.eu}</p>
+          <p class="mt-1 tabular-nums text-2xl font-bold  text-foreground">{d.eu}</p>
         </div>
       </div>
 
       <div class="mt-4 flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-3 text-sm text-muted-foreground sm:flex-row">
-        <span>{t.cmLabel}: <strong class="font-mono font-bold tabular-nums text-foreground">{d.cm} cm ({d.inches} inches)</strong></span>
+        <span>{t.cmLabel}: <strong class="tabular-nums font-bold  text-foreground">{d.cm} cm ({d.inches} inches)</strong></span>
         <a class="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-bold text-primary-foreground transition hover:bg-primary/90" href={toolUrl}>
           {t.toolCta} →
         </a>
@@ -218,18 +218,18 @@ const structuredData = {
                 <tr class={`transition-colors hover:bg-muted/30 ${isCurrent ? "bg-primary/10 font-bold" : ""}`}>
                   <td class="py-2.5 pr-3">
                     {isCurrent ? (
-                      <span class="text-primary font-mono">{ko ? `${row.mm}mm` : `US ${p.value}`}</span>
+                      <span class="text-primary tabular-nums">{ko ? `${row.mm}mm` : `US ${p.value}`}</span>
                     ) : (
-                      <a class="text-primary font-mono hover:underline" href={`/${locale}/shoe-size-converter/${p.slug}/`}>
+                      <a class="text-primary tabular-nums hover:underline" href={`/${locale}/shoe-size-converter/${p.slug}/`}>
                         {ko ? `${row.mm}mm` : `US ${p.value}`}
                       </a>
                     )}
                   </td>
-                  <td class="py-2.5 pr-3 font-mono">{row.menUs}</td>
-                  <td class="py-2.5 pr-3 font-mono text-muted-foreground">{row.womenBrannock} / {row.womenRetail}</td>
-                  <td class="py-2.5 pr-3 font-mono text-muted-foreground">{row.uk}</td>
-                  <td class="py-2.5 pr-3 font-mono text-muted-foreground">{row.eu}</td>
-                  <td class="py-2.5 font-mono text-muted-foreground">{row.cm} cm</td>
+                  <td class="py-2.5 pr-3 tabular-nums">{row.menUs}</td>
+                  <td class="py-2.5 pr-3 tabular-nums text-muted-foreground">{row.womenBrannock} / {row.womenRetail}</td>
+                  <td class="py-2.5 pr-3 tabular-nums text-muted-foreground">{row.uk}</td>
+                  <td class="py-2.5 pr-3 tabular-nums text-muted-foreground">{row.eu}</td>
+                  <td class="py-2.5 tabular-nums text-muted-foreground">{row.cm} cm</td>
                 </tr>
               );
             })}

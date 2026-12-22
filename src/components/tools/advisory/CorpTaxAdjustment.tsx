@@ -82,7 +82,7 @@ export default function CorpTaxAdjustment() {
             {rows.map(([k, v]) => (
               <tr key={k} className="border-t border-border">
                 <th scope="row" className="py-2 text-left font-normal text-muted-foreground">{k}</th>
-                <td className="py-2 text-right font-mono text-foreground">{won(v)}</td>
+                <td className="py-2 text-right tabular-nums text-foreground">{won(v)}</td>
               </tr>
             ))}
           </tbody>

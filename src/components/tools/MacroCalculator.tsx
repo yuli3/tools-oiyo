@@ -81,7 +81,7 @@ export default function MacroCalculator({ locale }: Props) {
           {rows.map((row) => (
             <div key={row.label} className="rounded-md border border-border bg-background px-3 py-3 text-center">
               <p className="text-xs font-medium text-muted-foreground">{row.label} · {row.pct}%</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-primary">{r(row.g)}{t.grams}</p>
+              <p className="mt-1 tabular-nums text-2xl font-bold text-primary">{r(row.g)}{t.grams}</p>
               <p className="mt-1 text-xs text-muted-foreground">{r(row.kcal)} {t.kcal}</p>
             </div>
           ))}

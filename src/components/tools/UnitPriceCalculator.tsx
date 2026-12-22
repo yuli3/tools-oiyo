@@ -83,7 +83,7 @@ export default function UnitPriceCalculator({ locale }: Props) {
               <input type="number" inputMode="decimal" value={r.amount} onChange={(e) => update(i, "amount", e.target.value)} aria-label={t.amount} placeholder={t.amount} className={inputCls} />
               <input value={r.unit} onChange={(e) => update(i, "unit", e.target.value)} aria-label={t.unit} placeholder={t.unit} className={inputCls} />
               <span className="col-span-2 flex items-center justify-between gap-2 sm:col-span-1 sm:justify-start">
-                <span className={`font-mono text-sm font-semibold ${isBest ? "text-primary" : "text-foreground"}`}>
+                <span className={`tabular-nums text-sm font-semibold ${isBest ? "text-primary" : "text-foreground"}`}>
                   {isFinite(up) ? `${round(up)}/${r.unit || "?"}` : "—"}
                   {isBest && <span className="ml-1 rounded bg-muted px-1 text-xs font-bold text-primary">{t.best}</span>}
                 </span>
