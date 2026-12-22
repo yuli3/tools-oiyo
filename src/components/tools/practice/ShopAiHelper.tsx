@@ -9,6 +9,7 @@ import {
 } from "../../../lib/shop-ai-helper";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
+import { PriorityChart } from "./OwnerDesk";
 
 const options = <T extends string>(o: Record<T, { label: string }>) => (Object.keys(o) as T[]).map((value) => ({ value, label: o[value].label }));
 const DIFF = ["", "바로 시작", "표·설정 필요", "연결·자동화"];
@@ -44,6 +45,7 @@ export default function ShopAiHelper() {
   const [shopName, setShopName] = useState("");
   const [tone, setTone] = useState("");
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
+  const [all, setAll] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -88,14 +90,16 @@ export default function ShopAiHelper() {
 
   return (
     <div className="space-y-8">
-      <section aria-labelledby="sa-shop" className="space-y-4">
-        <h3 id="sa-shop" className="text-base font-semibold text-foreground">1. 우리 가게</h3>
-        <ChoiceChips legend="어떤 일을 하세요?" value={industry} options={options(INDUSTRIES)} onChange={setIndustry} />
+      <section aria-label="가게와 덜고 싶은 일" className="space-y-4">
+        <ChoiceChips legend="하는 일" value={industry} options={options(INDUSTRIES)} onChange={setIndustry} />
+        <MultiChips legend="덜고 싶은 일 (모르겠으면 비워 두세요)" values={pains} options={options(PAINS)} onToggle={(p) => setPains(toggle(pains, p))} />
+        <details className="border-y border-border">
+          <summary className="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-foreground">더 맞추기</summary>
+          <div className="space-y-4 pb-4">
         <ChoiceChips legend="몇 명이 일해요?" value={size} options={options(SIZES)} onChange={setSize} />
-        <MultiChips legend="손님은 어디서 만나요? (여러 개)" values={channels} options={options(CHANNELS)} onToggle={(c) => setChannels(toggle(channels, c))} />
+        <MultiChips legend="손님을 만나는 곳" values={channels} options={options(CHANNELS)} onToggle={(c) => setChannels(toggle(channels, c))} />
         <div>
-          <ChoiceChips legend="AI(ChatGPT·Claude·Gemini 등)를 써 봤어요?" value={level} options={options(LEVELS)} onChange={setLevel} />
-          <p className="mt-1 text-xs text-muted-foreground">{LEVELS[level].hint}</p>
+          <ChoiceChips legend="AI를 써 봤어요?" value={level} options={options(LEVELS)} onChange={setLevel} />
         </div>
         <ChoiceChips legend="한 달에 쓸 수 있는 돈" value={budget} options={options(BUDGETS)} onChange={setBudget} />
         <div className="grid gap-3 sm:grid-cols-2">
@@ -106,22 +110,16 @@ export default function ShopAiHelper() {
             <input value={tone} onChange={(e) => setTone(e.target.value)} maxLength={40} placeholder="예: 정 많고 짧게, 반말 없이" className="mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground" />
           </label>
         </div>
-      </section>
-
-      <section aria-labelledby="sa-pain" className="space-y-3">
-        <h3 id="sa-pain" className="text-base font-semibold text-foreground">2. 덜고 싶은 일</h3>
-        <MultiChips legend="요즘 가장 귀찮거나 걱정되는 일을 골라요. 모르겠으면 비워 두세요." values={pains} options={options(PAINS)} onToggle={(p) => setPains(toggle(pains, p))} />
-        {pains.length > 0 && <p className="text-xs leading-5 text-muted-foreground">{pains.map((p) => PAINS[p].hint).join(" ")}</p>}
+          </div>
+        </details>
       </section>
 
       {ask && (
         <section aria-labelledby="sa-ask" className="space-y-4 border-l-4 border-primary bg-muted/40 py-4 pl-4 pr-3">
-          <h3 id="sa-ask" className="text-base font-semibold text-foreground">먼저 몇 가지만 여쭐게요</h3>
-          <p className="text-sm text-muted-foreground">{ask.reason}</p>
+          <h3 id="sa-ask" className="text-base font-semibold text-foreground">하나씩 골라 주세요</h3>
           {ask.questions.map((q) => (
             <fieldset key={q.id}>
               <legend className="text-sm font-semibold text-foreground">{q.ask}</legend>
-              <p className="text-xs text-muted-foreground">{q.why}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {q.options.map((o, i) => {
                   const on = (answers[q.id] ?? []).includes(i);
@@ -136,7 +134,7 @@ export default function ShopAiHelper() {
             </fieldset>
           ))}
           <button type="button" onClick={applyAnswers} disabled={Object.keys(answers).length === 0} className="min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50">
-            답으로 고민 정하기
+            이걸로 정하기
           </button>
         </section>
       )}
@@ -144,15 +142,15 @@ export default function ShopAiHelper() {
       {ready && (
         <>
           <section aria-labelledby="sa-ideas" className="space-y-3">
-            <h3 id="sa-ideas" className="text-base font-semibold text-foreground">3. 이런 건 어떠세요? ({kit.ranked.length}가지)</h3>
-            <p className="text-sm text-muted-foreground" aria-live="polite">고른 고민과 가게에 맞는 순서예요. 눌러서 할 일, 바로 쓸 문장, 사용 예를 보세요.</p>
+            <h3 id="sa-ideas" className="text-lg font-semibold text-foreground" aria-live="polite">이것부터 맡겨 보세요</h3>
+            <PriorityChart ranked={kit.ranked} />
             <ol className="divide-y divide-border border-y border-border">
-              {kit.ranked.map(({ useCase: u, why }, idx) => (
+              {kit.ranked.slice(0, all ? undefined : 3).map(({ useCase: u, why }, idx) => (
                 <li key={u.id} className="py-3">
                   <button type="button" aria-expanded={open === u.id} onClick={() => setOpen(open === u.id ? null : u.id)} className="flex min-h-11 w-full items-start justify-between gap-3 text-left">
                     <span>
                       <span className="text-sm font-semibold text-foreground">{idx + 1}. {u.title}</span>
-                      <span className="mt-0.5 block text-xs text-muted-foreground">{FORMS[u.form].label} · {DIFF[u.difficulty]} · {u.saves}</span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">{DIFF[u.difficulty]} · {u.saves}</span>
                     </span>
                     <span aria-hidden className="text-muted-foreground">{open === u.id ? "−" : "+"}</span>
                   </button>
@@ -178,29 +176,29 @@ export default function ShopAiHelper() {
                 </li>
               ))}
             </ol>
+            {!all && kit.ranked.length > 3 && <button type="button" onClick={() => setAll(true)} className="min-h-11 w-full rounded-md border border-border text-sm font-semibold text-foreground hover:bg-muted">{kit.ranked.length - 3}가지 더 보기</button>}
           </section>
 
           <section aria-labelledby="sa-form" className="space-y-3">
-            <h3 id="sa-form" className="text-base font-semibold text-foreground">4. 어떤 형태로 시작할까요?</h3>
-            <p className="text-base font-semibold text-foreground">추천: {FORMS[kit.pick.form].label}</p>
-            <p className="text-sm leading-6 text-foreground">{kit.pick.why}</p>
-            <p className="text-sm leading-6 text-muted-foreground">{FORMS[kit.pick.form].what} {FORMS[kit.pick.form].where}</p>
-            {kit.pick.also.length > 0 && <p className="text-xs text-muted-foreground">같이 쓰면 좋은 것: {kit.pick.also.map((f) => FORMS[f].label).join(", ")}</p>}
+            <h3 id="sa-form" className="text-base font-semibold text-foreground">석 달 계획</h3>
             <dl className="grid gap-3 sm:grid-cols-3">
               {([["이번 주", kit.plan.week1], ["한 달 안에", kit.plan.month1], ["석 달 안에", kit.plan.month3]] as const).map(([when, list]) => (
                 <div key={when} className="border-t-2 border-primary pt-2">
                   <dt className="text-sm font-semibold text-foreground">{when}</dt>
-                  <dd className="mt-1 text-sm text-muted-foreground">{list.length ? list.map((u) => u.title).join(", ") : "앞 단계가 손에 익으면 다시 골라요."}</dd>
+                  <dd className="mt-1 text-sm text-muted-foreground">{list.length ? list.map((u) => u.short).join(", ") : "익숙해지면 하나 더"}</dd>
                 </div>
               ))}
             </dl>
+            <details className="text-sm text-muted-foreground">
+              <summary className="min-h-11 cursor-pointer py-3 text-foreground">시작하는 형태: {FORMS[kit.pick.form].label}</summary>
+              <p className="leading-6">{kit.pick.why} {FORMS[kit.pick.form].where}</p>
+            </details>
           </section>
 
           <section aria-labelledby="sa-mock" className="space-y-3">
-            <h3 id="sa-mock" className="text-base font-semibold text-foreground">5. 시안: 우리 가게 한 장 대시보드</h3>
-            <p className="text-sm text-muted-foreground">꾸러미의 표를 채우면 이런 화면을 볼 수 있어요. 아래 숫자는 모두 예시예요.</p>
+            <h3 id="sa-mock" className="text-base font-semibold text-foreground">매일 볼 숫자</h3>
             <div className="rounded-md border border-border bg-background p-4">
-              <p className="text-sm font-semibold text-foreground">{shopName.trim() || `우리 ${INDUSTRIES[industry].noun}`} · 오늘 볼 숫자</p>
+              <p className="text-sm font-semibold text-foreground">{shopName.trim() || `우리 ${INDUSTRIES[industry].noun}`} <span className="font-normal text-muted-foreground"> · 예시 숫자</span></p>
               <ul className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-border sm:grid-cols-3">
                 {kit.tiles.map((t) => (
                   <li key={t.id} className="bg-background p-3">
@@ -210,20 +208,18 @@ export default function ShopAiHelper() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-muted-foreground">AI 비서에게 이 표를 붙여 넣고 "달라진 숫자 3개와 이번 주 할 일 3개"를 물으면 월요일 브리핑이 돼요.</p>
             </div>
           </section>
 
           <section aria-labelledby="sa-kit" className="space-y-3">
-            <h3 id="sa-kit" className="text-base font-semibold text-foreground">6. 꾸러미 받기</h3>
-            <p className="text-sm text-muted-foreground">AI 비서 지침, 도입 계획(템플릿 문장 포함), 표 {kit.files.filter((f) => f.path.endsWith(".csv")).length}개(CSV)가 들어 있어요. 구글 시트·엑셀에서 열면 돼요.</p>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void download()} className="min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">꾸러미(zip) 내려받기</button>
-              <button type="button" onClick={() => void copy("instructions", kit.instructions)} className="min-h-11 rounded-md border border-border px-4 text-sm font-semibold text-foreground hover:bg-muted">{copied === "instructions" ? "복사했어요" : "AI 비서 지침만 복사"}</button>
+            <h3 id="sa-kit" className="text-lg font-semibold text-foreground">AI 비서에게 맡기기</h3>
+            <button type="button" onClick={() => void copy("instructions", kit.instructions)} className="min-h-14 w-full rounded-md bg-primary px-4 text-base font-semibold text-primary-foreground">{copied === "instructions" ? "복사했어요. 쓰는 AI에 붙여 넣으세요" : "우리 가게 비서 지침 복사"}</button>
+            <div className="grid grid-cols-2 gap-2 text-center text-sm font-semibold">
+              <button type="button" onClick={() => void download()} className="min-h-11 rounded-md border border-border px-2 text-foreground hover:bg-muted">표까지 받기(zip)</button>
+              <a href="/ko/ai-company-blueprint/" className="flex min-h-11 items-center justify-center rounded-md border border-border px-2 text-foreground hover:bg-muted">데이터베이스로 짜기</a>
             </div>
-            <p className="text-sm text-muted-foreground">표·대시보드·AI 직원 구조를 노션·에어테이블·데이터베이스로 짜고 싶으면 <a className="underline" href="/ko/ai-company-blueprint/">AI 회사 설계도</a>로 이어 가세요. 같은 내용을 <a className="underline" href="/downloads/oiyo-ai-company-builder-skill.zip" download>Claude 스킬</a>로도 써요.</p>
             <details>
-              <summary className="min-h-11 cursor-pointer py-2 text-sm text-foreground">AI 비서 지침 미리 보기</summary>
+              <summary className="min-h-11 cursor-pointer py-2 text-sm text-foreground">지침 미리 보기</summary>
               <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted p-3 text-xs leading-5 text-foreground">{kit.instructions}</pre>
             </details>
           </section>
@@ -232,18 +228,17 @@ export default function ShopAiHelper() {
 
       {!ask && kit.ranked.length === 0 && <p className="text-sm text-muted-foreground">고른 업종·규모에 맞는 제안이 아직 없어요. 고민을 하나 더 골라 보세요.</p>}
 
-      <section aria-labelledby="sa-official" className="space-y-2">
-        <h3 id="sa-official" className="text-base font-semibold text-foreground">공식 창구</h3>
+      <details className="border-y border-border">
+        <summary className="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-foreground">공식 창구와 알아 둘 점</summary>
         <ul className="space-y-2 text-sm leading-6">
           {OFFICIAL.map(([name, href, body]) => (
             <li key={name}><a className="font-semibold text-foreground underline underline-offset-4" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{name}</a> <span className="text-muted-foreground">· {body}</span></li>
           ))}
         </ul>
-      </section>
-
-      <p className="text-xs leading-5 text-muted-foreground">
+      <p className="py-4 text-xs leading-5 text-muted-foreground">
         AI 도입 순서를 고르는 도구예요. 특정 유료 서비스를 소개하거나 계정을 연결하지 않고, 세금·노무·계약의 판단을 하지 않아요. 시간 절약은 추정이고 사용 예는 가상 예시예요. 손님 이름·전화번호·주소와 비밀번호는 AI 대화창에 넣지 마세요. 기준일 {SHOP_AS_OF}.
       </p>
+      </details>
     </div>
   );
 }

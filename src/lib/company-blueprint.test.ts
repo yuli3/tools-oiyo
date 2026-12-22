@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { TABLES, buildBlueprint, pickTables, toSql, type BlueprintInput } from "./company-blueprint.ts";
+import { METHODS, METHOD_STAGES, TABLES, breakEven, buildBlueprint, pickTables, toSql, type BlueprintInput } from "./company-blueprint.ts";
 
 const base: BlueprintInput = { industry: "food", size: "small", pains: ["stock", "review", "noshow"], channels: ["store", "delivery"], level: "some", budget: "free" };
 
@@ -44,4 +44,26 @@ test("만들기 문장·옮겨 오기·파일", () => {
   assert.ok(bp.files.some((f) => f.path === "표/재고.csv" && f.content.startsWith("품목,")));
   assert.equal(JSON.parse(bp.files.find((f) => f.path === "설계도.json")!.content).target, "notion");
   for (const t of Object.values(TABLES)) for (const fl of t.fields) if (fl.ref) assert.ok(TABLES[fl.ref], fl.ref);
+});
+
+test("업무 흐름: 고른 AI 직원마다 한 줄, 사장님 결정이 늘 있음", () => {
+  const bp = buildBlueprint({ ...base, builds: ["db", "org"] });
+  assert.deepEqual(bp.flows.map((f) => f.role), bp.org.filter((r) => !r.human).map((r) => r.id));
+  for (const f of bp.flows) assert.ok(f.owner && bp.prompt.includes(f.owner), f.role);
+  assert.equal(buildBlueprint({ ...base, builds: ["db"] }).flows.length, 0);
+});
+
+test("경영 기법: 단계마다 하나 이상, 읽는 표가 실제로 있고 만들기 문장에 들어감", () => {
+  const { prompt } = buildBlueprint(base);
+  for (const s of METHOD_STAGES) assert.ok(METHODS.some((m) => m.stage === s.id), s.id);
+  for (const m of METHODS) {
+    for (const t of m.tables) assert.ok(TABLES[t], t);
+    assert.ok(prompt.includes(m.name), m.name);
+  }
+  assert.ok(prompt.includes("결정만"));
+});
+
+test("손익분기점", () => {
+  assert.deepEqual(breakEven({ fixed: 6_000_000, ticket: 12_000, costPct: 50, days: 25 }), { unit: 6000, month: 1000, day: 40, sales: 12_000_000 });
+  assert.equal(breakEven({ fixed: 1, ticket: 10_000, costPct: 100, days: 25 }), null);
 });
