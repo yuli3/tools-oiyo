@@ -18,6 +18,7 @@ export const krFinanceTools = [
   { slug: 'labor-cost-calculator', title: '인건비 계산기', description: '사업주 4대보험과 퇴직금 적립을 더해 직원 1명의 실제 비용을 계산해요.' },
   { slug: 'tax-advisor-toolkit', title: '세무·회계 실무 도구 모음', description: '비상장주식 평가·가업상속·법인전환·DCF 계산기와 MCP·Claude 스킬을 모았어요.' },
   { slug: 'tax-office-ai-kit', title: '세무사무소 AI 스킬·MCP 총정리', description: '세무사무소에서 AI에 붙여 쓰는 MCP 주소·Claude 스킬과 국세청·법제처 공식 창구, 시즌별 쓰는 곳을 모았어요.' },
+  { slug: 'office-ai-workflow', title: '거래처 엑셀에서 검토서까지 AI로 한 바퀴', description: 'MarkItDown·계산 MCP·법제처 MCP·문서 스킬로 가산세 검토서를 만드는 과정을 흐름도와 표로 따라 해요.' },
   { slug: 'incorporation-conversion-calculator', title: '개인사업자 법인전환 계산기', description: '최소 자본금, 이월과세로 미루는 양도세, 취득세 50% 감면을 계산해요.' },
   { slug: 'unlisted-share-valuation-calculator', title: '비상장주식 평가 계산기', description: '상증법 보충적 평가(순손익 3 : 순자산 2, 80% 하한, 할증)로 1주당 가액을 계산해요.' },
   { slug: 'family-business-inheritance-calculator', title: '가업상속공제 계산기', description: '300억·400억·600억 한도로 공제액과 상속세 절감액을 비교해요.' },
