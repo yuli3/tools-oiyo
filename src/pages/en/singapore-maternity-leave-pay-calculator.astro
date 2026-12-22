@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgMaternity as T } from '../../components/tools/world/ParentalPay2';
+// Country × domain fill 2026-12-23, parental pay. Engine: lib/world-parental-pay-2-2026.ts
+const c = {
+  "introTitle": "How is my maternity leave paid?",
+  "intro": "Choose the child's birth order and whether you are employed or self-employed, then type your monthly gross pay.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Who pays",
+      "body": "1st and 2nd child: employer pays weeks 1 to 8, the Government reimburses weeks 9 to 16. 3rd child onwards: the Government reimburses all 16 weeks."
+    },
+    {
+      "title": "Cap",
+      "body": "$10,000 per 4 weeks: $20,000 per child for the 1st and 2nd, $40,000 from the 3rd. It rises to $12,000 per 4 weeks from 1 January 2028."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the child's birth order.",
+    "Choose employee or self-employed.",
+    "Type your monthly gross pay."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What is Shared Parental Leave?",
+      "answer": "10 weeks for Singapore Citizen children born on or after 1 April 2026, split equally by default."
+    },
+    {
+      "question": "Who is eligible?",
+      "answer": "The child must be a Singapore Citizen and you need 3 months' service; this is not checked here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. MSF decides eligibility and reimbursements."
+};
+const sources: [string, string][] = [
+  [
+    "MSF profamilyleave: Maternity leave",
+    "https://www.profamilyleave.msf.gov.sg/schemes/maternity-leave"
+  ],
+  [
+    "MOM: Which parts of maternity leave are Government-funded?",
+    "https://www.mom.gov.sg/faq/maternity-leave/which-parts-of-the-maternity-leave-are-government-funded"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-maternity-leave-pay-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="profamilyleave.msf.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

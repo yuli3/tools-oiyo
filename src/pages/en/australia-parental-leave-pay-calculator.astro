@@ -1,0 +1,54 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuParentalLeavePay as T } from '../../components/tools/world/ParentalPay2';
+// Country × domain fill 2026-12-23, parental pay. Engine: lib/world-parental-pay-2-2026.ts
+const c = {
+  "introTitle": "How much Parental Leave Pay can our family get?",
+  "intro": "For a child born or adopted from 1 July 2026 your family can get up to 130 days at $200.94 a day. Type the days you claim.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rate",
+      "body": "$200.94 a day from 1 July 2026, based on the National Minimum Wage ($1,004.70 for a 5-day week)."
+    },
+    {
+      "title": "Days",
+      "body": "Up to 130 days (26 weeks) for the family, 20 of them reserved for the partner."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the days you plan to claim.",
+    "Read the total before tax."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is it taxed?",
+      "answer": "Yes, Parental Leave Pay is taxable."
+    },
+    {
+      "question": "My child was born before 1 July 2026",
+      "answer": "Earlier births have different day counts, not covered here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. Services Australia assesses eligibility and the amount."
+};
+const sources: [string, string][] = [
+  [
+    "Services Australia: How much Parental Leave Pay you can get",
+    "https://www.servicesaustralia.gov.au/how-much-parental-leave-pay-you-can-get"
+  ],
+  [
+    "Services Australia: More Parental Leave Pay days are now available",
+    "https://www.servicesaustralia.gov.au/more-parental-leave-pay-days-are-now-available"
+  ]
+];
+---
+<DebtReliefPage slug="australia-parental-leave-pay-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="servicesaustralia.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

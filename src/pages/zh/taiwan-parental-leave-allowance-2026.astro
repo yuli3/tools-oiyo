@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwParental as T } from '../../components/tools/world/ParentalPay2';
+// Country × domain fill 2026-12-23, parental pay. Engine: lib/world-parental-pay-2-2026.ts
+const c = {
+  "introTitle": "育嬰留停每月可以領多少？",
+  "intro": "育嬰留職停薪津貼是平均月投保薪資的60%，政府再加發20%，合計80%。輸入投保薪資和月數，就能看到每月和合計金額。",
+  "formulaTitle": "計算方式",
+  "formulas": [
+    {
+      "title": "育嬰津貼",
+      "body": "前6個月平均月投保薪資 × 80%，每一子女父母各最長6個月，115年起可按日申請、未滿1個月按比例。"
+    },
+    {
+      "title": "生育",
+      "body": "勞保生育給付2個月，加政府生育補助，115年1月1日起每胎補足到10萬元。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入平均月投保薪資。",
+    "輸入育嬰留停月數。",
+    "選擇是否一起計算生育給付。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "誰可以申請？",
+      "answer": "就業保險年資滿1年、子女滿3歲前辦理育嬰留停的被保險人；這裡不判斷資格。"
+    },
+    {
+      "question": "父母可以同時請嗎？",
+      "answer": "每一子女父母各自最長6個月。"
+    },
+    {
+      "question": "輸入的內容會被儲存嗎？",
+      "answer": "不會，只在您的瀏覽器計算。"
+    }
+  ],
+  "disclaimer": "一般說明，實際金額以勞動部勞工保險局核定為準。"
+};
+const sources: [string, string][] = [
+  [
+    "勞動部：育嬰留職停薪津貼",
+    "https://www.mol.gov.tw/1607/28162/28472/28480/28482/47898/"
+  ],
+  [
+    "勞動部：115年起生育每胎補足10萬元",
+    "https://www.mol.gov.tw/1607/1632/1633/84736/"
+  ],
+  [
+    "勞動部：育嬰留停按日申請（115年）",
+    "https://www.mol.gov.tw/1607/1632/1633/98846/"
+  ]
+];
+---
+<DebtReliefPage slug="taiwan-parental-leave-allowance-2026" c={c} sources={sources} sourcesTitle="資料來源" checked="mol.gov.tw 於2026-12-23閱讀">
+  <T client:load />
+</DebtReliefPage>

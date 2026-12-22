@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaEiParental as T } from '../../components/tools/world/ParentalPay2';
+// Country × domain fill 2026-12-23, parental pay. Engine: lib/world-parental-pay-2-2026.ts
+const c = {
+  "introTitle": "How much EI will I get on parental leave?",
+  "intro": "Pick standard or extended parental benefits, say whether you also claim maternity, and type your average weekly insurable earnings.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Maternity",
+      "body": "55% of weekly earnings, up to $729 a week, for up to 15 weeks."
+    },
+    {
+      "title": "Parental",
+      "body": "Standard: 55%, up to $729, up to 35 weeks (40 shared). Extended: 33%, up to $437, up to 61 weeks (69 shared)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose standard or extended.",
+    "Say whether you also claim maternity.",
+    "Type your average weekly insurable earnings and the weeks you take."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Can parents share?",
+      "answer": "Yes. Sharing adds weeks: 40 standard or 69 extended in total."
+    },
+    {
+      "question": "What about Quebec?",
+      "answer": "Quebec parents use the QPIP, which is not covered here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. Service Canada decides the exact amount."
+};
+const sources: [string, string][] = [
+  [
+    "canada.ca: EI maternity and parental benefits, how much you could receive (2026-12-16)",
+    "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/benefit-amount.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-ei-maternity-parental-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
