@@ -221,6 +221,7 @@ export default function ShopAiHelper() {
               <button type="button" onClick={() => void download()} className="min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">꾸러미(zip) 내려받기</button>
               <button type="button" onClick={() => void copy("instructions", kit.instructions)} className="min-h-11 rounded-md border border-border px-4 text-sm font-semibold text-foreground hover:bg-muted">{copied === "instructions" ? "복사했어요" : "AI 비서 지침만 복사"}</button>
             </div>
+            <p className="text-sm text-muted-foreground">표·대시보드·AI 직원 구조를 노션·에어테이블·데이터베이스로 짜고 싶으면 <a className="underline" href="/ko/ai-company-blueprint/">AI 회사 설계도</a>로 이어 가세요. 같은 내용을 <a className="underline" href="/downloads/oiyo-ai-company-builder-skill.zip" download>Claude 스킬</a>로도 써요.</p>
             <details>
               <summary className="min-h-11 cursor-pointer py-2 text-sm text-foreground">AI 비서 지침 미리 보기</summary>
               <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted p-3 text-xs leading-5 text-foreground">{kit.instructions}</pre>
