@@ -44,7 +44,7 @@ export default function UsSelfEmployment() {
         <ul className="mt-3 space-y-2">
           {parts.map((p) => (
             <li key={p.label}>
-              <div className="flex justify-between gap-2"><span>{p.label}</span><span className="font-mono">{usd(p.v)}</span></div>
+              <div className="flex justify-between gap-2"><span>{p.label}</span><span className="tabular-nums">{usd(p.v)}</span></div>
               <progress className="mt-1 h-2 w-full accent-(--primary)" max={max} value={p.v} aria-label={p.label} />
             </li>
           ))}

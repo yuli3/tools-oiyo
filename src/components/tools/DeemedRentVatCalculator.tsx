@@ -67,15 +67,15 @@ export default function DeemedRentVatCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">이번 과세기간 간주임대료에 붙는 부가세</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.vat)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(r.vat)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">간주임대료(과세표준)</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.deemedRent)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.deemedRent)}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">과세대상 일수</dt>
-                <dd className="font-mono font-semibold text-foreground">{r.days}일</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{r.days}일</dd>
               </div>
             </dl>
             <div className="mt-4">
@@ -84,7 +84,7 @@ export default function DeemedRentVatCalculator() {
                 {entries.map(([account, amount]) => (
                   <li key={account} className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground">{account}</span>
-                    <span className="font-mono text-foreground">{amount}</span>
+                    <span className="tabular-nums text-foreground">{amount}</span>
                   </li>
                 ))}
               </ul>

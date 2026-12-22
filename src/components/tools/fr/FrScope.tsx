@@ -13,7 +13,7 @@ export default function FrScope() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">Les mêmes calculs dans Claude : <a href="/downloads/oiyo-fr-tax-guide-skill.zip" className="text-primary underline underline-offset-4">compétence « guide fiscal et comptable France » (zip)</a>, ou les outils <code>*_fr_*</code> du serveur MCP <span className="break-all font-mono">https://api.oiyo.net/mcp</span>.</p>
+      <p className="text-sm">Les mêmes calculs dans Claude : <a href="/downloads/oiyo-fr-tax-guide-skill.zip" className="text-primary underline underline-offset-4">compétence « guide fiscal et comptable France » (zip)</a>, ou les outils <code>*_fr_*</code> du serveur MCP <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span>.</p>
     </div>
   );
 }

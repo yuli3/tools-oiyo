@@ -88,7 +88,7 @@ export default function DepositCalculator({ locale = "ko" }: { locale?: Lang }) 
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">{t.total}</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={money(r.total)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={money(r.total)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               {[
                 [t.principal, money(r.principal)],
@@ -98,7 +98,7 @@ export default function DepositCalculator({ locale = "ko" }: { locale?: Lang }) 
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="font-mono font-semibold text-foreground">{v}</dd>
+                  <dd className="tabular-nums font-semibold text-foreground">{v}</dd>
                 </div>
               ))}
             </dl>

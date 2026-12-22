@@ -51,7 +51,7 @@ export default function JpPenalty() {
       <section className="space-y-3 rounded-md border border-border bg-card px-4 py-4 text-sm">
         <h3 className="font-semibold">更正・決定に納得できないとき（不服申立ての期限）</h3>
         <DateField label="処分の通知を受けた日" value={x.noticed} onChange={(v) => upd({ noticed: v })} />
-        {ap.length > 0 && <ul className="space-y-2">{ap.map((a) => <li key={a.id}><span className="font-mono font-semibold">{a.date}</span> {a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>}
+        {ap.length > 0 && <ul className="space-y-2">{ap.map((a) => <li key={a.id}><span className="tabular-nums font-semibold">{a.date}</span> {a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>}
       </section>
       <p className="text-xs leading-5 text-muted-foreground">{JP_TAX_NOTE} 延滞税は令和8年の割合で計算しています。基準日 {JP_TAX_AS_OF}。</p>
     </>

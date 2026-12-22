@@ -51,7 +51,7 @@ export default function TwLateFee() {
           <DateField label="訴願決定書送達日" value={x.petition} onChange={(v) => upd({ petition: v })} />
         </div>
         <ul className="space-y-2">
-          {a.deadlines.map((d) => <li key={d.id}><span className="font-mono font-semibold">{d.date}</span> {d.label} <span className="text-xs text-muted-foreground">（{d.cite}）</span></li>)}
+          {a.deadlines.map((d) => <li key={d.id}><span className="tabular-nums font-semibold">{d.date}</span> {d.label} <span className="text-xs text-muted-foreground">（{d.cite}）</span></li>)}
         </ul>
         <Items items={a.items} />
       </section>

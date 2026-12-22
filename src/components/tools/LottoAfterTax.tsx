@@ -99,16 +99,16 @@ export default function LottoAfterTax({ locale }: { locale: Locale }) {
         <div className="mt-5 rounded-xl border border-border bg-muted p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <span className="shrink-0 text-sm font-semibold">{t.net}</span>
-            <span className="font-mono text-xl font-extrabold text-primary sm:text-2xl"><RollNumber value={won(r.net)} /></span>
+            <span className="tabular-nums text-xl font-extrabold text-primary sm:text-2xl"><RollNumber value={won(r.net)} /></span>
           </div>
           {r.totalTax === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">{prize > 0 && prize <= LOTTO_TAX_FREE_LIMIT ? t.free : ''}</p>
           ) : (
             <dl className="mt-3 space-y-1 text-sm">
               {rows.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="font-mono">{won(v)}</dd></div>
+                <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="tabular-nums">{won(v)}</dd></div>
               ))}
-              <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t.rate}</dt><dd className="font-mono">{(r.effectiveRate * 100).toFixed(2)}%</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t.rate}</dt><dd className="tabular-nums">{(r.effectiveRate * 100).toFixed(2)}%</dd></div>
             </dl>
           )}
           <p className="mt-3 text-xs text-muted-foreground">{t.bands} · {won(LOTTO_BRACKET)}</p>
@@ -121,7 +121,7 @@ export default function LottoAfterTax({ locale }: { locale: Locale }) {
           <div className="sticky top-2 z-10 mt-3 rounded-xl border border-border bg-muted p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="shrink-0 text-sm font-semibold">{t.balance}</span>
-              <span className={`font-mono text-lg sm:text-xl font-extrabold ${balance < 0 ? 'text-destructive' : 'text-foreground'}`}>{won(balance)}</span>
+              <span className={`tabular-nums text-lg sm:text-xl font-extrabold ${balance < 0 ? 'text-destructive' : 'text-foreground'}`}>{won(balance)}</span>
             </div>
             <progress className="mt-2 h-2 w-full accent-(--primary)" max={r.net} value={Math.max(0, balance)} />
             <div className="mt-1 text-right text-xs text-muted-foreground">{t.spent}: {won(spent)}</div>
@@ -154,7 +154,7 @@ export default function LottoAfterTax({ locale }: { locale: Locale }) {
               </div>
               <ul className="mt-2 space-y-1 text-sm">
                 {owned.map((it) => (
-                  <li key={it.id} className="flex justify-between gap-3"><span>{it.emoji} {it.name[lang]} ×{cart[it.id]}</span><span className="font-mono">{won(it.price * (cart[it.id] ?? 0))}</span></li>
+                  <li key={it.id} className="flex justify-between gap-3"><span>{it.emoji} {it.name[lang]} ×{cart[it.id]}</span><span className="tabular-nums">{won(it.price * (cart[it.id] ?? 0))}</span></li>
                 ))}
               </ul>
             </div>

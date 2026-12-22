@@ -31,7 +31,7 @@ export default function JpTaxCalendar() {
         <ol className="space-y-3">
           {forMode(r.events, mode).map((e) => (
             <li key={e.id}>
-              <p className="font-semibold text-foreground"><span className="font-mono">{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `あと${e.daysLeft}日` : `${-e.daysLeft}日経過`}</span>}</p>
+              <p className="font-semibold text-foreground"><span className="tabular-nums">{e.date}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `あと${e.daysLeft}日` : `${-e.daysLeft}日経過`}</span>}</p>
               <p>{e.label}{e.date !== e.nominal && <span className="text-muted-foreground">（本来 {e.nominal}、土日のため翌平日）</span>} <span className="text-xs text-muted-foreground">({e.cite})</span></p>
             </li>
           ))}

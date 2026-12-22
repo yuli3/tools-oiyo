@@ -96,11 +96,11 @@ export default function PresalePaymentCalculator() {
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-sm text-muted-foreground">입주 전까지 내 돈</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={eok(r.cashBeforeMoveIn)} /></dd>
+                <dd className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={eok(r.cashBeforeMoveIn)} /></dd>
               </div>
               <div>
                 <dt className="text-sm text-muted-foreground">입주 때 필요한 돈</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={eok(r.moveIn)} /></dd>
+                <dd className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={eok(r.moveIn)} /></dd>
               </div>
             </dl>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -121,8 +121,8 @@ export default function PresalePaymentCalculator() {
                     <tr key={row.label} className="border-t border-border text-foreground">
                       <td className="py-2 pr-2">{row.label}</td>
                       <td className="py-2 pr-2">{row.month === 0 ? "계약 시" : `${row.month}개월`}</td>
-                      <td className="py-2 pr-2 font-mono">{eok(row.amount)}</td>
-                      <td className="py-2 font-mono">{row.loan ? eok(row.loan) : "-"}</td>
+                      <td className="py-2 pr-2 tabular-nums">{eok(row.amount)}</td>
+                      <td className="py-2 tabular-nums">{row.loan ? eok(row.loan) : "-"}</td>
                     </tr>
                   ))}
                 </tbody>

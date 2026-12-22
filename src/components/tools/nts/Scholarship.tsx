@@ -30,8 +30,8 @@ export default function Scholarship() {
       <section className="rounded-md border border-border bg-card px-4 py-4 text-sm">
         <p className="font-semibold text-foreground">2027학년도 1학기 1차 신청</p>
         <ul className="mt-2 space-y-1">
-          <li><span className="font-mono">{fmt(SCHOLARSHIP_SCHEDULE.applyStart)} ~ {fmt(SCHOLARSHIP_SCHEDULE.applyEnd)}</span> 신청 <span className="text-primary">{r.startsInMinutes != null && r.startsInMinutes > 0 ? `아직 시작 전이에요(${left(r.startsInMinutes).replace(" 남았어요", " 뒤 시작")})` : left(r.applyMinutesLeft)}</span></li>
-          <li><span className="font-mono">~ {fmt(SCHOLARSHIP_SCHEDULE.docsEnd)}</span> 서류 제출·가구원 동의 <span className="text-primary">{left(r.docsMinutesLeft)}</span></li>
+          <li><span className="tabular-nums">{fmt(SCHOLARSHIP_SCHEDULE.applyStart)} ~ {fmt(SCHOLARSHIP_SCHEDULE.applyEnd)}</span> 신청 <span className="text-primary">{r.startsInMinutes != null && r.startsInMinutes > 0 ? `아직 시작 전이에요(${left(r.startsInMinutes).replace(" 남았어요", " 뒤 시작")})` : left(r.applyMinutesLeft)}</span></li>
+          <li><span className="tabular-nums">~ {fmt(SCHOLARSHIP_SCHEDULE.docsEnd)}</span> 서류 제출·가구원 동의 <span className="text-primary">{left(r.docsMinutesLeft)}</span></li>
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">한국장학재단 홈페이지나 앱에서 신청해요. 상담 1599-2000.</p>
       </section>

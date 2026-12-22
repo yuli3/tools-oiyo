@@ -30,7 +30,7 @@ export default function EsTaxCalendar() {
         <ol className="space-y-3">
           {forMode(r.events, mode).map((e) => (
             <li key={e.id}>
-              <p className="font-semibold text-foreground"><span className="font-mono">{e.date ?? e.month}{e.until ? ` → ${e.until}` : ""}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `faltan ${e.daysLeft} días` : `hace ${-e.daysLeft} días`}</span>}</p>
+              <p className="font-semibold text-foreground"><span className="tabular-nums">{e.date ?? e.month}{e.until ? ` → ${e.until}` : ""}</span>{e.daysLeft != null && <span className="ml-2 font-normal text-muted-foreground">{e.daysLeft >= 0 ? `faltan ${e.daysLeft} días` : `hace ${-e.daysLeft} días`}</span>}</p>
               <p>{e.label} <span className="text-xs text-muted-foreground">({e.cite})</span></p>
             </li>
           ))}

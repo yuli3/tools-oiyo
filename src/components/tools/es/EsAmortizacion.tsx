@@ -42,9 +42,9 @@ export default function EsAmortizacion() {
         <ul className="mt-3 space-y-1">
           {r.schedule.map((s) => (
             <li key={s.year} className="flex items-center gap-2">
-              <span className="w-12 shrink-0 font-mono">{s.year}</span>
+              <span className="w-12 shrink-0 tabular-nums">{s.year}</span>
               <progress className="h-2 w-full accent-(--primary)" max={max} value={s.amount} aria-label={`${s.year}`} />
-              <span className="w-24 shrink-0 text-right font-mono">{s.amount.toLocaleString("es-ES")} €</span>
+              <span className="w-24 shrink-0 text-right tabular-nums">{s.amount.toLocaleString("es-ES")} €</span>
             </li>
           ))}
         </ul>

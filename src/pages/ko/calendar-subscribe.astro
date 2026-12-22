@@ -55,7 +55,7 @@ const btn = "inline-flex min-h-11 items-center justify-center rounded-md border 
                 <a class={btn} href={c.google} target="_blank" rel="noopener" data-cal-sub={c.slug} data-cal-kind="google">Google 캘린더에 추가</a>
                 <button type="button" class={btn} data-copy={c.ics} data-cal-sub={c.slug} data-cal-kind="copy">주소 복사</button>
               </div>
-              <p class="mt-2 break-all font-mono text-xs text-muted-foreground">{c.ics}</p>
+              <p class="mt-2 break-all tabular-nums text-xs text-muted-foreground">{c.ics}</p>
             </li>
           ))}
         </ul>

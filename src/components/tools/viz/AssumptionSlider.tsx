@@ -33,7 +33,7 @@ export default function AssumptionSlider({ label, unit, value, range, onChange, 
           {label}
           {tag && <span className="ml-2 rounded-sm bg-warning px-1 text-xs font-semibold text-warning-foreground">{TAG_LABEL[tag]}</span>}
         </label>
-        <output htmlFor={id} className="shrink-0 font-mono text-sm font-semibold tabular-nums text-foreground">
+        <output htmlFor={id} className="shrink-0 tabular-nums text-sm font-semibold  text-foreground">
           {formatUnit(unit, value, mode, lang, currency)}
         </output>
       </div>

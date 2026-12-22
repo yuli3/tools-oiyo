@@ -65,10 +65,10 @@ export default function CardDeduction() {
         />
         {!easy && (
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
-            <dt className="text-muted-foreground">한도 전 공제 가능액</dt><dd className="font-mono">{exactWon(e.card.gross)}</dd>
-            <dt className="text-muted-foreground">기본한도</dt><dd className="font-mono">{exactWon(e.card.limit)}</dd>
-            <dt className="text-muted-foreground">추가한도 인정</dt><dd className="font-mono">{exactWon(e.card.extra)}</dd>
-            <dt className="text-muted-foreground">문턱까지 남은 사용액</dt><dd className="font-mono">{exactWon(e.toThreshold)}</dd>
+            <dt className="text-muted-foreground">한도 전 공제 가능액</dt><dd className="tabular-nums">{exactWon(e.card.gross)}</dd>
+            <dt className="text-muted-foreground">기본한도</dt><dd className="tabular-nums">{exactWon(e.card.limit)}</dd>
+            <dt className="text-muted-foreground">추가한도 인정</dt><dd className="tabular-nums">{exactWon(e.card.extra)}</dd>
+            <dt className="text-muted-foreground">문턱까지 남은 사용액</dt><dd className="tabular-nums">{exactWon(e.toThreshold)}</dd>
           </dl>
         )}
         <ScenarioBlock

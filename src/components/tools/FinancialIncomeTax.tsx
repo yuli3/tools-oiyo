@@ -70,7 +70,7 @@ export default function FinancialIncomeTax({ locale }: { locale: Locale }) {
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm font-medium">{t.gross}{money(grossText, setGrossText)}</label>
             <label className="block text-sm font-medium">{t.persons}<input inputMode="numeric" className={field} value={persons} onChange={(e) => setPersons(e.target.value)} /></label>
-            <p className="text-sm sm:col-span-2"><span className="text-muted-foreground">{t.estBase}: </span><span className="font-mono font-semibold">{fmt(otherBase)}</span></p>
+            <p className="text-sm sm:col-span-2"><span className="text-muted-foreground">{t.estBase}: </span><span className="tabular-nums font-semibold">{fmt(otherBase)}</span></p>
           </div>
         ) : (
           <label className="block text-sm font-medium">{t.baseLabel}{money(baseText, setBaseText)}</label>
@@ -81,15 +81,15 @@ export default function FinancialIncomeTax({ locale }: { locale: Locale }) {
         <p className="text-sm font-semibold">{r.comprehensive ? t.comp : t.sep}</p>
         {r.comprehensive && (
           <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.m1}</dt><dd className="font-mono">{fmt(r.method1)}</dd></div>
-            <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.m2}</dt><dd className="font-mono">{fmt(r.method2)}</dd></div>
-            <div className="flex flex-wrap justify-between gap-x-3 font-semibold"><dt>{t.calc}</dt><dd className="font-mono">{fmt(r.calculated)}</dd></div>
+            <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.m1}</dt><dd className="tabular-nums">{fmt(r.method1)}</dd></div>
+            <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.m2}</dt><dd className="tabular-nums">{fmt(r.method2)}</dd></div>
+            <div className="flex flex-wrap justify-between gap-x-3 font-semibold"><dt>{t.calc}</dt><dd className="tabular-nums">{fmt(r.calculated)}</dd></div>
           </dl>
         )}
         <dl className="mt-3 space-y-2 border-t border-border pt-3 text-sm">
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.withheld}</dt><dd className="font-mono">{fmt(withheldTotal)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.withheld}</dt><dd className="tabular-nums">{fmt(withheldTotal)}</dd></div>
           {r.comprehensive && (
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3"><dt className="font-semibold">{t.extra}</dt><dd className="font-mono text-xl font-extrabold text-primary">{fmt(r.extraTotal)}</dd></div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3"><dt className="font-semibold">{t.extra}</dt><dd className="tabular-nums text-xl font-extrabold text-primary">{fmt(r.extraTotal)}</dd></div>
           )}
         </dl>
         {r.comprehensive && r.extraTotal === 0 && <p className="mt-2 text-sm text-muted-foreground">{t.none}</p>}

@@ -28,7 +28,7 @@ const pct = (r: number | null) => (r === null ? "확인 필요" : r === 0 ? "면
                 value="35000000"
                 step="1000000"
                 min="0"
-                class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm font-mono text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm tabular-nums text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               />
               <span class="absolute right-4 top-3.5 text-xs text-muted-foreground">원</span>
             </div>
@@ -80,7 +80,7 @@ const pct = (r: number | null) => (r === null ? "확인 필요" : r === 0 ? "면
                 step="0.1"
                 min="0"
                 max="30"
-                class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm font-mono text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm tabular-nums text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               />
               <span class="absolute right-4 top-3.5 text-xs text-muted-foreground">%</span>
             </div>
@@ -94,24 +94,24 @@ const pct = (r: number | null) => (r === null ? "확인 필요" : r === 0 ? "면
           <p class="text-xs font-bold text-primary mb-1">공채 추정 결과</p>
           <div class="flex items-baseline justify-between mt-2 border-b border-border pb-4">
             <span class="text-xs text-muted-foreground">즉시 매도 시 내는 할인료</span>
-            <span id="res-discount-loss" class="text-2xl sm:text-3xl font-black text-foreground font-mono">-</span>
+            <span id="res-discount-loss" class="text-2xl sm:text-3xl font-black text-foreground tabular-nums">-</span>
           </div>
           <div class="mt-4 space-y-3 text-xs">
             <div class="flex justify-between gap-4">
               <span class="text-muted-foreground">적용 매입 비율</span>
-              <span id="res-bond-rate" class="font-mono text-foreground font-semibold">-</span>
+              <span id="res-bond-rate" class="tabular-nums text-foreground font-semibold">-</span>
             </div>
             <div class="flex justify-between gap-4">
               <span class="text-muted-foreground">공채 매입금액</span>
-              <span id="res-bond-amount" class="font-mono text-foreground">-</span>
+              <span id="res-bond-amount" class="tabular-nums text-foreground">-</span>
             </div>
             <div class="flex justify-between gap-4">
               <span class="text-muted-foreground">즉시 매도 시 돌려받는 금액</span>
-              <span id="res-bank-payout" class="font-mono text-foreground">-</span>
+              <span id="res-bank-payout" class="tabular-nums text-foreground">-</span>
             </div>
             <div class="flex justify-between gap-4 border-t border-border pt-2">
               <span id="res-maturity-label" class="text-muted-foreground">만기 보유 시 상환액 (세전)</span>
-              <span id="res-maturity-refund" class="font-mono font-bold text-primary text-right">-</span>
+              <span id="res-maturity-refund" class="tabular-nums font-bold text-primary text-right">-</span>
             </div>
           </div>
           <p id="res-note" class="mt-4 rounded-lg bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground"></p>
@@ -149,9 +149,9 @@ const pct = (r: number | null) => (r === null ? "확인 필요" : r === 0 ? "면
             {CAR_BOND_REGIONS.map((r) => (
               <tr class="border-t border-border align-top">
                 <td class="px-3 py-2 font-semibold text-foreground">{r.name}</td>
-                <td class="px-3 py-2 font-mono">{pct(r.rates.small)}</td>
-                <td class="px-3 py-2 font-mono">{pct(r.rates.mid)}</td>
-                <td class="px-3 py-2 font-mono">{pct(r.rates.large)}</td>
+                <td class="px-3 py-2 tabular-nums">{pct(r.rates.small)}</td>
+                <td class="px-3 py-2 tabular-nums">{pct(r.rates.mid)}</td>
+                <td class="px-3 py-2 tabular-nums">{pct(r.rates.large)}</td>
                 <td class="px-3 py-2 text-muted-foreground">{r.basisDate}</td>
                 <td class="px-3 py-2 text-muted-foreground"><a class="underline underline-offset-2 hover:text-primary" href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a></td>
               </tr>

@@ -46,7 +46,7 @@ export default function UsDepreciation() {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-56 text-sm">
               <thead><tr className="text-left"><th className="py-1 pr-2">Year</th><th className="py-1">Deduction</th></tr></thead>
-              <tbody>{r.schedule.map((s) => <tr key={s.year} className="border-t border-border"><td className="py-1 pr-2">{s.year}</td><td className="py-1 font-mono">{usd(s.amount)}</td></tr>)}</tbody>
+              <tbody>{r.schedule.map((s) => <tr key={s.year} className="border-t border-border"><td className="py-1 pr-2">{s.year}</td><td className="py-1 tabular-nums">{usd(s.amount)}</td></tr>)}</tbody>
             </table>
           </div>
         )}

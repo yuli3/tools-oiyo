@@ -48,7 +48,7 @@ export default function UkCapitalAllowances() {
           <ul className="mt-2 space-y-2">
             {r.options.map((o) => (
               <li key={o.id}>
-                <p>{o.label}: <span className="font-mono font-semibold">{gbp(o.firstYear)}</span></p>
+                <p>{o.label}: <span className="tabular-nums font-semibold">{gbp(o.firstYear)}</span></p>
                 <progress className="h-2 w-full accent-(--primary)" max={max} value={o.firstYear} aria-label={o.label} />
               </li>
             ))}
@@ -59,7 +59,7 @@ export default function UkCapitalAllowances() {
               <li key={w.year} className="flex items-center gap-2">
                 <span className="w-14 shrink-0">Year {w.year}</span>
                 <progress className="h-2 w-full accent-(--primary)" max={max} value={w.allowance} aria-label={`Year ${w.year}`} />
-                <span className="w-24 shrink-0 text-right font-mono">{gbp(w.allowance)}</span>
+                <span className="w-24 shrink-0 text-right tabular-nums">{gbp(w.allowance)}</span>
               </li>
             ))}
           </ul>

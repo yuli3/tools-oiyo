@@ -62,11 +62,11 @@ export default function KrAnnualLeaveCalculator({ locale }: { locale: Lang }) {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">{r.currentKind === "monthly" ? t.monthlyNow(r.current, r.completedMonths) : t.yearlyNow(r.current, r.completedYears)}</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground">{r.current}{locale === "ko" ? "일" : " days"}</p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground">{r.current}{locale === "ko" ? "일" : " days"}</p>
             <p className="mt-2 text-sm font-semibold text-foreground">{t.next(r.next.date, r.next.days, r.next.kind === "yearly")}</p>
             <div className="mt-4 border-t border-border pt-3">
               <p className="text-sm text-muted-foreground">{t.pay}</p>
-              <p className="font-mono text-xl font-bold text-foreground">{money(unusedLeavePay(unused, hourly, hours))}</p>
+              <p className="tabular-nums text-xl font-bold text-foreground">{money(unusedLeavePay(unused, hourly, hours))}</p>
               <p className="text-xs text-muted-foreground">{t.payNote(unused, money(hourly * hours))}</p>
             </div>
             <ul className="mt-4 list-disc space-y-1 pl-5 text-xs leading-5 text-muted-foreground">

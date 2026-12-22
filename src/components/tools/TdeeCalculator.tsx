@@ -280,14 +280,14 @@ export default function TdeeCalculator({ locale = 'ko' }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-primary/20 bg-primary/5 p-6 text-center">
         <div>
           <span className="text-xs font-bold text-muted-foreground uppercase">{t.bmrTitle}</span>
-          <div className="text-3xl font-black text-foreground font-mono mt-1">
+          <div className="text-3xl font-black text-foreground tabular-nums mt-1">
             {bmr.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">{t.unitCal}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">생명 유지에 필요한 최소 열량</p>
         </div>
         <div>
           <span className="text-xs font-bold text-muted-foreground uppercase">{t.tdeeTitle}</span>
-          <div className="text-3xl font-black text-primary font-mono mt-1">
+          <div className="text-3xl font-black text-primary tabular-nums mt-1">
             {tdee.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">{t.unitCal}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">현재 체중을 유지하는 하루 총 소비량</p>
@@ -301,7 +301,7 @@ export default function TdeeCalculator({ locale = 'ko' }: Props) {
           {goals.map((g, idx) => (
             <div key={idx} className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-background">
               <span className="text-xs font-medium text-foreground">{g.label}</span>
-              <span className={`text-base font-bold font-mono ${g.color}`}>
+              <span className={`text-base font-bold tabular-nums ${g.color}`}>
                 {g.cals.toLocaleString()} {t.unitCal}
               </span>
             </div>
@@ -315,15 +315,15 @@ export default function TdeeCalculator({ locale = 'ko' }: Props) {
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
           <div className="rounded-lg bg-card p-2 border border-border">
             <span className="text-muted-foreground block">{t.carbs} (45%)</span>
-            <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">{carbGrams}{t.unitGram}</span>
+            <span className="text-sm font-bold text-foreground tabular-nums mt-0.5 block">{carbGrams}{t.unitGram}</span>
           </div>
           <div className="rounded-lg bg-card p-2 border border-border">
             <span className="text-muted-foreground block">{t.protein} (30%)</span>
-            <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">{proteinGrams}{t.unitGram}</span>
+            <span className="text-sm font-bold text-foreground tabular-nums mt-0.5 block">{proteinGrams}{t.unitGram}</span>
           </div>
           <div className="rounded-lg bg-card p-2 border border-border">
             <span className="text-muted-foreground block">{t.fat} (25%)</span>
-            <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">{fatGrams}{t.unitGram}</span>
+            <span className="text-sm font-bold text-foreground tabular-nums mt-0.5 block">{fatGrams}{t.unitGram}</span>
           </div>
         </div>
       </div>

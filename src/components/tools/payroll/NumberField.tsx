@@ -42,7 +42,7 @@ export default function NumberField({ label, value, onChange, suffix, step = 1, 
           step={step}
           value={Number.isFinite(value) ? value : ""}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="min-h-11 w-full min-w-0 rounded-md border border-border bg-background px-3 font-mono text-base text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+          className="min-h-11 w-full min-w-0 rounded-md border border-border bg-background px-3 tabular-nums text-base text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
         />
         <button type="button" aria-label={`${label} ${t.more}`} onClick={() => nudge(1)} className={btn}>
           ＋
@@ -57,7 +57,7 @@ export default function NumberField({ label, value, onChange, suffix, step = 1, 
               type="button"
               aria-label={`${label} +${n.toLocaleString()}`}
               onClick={() => onChange(Math.max(min, (Number.isFinite(value) ? value : 0) + n))}
-              className="motion-press inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3 font-mono text-sm font-semibold text-foreground hover:bg-muted"
+              className="motion-press inline-flex min-h-11 items-center rounded-full border border-border bg-background px-3 tabular-nums text-sm font-semibold text-foreground hover:bg-muted"
             >
               +{n.toLocaleString()}
             </button>

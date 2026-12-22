@@ -1,38 +1,12 @@
 {
-  "src/pages/ko/business-day-checker.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 1
-    }
-  },
   "src/pages/ko/gas-bill-calculator.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 3
-    },
     "shadcn/no-unknown-classes": {
       "count": 4
-    }
-  },
-  "src/pages/ko/health-insurance-calculator.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 4
-    }
-  },
-  "src/pages/ko/military-service-calculator.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 10
     }
   },
   "src/pages/ko/parental-leave-calculator.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 6
-    },
     "shadcn/no-unknown-classes": {
       "count": 4
-    }
-  },
-  "src/pages/ko/unemployment-benefits-calculator.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 2
     }
   }
 }

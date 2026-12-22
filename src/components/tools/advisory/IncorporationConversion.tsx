@@ -116,15 +116,15 @@ export default function IncorporationConversion() {
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-muted-foreground">새 법인 최소 자본금</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.minCapital)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.minCapital)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">{easy ? <Term k="이월과세">미루는 양도세(이월과세)</Term> : "이월과세로 미루는 양도세"}</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.deferred)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.deferred)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">{easy ? <Term k="취득세감면">취득세 감면</Term> : "취득세 감면"}(농특세 차감 후)</dt>
-            <dd className="font-mono text-xl font-bold text-primary">{money(r.relief - r.ruralOnRelief)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-primary">{money(r.relief - r.ruralOnRelief)}</dd>
           </div>
         </dl>
         <ReasonList reasons={plain.reasons} />

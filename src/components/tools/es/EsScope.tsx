@@ -13,7 +13,7 @@ export default function EsScope() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">Los mismos cálculos en Claude: <a href="/downloads/oiyo-es-tax-guide-skill.zip" className="text-primary underline underline-offset-4">skill «guía fiscal y contable España» (zip)</a>, o las herramientas <code>*_es_*</code> del servidor MCP <span className="break-all font-mono">https://api.oiyo.net/mcp</span>.</p>
+      <p className="text-sm">Los mismos cálculos en Claude: <a href="/downloads/oiyo-es-tax-guide-skill.zip" className="text-primary underline underline-offset-4">skill «guía fiscal y contable España» (zip)</a>, o las herramientas <code>*_es_*</code> del servidor MCP <span className="break-all tabular-nums">https://api.oiyo.net/mcp</span>.</p>
     </div>
   );
 }

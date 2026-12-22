@@ -49,7 +49,7 @@ export default function WorldClock({ locale }: { locale: Locale }) {
             </div>
             <p className="text-2xl font-black tabular-nums">{time(tz)}</p>
             <p className="text-xs text-muted-foreground">{now ? new Intl.DateTimeFormat(lang, { timeZone: tz, month: 'short', day: 'numeric', weekday: 'short' }).format(now) : '—'}</p>
-            <p className="font-mono text-xs text-muted-foreground">{now ? offset(tz, now) : ''}</p>
+            <p className="tabular-nums text-xs text-muted-foreground">{now ? offset(tz, now) : ''}</p>
           </div>
         ))}
       </div>

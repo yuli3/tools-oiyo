@@ -175,7 +175,7 @@ function Work({ today, proTools, values }: { today: string; proTools: Link[]; va
             <tbody>
               {events.map((e) => { const d = daysLeft(today, e.due); return (
                 <tr key={`${e.due}${e.title}`} className="border-b border-border/60 align-top">
-                  <td className="py-2 pr-3 whitespace-nowrap font-mono tabular-nums">{e.due}</td>
+                  <td className="py-2 pr-3 whitespace-nowrap tabular-nums ">{e.due}</td>
                   <td className={`py-2 pr-3 whitespace-nowrap tabular-nums ${d !== null && d <= 7 ? "font-bold text-destructive" : ""}`}>{d === 0 ? "오늘" : `D-${d}`}</td>
                   <td className="py-2 pr-3">{e.title}{e.due !== e.statutory && <span className="ml-1 text-xs text-muted-foreground">(법정 {e.statutory}, 다음 영업일)</span>}</td>
                   <td className="py-2 text-xs text-muted-foreground">{e.basis}</td>

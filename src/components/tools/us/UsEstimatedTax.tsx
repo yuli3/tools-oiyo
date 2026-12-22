@@ -39,7 +39,7 @@ export default function UsEstimatedTax() {
       <ChoiceChips<YN> legend="Did you file a full 12-month return last year?" value={x.full} options={[{ value: "y", label: "Yes" }, { value: "n", label: "No" }]} onChange={(v) => upd({ full: v })} />
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">{r.needed ? `Pay about ${usd(r.toPay)} in four payments to stay in the safe harbor` : "No estimated payments needed"}</p>
-        {r.needed && <ul className="mt-3 space-y-1">{r.schedule.map((s) => <li key={s.date}><span className="font-mono">{s.date}</span> · {usd(s.amount)}</li>)}</ul>}
+        {r.needed && <ul className="mt-3 space-y-1">{r.schedule.map((s) => <li key={s.date}><span className="tabular-nums">{s.date}</span> · {usd(s.amount)}</li>)}</ul>}
         <Items items={r.items} />
       </div>
       <p className="text-xs leading-5 text-muted-foreground">{US_TAX_NOTE} As of {US_TAX_AS_OF}.</p>

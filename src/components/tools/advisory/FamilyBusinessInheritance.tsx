@@ -155,15 +155,15 @@ export default function FamilyBusinessInheritance() {
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-muted-foreground">공제 없을 때 상속세</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.without.tax)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.without.tax)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">{easy ? <Term k="가업상속공제">가업상속공제</Term> : "가업상속공제"} 후 상속세</dt>
-            <dd className="font-mono text-xl font-bold text-foreground">{money(r.with.tax)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-foreground">{money(r.with.tax)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">줄어드는 세금</dt>
-            <dd className="font-mono text-xl font-bold text-primary">{money(r.saving)}</dd>
+            <dd className="tabular-nums text-xl font-bold text-primary">{money(r.saving)}</dd>
           </div>
         </dl>
         {easy && <ReasonList reasons={plain.reasons} />}

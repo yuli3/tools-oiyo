@@ -138,7 +138,7 @@ export default function BusinessChecklist() {
             return (
               <li key={e.statutory + e.title} className={past ? "opacity-50" : ""}>
                 <span className={"absolute -left-1.5 mt-1.5 size-3 rounded-full " + (e === next ? "bg-primary" : past ? "bg-muted-foreground" : "bg-border")} aria-hidden="true" />
-                <p className="text-sm text-foreground"><b className="font-mono">{e.due.slice(5).replace("-", "/")}</b> {e.title}{e.due !== e.statutory && <span className="text-xs text-muted-foreground"> (법정 {e.statutory.slice(5).replace("-", "/")}이 휴일이라 미뤄짐)</span>}</p>
+                <p className="text-sm text-foreground"><b className="tabular-nums">{e.due.slice(5).replace("-", "/")}</b> {e.title}{e.due !== e.statutory && <span className="text-xs text-muted-foreground"> (법정 {e.statutory.slice(5).replace("-", "/")}이 휴일이라 미뤄짐)</span>}</p>
                 {!easy && <p className="text-xs text-muted-foreground">{e.basis}{e.note ? ` · ${e.note}` : ""}</p>}
                 {easy && e.note && <p className="text-xs text-muted-foreground">{e.note}</p>}
               </li>

@@ -84,17 +84,17 @@ export default function DiscountCalculator({ locale }: Props) {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-md border border-primary bg-muted px-3 py-3 text-center">
               <p className="text-xs font-medium text-muted-foreground">{t.final}</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-primary">{currency}{fmt(finalPrice)}</p>
+              <p className="mt-1 tabular-nums text-2xl font-bold text-primary">{currency}{fmt(finalPrice)}</p>
             </div>
             <div className="rounded-md border border-border bg-background px-3 py-3 text-center">
               <p className="text-xs font-medium text-muted-foreground">{t.saved}</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-foreground">{currency}{fmt(saved)}</p>
+              <p className="mt-1 tabular-nums text-2xl font-bold text-foreground">{currency}{fmt(saved)}</p>
             </div>
           </div>
           {hasExtra && (
             <div className="mt-3 rounded-md border border-border px-3 py-2 text-center text-sm">
               <span className="text-muted-foreground">{t.effective}: </span>
-              <span className="font-mono font-semibold text-foreground">{effective.toFixed(1)}% {t.off}</span>
+              <span className="tabular-nums font-semibold text-foreground">{effective.toFixed(1)}% {t.off}</span>
             </div>
           )}
         </>

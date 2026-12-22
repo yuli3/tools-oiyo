@@ -47,7 +47,7 @@ export default function JpDepreciation() {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-64 text-sm">
               <thead><tr className="text-left"><th className="py-1 pr-2">年</th><th className="py-1 pr-2">償却費</th><th className="py-1">未償却残高</th></tr></thead>
-              <tbody>{r.schedule.map((s) => <tr key={s.year} className="border-t border-border"><td className="py-1 pr-2">{s.year}</td><td className="py-1 pr-2 font-mono">{yen(s.amount)}</td><td className="py-1 font-mono">{yen(s.book)}</td></tr>)}</tbody>
+              <tbody>{r.schedule.map((s) => <tr key={s.year} className="border-t border-border"><td className="py-1 pr-2">{s.year}</td><td className="py-1 pr-2 tabular-nums">{yen(s.amount)}</td><td className="py-1 tabular-nums">{yen(s.book)}</td></tr>)}</tbody>
             </table>
           </div>
         )}

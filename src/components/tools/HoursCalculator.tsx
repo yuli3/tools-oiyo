@@ -114,17 +114,17 @@ export default function HoursCalculator({ locale }: Props) {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-md border border-primary bg-muted px-3 py-3 text-center">
               <p className="text-xs font-medium text-muted-foreground">{t.duration}</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-primary">{h}{t.hours} {min.toString().padStart(2, "0")}m</p>
+              <p className="mt-1 tabular-nums text-2xl font-bold text-primary">{h}{t.hours} {min.toString().padStart(2, "0")}m</p>
             </div>
             <div className="rounded-md border border-border bg-background px-3 py-3 text-center">
               <p className="text-xs font-medium text-muted-foreground">{t.decimal}</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-foreground">{decimal.toFixed(2)}</p>
+              <p className="mt-1 tabular-nums text-2xl font-bold text-foreground">{decimal.toFixed(2)}</p>
             </div>
           </div>
           {hasRate && (
             <div className="mt-3 rounded-md border border-border px-3 py-2 text-center text-sm">
               <span className="text-muted-foreground">{t.pay}: </span>
-              <span className="font-mono font-semibold text-foreground">{currency}{fmtPay(pay)}</span>
+              <span className="tabular-nums font-semibold text-foreground">{currency}{fmtPay(pay)}</span>
             </div>
           )}
           <p className="mt-2 text-center text-xs text-muted-foreground">{t.rateHint}</p>

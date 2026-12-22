@@ -44,7 +44,7 @@ export default function TwDepreciation() {
             <li key={s.year} className="flex items-center gap-2">
               <span className="w-14 shrink-0">{s.year}</span>
               <progress className="h-2 w-full accent-(--primary)" max={max} value={s.amount} aria-label={`${s.year}年`} />
-              <span className="w-24 shrink-0 text-right font-mono">{s.amount.toLocaleString("zh-TW")}</span>
+              <span className="w-24 shrink-0 text-right tabular-nums">{s.amount.toLocaleString("zh-TW")}</span>
             </li>
           ))}
         </ul>

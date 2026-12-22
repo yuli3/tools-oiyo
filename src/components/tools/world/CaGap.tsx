@@ -21,13 +21,13 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>
@@ -109,7 +109,7 @@ export function CaCppEi() {
         <Big label={x.worker === "self" ? "Per month" : "Your employer pays"} value={cad2(x.worker === "self" ? r.worker / 12 : r.employer)} />
       </div>
       <dl className="grid gap-x-4 gap-y-1 rounded-md border border-border bg-card px-4 py-3 text-sm sm:grid-cols-3">
-        {([["CPP", r.cpp], ["CPP2", r.cpp2], ["EI", r.ei]] as const).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k} (one half)</dt><dd className="font-mono">{cad2(v)}</dd></div>)}
+        {([["CPP", r.cpp], ["CPP2", r.cpp2], ["EI", r.ei]] as const).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k} (one half)</dt><dd className="tabular-nums">{cad2(v)}</dd></div>)}
       </dl>
       <Card title={`${cad2(r.worker)} from you in ${r.year}`} items={r.items} />
       <Note />
@@ -130,7 +130,7 @@ export function CaSelfEmployed() {
         <Big label="Per month" value={cad(r.monthly)} />
       </div>
       <dl className="grid gap-x-4 gap-y-1 rounded-md border border-border bg-card px-4 py-3 text-sm sm:grid-cols-2">
-        {([["CPP and CPP2, both halves", r.cppBoth], ["EI", r.ei], ["Federal tax", r.federal], [`${r.provinceName} tax`, r.provincial]] as const).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-mono">{cad2(v)}</dd></div>)}
+        {([["CPP and CPP2, both halves", r.cppBoth], ["EI", r.ei], ["Federal tax", r.federal], [`${r.provinceName} tax`, r.provincial]] as const).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="tabular-nums">{cad2(v)}</dd></div>)}
       </dl>
       <Card title={`About ${r.rate}% of your net income`} items={r.items} />
       <Note />

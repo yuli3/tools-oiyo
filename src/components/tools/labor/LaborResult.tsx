@@ -21,7 +21,7 @@ export default function LaborResult({ headline, sub, items, dates, datesTitle, n
         <section className="space-y-2 rounded-md border border-border bg-card px-4 py-4 text-sm">
           <h3 className="font-semibold">{datesTitle}</h3>
           <ul className="space-y-2">
-            {dates.map((d) => <li key={d.id}><span className="font-mono font-semibold">{d.date}</span> {d.label}{!easy && <span className="text-xs text-muted-foreground"> ({d.cite})</span>}</li>)}
+            {dates.map((d) => <li key={d.id}><span className="tabular-nums font-semibold">{d.date}</span> {d.label}{!easy && <span className="text-xs text-muted-foreground"> ({d.cite})</span>}</li>)}
           </ul>
         </section>
       )}

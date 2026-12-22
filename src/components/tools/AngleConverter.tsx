@@ -133,7 +133,7 @@ export default function AngleConverter({ locale }: { locale: Locale }) {
               {rows.map((u) => (
                 <div key={u} className="flex items-center justify-between gap-3 rounded-lg bg-background px-3 py-2">
                   <span className="text-sm text-muted-foreground">{t.units[u]}</span>
-                  <span className="font-mono text-sm font-semibold text-primary">{fmt(fromDeg(deg, u))}</span>
+                  <span className="tabular-nums text-sm font-semibold text-primary">{fmt(fromDeg(deg, u))}</span>
                 </div>
               ))}
             </div>

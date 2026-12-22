@@ -1,6 +1,6 @@
 {
-  "nested": 394,
+  "nested": 183,
   "small": 0,
-  "updated": "2026-12-20",
-  "note": "OIYO 결 9절: Claude 재빌드 실측(394)으로 기준선 하향, TaxCalendar(84)+shoe(56)+MouseTest(30)+biz/common(24) 평탄화 추가 반영 (~200곳 이하 목표)"
+  "updated": "2026-12-22",
+  "note": "2026-12-22 tools 한 겹 정리(global.css 안전망·결과 띠·허브 목록형): 재빌드 실측 394→183으로 하향"
 }

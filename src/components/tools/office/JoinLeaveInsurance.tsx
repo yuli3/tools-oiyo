@@ -41,7 +41,7 @@ export default function JoinLeaveInsurance() {
               <li key={l.month} className="rounded-lg border p-3 text-sm">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold tabular-nums">{l.month}</span>
-                  <span className="font-mono font-semibold">{won(l.total)}{l.employmentCheck && " + 고용보험(확인 필요)"}</span>
+                  <span className="tabular-nums font-semibold">{won(l.total)}{l.employmentCheck && " + 고용보험(확인 필요)"}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">연금 {won(l.pension)} · 건강 {won(l.health)} · 장기요양 {won(l.care)} · 고용 {l.employmentCheck ? "확인 필요" : won(l.employment)}</p>
                 {l.notes.map((n) => (<p key={n} className="mt-1 text-xs">{n}</p>))}

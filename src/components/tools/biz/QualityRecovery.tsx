@@ -104,7 +104,7 @@ export default function QualityRecovery() {
             {s.customers.map((c) => (
               <tr key={c.name} className="border-t border-border">
                 <td className="py-1">{c.name}</td>
-                {r.allocations.map((a) => { const row = a.rows.find((x) => x.name === c.name)!; return <td key={a.rule} className="py-1 font-mono">{row.allocated.toLocaleString("ko-KR")} ({pct1(row.fillRate)})</td>; })}
+                {r.allocations.map((a) => { const row = a.rows.find((x) => x.name === c.name)!; return <td key={a.rule} className="py-1 tabular-nums">{row.allocated.toLocaleString("ko-KR")} ({pct1(row.fillRate)})</td>; })}
               </tr>
             ))}
           </tbody>

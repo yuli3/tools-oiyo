@@ -84,7 +84,7 @@ export default function VoluntaryQuit() {
               <div key={b.label}>
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span>{b.label}</span>
-                  <span className="font-mono text-foreground">{b.value}{b.unit} / {b.need}{b.unit}</span>
+                  <span className="tabular-nums text-foreground">{b.value}{b.unit} / {b.need}{b.unit}</span>
                 </div>
                 <BarTrack segments={[{ from: 0, to: (Math.min(b.value, b.max) / b.max) * 100, tone: b.value >= b.need ? "primary" : "destructive" }]} marker={(b.need / b.max) * 100} />
               </div>

@@ -23,7 +23,7 @@ export default function ExemptReport() {
       </div>
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">
-          {r.must ? <>신고 기한 <span className="font-mono">{r.due}</span>{r.dday != null && <span className="ml-2 text-base font-normal text-muted-foreground">{r.dday >= 0 ? `D-${r.dday}` : `${-r.dday}일 지남`}</span>}</> : "따로 하지 않아도 돼요"}
+          {r.must ? <>신고 기한 <span className="tabular-nums">{r.due}</span>{r.dday != null && <span className="ml-2 text-base font-normal text-muted-foreground">{r.dday >= 0 ? `D-${r.dday}` : `${-r.dday}일 지남`}</span>}</> : "따로 하지 않아도 돼요"}
         </p>
         <Items items={r.items} />
       </div>

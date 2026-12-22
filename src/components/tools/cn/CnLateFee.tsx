@@ -44,7 +44,7 @@ export default function CnLateFee() {
         <h3 className="font-semibold">不服税务机关的决定：期限</h3>
         <ChoiceChips<K> legend="争议类型" value={x.kind} options={[{ value: "dispute", label: "纳税争议（税款、滞纳金）" }, { value: "penalty", label: "处罚、强制执行" }]} onChange={(v) => upd({ kind: v })} />
         <DateField label="知道该行政行为之日" value={x.known} onChange={(v) => upd({ known: v })} />
-        <ul className="space-y-2">{a.deadlines.map((d) => <li key={d.id}><span className="font-mono font-semibold">{d.date} </span>{d.label} <span className="text-xs text-muted-foreground">（{d.cite}）</span></li>)}</ul>
+        <ul className="space-y-2">{a.deadlines.map((d) => <li key={d.id}><span className="tabular-nums font-semibold">{d.date} </span>{d.label} <span className="text-xs text-muted-foreground">（{d.cite}）</span></li>)}</ul>
         <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">{a.notes.map((n) => <li key={n}>{n}</li>)}</ul>
       </section>
       <p className="text-xs leading-5 text-muted-foreground">{CN_TAX_NOTE} 更新日期：{CN_TAX_AS_OF}。</p>

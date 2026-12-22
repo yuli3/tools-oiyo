@@ -33,21 +33,21 @@ export default function HeatmapChart({ title, caption, rows, cols, cell, rowLabe
         <div className="grid grid-cols-6 gap-1">
           <span className="truncate text-muted-foreground">{rowLabel}↓</span>
           {cols.map((c) => (
-            <span key={c} className="truncate text-center font-mono text-muted-foreground">
+            <span key={c} className="truncate text-center tabular-nums text-muted-foreground">
               {formatCol(c)}
             </span>
           ))}
         </div>
         {rows.map((r, i) => (
           <div key={r} className="grid grid-cols-6 gap-1">
-            <span className="self-center truncate font-mono text-muted-foreground">{formatRow(r)}</span>
+            <span className="self-center truncate tabular-nums text-muted-foreground">{formatRow(r)}</span>
             {values[i].map((v, j) => {
               const l = level(v);
               const isCur = current && current[0] === i && current[1] === j;
               return (
                 <span
                   key={j}
-                  className={"flex min-h-9 items-center justify-center rounded-sm font-mono " + (l < 0 ? "bg-muted text-muted-foreground" : LEVEL[l] + " " + TEXT[l]) + (isCur ? " ring-2 ring-foreground" : "")}
+                  className={"flex min-h-9 items-center justify-center rounded-sm tabular-nums " + (l < 0 ? "bg-muted text-muted-foreground" : LEVEL[l] + " " + TEXT[l]) + (isCur ? " ring-2 ring-foreground" : "")}
                 >
                   {Number.isFinite(v) ? formatCell(v) : "—"}
                 </span>

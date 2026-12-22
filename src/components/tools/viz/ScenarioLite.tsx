@@ -67,7 +67,7 @@ export default function ScenarioLite<I, K extends string>(p: Props<I, K>) {
                   <dt className="text-muted-foreground">{m.label}</dt>
                   <dd
                     className={
-                      "font-mono text-xl font-bold " +
+                      "tabular-nums text-xl font-bold " +
                       (m.tone === "primary"
                         ? "text-primary"
                         : "text-foreground")

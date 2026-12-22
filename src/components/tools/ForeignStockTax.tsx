@@ -49,7 +49,7 @@ export default function ForeignStockTax({ locale }: { locale: Locale }) {
             <label className="block text-sm font-medium">{t.buy}<input inputMode="numeric" className={field} value={won(r.buy)} onChange={(e) => set(r.id, 'buy', e.target.value)} /></label>
             <label className="block text-sm font-medium">{t.fee}<input inputMode="numeric" className={field} value={won(r.fee)} onChange={(e) => set(r.id, 'fee', e.target.value)} /></label>
           </div>
-          <p className="mt-2 flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.gain}</span><span className={`font-mono font-semibold ${gainOf(r) < 0 ? 'text-destructive' : ''}`}>{fmt(gainOf(r))}</span></p>
+          <p className="mt-2 flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.gain}</span><span className={`tabular-nums font-semibold ${gainOf(r) < 0 ? 'text-destructive' : ''}`}>{fmt(gainOf(r))}</span></p>
         </section>
       ))}
       <div className="flex flex-wrap items-center gap-3">
@@ -58,12 +58,12 @@ export default function ForeignStockTax({ locale }: { locale: Locale }) {
       </div>
       <section className="rounded-2xl border border-border bg-muted p-4">
         <dl className="space-y-2 text-sm">
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.net}</dt><dd className="font-mono">{fmt(res.netGain)}</dd></div>
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.ded}</dt><dd className="font-mono">−{fmt(res.deduction)} / {fmt(STOCK_GAIN_DEDUCTION)}</dd></div>
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.base}</dt><dd className="font-mono">{fmt(res.taxBase)}</dd></div>
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.tax}</dt><dd className="font-mono">{fmt(res.incomeTax)}</dd></div>
-          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.local}</dt><dd className="font-mono">{fmt(res.localTax)}</dd></div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-border pt-2"><dt className="font-semibold">{t.total}</dt><dd className="font-mono text-xl font-extrabold text-primary">{fmt(res.totalTax)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.net}</dt><dd className="tabular-nums">{fmt(res.netGain)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.ded}</dt><dd className="tabular-nums">−{fmt(res.deduction)} / {fmt(STOCK_GAIN_DEDUCTION)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.base}</dt><dd className="tabular-nums">{fmt(res.taxBase)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.tax}</dt><dd className="tabular-nums">{fmt(res.incomeTax)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-muted-foreground">{t.local}</dt><dd className="tabular-nums">{fmt(res.localTax)}</dd></div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-border pt-2"><dt className="font-semibold">{t.total}</dt><dd className="tabular-nums text-xl font-extrabold text-primary">{fmt(res.totalTax)}</dd></div>
         </dl>
         {res.totalTax === 0 && <p className="mt-2 text-sm text-muted-foreground">{t.none}</p>}
       </section>

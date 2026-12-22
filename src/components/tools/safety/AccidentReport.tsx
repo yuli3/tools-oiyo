@@ -25,7 +25,7 @@ export default function AccidentReport() {
       <ChoiceChips<"1" | "2" | "3"> legend="최근 5년 안에 같은 위반으로 과태료를 받은 적은요?" value={String(x.nth) as "1" | "2" | "3"} options={[{ value: "1", label: "없어요" }, { value: "2", label: "1번" }, { value: "3", label: "2번 이상" }]} onChange={(v) => upd({ nth: Number(v) as 1 | 2 | 3 })} />
       <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
         <p className="text-lg font-semibold text-foreground">
-          {r.due ? <>제출 마감 <span className="font-mono">{r.due}</span>{r.dday != null && <span className="ml-2 text-base font-normal text-muted-foreground">{r.dday >= 0 ? `D-${r.dday}` : `${-r.dday}일 지남`}</span>}</> : "산업재해조사표 제출 대상이 아니에요"}
+          {r.due ? <>제출 마감 <span className="tabular-nums">{r.due}</span>{r.dday != null && <span className="ml-2 text-base font-normal text-muted-foreground">{r.dday >= 0 ? `D-${r.dday}` : `${-r.dday}일 지남`}</span>}</> : "산업재해조사표 제출 대상이 아니에요"}
         </p>
         <Items items={r.items} />
       </div>

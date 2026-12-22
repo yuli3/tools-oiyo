@@ -57,7 +57,7 @@ export default function ForeignAccountCheck({ locale }: { locale: Locale }) {
       {any && (
         <section className={`rounded-2xl border p-4 ${res.mustReport ? 'border-warning bg-background' : 'border-border bg-muted'}`}>
           <p className="text-lg font-extrabold">{res.mustReport ? `✅ ${t.yes}` : t.no}</p>
-          <p className="mt-1 text-sm"><span className="text-muted-foreground">{t.peak}: </span><span className="font-mono font-semibold">{label(res.peakMonth)} · {fmt(res.peak)}</span></p>
+          <p className="mt-1 text-sm"><span className="text-muted-foreground">{t.peak}: </span><span className="tabular-nums font-semibold">{label(res.peakMonth)} · {fmt(res.peak)}</span></p>
           <p className="mt-2 text-sm text-muted-foreground">{res.mustReport ? t.yesDesc : t.noDesc}</p>
           <p className="mt-2 text-xs text-muted-foreground">{fmt(FOREIGN_ACCOUNT_THRESHOLD)}</p>
         </section>
@@ -81,7 +81,7 @@ export default function ForeignAccountCheck({ locale }: { locale: Locale }) {
             </div>
           ))}
           <button type="button" onClick={() => setAccounts((as) => [...as, { id: Math.max(...as.map((x) => x.id)) + 1, currency: 'USD', fx: '', amount: '' }])} className="min-h-11 rounded-lg border border-border bg-background px-4 text-sm font-bold">{t.add}</button>
-          <p className="flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.sum}</span><span className="font-mono font-bold">{fmt(sheet)}</span></p>
+          <p className="flex flex-wrap justify-between gap-x-3 text-sm"><span className="text-muted-foreground">{t.sum}</span><span className="tabular-nums font-bold">{fmt(sheet)}</span></p>
           <div className="flex flex-wrap items-end gap-2">
             <label className="block text-sm font-medium">{t.put}
               <select className={field} value={target} onChange={(e) => setTarget(Number(e.target.value))}>{months.map((_, i) => <option key={i} value={i + 1}>{label(i + 1)}</option>)}</select>

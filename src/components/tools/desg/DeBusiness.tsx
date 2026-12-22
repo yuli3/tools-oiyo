@@ -21,9 +21,9 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 
@@ -124,7 +124,7 @@ export function DeEmployerCost() {
       </div>
       <dl className="grid gap-x-4 gap-y-1 rounded-md border border-border bg-card px-4 py-3 text-sm sm:grid-cols-2">
         {([["Krankenversicherung", r.parts.kv], ["Pflegeversicherung", r.parts.pv], ["Rentenversicherung", r.parts.rv], ["Arbeitslosenversicherung", r.parts.alv], ["Insolvenzgeldumlage", r.parts.insolvency], ["Umlagen U1 + U2", r.parts.u1 + r.parts.u2]] as const).map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-mono">{eur(v)}</dd></div>
+          <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="tabular-nums">{eur(v)}</dd></div>
         ))}
       </dl>
       <LaborResult headline={`Im Jahr rund ${eur0(r.cost * 12)}`} sub="Ohne Sonderzahlungen, zwölf gleiche Monate" items={r.items} dates={[]} datesTitle="" note={NOTE} />
@@ -172,7 +172,7 @@ export function DeAfa() {
           <caption className="sr-only">Abschreibungsplan</caption>
           <thead><tr className="text-left text-muted-foreground"><th scope="col" className="px-3 py-2 font-medium">Jahr</th><th scope="col" className="px-3 py-2 text-right font-medium">AfA</th><th scope="col" className="px-3 py-2 text-right font-medium">Restwert</th><th scope="col" className="px-3 py-2 font-medium">Methode</th></tr></thead>
           <tbody className="motion-stagger">
-            {r.rows.map((row) => <tr key={row.year} className="border-t border-border"><td className="px-3 py-2">{row.year}</td><td className="px-3 py-2 text-right font-mono">{eur(row.amount)}</td><td className="px-3 py-2 text-right font-mono">{eur(row.rest)}</td><td className="px-3 py-2 text-muted-foreground">{row.mode}</td></tr>)}
+            {r.rows.map((row) => <tr key={row.year} className="border-t border-border"><td className="px-3 py-2">{row.year}</td><td className="px-3 py-2 text-right tabular-nums">{eur(row.amount)}</td><td className="px-3 py-2 text-right tabular-nums">{eur(row.rest)}</td><td className="px-3 py-2 text-muted-foreground">{row.mode}</td></tr>)}
           </tbody>
         </table>
       </div>

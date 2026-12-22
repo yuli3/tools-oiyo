@@ -52,9 +52,9 @@ const schema = utilityJsonLd({ name: title, description, url, locale: 'en', step
             {STANDARDS.map((row) => (
               <tr class="border-b border-border/60 align-top">
                 <td class="py-2 pr-3"><span class="text-foreground">{row.name}</span><br /><span class="text-xs text-muted-foreground">{row.movement}</span></td>
-                <td class="py-2 pr-3 font-mono text-foreground">{row.lb.men} / {row.lb.women}</td>
-                <td class="py-2 pr-3 font-mono text-foreground">{row.kg.men} / {row.kg.women}</td>
-                <td class="py-2 font-mono text-foreground">{Math.round((row.lb.women / row.lb.men) * 100)}%</td>
+                <td class="py-2 pr-3 tabular-nums text-foreground">{row.lb.men} / {row.lb.women}</td>
+                <td class="py-2 pr-3 tabular-nums text-foreground">{row.kg.men} / {row.kg.women}</td>
+                <td class="py-2 tabular-nums text-foreground">{Math.round((row.lb.women / row.lb.men) * 100)}%</td>
               </tr>
             ))}
           </tbody>

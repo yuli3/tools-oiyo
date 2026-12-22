@@ -64,7 +64,7 @@ export default function EsRecargo() {
           <DateField label="Fecha de notificación" value={x.notif} onChange={(v) => upd({ notif: v })} />
           <DateField label="Fin del plazo voluntario de la declaración" value={x.fin} onChange={(v) => upd({ fin: v })} />
         </div>
-        <ul className="space-y-2">{p.plazos.map((a) => <li key={a.id}><span className="font-mono font-semibold">{a.date} </span>{a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>
+        <ul className="space-y-2">{p.plazos.map((a) => <li key={a.id}><span className="tabular-nums font-semibold">{a.date} </span>{a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>
         <p className="text-xs text-muted-foreground">{p.note}</p>
       </section>
       <p className="text-xs leading-5 text-muted-foreground">{ES_TAX_NOTE} Actualizado el {ES_TAX_AS_OF}.</p>

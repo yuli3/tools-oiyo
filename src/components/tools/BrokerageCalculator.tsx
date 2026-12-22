@@ -64,12 +64,12 @@ export default function BrokerageCalculator({ locale = "ko" }: { locale?: Lang }
       </div>
       <div aria-live="polite" className="mt-5 rounded-md border border-border bg-background px-4 py-4">
         <p className="text-sm text-muted-foreground">{t.result}</p>
-        <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={money(r.fee)} /></p>
+        <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={money(r.fee)} /></p>
         <p className="mt-1 text-xs text-muted-foreground">{t.vat(money(r.vat))}</p>
         <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
-          <div><dt className="text-muted-foreground">{t.base}</dt><dd className="font-mono font-semibold text-foreground">{money(base)}</dd></div>
-          <div><dt className="text-muted-foreground">{t.rate}</dt><dd className="font-mono font-semibold text-foreground">{Number((r.rate * 100).toFixed(2))}%</dd></div>
-          <div><dt className="text-muted-foreground">{t.cap}</dt><dd className="font-mono font-semibold text-foreground">{r.cap === null ? t.noCap : money(r.cap)}</dd></div>
+          <div><dt className="text-muted-foreground">{t.base}</dt><dd className="tabular-nums font-semibold text-foreground">{money(base)}</dd></div>
+          <div><dt className="text-muted-foreground">{t.rate}</dt><dd className="tabular-nums font-semibold text-foreground">{Number((r.rate * 100).toFixed(2))}%</dd></div>
+          <div><dt className="text-muted-foreground">{t.cap}</dt><dd className="tabular-nums font-semibold text-foreground">{r.cap === null ? t.noCap : money(r.cap)}</dd></div>
         </dl>
         <details open className="mt-4 rounded-md border border-border px-4 py-3">
           <summary className="cursor-pointer text-sm font-semibold text-foreground">{t.how}</summary>

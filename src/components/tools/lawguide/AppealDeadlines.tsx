@@ -50,7 +50,7 @@ export default function AppealDeadlines() {
           <li key={a.key} className="rounded-md border border-border bg-background p-3 text-sm">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="font-semibold text-foreground">{a.label}</span>
-              <span className={"font-mono text-xs " + ((a.daysLeft ?? 0) < 0 ? "text-destructive" : "text-muted-foreground")}>
+              <span className={"tabular-nums text-xs " + ((a.daysLeft ?? 0) < 0 ? "text-destructive" : "text-muted-foreground")}>
                 {a.due}까지 · {left(a.daysLeft)}{a.shifted ? " · 휴일이라 다음 날로" : ""}
               </span>
             </div>

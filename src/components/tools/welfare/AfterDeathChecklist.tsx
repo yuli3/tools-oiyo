@@ -135,7 +135,7 @@ export default function AfterDeathChecklist() {
                       <div className="min-w-0 flex-1 space-y-1">
                         <label htmlFor={`ad-${t.id}`} className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold text-foreground">
                           <span className={isDone ? "line-through" : ""}>{t.label}</span>
-                          <span className={`font-mono text-xs ${!isDone && left < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+                          <span className={`tabular-nums text-xs ${!isDone && left < 0 ? "text-destructive" : "text-muted-foreground"}`}>
                             {t.due} · {isDone ? "했어요" : dday(left)}
                           </span>
                         </label>

@@ -55,7 +55,7 @@ export default function MoneyField({ label, value, onChange, allowNegative = fal
             setText(show(value));
           }}
           onChange={(e) => commit(e.target.value)}
-          className="min-h-11 w-full rounded-md border border-border bg-background px-3 font-mono text-base text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+          className="min-h-11 w-full rounded-md border border-border bg-background px-3 tabular-nums text-base text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
         />
         <span className="shrink-0 text-sm text-muted-foreground">원</span>
       </div>

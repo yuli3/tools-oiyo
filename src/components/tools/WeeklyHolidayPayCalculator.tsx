@@ -74,16 +74,16 @@ export default function WeeklyHolidayPayCalculator() {
             <p className="text-sm text-muted-foreground">
               {r.eligibilityStatus === "unknown" ? "자격 확인 전 조건부 예상액이에요. 아래 금액은 요건 충족을 가정한 비교액이에요." : r.eligible ? "입력하신 요건을 충족한다고 확인한 비교액이에요. 법적 자격을 확정하지는 않아요." : "입력한 조건이 충족되지 않아 주휴수당을 적용하지 않았어요."}
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.holidayPay)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(r.holidayPay)} /></p>
             <p className="text-xs text-muted-foreground">한 주 주휴수당 (결근 없이 일한 주 기준)</p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">주급 (주휴 포함)</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.weeklyPay)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.weeklyPay)}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">월 환산 (주 4.345회)</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.monthlyPay)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.monthlyPay)}</dd>
               </div>
             </dl>
             {r.belowMinimumWage && (

@@ -16,21 +16,21 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Big = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border bg-background px-4 py-3">
+  <div className="rounded-md bg-muted/60 px-4 py-3">
     <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+    <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
   </div>
 );
 const Card = ({ title, items }: { title: string; items: { tone: string; text: string; cite: string }[] }) => (
-  <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
+  <div className="border-t-2 border-primary bg-muted/50 px-4 py-4 text-sm" aria-live="polite">
     <p className="text-lg font-semibold text-foreground">{title}</p>
     <Items items={items} />
   </div>
 );
 const Note = () => <p className="text-xs leading-5 text-muted-foreground">{IMMI_NOTE} What you type stays in your browser. Updated: {IMMI_AS_OF}.</p>;
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
-  <section className="space-y-3 rounded-md border border-border bg-card px-4 py-4">
-    <h2 className="text-base font-semibold text-foreground"><span className="mr-2 font-mono text-muted-foreground">{n}</span>{title}</h2>
+  <section className="space-y-3 border-t border-border pt-4">
+    <h2 className="text-base font-semibold text-foreground"><span className="mr-2 tabular-nums text-muted-foreground">{n}</span>{title}</h2>
     {children}
   </section>
 );
@@ -43,7 +43,7 @@ const Check = ({ label, checked, onChange }: { label: string; checked: boolean; 
 /** Share of a score bar; the text beside it carries the same number. */
 const Bar = ({ label, value, max }: { label: string; value: number; max: number }) => (
   <div>
-    <div className="flex justify-between text-sm"><span className="text-muted-foreground">{label}</span><span className="font-mono font-semibold text-foreground">{value} / {max}</span></div>
+    <div className="flex justify-between text-sm"><span className="text-muted-foreground">{label}</span><span className="tabular-nums font-semibold text-foreground">{value} / {max}</span></div>
     <progress className="mt-1 h-2 w-full" value={Math.min(value, max)} max={max} aria-label={`${label}: ${value} of ${max}`} />
   </div>
 );

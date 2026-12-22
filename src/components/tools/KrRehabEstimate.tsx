@@ -62,12 +62,12 @@ export default function KrRehabEstimate() {
           <p className="text-lg font-extrabold">{title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-            <dt className="text-muted-foreground">인정 생계비({household}인)</dt><dd className="text-right font-mono">{won(r.livingCost)}</dd>
-            <dt className="text-muted-foreground">월 변제금(가용소득)</dt><dd className="text-right font-mono text-base font-bold">{won(r.available)}</dd>
-            {r.months > 0 && <><dt className="text-muted-foreground">변제기간</dt><dd className="text-right font-mono">{r.months}개월</dd></>}
-            {r.months > 0 && <><dt className="text-muted-foreground">총 변제액</dt><dd className="text-right font-mono">{won(r.total)}</dd></>}
-            {r.months > 0 && <><dt className="text-muted-foreground">변제율</dt><dd className="text-right font-mono">{(r.repayRate * 100).toFixed(1)}%</dd></>}
-            <dt className="text-muted-foreground">채무자회생법 §614②3 최저 총액</dt><dd className="text-right font-mono">{won(r.minimumTotal)}</dd>
+            <dt className="text-muted-foreground">인정 생계비({household}인)</dt><dd className="text-right tabular-nums">{won(r.livingCost)}</dd>
+            <dt className="text-muted-foreground">월 변제금(가용소득)</dt><dd className="text-right tabular-nums text-base font-bold">{won(r.available)}</dd>
+            {r.months > 0 && <><dt className="text-muted-foreground">변제기간</dt><dd className="text-right tabular-nums">{r.months}개월</dd></>}
+            {r.months > 0 && <><dt className="text-muted-foreground">총 변제액</dt><dd className="text-right tabular-nums">{won(r.total)}</dd></>}
+            {r.months > 0 && <><dt className="text-muted-foreground">변제율</dt><dd className="text-right tabular-nums">{(r.repayRate * 100).toFixed(1)}%</dd></>}
+            <dt className="text-muted-foreground">채무자회생법 §614②3 최저 총액</dt><dd className="text-right tabular-nums">{won(r.minimumTotal)}</dd>
           </dl>
         </section>
       )}

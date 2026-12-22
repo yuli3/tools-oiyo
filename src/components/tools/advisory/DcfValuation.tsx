@@ -174,15 +174,15 @@ export default function DcfValuation() {
           <dl className="grid gap-3 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-muted-foreground">기업가치(EV)</dt>
-              <dd className="font-mono text-xl font-bold text-foreground">{eok(r.enterprise)}</dd>
+              <dd className="tabular-nums text-xl font-bold text-foreground">{eok(r.enterprise)}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">주주가치</dt>
-              <dd className="font-mono text-xl font-bold text-foreground">{eok(r.equity)}</dd>
+              <dd className="tabular-nums text-xl font-bold text-foreground">{eok(r.equity)}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">1주당 가치</dt>
-              <dd className="font-mono text-xl font-bold text-primary">{easy ? roughWon(r.perShare) : won(r.perShare)}</dd>
+              <dd className="tabular-nums text-xl font-bold text-primary">{easy ? roughWon(r.perShare) : won(r.perShare)}</dd>
             </div>
           </dl>
         )}
@@ -224,7 +224,7 @@ export default function DcfValuation() {
             <TornadoChart bars={bars} mode={mode} format={roughWon} />
             {!easy && (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-130 text-right font-mono text-xs">
+                <table className="w-full min-w-130 text-right tabular-nums text-xs">
                   <thead className="text-muted-foreground">
                     <tr>
                       <th className="text-left">연도</th>

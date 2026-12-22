@@ -47,7 +47,7 @@ export default function UkPenalties() {
         <h3 className="font-semibold">Disagree with HMRC: time limits</h3>
         <DateField label="Date of HMRC's decision letter (optional)" value={x.decision} onChange={(v) => upd({ decision: v })} />
         <ul className="space-y-2">
-          {a.map((d) => <li key={d.id}><span className="font-mono font-semibold">{d.date}</span> {d.label} <span className="text-xs text-muted-foreground">({d.cite})</span></li>)}
+          {a.map((d) => <li key={d.id}><span className="tabular-nums font-semibold">{d.date}</span> {d.label} <span className="text-xs text-muted-foreground">({d.cite})</span></li>)}
         </ul>
         <p className="text-muted-foreground">A reasonable excuse (for example serious illness or a bereavement) can cancel a penalty. You appeal yourself through your HMRC online account or by post.</p>
       </section>

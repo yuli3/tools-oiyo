@@ -84,7 +84,7 @@ export default function BookkeepingBridge() {
         ].map(([k, v]) => (
           <div key={k} className="rounded-md border border-border bg-background p-3">
             <p className="text-xs text-muted-foreground">{k}</p>
-            <p className="font-mono text-lg font-semibold text-foreground">{v}</p>
+            <p className="tabular-nums text-lg font-semibold text-foreground">{v}</p>
           </div>
         ))}
       </section>
@@ -99,7 +99,7 @@ export default function BookkeepingBridge() {
             <li key={i} className="rounded-md border border-border bg-background p-3 text-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold text-foreground">{l.date} · {l.memo || "(내용 없음)"}</p>
-                <p className="font-mono text-foreground">{won(l.amount)}{l.vat ? ` (부가세 ${won(l.vat)})` : ""}</p>
+                <p className="tabular-nums text-foreground">{won(l.amount)}{l.vat ? ` (부가세 ${won(l.vat)})` : ""}</p>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <span>차변</span>

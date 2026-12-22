@@ -48,7 +48,7 @@ export default function FrPenalty() {
         <h3 className="font-semibold">Contester un impôt : délai de réclamation</h3>
         <NumberField label="Année de la mise en recouvrement, du paiement ou de l'événement" value={x.year} onChange={(v) => upd({ year: Math.round(v) || 2026 })} />
         <ChoiceChips<YN> legend="Impôt direct local (taxe foncière, CFE…) ?" value={x.local} options={[{ value: "y", label: "Oui" }, { value: "n", label: "Non" }]} onChange={(v) => upd({ local: v })} />
-        <ul className="space-y-2">{c.map((a) => <li key={a.id}>{a.date && <span className="font-mono font-semibold">{a.date} </span>}{a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>
+        <ul className="space-y-2">{c.map((a) => <li key={a.id}>{a.date && <span className="tabular-nums font-semibold">{a.date} </span>}{a.label} <span className="text-xs text-muted-foreground">({a.cite})</span></li>)}</ul>
       </section>
       <p className="text-xs leading-5 text-muted-foreground">{FR_TAX_NOTE} À jour au {FR_TAX_AS_OF}.</p>
     </>

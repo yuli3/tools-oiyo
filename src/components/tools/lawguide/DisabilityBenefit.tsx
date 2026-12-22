@@ -49,7 +49,7 @@ export default function DisabilityBenefit() {
         )}
         {r.capped && <p className="mt-1 text-warning">평균임금이 2026년 {r.capped === "max" ? `최고보상기준금액 ${won(WAGE_CAP_2026.max)}` : `최저보상기준금액 ${won(WAGE_CAP_2026.min)}`}으로 바뀌어 계산됐어요.</p>}
         {r.advance.length > 0 && <p className="mt-1 text-muted-foreground">연금 선급(신청 시): {r.advance.map((a) => `처음 ${a.years}년분의 1/2 ${won(a.amount)}`).join(" · ")}</p>}
-        {r.claimBy && <p className="mt-1 text-foreground">청구 시효: <span className="font-mono">{r.claimBy}</span>까지(5년)</p>}
+        {r.claimBy && <p className="mt-1 text-foreground">청구 시효: <span className="tabular-nums">{r.claimBy}</span>까지(5년)</p>}
       </div>
       <p className="text-xs leading-5 text-muted-foreground">{DISABILITY_NOTE} 기준일 {DISABILITY_AS_OF}. 입력값은 서버로 보내지 않아요.</p>
     </>

@@ -37,7 +37,7 @@ export default function JpBlueReturn() {
         <ul className="mt-3 space-y-3">
           {r.rows.map((row) => (
             <li key={row.id}>
-              <div className="flex flex-wrap justify-between gap-2"><span className="font-semibold">{row.label}</span><span className="font-mono">{yen(row.total)}</span></div>
+              <div className="flex flex-wrap justify-between gap-2"><span className="font-semibold">{row.label}</span><span className="tabular-nums">{yen(row.total)}</span></div>
               <progress className="mt-1 h-2 w-full accent-(--primary)" max={max} value={row.total} aria-label={`${row.label} の税額`} />
               <p className="mt-1 text-xs text-muted-foreground">所得税 {yen(row.incomeTax)} ・ 住民税所得割 {yen(row.residentTax)} ・ {row.need}</p>
             </li>

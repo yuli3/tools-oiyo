@@ -24,7 +24,7 @@ export default function WorkforceCheck() {
   const th = headcountThresholds(nums);
   const sc = checkSchedule({ shifts: shifts.filter((s) => s.on), small, minor });
   const setShift = (i: number, p: Partial<Shift & { on: boolean }>) => { setShifts(shifts.map((s, j) => (j === i ? { ...s, ...p } : s))); tick(); };
-  const input = "min-h-11 rounded-md border border-border bg-background px-2 font-mono text-base text-foreground";
+  const input = "min-h-11 rounded-md border border-border bg-background px-2 tabular-nums text-base text-foreground";
   return (
     <div className="space-y-5">
       <ModeToggle mode={view} onChange={setView} />
@@ -33,7 +33,7 @@ export default function WorkforceCheck() {
         <>
           <label className="block">
             <span className="text-sm font-medium text-muted-foreground">지난 1개월 가동일마다 일한 사람 수(띄어쓰기로 구분, 알바·단시간 포함, 파견 제외)</span>
-            <textarea value={daily} onChange={(e) => { setDaily(e.target.value); tick(); }} rows={3} className="mt-1 w-full rounded-md border border-border bg-background p-3 font-mono text-base text-foreground" />
+            <textarea value={daily} onChange={(e) => { setDaily(e.target.value); tick(); }} rows={3} className="mt-1 w-full rounded-md border border-border bg-background p-3 tabular-nums text-base text-foreground" />
           </label>
           <div className="rounded-md border border-border bg-card px-4 py-4 text-sm" aria-live="polite">
             <p className="text-lg font-semibold text-foreground">{th[0].opDays ? `상시근로자 ${th[0].average}명 · 5인 이상 규정 ${th[0].applies ? "적용" : "미적용"}` : "숫자를 넣어 주세요"}</p>

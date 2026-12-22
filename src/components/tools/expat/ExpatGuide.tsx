@@ -65,7 +65,7 @@ function Guide() {
             {deadlines.map((d) => (
               <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-md border border-border bg-background p-3 text-sm">
                 <span className="font-semibold text-foreground">{d.label}</span>
-                <span className={`font-mono text-xs ${(d.daysLeft ?? 0) < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+                <span className={`tabular-nums text-xs ${(d.daysLeft ?? 0) < 0 ? "text-destructive" : "text-muted-foreground"}`}>
                   {d.due} · {left(d.daysLeft)}
                   {d.shifted ? " · moved past a weekend or holiday" : ""}
                 </span>

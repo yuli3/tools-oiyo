@@ -53,11 +53,11 @@ export default function ProOffice({ locale, floors, copy: t, asOf }: Props) {
       <section aria-label={t.directory} className="overflow-hidden rounded-xl border border-border bg-office-board text-office-paper shadow-sm">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
           <p className="font-serif text-lg font-bold tracking-wide">{t.building}</p>
-          <p className="rounded bg-office-paper px-2 py-1 font-mono text-sm font-bold text-office-board" aria-live="polite">{t.ticket} {ticket ?? "—"}</p>
+          <p className="rounded bg-office-paper px-2 py-1 tabular-nums text-sm font-bold text-office-board" aria-live="polite">{t.ticket} {ticket ?? "—"}</p>
         </div>
         {!board && floor && (
           <button type="button" onClick={() => setBoard(true)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-white/5">
-            <span className="w-14 shrink-0 font-mono text-office-brass">{fw(floorNo(floor.id))}</span>
+            <span className="w-14 shrink-0 tabular-nums text-office-brass">{fw(floorNo(floor.id))}</span>
             <span className="font-semibold">{floor.flag} {t.countries[floor.id]}</span>
             <span className="ml-auto text-xs text-office-brass">{t.directory} ▾</span>
           </button>
@@ -67,7 +67,7 @@ export default function ProOffice({ locale, floors, copy: t, asOf }: Props) {
             <li key={f.id} className="bg-office-board">
               <button type="button" onClick={() => go(f.id)} aria-current={f.id === floorId ? "true" : undefined}
                 className={`flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-white/5 ${f.id === floorId ? "bg-white/10" : ""}`}>
-                <span className="w-14 shrink-0 font-mono text-office-brass">{fw(floorNo(f.id))}</span>
+                <span className="w-14 shrink-0 tabular-nums text-office-brass">{fw(floorNo(f.id))}</span>
                 <span className="whitespace-nowrap font-semibold">{f.flag} {t.countries[f.id]}</span>
                 <span className="ml-auto hidden text-right text-xs text-office-paper/70 sm:block">{f.rooms.filter((r) => r.tools.length).map((r) => (t.rooms[r.id] ?? r.id)).join(" · ")}</span>
               </button>
@@ -75,7 +75,7 @@ export default function ProOffice({ locale, floors, copy: t, asOf }: Props) {
           ))}
           <li className="bg-office-board sm:col-span-2">
             <button type="button" onClick={() => go(null)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-white/5">
-              <span className="w-14 shrink-0 font-mono text-office-brass">{fw(1)}</span>
+              <span className="w-14 shrink-0 tabular-nums text-office-brass">{fw(1)}</span>
               <span className="font-semibold">🛎️ {t.lobby}</span>
             </button>
           </li>
@@ -184,11 +184,11 @@ export default function ProOffice({ locale, floors, copy: t, asOf }: Props) {
               <h3 className="font-semibold">{t.step3}</h3>
               {room.skills.length > 0 && (<>
                 <p className="mt-2 text-xs text-muted-foreground">{t.skills} · {t.skillHint}</p>
-                <ul className="mt-1 flex flex-wrap gap-2">{room.skills.map((s) => <li key={s.id}><a href={s.zip} download className="inline-flex min-h-11 items-center rounded-md border border-border px-3 font-mono text-xs hover:bg-muted">📦 {s.id}</a></li>)}</ul>
+                <ul className="mt-1 flex flex-wrap gap-2">{room.skills.map((s) => <li key={s.id}><a href={s.zip} download className="inline-flex min-h-11 items-center rounded-md border border-border px-3 tabular-nums text-xs hover:bg-muted">📦 {s.id}</a></li>)}</ul>
               </>)}
               <p className="mt-3 text-xs text-muted-foreground">{t.mcp} · {t.mcpHint}</p>
               <code className="mt-1 block break-all rounded bg-muted px-2 py-1 text-xs">{floor.mcp}</code>
-              {room.tools.some((x) => x.mcp) && <p className="mt-2 break-words font-mono text-xs leading-5 text-muted-foreground">{room.tools.filter((x) => x.mcp).map((x) => x.mcp).join(", ")}</p>}
+              {room.tools.some((x) => x.mcp) && <p className="mt-2 break-words tabular-nums text-xs leading-5 text-muted-foreground">{room.tools.filter((x) => x.mcp).map((x) => x.mcp).join(", ")}</p>}
             </div>
 
             <div id="office-sheet" className="rounded-xl border border-border bg-background p-4">

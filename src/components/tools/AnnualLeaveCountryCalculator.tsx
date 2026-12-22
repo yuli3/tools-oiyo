@@ -23,9 +23,9 @@ const fmt = (locale: string, currency: string, n: number, digits = 0) =>
 
 function Result({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-md border border-border bg-background px-4 py-3">
+    <div className="rounded-md bg-muted/60 px-4 py-3">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
+      <p className="mt-1 tabular-nums text-2xl font-bold text-foreground"><RollNumber value={value} /></p>
       {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
     </div>
   );
@@ -52,7 +52,7 @@ function Japan() {
           {JP_GRANT_TABLE.map(([m, d]) => (
             <tr key={m} className={d === days ? "font-semibold text-foreground" : "text-muted-foreground"}>
               <td className="py-1">{m < 12 ? `${m}か月` : `${Math.floor(m / 12)}年${m % 12 ? `${m % 12}か月` : ""}`}{m === 78 ? "以上" : ""}</td>
-              <td className="py-1 text-right font-mono">{d}日</td>
+              <td className="py-1 text-right tabular-nums">{d}日</td>
             </tr>
           ))}
         </tbody>

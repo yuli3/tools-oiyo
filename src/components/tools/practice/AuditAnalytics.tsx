@@ -51,7 +51,7 @@ export default function AuditAnalytics() {
           {(Object.keys(FLAG_LABEL) as (keyof AuditFlags)[]).map((k) => (
             <li key={k} className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-sm">
               <span className="text-foreground">{FLAG_LABEL[k]}</span>
-              <span className="font-mono font-semibold text-foreground">{a.total[k]}건</span>
+              <span className="tabular-nums font-semibold text-foreground">{a.total[k]}건</span>
             </li>
           ))}
         </ul>
@@ -77,8 +77,8 @@ export default function AuditAnalytics() {
                   <td className="p-2">
                     <BarTrack segments={[{ from: 0, to: a.observed[d] * 250, tone: "primary" }]} marker={e * 250} />
                   </td>
-                  <td className="p-2 text-right font-mono text-foreground">{pct(a.observed[d])}</td>
-                  <td className="p-2 text-right font-mono text-muted-foreground">{pct(e)}</td>
+                  <td className="p-2 text-right tabular-nums text-foreground">{pct(a.observed[d])}</td>
+                  <td className="p-2 text-right tabular-nums text-muted-foreground">{pct(e)}</td>
                 </tr>
               ))}
             </tbody>

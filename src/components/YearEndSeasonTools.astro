@@ -9,7 +9,7 @@ import { SEASON_GROUPS } from '../data/year-end-season';
   <ol class="mt-4 space-y-6">
     {SEASON_GROUPS.map((g, i) => (
       <li class="border-t border-border pt-4">
-        <h3 class="text-base font-semibold text-foreground"><span class="mr-2 font-mono text-primary">{i + 1}</span>{g.title}</h3>
+        <h3 class="text-base font-semibold text-foreground"><span class="mr-2 tabular-nums text-primary">{i + 1}</span>{g.title}</h3>
         <p class="mt-1 text-sm text-muted-foreground">{g.lead}</p>
         <ul class="mt-2 grid gap-x-6 sm:grid-cols-2">
           {g.tools.map((t) => (

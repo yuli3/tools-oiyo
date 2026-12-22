@@ -60,15 +60,15 @@ export default function LegalInterestCalculator() {
         ) : (
           <div className="rounded-md border border-border bg-background px-4 py-4">
             <p className="text-sm text-muted-foreground">붙는 이자(지연손해금)</p>
-            <p className="mt-1 font-mono text-3xl font-bold text-foreground"><RollNumber value={won(r.interest)} /></p>
+            <p className="mt-1 tabular-nums text-3xl font-bold text-foreground"><RollNumber value={won(r.interest)} /></p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">원금 + 이자</dt>
-                <dd className="font-mono font-semibold text-foreground">{won(r.total)}</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{won(r.total)}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">이자 날수</dt>
-                <dd className="font-mono font-semibold text-foreground">{r.days}일</dd>
+                <dd className="tabular-nums font-semibold text-foreground">{r.days}일</dd>
               </div>
             </dl>
             <ResultSteps
