@@ -6,6 +6,7 @@ import { BLUEPRINT_AS_OF, BUILDS, GATES, LADDER, TABLES, TARGETS, buildBlueprint
 import { INDUSTRIES, PAINS, SIZES, type Industry, type Pain, type Size } from "../../../lib/shop-ai-helper";
 import ChoiceChips from "../payroll/ChoiceChips";
 import { track } from "../viz/track";
+import { AccessMatrix, DashboardMock, LadderSteps, OrgChart, TableMap } from "./BlueprintViz";
 
 const options = <T extends string>(o: Record<T, { label: string }>) => (Object.keys(o) as T[]).map((value) => ({ value, label: o[value].label }));
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -112,6 +113,7 @@ export default function CompanyBlueprint() {
 
       <section aria-labelledby="bp-tables" className="space-y-3">
         <H id="bp-tables">3. 데이터베이스: 표 {bp.tables.length}개</H>
+        {bp.tables.flatMap((t) => t.fields.filter((fl) => fl.ref)).length >= 2 && <TableMap tables={bp.tables} />}
         <dl className="divide-y divide-border border-y border-border">
           {bp.tables.map((t) => (
             <div key={t.id} className="py-3">
@@ -127,6 +129,7 @@ export default function CompanyBlueprint() {
       {bp.builds.includes("dashboard") && (
         <section aria-labelledby="bp-dash" className="space-y-3">
           <H id="bp-dash">4. 대시보드: 오늘 볼 숫자</H>
+          <DashboardMock kpis={bp.dashboard.kpis} hasSales={bp.dashboard.charts.some((c) => c.id === "weekly-sales")} />
           <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {bp.dashboard.kpis.map((k) => (
               <li key={k.id} className="border-l-2 border-primary pl-3">
@@ -143,19 +146,24 @@ export default function CompanyBlueprint() {
       {bp.org.length > 0 && (
         <section aria-labelledby="bp-org" className="space-y-3">
           <H id="bp-org">5. AI 직원 구조</H>
-          <dl className="divide-y divide-border border-y border-border">
-            {bp.org.map((r) => (
-              <div key={r.id} className="py-3 sm:grid sm:grid-cols-4 sm:gap-4">
-                <dt className="text-sm font-semibold text-foreground">{r.label}</dt>
-                <dd className="mt-1 text-sm leading-6 text-foreground sm:col-span-3 sm:mt-0">
-                  {r.does.join(" ")}
-                  <span className="mt-1 block text-xs text-muted-foreground">언제: {r.routine}{r.asksBefore.length ? ` · 먼저 묻는 일: ${r.asksBefore.join(", ")}` : ""}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-sm text-foreground"><strong>모든 AI 직원이 사장님께 먼저 묻는 일</strong>: {GATES.join(", ")}.</p>
-          <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">{LADDER.map((s) => <li key={s.step}><span className="text-foreground">{s.label}</span>: {s.what}</li>)}</ol>
+          <OrgChart org={bp.org} gates={GATES} />
+          <AccessMatrix org={bp.org} tables={bp.tables} />
+          <details>
+            <summary className="cursor-pointer text-sm text-muted-foreground">역할마다 하는 일 자세히</summary>
+            <dl className="mt-2 divide-y divide-border border-y border-border">
+              {bp.org.map((r) => (
+                <div key={r.id} className="py-3 sm:grid sm:grid-cols-4 sm:gap-4">
+                  <dt className="text-sm font-semibold text-foreground">{r.label}</dt>
+                  <dd className="mt-1 text-sm leading-6 text-foreground sm:col-span-3 sm:mt-0">
+                    {r.does.join(" ")}
+                    <span className="mt-1 block text-xs text-muted-foreground">언제: {r.routine}{r.asksBefore.length ? ` · 먼저 묻는 일: ${r.asksBefore.join(", ")}` : ""}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <p className="text-sm font-semibold text-foreground">AI에게 맡기는 단계</p>
+          <LadderSteps steps={LADDER} />
           <p className="text-xs text-muted-foreground">여러 AI를 함께 굴리는 운영 규칙(헌법·자율 등급·보고서 검사)은 공개 스타터 <a className="underline" href="https://github.com/yuli3/ai-native-company-os" target="_blank" rel="noopener noreferrer">AI-Native Company OS</a>에 있어요.</p>
         </section>
       )}
