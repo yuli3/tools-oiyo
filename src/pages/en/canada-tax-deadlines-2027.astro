@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaTaxCalendar as T } from '../../components/tools/world/TaxCalendar2';
+// Country × domain fill 2026-12-23, tax calendars. Engine: lib/world-tax-calendar-2-2026.ts
+const c = {
+  "introTitle": "When are my 2027 tax dates?",
+  "intro": "Answer four questions. The timeline shows only the dates that apply to you, with the next one and the days left.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Returns",
+      "body": "File and pay by April 30, 2027. Self-employed: file by June 15, 2027, but pay by April 30."
+    },
+    {
+      "title": "Other dates",
+      "body": "Instalments March 15, June 15, September 15, December 15. GST/HST monthly or quarterly: one month after the period. T4 slips: last day of February. Weekends move to the next business day."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Say whether you are self-employed.",
+    "Say whether you pay instalments, file GST/HST or have employees.",
+    "Read the timeline."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Does interest start on June 15 for the self-employed?",
+      "answer": "No. Any balance owing is due April 30, 2027."
+    },
+    {
+      "question": "What about statutory holidays?",
+      "answer": "Only weekends are moved here; check a date that falls on a CRA holiday."
+    },
+    {
+      "question": "Is what I choose saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information. Check your CRA My Account for your own dates."
+};
+const sources: [string, string][] = [
+  [
+    "canada.ca: 2027 tax deadlines for businesses and self-employed individuals (2026-10-16)",
+    "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html"
+  ],
+  [
+    "canada.ca: Important dates for individuals",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html"
+  ],
+  [
+    "canada.ca: Instalment payment due dates",
+    "https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/due-dates.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-tax-deadlines-2027" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

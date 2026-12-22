@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuTaxCalendar as T } from '../../components/tools/world/TaxCalendar2';
+// Country × domain fill 2026-12-23, tax calendars. Engine: lib/world-tax-calendar-2-2026.ts
+const c = {
+  "introTitle": "When are my 2026-27 ATO dates?",
+  "intro": "Choose how you lodge BAS and whether you lodge your own return. The timeline shows the dates with the next one first.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "BAS",
+      "body": "Quarterly: 28 October, 28 February, 28 April, 28 July. Monthly: the 21st of the following month."
+    },
+    {
+      "title": "Tax return",
+      "body": "Lodging your own return: by 31 October. Weekends and public holidays move to the next business day."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick quarterly, monthly or no BAS.",
+    "Say whether you lodge your own return.",
+    "Read the timeline."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "I use a tax agent",
+      "answer": "Agents can have later lodgment dates if you engage them before 31 October."
+    },
+    {
+      "question": "Are public holidays included?",
+      "answer": "Only weekends are moved here; check a date on a public holiday."
+    },
+    {
+      "question": "Is what I choose saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information. Check ATO online services for your own dates."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Due dates for lodging and paying your BAS (17 September 2026)",
+    "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas"
+  ],
+  [
+    "ATO: Preparing your tax return (27 April 2026)",
+    "https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return"
+  ]
+];
+---
+<DebtReliefPage slug="australia-tax-due-dates-2026-27" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

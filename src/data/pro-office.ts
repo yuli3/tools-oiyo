@@ -93,6 +93,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/canada-ei-maternity-parental-calculator/", title: "EI maternity and parental benefits", who: "public", mcp: "calculate_ca_ei_parental" },
     { href: "/en/canada-corporate-tax-small-business-calculator/", title: "Federal corporate tax (small business deduction)", who: "pro", mcp: "calculate_ca_corporate_tax" },
     { href: "/en/canada-cca-depreciation-calculator/", title: "CCA by class (half-year rule)", who: "pro", mcp: "calculate_ca_cca" },
+    { href: "/en/canada-tax-deadlines-2027/", title: "CRA deadlines 2027", who: "public", mcp: "get_ca_tax_calendar" },
   ],
   AU: [
     { href: "/en/australia-take-home-pay-calculator-2026-27/", title: "Take-home pay 2026-27 (tax, Medicare, super)", who: "public", mcp: "calculate_au_take_home" },
@@ -109,6 +110,7 @@ const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
     { href: "/en/australia-parental-leave-pay-calculator/", title: "Parental Leave Pay", who: "public", mcp: "calculate_au_parental_leave_pay" },
     { href: "/en/australia-company-tax-rate-calculator/", title: "Company tax: 25% or 30%", who: "pro", mcp: "calculate_au_company_tax" },
     { href: "/en/australia-instant-asset-write-off-calculator/", title: "Instant asset write-off and pool", who: "pro", mcp: "calculate_au_small_business_depreciation" },
+    { href: "/en/australia-tax-due-dates-2026-27/", title: "ATO due dates 2026-27", who: "public", mcp: "get_au_tax_calendar" },
   ],
 };
 const EXTRA_ROOM: Record<string, Exclude<BaseRoomId, "plan" | "trade">> = { "australia-parental-leave-pay-calculator": "labor", "canada-ei-maternity-parental-calculator": "labor", "australia-national-minimum-wage-check": "labor", "canada-federal-minimum-wage-check": "labor", "canada-oas-pension-outside-canada-calculator": "admin", "canada-tax-residency-status-check": "tax", "australia-tax-residency-tests-check": "tax", "canada-express-entry-crs-calculator": "admin", "australia-skilled-visa-points-calculator": "admin", "australia-redundancy-pay-calculator": "labor", "australia-stamp-duty-calculator-nsw-qld": "admin", "australia-rental-bond-maximum-check": "legal", "canada-cpp-ei-contributions-calculator-2026": "labor", "canada-federal-termination-notice-severance-calculator": "labor", "canada-mortgage-stress-test-calculator": "admin", "canada-federal-vacation-calculator": "labor", "canada-federal-holiday-pay-calculator": "labor", "australia-job-offer-comparison": "labor", "australia-annual-leave-accrual-calculator": "labor" };

@@ -5,7 +5,7 @@ import { debtReliefTools } from './debt-relief.ts';
 import { deTools } from './de-tools.ts';
 
 export const COUNTRY_TOPICS: Record<string, readonly string[]> = {
-  taxCalendar: ['jp-tax-calendar', 'us-tax-deadline-calendar', 'calendrier-fiscal-entreprise', 'calendario-fiscal-autonomos-2026', 'china-tax-filing-calendar-2026', 'uk-self-assessment-deadlines-2026', 'taiwan-tax-filing-calendar-2026', 'de:steuerkalender-2026'],
+  taxCalendar: ['jp-tax-calendar', 'canada-tax-deadlines-2027', 'australia-tax-due-dates-2026-27', 'us-tax-deadline-calendar', 'calendrier-fiscal-entreprise', 'calendario-fiscal-autonomos-2026', 'china-tax-filing-calendar-2026', 'uk-self-assessment-deadlines-2026', 'taiwan-tax-filing-calendar-2026', 'de:steuerkalender-2026'],
   selfEmployedTax: ['aoiro-shinkoku-deduction-calculator', 'self-employment-tax-qbi-calculator', 'micro-entrepreneur-cotisations-impot', 'cuota-autonomos-tramos-irpf', 'china-business-income-tax-calculator', 'uk-self-employed-tax-ni-calculator', 'taiwan-income-tax-calculator', 'singapore-income-tax-calculator', 'de:einkommensteuer-rechner-2026'],
   vatThreshold: ['consumption-tax-invoice-check', 'franchise-tva-seuils', 'iva-tipos-recargo-equivalencia', 'china-small-scale-vat-threshold', 'uk-vat-registration-threshold-check', 'taiwan-business-tax-threshold', 'small-business-vat-registration-check', 'de:kleinunternehmer-grenze-rechner'],
   taxPenalty: ['kasanzei-entaizei-calculator', 'irs-penalty-interest-calculator', 'interet-de-retard-majoration', 'recargo-extemporaneo-sanciones-plazos', 'china-late-payment-surcharge-appeal', 'hmrc-late-filing-penalty-interest-calculator', 'taiwan-late-tax-penalty-appeal'],
