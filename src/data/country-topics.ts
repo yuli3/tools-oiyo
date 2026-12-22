@@ -25,6 +25,7 @@ export const COUNTRY_TOPICS: Record<string, readonly string[]> = {
   proOffice: ['professional-office-tools', 'senmonka-jimusho-tools', 'cabinet-conseil-outils', 'despacho-profesional-herramientas', 'zhuanye-shiwusuo-gongju'],
   debtRelief: ['personal-rehabilitation-calculator', 'kojin-saisei-calculator', 'uk-debt-relief-options', 'us-bankruptcy-income-worksheet', 'france-surendettement-budget', 'taiwan-debt-clearance-checker', 'segunda-oportunidad-plazo-sucesiones', 'de:pfaendungsfreigrenze-rechner-2026'],
   retirementSavings: ['nisa-limit-planner', 'lifetime-isa-bonus-calculator', 'uk-pension-tax-relief-calculator', 'us-401k-ira-limits-calculator', 'personal-pension-tax-calculator', 'hong-kong-tvc-tax-deduction-calculator'],
+  minimumWage: ['smic-2026-verifier-salaire-minimum', 'salario-minimo-2026-2027-comprobar', 'china-minimum-wage-check', 'taiwan-minimum-wage-2027', 'canada-federal-minimum-wage-check', 'australia-national-minimum-wage-check', 'de:minijob-rechner-2026'],
   homeLoan: ['housing-loan-deduction-calculator', 'pmi-removal-date-calculator', 'canada-mortgage-stress-test-calculator', 'housing-provident-fund-combo-loan-calculator', 'cpf-housing-refund-calculator', 'uk-stamp-duty-calculator-2026', 'de:grunderwerbsteuer-rechner-bundeslaender', 'taiwan-house-land-income-tax-2-calculator', 'frais-de-notaire-calcul-2026'],
 };
 

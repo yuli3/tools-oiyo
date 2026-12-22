@@ -1,0 +1,47 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaMinWage as T } from '../../components/tools/world/MinWage';
+// Country × domain fill 2026-12-23, minimum wage. Engine: lib/world-minimum-wage-2026.ts
+const c = {
+  "introTitle": "Am I paid at least the federal minimum wage?",
+  "intro": "The federal minimum wage is $18.15 an hour from April 1, 2026. It covers the federally regulated private sector, such as banks, airlines, telecoms and interprovincial transport. When a province or territory has a higher rate, the employer pays the higher one.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Federal rate",
+      "body": "$18.15 an hour from April 1, 2026."
+    },
+    {
+      "title": "Higher of the two",
+      "body": "Federally regulated employers pay the federal or the provincial/territorial rate, whichever is higher."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the date.",
+    "Type your hourly wage.",
+    "Optionally type your province's rate."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "My job is not federally regulated",
+      "answer": "Then your province's or territory's minimum wage applies. Check its employment standards office."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. The calculation runs in your browser."
+    }
+  ],
+  "disclaimer": "General information. For a complaint, contact the Labour Program of Employment and Social Development Canada."
+};
+const sources: [string, string][] = [
+  [
+    "canada.ca: Government of Canada raises the federal minimum wage (Mar 24, 2026)",
+    "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-raises-the-federal-minimum-wage.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-federal-minimum-wage-check" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
