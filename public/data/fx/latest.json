@@ -2,7 +2,7 @@
   "base": "KRW",
   "unit": "KRW per 1 unit of currency",
   "asOf": "2026-12-22",
-  "fetchedAt": "2026-12-22T21:38:46.686Z",
+  "fetchedAt": "2026-12-22T22:16:45.617Z",
   "source": "Frankfurter v2 (central bank blend, api.frankfurter.dev)",
   "sources": {
     "USD": "frankfurter-v2",
