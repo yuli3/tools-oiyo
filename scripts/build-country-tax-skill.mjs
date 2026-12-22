@@ -30,6 +30,8 @@ export const COUNTRY_SKILLS = {
   residency: { dir: "oiyo-world-tax-residency-guide", libs: ["world-tax-residency-2026"], zip: "oiyo-world-tax-residency-guide-skill.zip" },
   de: { dir: "oiyo-de-guide", libs: ["world-de-sg-pack-2026"], zip: "oiyo-de-guide-skill.zip" },
   sg: { dir: "oiyo-sg-guide", libs: ["world-de-sg-pack-2026"], zip: "oiyo-sg-guide-skill.zip" },
+  ca: { dir: "oiyo-ca-guide", libs: ["world-minimum-wage-2026", "world-labor-pack-2026", "world-parental-pay-2-2026", "world-corporate-tax-2-2026", "world-depreciation-2-2026", "world-tax-calendar-2-2026", "world-employer-cost-2-2026", "ca-gap-pack-2026", "world-tax-season-2027", "us-tax-pack-2026", "japan-salary", "scenario", "world-de-sg-pack-2026", "world-year"], zip: "oiyo-ca-guide-skill.zip" },
+  au: { dir: "oiyo-au-guide", libs: ["world-minimum-wage-2026", "world-labor-pack-2026", "world-parental-pay-2-2026", "world-corporate-tax-2-2026", "world-depreciation-2-2026", "world-tax-calendar-2-2026", "world-employer-cost-2-2026", "ca-gap-pack-2026", "world-tax-season-2027", "us-tax-pack-2026", "japan-salary", "scenario", "world-de-sg-pack-2026", "world-year"], zip: "oiyo-au-guide-skill.zip" },
   freshstart: { dir: "oiyo-fresh-start-guide", libs: ["world-fresh-start-2026"], zip: "oiyo-fresh-start-guide-skill.zip" },
   courtfee: { dir: "oiyo-court-fee-guide", libs: ["world-court-fees-2026"], zip: "oiyo-court-fee-guide-skill.zip" },
   laborpractice: { dir: "oiyo-labor-practice-guide", libs: ["world-labor-practice-2026"], zip: "oiyo-labor-practice-guide-skill.zip" },

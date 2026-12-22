@@ -66,7 +66,7 @@ function krRoom(id: Exclude<RoomId, "plan">): Room {
 // ── 해외 층: 분야(area) → 방 ──
 const AREA_ROOM: Record<Area, Exclude<BaseRoomId, "plan" | "trade">> = { tax: "tax", labor: "labor", tenancy: "admin", consumer: "admin", claims: "legal" };
 const COUNTRY_TAX_SKILL: Partial<Record<FloorId, string[]>> = {
-  JP: ["oiyo-jp-tax-guide"], US: ["oiyo-us-tax-guide"], FR: ["oiyo-fr-tax-guide"], ES: ["oiyo-es-tax-guide"], CN: ["oiyo-cn-tax-guide"], UK: ["oiyo-uk-tax-guide"], TW: ["oiyo-tw-tax-guide"], DE: ["oiyo-de-guide"], SG: ["oiyo-sg-guide"],
+  JP: ["oiyo-jp-tax-guide"], US: ["oiyo-us-tax-guide"], FR: ["oiyo-fr-tax-guide"], ES: ["oiyo-es-tax-guide"], CN: ["oiyo-cn-tax-guide"], UK: ["oiyo-uk-tax-guide"], TW: ["oiyo-tw-tax-guide"], DE: ["oiyo-de-guide"], SG: ["oiyo-sg-guide"], CA: ["oiyo-ca-guide"], AU: ["oiyo-au-guide"],
 };
 // Which countries each world skill really covers (from each SKILL.md description, 2026-11-23). A skill shows only on floors it covers.
 const WORLD_ROOM_SKILLS: Record<Exclude<BaseRoomId, "plan" | "trade">, [string, FloorId[]][]> = {

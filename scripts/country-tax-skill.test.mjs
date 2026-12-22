@@ -82,3 +82,10 @@ test("world law intake skill CLI", () => {
   assert.equal(run("JP", "敷金が返ってこない").matches[0].mcp, "check_jp_rental_deposit_notice");
   assert.equal(run("es", "me han despedido").matches[0].mcp, "calculate_es_labor_exit");
 });
+
+test("ca and au skill CLI", () => {
+  const run = (c, ...a) => JSON.parse(execFileSync(process.execPath, [resolve(skillDir(c), "scripts/calc.mjs"), ...a], { encoding: "utf8" })).result;
+  assert.equal(run("ca", "employer-cost", '{"salary":100000,"year":2026}').extra, 6218.75);
+  assert.equal(run("au", "employer-cost", '{"salary":80000}').extra, 9600);
+  for (const c of ["ca", "au"]) assert.match(readFileSync(resolve(skillDir(c), "SKILL.md"), "utf8"), new RegExp(`^name: oiyo-${c}-guide$`, "m"));
+});
