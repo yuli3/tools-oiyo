@@ -121,7 +121,8 @@ function reliefFor(table: readonly (readonly [number, number])[], deadline: stri
 
 export function vatPenalty(input: PenaltyInput): PenaltyResult {
   const { filing, tax, fraud, deadline, filed, invoice, supply } = input;
-  const daysLate = Math.max(0, daysBetween(deadline, filed));
+  // 2026-07-01 이후 기한은 납부한 날을 빼고 센다 (국세기본법 제47조의4①1호, 법률 제21212호).
+  const daysLate = Math.max(0, daysBetween(deadline, filed) - (deadline >= "2026-07-01" && filed > deadline ? 1 : 0));
   const lines: PenaltyLine[] = [];
   let reliefRate = 0;
   let reliefBand: string | null = null;

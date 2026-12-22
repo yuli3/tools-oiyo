@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextReductionStep, reductionRate, taxPenalty } from "./kr-tax-penalty-2026.ts";
+import { lateDays, nextReductionStep, reductionRate, taxPenalty } from "./kr-tax-penalty-2026.ts";
 
 test("종합소득세 무신고 1,000만 원, 6월 20일 기한후신고·납부: 20% × 50% 감면 + 20일 납부지연", () => {
   const r = taxPenalty({ kind: "none", tax: 10_000_000, due: "2026-06-01", filed: "2026-06-21" });
@@ -30,4 +30,17 @@ test("복식부기 무신고는 수입금액 0.07%와 비교, 조사 통지 뒤�
 test("원천세 납부지연: 3% + 일 0.022%, 10% 한도", () => {
   assert.equal(taxPenalty({ kind: "withholding", tax: 1_000_000, due: "2026-01-10", paid: "2026-01-20" }).total, 32_200);
   assert.equal(taxPenalty({ kind: "withholding", tax: 1_000_000, due: "2025-01-10", paid: "2026-11-20" }).total, 100_000);
+});
+
+test("2026-07-01 이후 기한은 납부한 날을 빼고 센다 (국세기본법 제47조의4①1호)", () => {
+  // 부가세 2기 확정 1/25 기한, 2/1 기한후신고·납부: 1/26~1/31 = 6일
+  const r = taxPenalty({ kind: "none", tax: 3_000_000, due: "2027-01-25", filed: "2027-02-01" });
+  assert.equal(r.days, 6);
+  assert.equal(r.delay, 3_960);
+  assert.equal(r.filing, 300_000);
+  assert.equal(r.total, 303_960);
+  assert.equal(lateDays("2026-06-30", "2026-07-07"), 7);
+  assert.equal(lateDays("2026-07-10", "2026-07-17"), 6);
+  assert.equal(lateDays("2026-07-10", "2026-07-10"), 0);
+  assert.equal(lateDays("2026-07-10", "2026-07-11"), 0);
 });
