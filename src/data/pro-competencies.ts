@@ -78,7 +78,7 @@ const BIZ = "oiyo-business-strategist";
 export const COMPETENCIES: Competency[] = [
   // 세무사
   c("tax-law", "tax", "law", "세법 체계와 개정 추적", "국세기본법·소득세법·법인세법·부가가치세법·상증법의 구조, 매년 12월 개정과 시행일을 따라가요.", { tools: ["tax-law-guide", "tax-formula-explorer"], skills: [LAW, ADV], mcp: ["search_kr_statutes"], audience: ["pro", "public"] }),
-  c("tax-income", "tax", "calc", "소득·양도·상속·증여 세액 계산", "과세표준 → 세율 → 공제·감면 순서로 세액을 구하고, 같은 사실에서 결론이 갈리는 지점을 찾아요.", { tools: ["comprehensive-income-tax-calculator", "freelancer-tax-calculator", "capital-gains-tax-calculator", "inheritance-tax-calculator", "gift-tax-calculator"], skills: [ADV], mcp: ["calculate_kr_freelancer_income_tax", "calculate_capital_gains_tax", "calculate_inheritance_gift_tax"], audience: ["pro", "public"] }),
+  c("tax-income", "tax", "calc", "소득·양도·상속·증여 세액 계산", "과세표준 → 세율 → 공제·감면 순서로 세액을 구하고, 같은 사실에서 결론이 갈리는 지점을 찾아요.", { tools: ["tax-case-file", "comprehensive-income-tax-calculator", "freelancer-tax-calculator", "capital-gains-tax-calculator", "inheritance-tax-calculator", "gift-tax-calculator"], skills: [ADV], mcp: ["calculate_kr_freelancer_income_tax", "calculate_capital_gains_tax", "calculate_inheritance_gift_tax"], audience: ["pro", "public"] }),
   c("tax-corp", "tax", "calc", "법인세와 세무조정 한도", "업무추진비·기부금 한도 초과를 더하고 이월결손금을 빼 과세표준을 만든 뒤, 2026년 세율과 최저한세로 법인세를 어림해요.", { tools: ["corporate-tax-adjustment-calculator", "incorporation-calculator"], skills: [ADV] }),
   c("tax-vat-credit", "tax", "calc", "부가세 공제 판정", "의제매입세액 공제율·한도율, 카드매출 발행세액공제 1.3%, 대손세액 10/110과 기한을 계산해요.", { tools: ["vat-credit-calculator"], skills: [ADV], audience: ["pro", "public"] }),
   c("tax-yearend", "tax", "calc", "연말정산·공제 판정", "부양가족·의료비·월세·카드 공제 요건을 하나씩 판정하고 환급액 차이를 비교해요.", { tools: ["year-end-settlement-calculator", "dependent-deduction-checker", "medical-expense-tax-credit-calculator", "monthly-rent-tax-credit-calculator"], skills: [BEN], mcp: ["calculate_kr_year_end_settlement", "check_kr_dependent_deduction", "calculate_kr_monthly_rent_credit", "calculate_card_tax_deduction"], audience: ["pro", "public"] }),
@@ -313,6 +313,7 @@ export const TOOL_NAMES: Record<string, string> = {
   "bookkeeping-data-bridge": "장부 입력 자료 정리기",
   "my-books-desk": "내 사업 자료 작업대",
   "business-partner-check": "거래처 휴폐업 점검",
+  "tax-case-file": "세금 사건 파일",
   "journal-entry-analytics": "전표 데이터 분석기",
   "permit-document-checklist": "영업신고 서류 점검표",
   "visa-stay-status-guide": "체류자격·외국인등록 기한 길잡이",

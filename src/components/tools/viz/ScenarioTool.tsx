@@ -1,7 +1,7 @@
 // 쉬운 설명/전문가 + 가정 변화 그래프를 한 번에 갖춘 도구 틀 (2026-11-16).
 // 도구는 설정만 넘겨요: 예시 입력, 가정 목록, 질문 카드, 전문가 입력, 결과 문장·숫자, 추가 그래프.
 // 직접 조립이 필요하면 advisory/ 도구처럼 useScenario·QuestionStepper·SweepPanel을 따로 써도 돼요.
-import { useMemo, useRef, type ReactNode } from "react";
+import { Suspense, lazy, useMemo, useRef, type ReactNode } from "react";
 import {
   tornado,
   type Assumption,
@@ -23,6 +23,11 @@ import {
   type VizLang,
 } from "./i18n";
 import { useScenario } from "./useScenario";
+
+// 2026-12-23 근거 영수증: 세금 계산기 다섯 곳(한국어)만. 다른 도구의 묶음 크기가 늘지 않게 따로 불러와요.
+// 목록은 lib/tax-receipt.ts RECEIPT_TOOLS와 같아야 하고 tax-case.test.ts가 확인해요.
+const RECEIPT_TOOL_IDS = ["capital-gains-tax-calculator", "inheritance-tax-calculator", "gift-tax-calculator", "acquisition-tax-calculator", "property-tax-calculator"];
+const ReceiptPanel = lazy(() => import("./ReceiptPanel"));
 
 export type ScenarioState<I, K extends string> = ReturnType<
   typeof useScenario<I, K>
@@ -200,6 +205,18 @@ export default function ScenarioTool<I, K extends string>(p: Props<I, K>) {
             </>
           ) : (
             p.expertFooter?.(input, s)
+          )}
+          {lang === "ko" && RECEIPT_TOOL_IDS.includes(p.toolId) && (
+            <Suspense fallback={null}>
+              <ReceiptPanel
+                toolId={p.toolId}
+                input={input as Record<string, unknown>}
+                named={p.assumptions.map((a) => ({ key: a.key, label: a.label, value: a.unit === "won" ? exactWon(a.get(input)) : `${a.get(input).toLocaleString("ko-KR")}${a.unit === "years" ? "년" : ""}` }))}
+                answer={`${p.resultName} ${exactWon(p.evaluate(input))} (추정). ${plain.headline}`}
+                hasExample={s.hasExample}
+                onLoad={(patch) => s.edit(patch as Partial<I>, Object.keys(patch) as K[])}
+              />
+            </Suspense>
           )}
         </div>
       </div>
