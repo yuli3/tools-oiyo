@@ -4,12 +4,23 @@
 // - 무신고 제47조의2: 일반 20%, 부정 40%. 복식부기의무자·법인은 수입금액의 0.07%(부정 0.14%)와 비교해 큰 금액.
 // - 과소신고·초과환급 제47조의3: 일반 10%, 부정 40%.
 // - 납부지연 제47조의4: 미납세액 × 경과일수 × 0.022%. 원천징수 납부지연은 3% + 일 0.022%, 합계 10% 한도(제47조의5).
+//   경과일수: 2026-07-01 시행(법률 제21212호, 2025-12-23 공포)부터 "법정납부기한의 다음 날부터 납부일의 전날까지"라 납부한 날은 빼요.
+//   그 전에는 "납부일까지"(납부한 날 포함). 여기서는 법정납부기한이 2026-07-01 이후면 새 셈법을 써요(2026-12-22 법제처 OPEN LAW MCP로 대조).
 // - 감면 제48조 ②: 수정신고 1개월 90%·3개월 75%·6개월 50%·1년 30%·1년 6개월 20%·2년 10%,
 //   기한후신고 1개월 50%·3개월 30%·6개월 20%. 경정할 것을 미리 알고 낸 경우(세무조사 통지 등)는 감면이 없어요. 납부지연 가산세는 감면되지 않아요.
-export const PENALTY_AS_OF = "2026-11-20";
+export const PENALTY_AS_OF = "2026-12-22";
 const floor10 = (n: number) => Math.floor(Math.round(n) / 10) * 10;
 const pos = (n: number | undefined) => Math.max(0, Number(n) || 0);
 const DAY = 86_400_000;
+/** 납부지연 경과일수 셈법이 바뀐 날 (국세기본법 제47조의4①1호·제47조의5①2호, 2026-07-01 시행). */
+export const LATE_DAYS_RULE_FROM = "2026-07-01";
+/** 법정납부기한 다음 날부터 납부일(2026-07-01 이후 기한은 납부일의 전날)까지의 일수. */
+export function lateDays(due: string, paid: string): number {
+  const d = parse(due), p = parse(paid);
+  if (!d || !p || p <= d) return 0;
+  const n = Math.round((p.getTime() - d.getTime()) / DAY);
+  return due >= LATE_DAYS_RULE_FROM ? n - 1 : n;
+}
 const parse = (s?: string) => (s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00Z`) : null);
 const addMonths = (d: Date, m: number) => {
   const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, 1));
@@ -50,8 +61,7 @@ export function taxPenalty(x: PenaltyInput, today?: string) {
   const tax = pos(x.tax);
   const due = parse(x.due);
   const paidStr = x.paid || (x.kind === "withholding" ? "" : x.filed) || today || "";
-  const paid = parse(paidStr);
-  const days = due && paid && paid > due ? Math.round((paid.getTime() - due.getTime()) / DAY) : 0;
+  const days = due ? lateDays(x.due, paidStr) : 0;
   if (x.kind === "withholding") {
     const delay = floor10(Math.min(tax * 0.1, tax * 0.03 + tax * 0.00022 * days));
     return { kind: x.kind, tax, days, filingRate: 0, filingBase: 0, reduction: 0, filing: 0, delay, total: delay, cite: "국세기본법 제47조의5" };
