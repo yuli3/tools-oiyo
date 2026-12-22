@@ -352,6 +352,104 @@ export const DEMOS = {
     outroNote: "공휴일: 우주항공청 2027년 월력요항 · 5인 이상 사업장 기준",
     comment: "연차는 회사 승인부터, 설 전에 미리 말해 둬요",
   },
+  // #22~27: 2026-12-22 소셜 빈칸 채우기(유튜브 1/24~1/31). 숫자는 화면에서 읽은 그대로, 대본엔 금액을 적지 않는다.
+  vatpenalty: {
+    no: 22,
+    path: "/ko/vat-penalty-calculator/",
+    name: "부가세 가산세 계산기",
+    hook: ["부가세 1월 25일 마감,", "하루 늦으면", "<b>가산세 얼마?</b>"],
+    fills: [
+      { label: "더 내야 하는 세액", text: "3000000", caption: "낼 부가세 300만 원" },
+      { label: "법정신고·납부기한", text: "2027-01-25", whole: true, caption: "마감은 1월 25일(월)" },
+      { label: "실제 신고·납부일", text: "2027-01-26", whole: true, caption: "하루 늦은 1월 26일에 신고" },
+    ],
+    shows: [
+      { text: "예상 가산세 합계", exact: true, caption: "하루 늦으면 붙는 가산세", hold: 2.8 },
+      { text: "무신고가산세 = ", caption: "무신고 20%, 1개월 안 신고면 절반", hold: 3.0 },
+      { text: "납부지연가산세 = ", caption: "납부지연은 하루 0.022%", hold: 2.6 },
+      { text: "본세까지 더하면", caption: "본세까지 이만큼 내요", hold: 2.6 },
+    ],
+    outroNote: "세액 300만 원·하루 늦은 기한후신고 예시 · 국세기본법 제47조의2·제47조의4·제48조",
+    comment: "놓쳤어도 1개월 안에 기한후신고하면 절반 깎여요",
+  },
+  annualleave: {
+    no: 23,
+    path: "/ko/annual-leave-calculator/",
+    name: "연차 계산기",
+    hook: ["작년에 못 쓴 연차,", "남은 7일이면", "<b>수당 얼마?</b>"],
+    fills: [
+      { label: "기준일(오늘 또는 마지막 근무일 다음 날)", text: "2027-01-04", whole: true, caption: "2027년 1월 기준" },
+      { label: "남은 연차", text: "7", caption: "못 쓴 연차 7일" },
+    ],
+    shows: [
+      { text: "미사용 연차수당", exact: true, caption: "남은 연차 × 하루 통상임금", hold: 3.0 },
+      { text: "다음: ", caption: "입사일마다 새 연차가 생겨요", hold: 2.4 },
+      { text: "회사가 사용촉진", caption: "사용촉진을 했다면 수당이 없을 수도", hold: 2.8 },
+    ],
+    outroNote: "통상시급 12,000원·하루 8시간·5인 이상 사업장 예시 · 근로기준법 제60조·제61조",
+    comment: "1월 월급명세서에 연차수당 줄이 있는지 봐요",
+  },
+  silson: {
+    no: 24,
+    path: "/ko/silson-insurance-generation-calculator/",
+    name: "실손보험 세대별 보험금 계산기",
+    hook: ["같은 병원비,", "실손보험 세대마다", "<b>얼마나 다를까?</b>"],
+    fills: [
+      { label: "비급여 (아래 3가지 제외)", text: "50000", caption: "비급여 진료비 5만 원" },
+    ],
+    shows: [
+      { text: "예상 보험금", caption: "4세대라면 이만큼", hold: 2.6 },
+      { text: "같은 영수증, 세대별 보험금", exact: true, caption: "3·4·5세대를 나란히", hold: 3.2 },
+      { text: "어떻게 계산했나요?", exact: true, caption: "공제 계산까지 그대로 공개", hold: 2.6 },
+    ],
+    outroNote: "의원 통원·급여 2만·비급여 5만 원 예시 · 실손의료보험 표준약관(3·4·5세대)",
+    comment: "가입한 달만 알면 내 세대가 나와요",
+  },
+  isapension: {
+    no: 25,
+    path: "/ko/isa-vs-pension-calculator/",
+    name: "ISA vs 연금저축 비교 계산기",
+    hook: ["ISA vs 연금저축,", "해마다 900만 원 넣으면", "<b>세금 더 아끼는 쪽은?</b>"],
+    fills: [],
+    shows: [
+      { text: "연금 계좌가 더 아끼는 세금", exact: true, caption: "10년 넣으면 이만큼 차이", hold: 3.0 },
+      { text: "ISA로 아끼는 세금", exact: true, caption: "ISA는 수익에 붙는 세금을 덜고", hold: 2.6 },
+      { text: "연금저축·IRP는 넣을 때 해마다", caption: "연금 계좌는 넣을 때 돌려받아요", hold: 3.0 },
+      { text: "두 계좌는 경쟁 관계가 아닙니다", exact: true, caption: "둘 다 쓰는 게 기본", hold: 2.6 },
+    ],
+    outroNote: "연봉 5,000만 원·수익률 6%·10년 가정 · 추정 · 조세특례제한법 제91조의18, 소득세법 제59조의3",
+    comment: "연금 계좌는 55세 전에 깨면 세금을 돌려내요",
+  },
+  jeonse: {
+    no: 26,
+    path: "/ko/jeonse-vs-rent-calculator/",
+    name: "전세 vs 월세 비용 비교 계산기",
+    hook: ["전세 3억 vs 월세 100만,", "한 달에", "<b>어느 쪽이 덜 들까?</b>"],
+    fills: [],
+    shows: [
+      { text: "월세가 전세보다 한 달에 더 드는 돈", exact: true, caption: "한 달 비용으로 나란히", hold: 3.0 },
+      { text: "전세 한 달 비용", exact: true, caption: "전세는 대출 이자 + 묶인 내 돈의 이자", hold: 2.8 },
+      { text: "두 집이 같아지는 월세", exact: true, caption: "이 월세보다 싸면 월세가 나아요", hold: 3.0 },
+      { text: "결과를 가장 크게 움직이는 건", caption: "월세가 조금만 바뀌어도 답이 바뀌어요", hold: 2.8 },
+    ],
+    outroNote: "전세 3억·월세 100만·대출금리 3.8%·예금 3.2% 가정 · 월세 공제 미반영",
+    comment: "이사 전에 대출 금리부터 받아 보고 넣어요",
+  },
+  retiretax: {
+    no: 27,
+    path: "/ko/retirement-tax-calculator/",
+    name: "퇴직소득세 계산기",
+    hook: ["퇴직금 8천만 원,", "세금 떼면", "<b>실제로 얼마 받을까?</b>"],
+    fills: [],
+    shows: [
+      { text: "실제 받는 돈", exact: true, caption: "10년 일했다면 실제로 받는 돈", hold: 3.0 },
+      { text: "세금 합계", exact: true, caption: "퇴직소득세 + 지방소득세", hold: 2.4 },
+      { text: "오래 일할수록 빼 주는 금액", caption: "오래 일할수록 세금이 줄어요", hold: 2.8 },
+      { text: "결과를 가장 크게 움직이는 건", caption: "퇴직금 크기에 따라 이만큼 달라져요", hold: 2.6 },
+    ],
+    outroNote: "근속 10년·퇴직금 8,000만 원 예시 · 추정 · 소득세법 제48조·제55조",
+    comment: "IRP로 받으면 세금을 연금 받을 때로 미뤄요",
+  },
   aikit: {
     no: 21,
     path: "/ko/tax-office-ai-kit/",
@@ -445,9 +543,15 @@ async function render(id, demo, { base, outDir, chromium }) {
     await snap(0.5);
     await box.click();
     await box.fill("");
-    for (let i = 1; i <= f.text.length; i++) {
-      await box.fill(f.text.slice(0, i));
-      await snap(0.14);
+    if (f.whole) {
+      // 날짜 칸처럼 한 글자씩 넣을 수 없는 칸은 한 번에 넣는다.
+      await box.fill(f.text);
+      await snap(0.6);
+    } else {
+      for (let i = 1; i <= f.text.length; i++) {
+        await box.fill(f.text.slice(0, i));
+        await snap(0.14);
+      }
     }
     await box.evaluate((el) => el.blur()); // Tab은 다음 칸에 초점 테두리를 남겨 헷갈린다
     await page.waitForTimeout(250);
