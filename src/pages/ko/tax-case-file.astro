@@ -1,0 +1,31 @@
+---
+// 사건 파일 (2026-12-23, 세무 서비스 연동 계획 3번). 사실·날짜·계산·근거·남은 질문을 파일 하나로 묶는다.
+// 엔진: lib/tax-case.ts, 저장: lib/tax-case-store.ts(이 기기에만), 영수증: lib/tax-receipt.ts.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import TaxCaseFile from "../../components/tools/practice/TaxCaseFile";
+
+const title = "세금 사건 파일 — 양도·상속·증여·신고 일을 파일 하나로 정리하기";
+const description = "집 팔기, 상속·증여, 신고 고치기, 세금 불복, 장부 신고를 사건 파일 하나로 정리해요. 아는 것만 적으면 남은 질문과 신고 기한을 보여 주고, 계산 결과와 근거 조문을 모아 AI나 세무 대리인에게 그대로 넘길 수 있어요. 내 기기에만 저장하고 무료예요.";
+const ko = {
+  introTitle: "같은 설명을 두 번 하지 않게",
+  intro: "계산기마다, 상담마다 같은 사실을 다시 말하게 돼요. 한 번 적어 두면 계산기가 읽고, AI가 이어서 묻고, 세무 대리인에게 그대로 넘어가요.",
+  howToTitle: "사용 방법",
+  steps: ["어떤 일인지 고르고 아는 것만 적어요. 모르는 칸은 비워 둬요.", "계산기로 가서 「사건 파일 값 불러오기」로 계산하고 「사건 파일에 담기」를 눌러요.", "파일을 내려받거나 정리한 글을 복사해 AI나 세무 대리인에게 넘겨요."],
+  highlightsTitle: "파일에 담기는 것",
+  highlights: [
+    { title: "사실과 남은 질문", body: "답한 것과, 답이 달라지면 결론이 바뀌는 질문." },
+    { title: "기한", body: "적은 날짜로 계산한 신고·청구 마감일. 주말과 공휴일이면 다음 날로 옮겨요." },
+    { title: "계산과 근거", body: "넣은 값, 계산한 날, 근거 조문을 적은 영수증." },
+  ],
+  disclaimer: "자료를 정리하는 도구예요. 세금 판단이나 신고를 대신하지 않아요. 신고하기 전에 세무 대리인이나 국세상담센터(국번 없이 126)에서 확인하세요.",
+};
+const faqs = [
+  { q: "적은 내용이 서버로 가나요?", a: "아니요. 이 브라우저에만 저장해요. 브라우저 기록을 지우면 같이 사라지니 필요한 사건은 파일로 내려받아 두세요. 도구 이름과 단추를 누른 횟수 같은 이용 통계만 세고, 적은 내용은 넣지 않아요." },
+  { q: "AI에는 어떻게 넘기나요?", a: "내려받은 파일을 Claude 같은 AI에 올리거나, 정리한 글을 복사해 붙여 넣으세요. 그때는 적은 내용이 그 AI 회사로 가니 이름과 주민등록번호는 빼 두세요." },
+  { q: "휴대폰에서 적은 사건을 컴퓨터에서 볼 수 있나요?", a: "저절로 옮겨지지는 않아요. 휴대폰에서 파일로 내려받아 컴퓨터의 이 화면에서 불러오면 이어서 쓸 수 있어요." },
+];
+---
+<KrFinancePage slug="tax-case-file" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <TaxCaseFile client:load />
+  <p class="mt-4 text-xs text-muted-foreground">이어서: <a class="underline" href="/ko/business-partner-check/">거래처 휴폐업 점검</a> · <a class="underline" href="/ko/tax-calendar/">세금 달력</a> · <a class="underline" href="/ko/tax-office-ai-kit/">세무사무소 AI 도구 모음</a></p>
+</KrFinancePage>
