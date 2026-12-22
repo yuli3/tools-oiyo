@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgEmployerCost as T } from '../../components/tools/world/EmployerCost2';
+// Country × domain fill 2026-12-23, employer cost. Engine: lib/world-employer-cost-2-2026.ts
+const c = {
+  "introTitle": "What does this employee cost each month?",
+  "intro": "Type the monthly wage and age. The tool adds the employer CPF and the Skills Development Levy.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Employer CPF",
+      "body": "By age band from 1 January 2026 (17% at 55 and below), on ordinary wages up to $8,000 a month. Citizens and PRs only."
+    },
+    {
+      "title": "Skills Development Levy",
+      "body": "0.25% of monthly total wages for every employee, at least $2 and at most $11.25."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose citizen/PR or foreigner.",
+    "Type the monthly wage and age.",
+    "Read the monthly and yearly cost."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What about wages of $750 or less?",
+      "answer": "Lower phased-in CPF rates apply; they are not computed here."
+    },
+    {
+      "question": "Is the foreign worker levy included?",
+      "answer": "No."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not advice. Use the CPF contribution calculator before you pay."
+};
+const sources: [string, string][] = [
+  [
+    "CPF Board: Skills Development Levy",
+    "https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy"
+  ],
+  [
+    "CPF Board: CPF-related changes taking place in 2026",
+    "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-employer-cpf-cost-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="cpf.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

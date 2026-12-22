@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuEmployerCost as T } from '../../components/tools/world/EmployerCost2';
+// Country × domain fill 2026-12-23, employer cost. Engine: lib/world-employer-cost-2-2026.ts
+const c = {
+  "introTitle": "What does this hire cost in salary plus super?",
+  "intro": "Type the salary, or a package that includes super. The tool shows the super guarantee and the total.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Super guarantee",
+      "body": "12% of ordinary time earnings in 2026-27."
+    },
+    {
+      "title": "Maximum contribution base",
+      "body": "From 1 July 2026, $270,830 a year; earnings above it need no super guarantee."
+    },
+    {
+      "title": "Payday Super",
+      "body": "From 1 July 2026 super is due with each payday."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose salary or package.",
+    "Type the annual amount.",
+    "Read the super and the total."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is payroll tax included?",
+      "answer": "No. State payroll tax and workers' compensation insurance are not included."
+    },
+    {
+      "question": "Are overtime payments counted?",
+      "answer": "Super guarantee is on ordinary time earnings; overtime is usually not counted. Check the ATO page for your case."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not advice. Check the ATO before you pay super."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Key superannuation rates and thresholds, super guarantee",
+    "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+  ]
+];
+---
+<DebtReliefPage slug="australia-employer-super-cost-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23 (page updated 17 April 2026)">
+  <T client:load />
+</DebtReliefPage>
