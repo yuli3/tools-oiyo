@@ -10,13 +10,23 @@
 //
 //   npm run dev                      # 다른 창에서 (기본 http://localhost:4321)
 //   node scripts/shorts/render-one-minute-tool.mjs card [rent jobless] [--base http://localhost:4321] [--out dir]
+//        [--engine hf|ffmpeg] [--voice-dir dir]
 //
 // 결과: <out>/<id>.mp4 (기본 .tmp/shorts/one-minute-tool/). 게시는 하지 않는다.
+//
+// --engine hf (기본, 2026-12-22 세운 님 A/B 선택): 장면 사진을 HyperFrames로 합성(hf/compose.mjs).
+//   닦이는 전환·느린 확대·아래쪽 알약 자막·배경음 덕킹. 처음 한 번 scripts/shorts/hf 에 npm ci(약 130MB).
+// --engine ffmpeg: 옛 방식(위쪽 자막 띠, 컷 연결). 빠르고 파일이 작다.
+// --voice-dir: 데모에 narration(장면마다 한 줄: hook, fills…, shows…, outro)이 있으면
+//   <dir>/<id>/<장면번호>.wav 를 내레이션으로 깐다(맥에서 Qwen3-TTS로 만든 것. 클라우드에는 모델이 없다).
+//   `--lines` 를 주면 렌더하지 않고 내레이션 줄 목록(JSON)만 출력한다.
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
+import { compose } from "./hf/compose.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
@@ -449,6 +459,14 @@ export const DEMOS = {
     ],
     outroNote: "근속 10년·퇴직금 8,000만 원 예시 · 추정 · 소득세법 제48조·제55조",
     comment: "IRP로 받으면 세금을 연금 받을 때로 미뤄요",
+    narration: [
+      "퇴직금 8천만 원, 세금 떼면 실제로 얼마 받을까요?",
+      "10년 일했다면, 실제로 받는 돈은 이만큼이에요.",
+      "세금은 퇴직소득세에 지방소득세를 더한 금액이에요.",
+      "오래 일할수록 빼 주는 금액이 커서, 세금이 줄어요.",
+      "퇴직금 크기에 따라 결과가 이만큼 달라져요.",
+      "내 숫자로 1분이면 끝. 오이요 퇴직소득세 계산기를 검색해 보세요.",
+    ],
   },
   aikit: {
     no: 21,
@@ -482,7 +500,8 @@ astro-dev-toolbar{display:none!important}
 #oiyo-full p{font-size:18px;margin:0;opacity:.92;line-height:1.5}
 #oiyo-full .cmt{font-size:17px;background:#f2c94c;color:#14301f;padding:10px 14px;border-radius:12px;opacity:1;word-break:keep-all}`;
 
-async function setOverlay(page, { caption, full }) {
+async function setOverlay(page, { caption, full }, hf = false) {
+  if (hf) caption = null; // hf는 자막을 합성 단계에서 아래쪽 알약으로 넣는다
   await page.evaluate(({ caption, full, css }) => {
     if (!document.getElementById("oiyo-style")) {
       const s = document.createElement("style");
@@ -513,11 +532,14 @@ const center = (loc) => loc.evaluate((el) => {
   window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 300), behavior: "instant" });
 });
 
-async function render(id, demo, { base, outDir, chromium }) {
+async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
+  const hf = engine === "hf";
   const dir = join(outDir, id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const frames = [];
+  const scenes = []; // hf: 장면 단위로 사진을 묶는다(전환·자막 단위)
+  const scene = (kind, caption) => scenes.push({ kind, caption, frames: [] });
   // Allow reusing an already-cached Chromium binary (e.g. Mac ms-playwright cache) without redownloading (2026-12-18).
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined);
   const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, locale: "ko-KR" });
@@ -525,6 +547,7 @@ async function render(id, demo, { base, outDir, chromium }) {
     const file = join(dir, `f${String(frames.length).padStart(3, "0")}.png`);
     await page.screenshot({ path: file });
     frames.push([file, sec]);
+    scenes.at(-1)?.frames.push([file, sec]);
   };
   const tag = `오이요 1분 도구 #${demo.no}`;
   if (demo.clock) await page.clock.setFixedTime(new Date(demo.clock));
@@ -534,12 +557,14 @@ async function render(id, demo, { base, outDir, chromium }) {
   await page.reload({ waitUntil: "networkidle", timeout: 120000 });
   // 0초: 실제 도구 화면 위에 질문
   await setOverlay(page, { full: `<div class="tag">${tag}</div><h1>${demo.hook.join("<br>")}</h1>` });
+  scene("hook");
   await snap(2.4);
 
   for (const f of demo.fills) {
     const box = page.getByLabel(f.label, { exact: !f.loose }).first();
     await center(box);
-    await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` });
+    scene("step", f.caption);
+    await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` }, hf);
     await snap(0.5);
     await box.click();
     await box.fill("");
@@ -559,17 +584,21 @@ async function render(id, demo, { base, outDir, chromium }) {
   }
 
   for (const s of demo.shows) {
+    scene("step", s.caption);
     if (s.tap) {
       const btn = page.getByRole("button", { name: s.tap, exact: true }).first();
       await center(btn);
-      await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
+      await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` }, hf);
       await snap(0.8);
       await btn.click();
       await page.waitForTimeout(300);
     }
-    const el = page.getByText(s.text, { exact: !!s.exact }).first();
+    // 위에 붙는 결과 띠(aria-hidden)나 접힌 표에 같은 글자가 있으면 화면이 맨 위로 가 버린다
+    // → 보이고 aria-hidden 밖에 있는 것만 (2026-12-22, #27 퇴직소득세에서 발견).
+    const el = page.getByText(s.text, { exact: !!s.exact })
+      .and(page.locator(':not([aria-hidden="true"] *)')).filter({ visible: true }).first();
     await center(el);
-    await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` });
+    await setOverlay(page, { caption: `<small>${tag}</small>${s.caption}` }, hf);
     await page.waitForTimeout(250);
     await snap(s.hold);
   }
@@ -578,8 +607,23 @@ async function render(id, demo, { base, outDir, chromium }) {
   await setOverlay(page, {
     full: `<div class="tag">${tag}</div><h1>내 숫자로<br><b>1분이면 끝</b></h1><div class="url">tools.oiyo.net</div><p>검색: 오이요 ${demo.name}<br>가입 없이 무료${demo.outroNote ? `<br><small>${demo.outroNote}</small>` : ""}</p>${demo.comment ? `<p class="cmt">오이요 한마디 · ${demo.comment}</p>` : ""}`,
   });
+  scene("outro");
   await snap(3.0);
   await browser.close();
+
+  if (hf) {
+    const lines = demo.narration || [];
+    if (lines.length && lines.length !== scenes.length) throw new Error(`${id}: narration ${lines.length}줄 ≠ 장면 ${scenes.length}개`);
+    scenes.forEach((sc, i) => {
+      const wav = voiceDir && join(voiceDir, id, `${i}.wav`);
+      if (lines[i] && wav && existsSync(wav)) Object.assign(sc, { voice: wav, line: lines[i] });
+    });
+    const out = join(outDir, `${id}.mp4`);
+    const r = compose({ id, no: demo.no, scenes, workDir: dir, bedScript: join(here, "music-bed.py"),
+      fontFile: join(root, "public/fonts/GowunBatang-ks-400.woff2"), out, python: process.env.PYTHON_BIN || "python3", seed: demo.no + 10 });
+    console.log(out, `${r.total.toFixed(1)}s`, scenes.some((s) => s.voice) ? "voice" : "no-voice");
+    return;
+  }
 
   const list = frames.flatMap(([f, s]) => [`file '${f}'`, `duration ${s}`]);
   list.push(`file '${frames.at(-1)[0]}'`); // concat demuxer는 마지막 장면을 한 번 더 적어야 길이를 지킨다.
@@ -600,13 +644,20 @@ async function main() {
   const args = process.argv.slice(2);
   const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
   const base = opt("--base", "http://localhost:4321");
+  const engine = opt("--engine", "hf");
+  const voiceDir = args.includes("--voice-dir") ? resolve(opt("--voice-dir")) : null;
   const outDir = resolve(opt("--out", join(root, ".tmp/shorts/one-minute-tool")));
-  const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
+  const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--") && args[i - 1] !== "--lines"));
+  if (args.includes("--lines")) {
+    const pick = ids.length ? ids : Object.keys(DEMOS).filter((k) => DEMOS[k].narration);
+    console.log(JSON.stringify(Object.fromEntries(pick.map((k) => [k, DEMOS[k].narration || []])), null, 2));
+    return;
+  }
   const { chromium } = createRequire(import.meta.url)("playwright");
   mkdirSync(outDir, { recursive: true });
   for (const id of ids.length ? ids : Object.keys(DEMOS)) {
     if (!DEMOS[id]) throw new Error(`모르는 데모: ${id} (${Object.keys(DEMOS).join(", ")})`);
-    await render(id, DEMOS[id], { base, outDir, chromium });
+    await render(id, DEMOS[id], { base, outDir, chromium, engine, voiceDir });
   }
 }
 
