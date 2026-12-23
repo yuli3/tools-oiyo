@@ -2,11 +2,14 @@
 /**
  * 2026-12-15 광고 자리 정리: AdSense 하단 앵커 광고가 입력칸·게임 보드를 덮지 않게 한다.
  *
- * 앵커 광고는 계정의 자동 광고가 body 끝에 붙이는 고정 띠라 코드로 옮기거나 끌 수 없다
+ * 앵커 광고는 계정의 자동 광고가 html 끝에 붙이는 고정 띠라 코드로 옮기거나 끌 수 없다
  * (자리 제외·끄기는 애드센스 계정 설정). 여기서는 우리 쪽 화면만 비켜 준다.
  * 1) 앵커가 실제로 떠 있는 동안 그 높이만큼 본문 아래 여백을 둔다. 맨 아래 내용도 스크롤로 올라온다.
  * 2) 입력칸에 초점이 가면 앵커 위로 보이게 스크롤한다(scroll-padding-bottom + 가려졌을 때만 이동).
  * 3) 화면 아래 고정 버튼은 [data-anchor-aware]를 달면 앵커 위로 올라간다.
+ * 4) 2026-12-24: 앵커가 막 떠서 보고 있던 단추를 덮으면 가려진 만큼만 화면을 올린다(누르려다 광고를 누르지 않게).
+ * 5) 2026-12-24: 읽는 자리보다 위에 자동 광고가 끼면 그 높이만큼 스크롤을 맞춰 읽던 줄을 지킨다.
+ *    크롬은 브라우저가 해 주지만(overflow-anchor) 사파리는 지원하지 않는 판이 있어, 없을 때만 돈다.
  * 여백 규칙은 src/styles/global.css의 html[data-ad-anchor] 블록.
  * 광고 요소 자체는 건드리지 않는다(위치·크기·클릭 변경 없음, 애드센스 정책).
  */
@@ -15,11 +18,12 @@
 <script is:inline>
 (function(){
   var H=document.documentElement,cur=0,watched=[];
-  function isAnchor(el){return el&&el.tagName==="INS"&&el.hasAttribute("data-anchor-status")}
+  // 표시(data-anchor-status)는 붙은 뒤에 달리기도 해서, html·body 바로 아래 INS는 모두 지켜보고 높이를 잴 때 앵커만 고른다.
+  function isLoose(el){return el&&el.tagName==="INS"&&(el.parentNode===H||el.parentNode===document.body)}
   function height(){
     for(var i=0;i<watched.length;i++){
       var a=watched[i];
-      if(!a.isConnected)continue;
+      if(!a.isConnected||!a.hasAttribute("data-anchor-status"))continue;
       var st=a.getAttribute("data-anchor-status");
       if(st&&st!=="displayed")continue;
       var r=a.getBoundingClientRect();
@@ -29,27 +33,79 @@
   }
   function sync(){
     var h=height();
-    if(h===cur)return;cur=h;
+    if(h===cur)return;
+    var appeared=!cur&&h;cur=h;
     if(h){H.style.setProperty("--ad-anchor-h",h+"px");H.setAttribute("data-ad-anchor","")}
     else{H.style.removeProperty("--ad-anchor-h");H.removeAttribute("data-ad-anchor")}
+    if(appeared)uncover(h);
   }
-  var attrs=new MutationObserver(sync);
+  // 화면에 다 보이던 단추 가운데 앵커가 덮은 것을 찾아, 가장 아래 단추까지 올린다. 올리는 양은 앵커 높이를 넘지 않는다.
+  function uncover(h){
+    var top=innerHeight-h,list=document.querySelectorAll("#main-content button,#main-content a[href],#main-content summary,#main-content input,#main-content select,#main-content textarea,#main-content label"),need=0;
+    for(var i=0;i<list.length;i++){
+      var r=list[i].getBoundingClientRect();
+      if(r.height&&r.bottom>top&&r.bottom<=innerHeight)need=Math.max(need,r.bottom-top+8);
+    }
+    if(need)scrollBy({top:Math.min(need,h+8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  function keepPlace(){
+    if(!window.ResizeObserver||(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto")))return;
+    // 화면 한가운데 요소가 문서에서 어디에 있었는지 기억해 두고, 광고 크기가 바뀐 순간 얼마나 밀렸는지 잰다.
+    // 전면 광고는 body를 고정해 좌표를 바꾸므로 그동안은 재지 않는다.
+    var ref=null,at=0,sizes=new Map();
+    function locked(){return getComputedStyle(document.body).position==="fixed"}
+    function mark(){
+      if(locked())return;
+      var el=document.elementFromPoint(innerWidth/2,innerHeight/2);
+      ref=el&&el.closest("#main-content")&&!el.closest(".google-auto-placed,.adsbygoogle")?el:null;
+      if(ref)at=ref.getBoundingClientRect().top+scrollY;
+    }
+    var ro=new ResizeObserver(function(entries){
+      if(locked())return;
+      var room=64,above=false;
+      for(var i=0;i<entries.length;i++){
+        var ad=entries[i].target,r=ad.getBoundingClientRect();
+        room+=Math.abs(r.height-(sizes.get(ad)||0));
+        sizes.set(ad,r.height);
+        if(r.top<0)above=true;
+      }
+      if(above&&scrollY>0&&ref&&ref.isConnected){
+        var diff=ref.getBoundingClientRect().top+scrollY-at;
+        if(diff&&Math.abs(diff)<=room)scrollBy({top:diff,behavior:"instant"});
+      }
+      mark();
+    });
+    function add(n){
+      if(n.nodeType!==1)return;
+      var list=n.matches(".google-auto-placed")?[n]:n.querySelectorAll(".google-auto-placed");
+      for(var i=0;i<list.length;i++)if(!sizes.has(list[i])){sizes.set(list[i],0);ro.observe(list[i])}
+    }
+    new MutationObserver(function(muts){for(var i=0;i<muts.length;i++)for(var j=0;j<muts[i].addedNodes.length;j++)add(muts[i].addedNodes[j])}).observe(document.body,{childList:true,subtree:true});
+    addEventListener("scroll",mark,{passive:true});
+    document.addEventListener("click",function(){setTimeout(mark,100)});
+    mark();
+  }
+  // 앵커는 미끄러져 올라오므로 다 올라온 뒤에도 한 번 더 잰다.
+  var attrs=new MutationObserver(function(){sync();setTimeout(sync,400);setTimeout(sync,1200)});
   function watch(el){
-    if(!isAnchor(el)||watched.indexOf(el)>=0)return;
+    if(!isLoose(el)||watched.indexOf(el)>=0)return;
     watched.push(el);
     attrs.observe(el,{attributes:true,attributeFilter:["data-anchor-status","style"]});
     sync();
   }
-  function scan(){var list=document.querySelectorAll("body > ins.adsbygoogle[data-anchor-status]");for(var i=0;i<list.length;i++)watch(list[i]);sync()}
+  function scan(){var list=document.querySelectorAll("html > ins, body > ins");for(var i=0;i<list.length;i++)watch(list[i]);sync()}
   function start(){
+    keepPlace();
     scan();
-    new MutationObserver(function(muts){
+    // 2026-12-24 실측: 앵커는 body가 아니라 html 바로 아래에 붙는다. 둘 다 본다.
+    var added=new MutationObserver(function(muts){
       for(var i=0;i<muts.length;i++){var n=muts[i].addedNodes;for(var j=0;j<n.length;j++){
-        if(isAnchor(n[j]))watch(n[j]);
-        else if(n[j].tagName==="INS")setTimeout(scan,500);
+        watch(n[j]);
       }}
       sync();
-    }).observe(document.body,{childList:true});
+    });
+    added.observe(document.body,{childList:true});
+    added.observe(H,{childList:true});
     addEventListener("resize",sync,{passive:true});
     document.addEventListener("focusin",function(e){
       var t=e.target;
