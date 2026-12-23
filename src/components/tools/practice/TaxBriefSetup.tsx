@@ -7,7 +7,7 @@ import { localToday } from "../../../lib/tax-case-store";
 import CompareBars from "../viz/CompareBars";
 import { track } from "../viz/track";
 import { copyText } from "./copyText";
-import { AskFirst, LawLinks, Pick, PickGrid, ReadyAnswers, button, chip, field, more, wide } from "./GuideParts";
+import { AskFirst, LawLinks, Pick, PickGrid, ReadyAnswers, button, chip, field, more, useAdsAfter, wide } from "./GuideParts";
 import TaxBriefCalendar from "./TaxBriefCalendar";
 
 const TOOL = { tool_id: "ai-tax-brief" };
@@ -117,6 +117,7 @@ export default function TaxBriefSetup() {
   const prompt = briefPrompt(p, watch);
   const asks = ASK.filter((a) => !a.when || a.when(p));
   const cur = asks[step];
+  useAdsAfter(!!today && !cur);
   const copy = async (text: string, ok: string, what: string) => {
     setNote((await copyText(text)) ? ok : "이 브라우저가 복사를 막았어요. 아래 「AI에 들어가는 글」을 길게 눌러 복사해 주세요.");
     track("brief_copy", { ...TOOL, what, app: appId }, true);

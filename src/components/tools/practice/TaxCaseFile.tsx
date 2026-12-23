@@ -12,7 +12,7 @@ import DeadlineChart from "../viz/DeadlineChart";
 import MoneyField from "../viz/MoneyField";
 import { track } from "../viz/track";
 import { copyText, saveBlob } from "./copyText";
-import { AskFirst, Pick, PickGrid, ReadyAnswers, button, field, more, textLink, wide } from "./GuideParts";
+import { AskFirst, Pick, PickGrid, ReadyAnswers, button, field, more, textLink, useAdsAfter, wide } from "./GuideParts";
 
 const TOOL = { tool_id: "tax-case-file" };
 const UNIT: Record<string, string> = { months: "개월", days: "일", people: "명", count: "채·개", years: "년", sqm: "㎡" };
@@ -132,6 +132,7 @@ export default function TaxCaseFile() {
   const questions = c && topic ? visibleQuestions(topic, c.answers) : [];
   const has = (q: Question) => c?.answers[q.key] !== undefined;
   const cur = questions.find((q) => q.key === back) ?? questions.find((q) => !has(q) && !skipped.includes(q.key));
+  useAdsAfter(ready && !!c && !cur && !picking);
   const at = cur ? questions.indexOf(cur) : questions.length;
   const guide = c ? caseGuide(c.topic, c.answers) : null;
   const relief = c ? reliefSteps(c.answers.direction, monthsSince(String(c.answers.dueDate ?? ""), today)) : [];

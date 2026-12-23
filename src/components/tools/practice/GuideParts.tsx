@@ -24,6 +24,13 @@ export function PickFace({ icon, label, hint }: { icon?: string; label: string; 
 export const PickGrid = ({ children }: { children: ReactNode }) => <div className="mt-3 grid grid-cols-2 gap-2">{children}</div>;
 export const Pick = ({ onClick, ...face }: { icon?: string; label: string; hint?: string; onClick: () => void }) => <button type="button" className={pickClass} onClick={onClick}><PickFace {...face} /></button>;
 
+/** 질문이 끝나고 결과가 나온 뒤에만 광고를 부르게 쪽의 [data-ads-after="result"]에 알려요(SEO.astro). */
+export function useAdsAfter(ready: boolean) {
+  useEffect(() => {
+    if (ready) document.querySelector("[data-ads-after]")?.setAttribute("data-ads-ready", "");
+  }, [ready]);
+}
+
 /** 답을 펴면 아래쪽 광고나 화면 밖에 가리지 않게 보이는 곳까지만 올려요(scroll-padding-bottom이 광고 높이를 빼 줘요). */
 function useReveal<T extends HTMLElement>(key: number | null) {
   const ref = useRef<T>(null);

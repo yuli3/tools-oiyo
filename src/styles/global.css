@@ -185,6 +185,9 @@ html[data-ad-anchor] { scroll-padding-bottom: calc(var(--ad-anchor-h, 0px) + 16p
 html[data-ad-anchor] body { padding-bottom: var(--ad-anchor-h, 0px); }
 html[data-ad-anchor] [data-anchor-aware] { transform: translateY(calc(-1 * var(--ad-anchor-h, 0px))); }
 
+/* 2026-12-24: 채워지지 않은 자동 광고가 390px 빈칸을 남겨(실측) 애드센스 안내대로 숨긴다. */
+.google-auto-placed > ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+
 /* 2026-12-19 OIYO 결 광고 자리(A1·A2·A4): 카드-인-카드 없이 배경 띠와 점선으로 구분하고,
    2026-12-20 묶음 A1: A2 인피드 전용 slot(8734765201) 반영 → 휴대폰 예약 160px(min-height만). */
 .oiyo-ad-slot-display > ins.adsbygoogle { min-height: 280px; }
