@@ -7,6 +7,9 @@
  * 1) 앵커가 실제로 떠 있는 동안 그 높이만큼 본문 아래 여백을 둔다. 맨 아래 내용도 스크롤로 올라온다.
  * 2) 입력칸에 초점이 가면 앵커 위로 보이게 스크롤한다(scroll-padding-bottom + 가려졌을 때만 이동).
  * 3) 화면 아래 고정 버튼은 [data-anchor-aware]를 달면 앵커 위로 올라간다.
+ * 4) 2026-12-24: 앵커가 막 떠서 보고 있던 단추를 덮으면 가려진 만큼만 화면을 올린다(누르려다 광고를 누르지 않게).
+ * 5) 2026-12-24: 읽는 자리보다 위에 자동 광고가 끼면 그 높이만큼 스크롤을 맞춰 읽던 줄을 지킨다.
+ *    크롬은 브라우저가 해 주지만(overflow-anchor) 사파리는 지원하지 않는 판이 있어, 없을 때만 돈다.
  * 여백 규칙은 src/styles/global.css의 html[data-ad-anchor] 블록.
  * 광고 요소 자체는 건드리지 않는다(위치·크기·클릭 변경 없음, 애드센스 정책).
  */
@@ -29,9 +32,47 @@
   }
   function sync(){
     var h=height();
-    if(h===cur)return;cur=h;
+    if(h===cur)return;
+    var appeared=!cur&&h;cur=h;
     if(h){H.style.setProperty("--ad-anchor-h",h+"px");H.setAttribute("data-ad-anchor","")}
     else{H.style.removeProperty("--ad-anchor-h");H.removeAttribute("data-ad-anchor")}
+    if(appeared)uncover(h);
+  }
+  // 화면에 다 보이던 단추 가운데 앵커가 덮은 것을 찾아, 가장 아래 단추까지 올린다. 올리는 양은 앵커 높이를 넘지 않는다.
+  function uncover(h){
+    var top=innerHeight-h,list=document.querySelectorAll("#main-content button,#main-content a[href],#main-content summary,#main-content input,#main-content select,#main-content textarea,#main-content label"),need=0;
+    for(var i=0;i<list.length;i++){
+      var r=list[i].getBoundingClientRect();
+      if(r.height&&r.bottom>top&&r.bottom<=innerHeight)need=Math.max(need,r.bottom-top+8);
+    }
+    if(need)scrollBy({top:Math.min(need,h+8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  // 위에 낀 자동 광고가 차지한 높이. 광고가 없을 때도 있던 앞뒤 여백은 뺀다.
+  function space(ad){
+    var a=ad.previousElementSibling,b=ad.nextElementSibling,p=ad.parentElement;
+    if(!p)return 0;
+    var box=p.getBoundingClientRect(),from=a?a.getBoundingClientRect().bottom:box.top,to=b?b.getBoundingClientRect().top:box.bottom;
+    var gap=Math.max(a?parseFloat(getComputedStyle(a).marginBottom)||0:0,b?parseFloat(getComputedStyle(b).marginTop)||0:0);
+    return Math.max(0,to-from-gap);
+  }
+  function keepPlace(){
+    if(!window.ResizeObserver||(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto")))return;
+    var seen=new Map();
+    var ro=new ResizeObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        var ad=entries[i].target,now=space(ad),diff=now-(seen.get(ad)||0),b=ad.getBoundingClientRect();
+        if(!diff)continue;
+        seen.set(ad,now);
+        // 광고가 늘기 전에 그 자리가 화면 위로 지나가 있었을 때만 맞춘다. 화면 안이나 아래에 낀 것은 그대로 둔다.
+        if(scrollY>0&&b.bottom-diff<=0)scrollBy({top:diff,behavior:"instant"});
+      }
+    });
+    function add(n){
+      if(n.nodeType!==1)return;
+      var list=n.matches(".google-auto-placed")?[n]:n.querySelectorAll(".google-auto-placed");
+      for(var i=0;i<list.length;i++)if(!seen.has(list[i])){seen.set(list[i],0);ro.observe(list[i])}
+    }
+    new MutationObserver(function(muts){for(var i=0;i<muts.length;i++)for(var j=0;j<muts[i].addedNodes.length;j++)add(muts[i].addedNodes[j])}).observe(document.body,{childList:true,subtree:true});
   }
   var attrs=new MutationObserver(sync);
   function watch(el){
@@ -42,6 +83,7 @@
   }
   function scan(){var list=document.querySelectorAll("body > ins.adsbygoogle[data-anchor-status]");for(var i=0;i<list.length;i++)watch(list[i]);sync()}
   function start(){
+    keepPlace();
     scan();
     new MutationObserver(function(muts){
       for(var i=0;i<muts.length;i++){var n=muts[i].addedNodes;for(var j=0;j<n.length;j++){
