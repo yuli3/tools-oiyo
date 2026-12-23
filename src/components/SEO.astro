@@ -131,6 +131,14 @@ const alternateHref = (lang: string) => `https://tools.oiyo.net/${lang}/${altern
     var startAds = function () {
       var gate = document.querySelector('[data-ads-after]');
       if (!gate || !('IntersectionObserver' in window)) return loadAds();
+      // 2026-12-24: 첫 질문만 있을 때는 쪽이 짧아 표시가 처음부터 화면 안에 들어와, 답하기 전에 광고가 떴다(실측).
+      // data-ads-after="result"이면 답이 나왔다는 신호(data-ads-ready, GuideParts useAdsAfter)를 먼저 기다린다.
+      if (gate.getAttribute('data-ads-after') === 'result' && !gate.hasAttribute('data-ads-ready')) {
+        new MutationObserver(function (_, mo) {
+          if (gate.hasAttribute('data-ads-ready')) { mo.disconnect(); startAds(); }
+        }).observe(gate, { attributes: true, attributeFilter: ['data-ads-ready'] });
+        return;
+      }
       setTimeout(function () {
         var io = new IntersectionObserver(function (entries) {
           if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadAds(); }

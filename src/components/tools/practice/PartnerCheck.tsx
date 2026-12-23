@@ -9,7 +9,7 @@ import {
 import { groupLines, type PartnerGroup } from "../../../lib/partner-guide";
 import { track } from "../viz/track";
 import { copyText, saveBlob } from "./copyText";
-import { AskFirst, LawLinks, Pick, PickFace, PickGrid, ReadyAnswers, button, field, more, pickClass, textLink, wide } from "./GuideParts";
+import { AskFirst, LawLinks, Pick, PickFace, PickGrid, ReadyAnswers, button, field, more, pickClass, textLink, useAdsAfter, wide } from "./GuideParts";
 import PartnerPicture, { ClosedLine } from "./PartnerPicture";
 import { readTableFile } from "./readTableFile";
 
@@ -166,6 +166,7 @@ export default function PartnerCheck() {
   };
   // 번호가 모두 틀렸으면 조회할 것이 없어도 결과를 보여요.
   const show = !!text && !busy && (looked || numbers.length === 0);
+  useAdsAfter(show);
   const stamp = sample ? "예시" : kst(checkedAt);
   const checked = result.lines.length - result.pending.length;
 
