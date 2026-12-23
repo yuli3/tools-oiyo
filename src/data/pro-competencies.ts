@@ -83,7 +83,7 @@ export const COMPETENCIES: Competency[] = [
   c("tax-vat-credit", "tax", "calc", "부가세 공제 판정", "의제매입세액 공제율·한도율, 카드매출 발행세액공제 1.3%, 대손세액 10/110과 기한을 계산해요.", { tools: ["vat-credit-calculator"], skills: [ADV], audience: ["pro", "public"] }),
   c("tax-yearend", "tax", "calc", "연말정산·공제 판정", "부양가족·의료비·월세·카드 공제 요건을 하나씩 판정하고 환급액 차이를 비교해요.", { tools: ["year-end-settlement-calculator", "dependent-deduction-checker", "medical-expense-tax-credit-calculator", "monthly-rent-tax-credit-calculator"], skills: [BEN], mcp: ["calculate_kr_year_end_settlement", "check_kr_dependent_deduction", "calculate_kr_monthly_rent_credit", "calculate_card_tax_deduction"], audience: ["pro", "public"] }),
   c("tax-valuation", "tax", "calc", "비상장주식·가업상속 평가", "상증법 보충적 평가(순손익가치·순자산가치 가중), 가업상속공제 요건과 사후관리를 계산해요.", { tools: ["unlisted-share-valuation-calculator", "family-business-inheritance-calculator"], skills: [ADV], mcp: ["value_kr_unlisted_shares", "calculate_kr_family_business_deduction"] }),
-  c("tax-calendar", "tax", "deadline", "신고·납부 일정과 가산세 관리", "부가세·원천세·종합소득세·법인세 신고 일정을 잡고, 늦었을 때 가산세 감면 구간을 계산해요.", { tools: ["tax-calendar", "tax-penalty-calculator", "vat-penalty-calculator", "inheritance-gift-filing-deadline-calculator"], mcp: ["get_kr_business_tax_calendar", "plan_kr_inheritance_gift_filing_deadline", "check_kr_business_day"], audience: ["pro", "public"] }),
+  c("tax-calendar", "tax", "deadline", "신고·납부 일정과 가산세 관리", "부가세·원천세·종합소득세·법인세 신고 일정을 잡고, 늦었을 때 가산세 감면 구간을 계산해요.", { tools: ["tax-calendar", "ai-tax-brief", "tax-penalty-calculator", "vat-penalty-calculator", "inheritance-gift-filing-deadline-calculator"], mcp: ["get_kr_tax_brief", "get_kr_business_tax_calendar", "plan_kr_inheritance_gift_filing_deadline", "check_kr_business_day"], audience: ["pro", "public"] }),
   c("tax-appeal", "tax", "deadline", "조세불복 기한과 절차", "고지서를 받은 날부터 90일 안에 이의신청·심사청구·심판청구를 고르고, 경정청구 5년을 따져요.", { tools: ["appeal-deadline-calculator", "tax-law-guide"], skills: [LAW], mcp: ["start_kr_law_intake"], audience: ["pro", "public"], exclusive: true }),
   c("tax-statements", "tax", "deadline", "지급명세서 제출 기한과 가산세", "연간·일용·간이지급명세서 기한(휴일이면 다음 영업일)과 늦게 냈을 때 1%·0.25% 가산세, 기한 후 3개월·1개월 감면, 2027 근로 간이 매월 전환을 챙겨요.", { tools: ["withholding-statement-penalty-calculator"], skills: [ADV], mcp: ["check_kr_withholding_statement"], audience: ["pro", "public"] }),
   c("tax-book-estimate", "tax", "calc", "장부 vs 추계 신고 선택", "간편장부·복식부기와 단순·기준경비율 대상을 판정하고, 무기장가산세 20%와 기장세액공제를 넣어 장부·추계 세금을 비교해요.", { tools: ["bookkeeping-vs-estimate-calculator", "expense-ratio-calculator"], skills: [ADV], mcp: ["compare_kr_bookkeeping_vs_estimate"], audience: ["pro", "public"] }),
@@ -314,6 +314,7 @@ export const TOOL_NAMES: Record<string, string> = {
   "my-books-desk": "내 사업 자료 작업대",
   "business-partner-check": "거래처 휴폐업 점검",
   "tax-case-file": "세금 사건 파일",
+  "ai-tax-brief": "세금 알림 브리프",
   "journal-entry-analytics": "전표 데이터 분석기",
   "permit-document-checklist": "영업신고 서류 점검표",
   "visa-stay-status-guide": "체류자격·외국인등록 기한 길잡이",
@@ -492,6 +493,7 @@ export const MCP_URL = "https://api.oiyo.net/mcp";
 
 /** api.oiyo.net/mcp에 실제로 있는 도구 이름(api-oiyo tools-spec, 2026-11-17 v1.22.0 기준). */
 export const MCP_TOOLS = [
+  "get_kr_tax_brief",
   "search_kr_statutes", "start_kr_law_intake", "get_kr_professional_scope",
   "calculate_kr_freelancer_income_tax", "calculate_capital_gains_tax", "calculate_inheritance_gift_tax",
   "calculate_kr_year_end_settlement", "check_kr_dependent_deduction", "calculate_kr_monthly_rent_credit", "calculate_card_tax_deduction",

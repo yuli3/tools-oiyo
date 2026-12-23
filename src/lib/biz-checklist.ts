@@ -214,6 +214,7 @@ export interface MonthTask {
 }
 
 const WHERE: [RegExp, string, string?][] = [
+  [/반기납부 신청/, "홈택스 › 신청/제출 › 원천징수 반기별 납부 승인 신청", undefined],
   [/지방소득세/, "위택스(wetax.go.kr) 또는 홈택스에서 이어서", undefined],
   [/원천세/, "홈택스 › 신고/납부 › 원천세", "/ko/salary-calculator/"],
   [/간이지급명세서|지급명세서/, "홈택스 › 지급명세서·자료제출", undefined],
@@ -222,7 +223,6 @@ const WHERE: [RegExp, string, string?][] = [
   [/종합소득세/, "홈택스 › 신고/납부 › 종합소득세", "/ko/comprehensive-income-tax-calculator/"],
   [/법인세/, "홈택스 › 신고/납부 › 법인세", undefined],
   [/보수총액/, "4대사회보험 정보연계센터(EDI) 또는 고용·산재 토탈서비스", undefined],
-  [/반기납부/, "홈택스 › 신청/제출 › 원천징수 반기별 납부 승인 신청", undefined],
 ];
 const whereOf = (title: string) => WHERE.find(([re]) => re.test(title)) ?? [/./, "홈택스", undefined];
 
