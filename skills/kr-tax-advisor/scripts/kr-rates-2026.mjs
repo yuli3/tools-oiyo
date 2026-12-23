@@ -218,7 +218,13 @@ export function employeeInsurance2026(taxableMonthly, { payMonth } = {}) {
   const R = KR_RATES_2026;
   const taxable = Math.max(0, num(taxableMonthly));
   const bounds = pensionBounds(payMonth);
-  const pensionBase = Math.min(bounds.cap, Math.max(bounds.floor, taxable));
+  const pensionBounds_ = { floor: bounds.floor, cap: bounds.cap, fromMonth: bounds.fromMonth, toMonth: bounds.toMonth };
+  // 2026-12-23 불변식 검사에서 발견: 보수가 0이면 하한 보험료를 매겨 실수령이 마이너스가 됐다. 보수 없는 달은 보험료도 없다.
+  if (taxable <= 0) {
+    return { pensionBase: 0, pensionBounds: pensionBounds_, nationalPension: 0, healthInsurance: 0, longTermCare: 0, employmentInsurance: 0, totalInsurance: 0 };
+  }
+  // 기준소득월액은 1천 원 미만을 버린 뒤 상·하한을 적용한다(국민연금법 시행령 제5조).
+  const pensionBase = Math.min(bounds.cap, Math.max(bounds.floor, Math.floor(taxable / 1000) * 1000));
   // 연금·건강보험료는 전체 보험료를 10원 미만 절사한 뒤 노사가 절반씩 부담한다.
   const nationalPension = floor10(pensionBase * R.pension.total) / 2;
   const healthTotal = Math.min(R.health.employeeMonthlyCap, Math.max(R.health.monthlyFloor, floor10(taxable * R.health.total)));
@@ -227,7 +233,7 @@ export function employeeInsurance2026(taxableMonthly, { payMonth } = {}) {
   const employmentInsurance = floorWon(taxable * R.employment.employee);
   return {
     pensionBase,
-    pensionBounds: { floor: bounds.floor, cap: bounds.cap, fromMonth: bounds.fromMonth, toMonth: bounds.toMonth },
+    pensionBounds: pensionBounds_,
     nationalPension,
     healthInsurance,
     longTermCare,
@@ -299,13 +305,28 @@ export function estimateMonthlyIncomeTax2026({ taxableMonthly, dependents = 1, m
   return { method: "annualized-estimate", isEstimate: true, annualTaxBase: taxBase, incomeTax, localTax, totalTax: incomeTax + localTax };
 }
 
-/** 월급(또는 연봉) → 4대보험·소득세(추정) 공제 후 실수령액. */
-export function netSalary2026({ salary = 3_500_000, isAnnual = false, nonTaxable = 200_000, dependents = 1, payMonth } = {}) {
+/**
+ * 월급(또는 연봉) → 4대보험·소득세 공제 후 실수령액.
+ * withholding을 주면 소득세는 그 함수(국세청 근로소득 간이세액표, 소득세법 시행령 별표2)로 구한다.
+ * 화면(tools)과 REST·MCP(api)는 둘 다 간이세액표를 넘긴다(2026-12-23 세운 결정 「간이세액표에 맞춰 하나로 통일」).
+ * 표는 tools-oiyo kr-withholding-table-2026이 정본이라 이 파일(바이트 복사본)에서 직접 가져오지 않는다.
+ * withholding이 없으면 예전 연간 환산 추정을 쓴다.
+ * @param {{ salary?: number, isAnnual?: boolean, nonTaxable?: number, dependents?: number, payMonth?: string,
+ *   withholding?: (input: { pay: number, family: number }) => { incomeTax: number, localTax: number, bracket?: { from: number, to: number } | null } }} [opts]
+ */
+export function netSalary2026({ salary = 3_500_000, isAnnual = false, nonTaxable = 200_000, dependents = 1, payMonth, withholding } = {}) {
   const grossMonthly = Math.max(0, Math.floor(isAnnual ? num(salary) / 12 : num(salary)));
   const nonTax = Math.min(grossMonthly, Math.max(0, num(nonTaxable)));
   const taxable = grossMonthly - nonTax;
   const insurances = employeeInsurance2026(taxable, { payMonth });
-  const taxes = estimateMonthlyIncomeTax2026({ taxableMonthly: taxable, dependents, monthlyInsurance: insurances });
+  const family = Math.max(1, Math.floor(num(dependents, 1)));
+  let taxes;
+  if (typeof withholding === "function") {
+    const w = withholding({ pay: taxable, family });
+    taxes = { method: "nts-simplified-table", isEstimate: false, bracket: w.bracket ?? null, incomeTax: w.incomeTax, localTax: w.localTax, totalTax: w.incomeTax + w.localTax };
+  } else {
+    taxes = estimateMonthlyIncomeTax2026({ taxableMonthly: taxable, dependents: family, monthlyInsurance: insurances });
+  }
   const totalDeductions = insurances.totalInsurance + taxes.totalTax;
   const netPayMonthly = grossMonthly - totalDeductions;
   return {
