@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { TASK_GUIDES, guideFor, lateSteps, lawLink } from "./tax-brief-guide.ts";
+import { TASK_GUIDES, guideFor, lateSteps, lawLinks } from "./tax-brief-guide.ts";
 import { briefCalendar, briefPrompt, decodeProfile, encodeProfile, scheduleText, taxBrief, type BriefProfile } from "./tax-brief.ts";
 
 const plus = (s: string, n: number) => new Date(Date.parse(s) + n * 86_400_000).toISOString().slice(0, 10);
@@ -126,6 +126,7 @@ test("월급날이 쉬는 날이면 사용자에게 묻지 않고 먼저 알려 
 });
 
 test("근거 글에서 조문 원문 주소를 만든다", () => {
-  assert.deepEqual(lawLink("소득세법 시행령 제186조"), { label: "소득세법 시행령 제186조", url: `https://www.law.go.kr/법령/${encodeURIComponent("소득세법시행령")}/${encodeURIComponent("제186조")}` });
-  for (const t of briefCalendar(decodeProfile("OB1-IG-E-P25"), "2026-12-23", 12).due) assert.ok(lawLink(t.basis), t.basis);
+  assert.deepEqual(lawLinks("소득세법 시행령 제186조")[0], { label: "소득세법 시행령 제186조", url: `https://www.law.go.kr/법령/${encodeURIComponent("소득세법시행령")}/${encodeURIComponent("제186조")}` });
+  for (const t of briefCalendar(decodeProfile("OB1-IG-E-P25"), "2026-12-23", 12).due) assert.ok(lawLinks(t.basis).length, t.basis);
+  assert.deepEqual(lawLinks("국세기본법 제47조의2·제48조②, 시행령 제2조").map((l) => l.label), ["국세기본법 제47조의2", "국세기본법 제48조", "국세기본법 시행령 제2조"]);
 });

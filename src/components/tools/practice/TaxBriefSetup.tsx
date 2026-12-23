@@ -2,18 +2,16 @@
 // 엔진 lib/tax-brief.ts, 질문과 답 lib/tax-brief-guide.ts. AI 비서(get_kr_tax_brief)도 같은 질문을 써요.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BRIEF_APPS, BRIEF_MCP, briefCalendar, briefPrompt, decodeProfile, encodeProfile, profileLabel, scheduleText, taxBrief, type BriefDue, type BriefProfile } from "../../../lib/tax-brief";
-import { guideFor, lateSteps, lawLink } from "../../../lib/tax-brief-guide";
+import { guideFor, lateSteps } from "../../../lib/tax-brief-guide";
 import { localToday } from "../../../lib/tax-case-store";
 import CompareBars from "../viz/CompareBars";
 import { track } from "../viz/track";
 import { copyText } from "./copyText";
+import { AskFirst, LawLinks, Pick, PickGrid, ReadyAnswers, button, chip, field, more, wide } from "./GuideParts";
 import TaxBriefCalendar from "./TaxBriefCalendar";
 
 const TOOL = { tool_id: "ai-tax-brief" };
 const SAVE = "oiyo-tax-brief-code";
-const field = "mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground";
-const button = "motion-press min-h-11 rounded-md border border-border bg-background px-4 text-sm font-semibold text-foreground hover:bg-muted";
-const chip = (on: boolean) => `motion-press min-h-11 rounded-full border px-4 text-sm font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`;
 const START: BriefProfile = { entity: "indiv", vat: "general", employer: false };
 const won = (n: number) => (n === 0 ? "0원" : `${(Math.round(n / 1000) / 10).toLocaleString("ko-KR")}만 원`);
 const dday = (n: number) => (n === 0 ? "오늘" : `D-${n}`);
@@ -41,9 +39,6 @@ const ASK: { q: string; choices: Choice[]; when?: (p: BriefProfile) => boolean }
 
 function Task({ task }: { task: BriefDue }) {
   const g = guideFor(task.title);
-  const [pick, setPick] = useState<number | null>(null);
-  const [open, setOpen] = useState<number | null>(null);
-  const law = lawLink(task.basis);
   const late = g?.late ? lateSteps(g.late, task.due) : null;
   return (
     <article className="border-t border-border py-4">
@@ -54,34 +49,11 @@ function Task({ task }: { task: BriefDue }) {
       <p className="mt-1 text-sm text-foreground">{md(task.due)}까지 · {task.where}</p>
       {task.headsUp && <p className="mt-1 text-sm font-semibold text-foreground">{task.headsUp}</p>}
 
-      {g && (
-        <div className="mt-4">
-          <p className="text-base font-semibold text-foreground">{g.ask.q}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {g.ask.options.map((o, i) => <button key={o.label} type="button" aria-pressed={pick === i} className={chip(pick === i)} onClick={() => { setPick(i); track("brief_ask", { ...TOOL, topic: g.id }, true); }}>{o.label}</button>)}
-          </div>
-          <p className="mt-2 border-l-4 border-primary pl-3 text-sm leading-6 text-foreground empty:hidden" aria-live="polite">{pick !== null ? g.ask.options[pick].then : ""}</p>
-        </div>
-      )}
-
-      {g && g.ready.length > 0 && (
-        <div className="mt-4">
-          <p className="text-sm font-semibold text-muted-foreground">이런 것도 궁금하시죠?</p>
-          <ul className="mt-1">
-            {g.ready.map((r, i) => (
-              <li key={r.q}>
-                <button type="button" aria-expanded={open === i} className="flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-semibold text-foreground" onClick={() => { setOpen(open === i ? null : i); track("brief_ready", { ...TOOL, topic: g.id }, true); }}>
-                  {r.q}<span aria-hidden="true" className="text-muted-foreground">{open === i ? "−" : "+"}</span>
-                </button>
-                {open === i && <p className="pb-2 text-sm leading-6 text-foreground">{r.a}<span className="mt-1 block text-xs text-muted-foreground">근거: {r.basis}</span></p>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {g && <AskFirst ask={g.ask} onPick={() => track("brief_ask", { ...TOOL, topic: g.id }, true)} />}
+      {g && <ReadyAnswers ready={g.ready} onOpen={() => track("brief_ready", { ...TOOL, topic: g.id }, true)} />}
 
       <details className="mt-2">
-        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">더 자세히 보기</summary>
+        <summary className={more}>더 자세히 보기</summary>
         <div className="space-y-4 pb-2">
           {late && <CompareBars title="늦을수록 커지는 가산세" caption={`낼 세금이 100만 원이고 ${md(task.due)}이 기한일 때의 어림이에요. ${g?.late === "none" ? "늦게라도 스스로 신고한 경우이고, 세금계산서 가산세는 뺐어요." : "늦게 낸 날에 따라 붙어요."}`} items={late.map((x) => ({ label: x.label, value: x.total }))} format={won} />}
           <dl className="space-y-2 text-sm leading-6 text-foreground">
@@ -92,7 +64,7 @@ function Task({ task }: { task: BriefDue }) {
           <p className="flex flex-wrap gap-x-4 text-sm">
             {task.tool && <a className="inline-flex min-h-11 items-center font-semibold text-primary underline" href={task.tool}>금액 계산해 보기</a>}
             {late && <a className="inline-flex min-h-11 items-center font-semibold text-primary underline" href="/ko/tax-penalty-calculator/">내 금액으로 가산세 보기</a>}
-            {law && <a className="inline-flex min-h-11 items-center text-primary underline" href={law.url} target="_blank" rel="noopener">{law.label} 원문</a>}
+            <LawLinks basis={task.basis} />
           </p>
         </div>
       </details>
@@ -157,15 +129,9 @@ export default function TaxBriefSetup() {
           <div key={step} className="motion-step-in">
             <p className="text-xs font-semibold text-primary">{step + 1} / {asks.length}</p>
             <h2 className="mt-1 text-xl font-bold text-foreground">{cur.q}</h2>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {cur.choices.map((c) => (
-                <button key={c.label} type="button" className="motion-press min-h-20 rounded-md border border-border bg-background px-3 py-3 text-left hover:bg-muted" onClick={() => { save({ ...p, ...c.patch }); setStep(step + 1); }}>
-                  <span aria-hidden="true" className="block text-2xl leading-8">{c.icon}</span>
-                  <span className="block text-base font-semibold text-foreground">{c.label}</span>
-                  {c.hint && <span className="block text-xs text-muted-foreground">{c.hint}</span>}
-                </button>
-              ))}
-            </div>
+            <PickGrid>
+              {cur.choices.map((c) => <Pick key={c.label} icon={c.icon} label={c.label} hint={c.hint} onClick={() => { save({ ...p, ...c.patch }); setStep(step + 1); }} />)}
+            </PickGrid>
             {step > 0 && <button type="button" className="mt-2 min-h-11 text-sm text-muted-foreground underline" onClick={() => setStep(step - 1)}>이전 질문</button>}
           </div>
         ) : (
@@ -213,14 +179,14 @@ export default function TaxBriefSetup() {
         <ol className="list-decimal space-y-1 pl-5 text-sm leading-6 text-foreground">{app.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         <div className="flex flex-wrap gap-2">
           {app.fit === "us"
-            ? <button type="button" className="motion-press min-h-12 w-full rounded-md bg-primary px-4 text-base font-bold text-primary-foreground" onClick={() => void copy(scheduleText(p, today || localToday()), "마감 일정표를 복사했어요. 대화창에 붙여 넣으세요.", "schedule")}>마감 일정표 복사</button>
-            : <button type="button" className="motion-press min-h-12 w-full rounded-md bg-primary px-4 text-base font-bold text-primary-foreground" onClick={() => void copy(prompt, "복사했어요. AI 대화창에 붙여 넣으세요.", "prompt")}>{app.name}에 붙일 글 복사</button>}
+            ? <button type="button" className={wide} onClick={() => void copy(scheduleText(p, today || localToday()), "마감 일정표를 복사했어요. 대화창에 붙여 넣으세요.", "schedule")}>마감 일정표 복사</button>
+            : <button type="button" className={wide} onClick={() => void copy(prompt, "복사했어요. AI 대화창에 붙여 넣으세요.", "prompt")}>{app.name}에 붙일 글 복사</button>}
           {appId === "duet" || appId === "other" ? <button type="button" className={button} onClick={() => void copy(BRIEF_MCP, "연결 주소를 복사했어요.", "mcp")}>연결 주소 복사</button> : null}
         </div>
         <p className="text-sm font-semibold text-foreground empty:hidden" aria-live="polite">{note}</p>
 
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">더 맞추기와 AI에 들어가는 글 보기</summary>
+          <summary className={more}>더 맞추기와 AI에 들어가는 글 보기</summary>
           <div className="space-y-4 pb-2">
             {p.employer && (
               <label className="block text-sm font-semibold text-foreground">월급날 직접 적기

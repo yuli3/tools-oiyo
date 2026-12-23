@@ -10,7 +10,7 @@ const ko = {
   introTitle: "신고 전에, 확인할 거래만",
   intro: "거래처가 수십 곳이면 번호를 하나씩 조회하기 어려워요. 표를 통째로 올리면 거래일과 폐업일을 견줘서 다시 볼 거래만 남겨요.",
   howToTitle: "사용 방법",
-  steps: ["홈택스에서 매입 전자세금계산서 목록을 엑셀로 내려받아요.", "파일을 올리고 조회 단추를 눌러요.", "확인할 거래를 보고, 물어볼 문자를 복사하거나 점검표를 내려받아요."],
+  steps: ["가진 자료를 골라요. 홈택스 목록, 거래처 엑셀, 번호 하나 모두 돼요.", "고르면 바로 국세청에 조회하고, 다시 볼 거래만 색으로 보여 줘요.", "질문에 답하면 할 일이 나와요. 물어볼 문자를 복사하거나 점검표를 내려받아요."],
   highlightsTitle: "무엇을 골라 주나요",
   highlights: [
     { title: "폐업 뒤 거래", body: "거래일이 폐업일보다 늦은 세금계산서." },
@@ -29,5 +29,6 @@ const faqs = [
 ---
 <KrFinancePage slug="business-partner-check" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
   <PartnerCheck client:load />
+  <span data-ads-after class="block h-px" aria-hidden="true"></span>
   <p class="mt-4 text-xs text-muted-foreground">이어서: <a class="underline" href="/ko/my-books-desk/">내 사업 자료 작업대</a> · <a class="underline" href="/ko/vat-credit-calculator/">부가세 세액공제 계산기</a> · <a class="underline" href="/ko/tax-calendar/">세금 달력</a> · <a class="underline" href="/ko/tax-office-ai-kit/">세무사무소 AI 도구 모음</a></p>
 </KrFinancePage>
