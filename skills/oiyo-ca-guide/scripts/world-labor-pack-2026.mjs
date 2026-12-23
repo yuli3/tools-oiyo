@@ -135,7 +135,8 @@ export function usLaborExit(x                                                   
 }
 
 // ── France ───────────────────────────────────────────────────────────
-export const FR_SMIC = { hourly: 12.31, monthly: 1_867.02 }         ;
+/** SMIC brut au 1er décembre 2026 (service-public.gouv.fr A17008). Avant : 12,31 € (1er juin 2026), 12,02 € (1er janvier 2026) ; tableau complet dans world-minimum-wage-2026.ts. */
+export const FR_SMIC = { hourly: 12.51, monthly: 1_897.35 }         ;
 export function frLaborExit(x                                                                                                                                                                           ) {
   const items          = [];
   const s = service(x.start, x.end);
@@ -155,7 +156,10 @@ export function frLaborExit(x                                                   
       : { tone: "info", text: `Préavis légal de licenciement : ${preavisMonths} mois (6 mois à 2 ans : 1 mois ; 2 ans et plus : 2 mois${x.disabled ? " ; doublé pour un travailleur handicapé, 3 mois au plus" : ""}). Le contrat ou la convention collective peut prévoir plus ; pas de préavis en cas de faute grave ou lourde.`, cite: "Code du travail L1234-1, L5213-9 (code.travail.gouv.fr)" });
   }
   items.push({ tone: "info", text: `Congés payés : 2,5 jours ouvrables par mois de travail effectif, soit 30 jours par an.`, cite: "service-public.gouv.fr F2258" });
-  if (x.hourlyGross != null) items.push(x.hourlyGross < FR_SMIC.hourly ? { tone: "warn", text: `${x.hourlyGross} € brut de l'heure est inférieur au SMIC (12,31 €).`, cite: "service-public.gouv.fr F2300" } : { tone: "good", text: `${x.hourlyGross} € brut de l'heure respecte le SMIC (12,31 €).`, cite: "service-public.gouv.fr F2300" });
+  if (x.hourlyGross != null) {
+    const smic = x.end >= "2026-12-01" ? FR_SMIC.hourly : x.end >= "2026-06-01" ? 12.31 : 12.02, smicText = smic.toFixed(2).replace(".", ",");
+    items.push(x.hourlyGross < smic ? { tone: "warn", text: `${x.hourlyGross} € brut de l'heure est inférieur au SMIC (${smicText} €).`, cite: "service-public.gouv.fr F2300" } : { tone: "good", text: `${x.hourlyGross} € brut de l'heure respecte le SMIC (${smicText} €).`, cite: "service-public.gouv.fr F2300" });
+  }
   const dates          = [];
   if (x.mode === "rupture" && x.signed) dates.push({ id: "retractation", label: "Rupture conventionnelle : fin du délai de rétractation de 15 jours calendaires", date: addDays(x.signed, 15), cite: "service-public.gouv.fr F19030" });
   const n = x.notified ?? x.end;

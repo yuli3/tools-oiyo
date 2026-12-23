@@ -102,7 +102,7 @@ export const COUNTRY_MONEY: Record<PlanCountry, CountryMoney> = {
   },
   fr: {
     currency: "EUR",
-    minimumWage: { hourly: 12.31, fullTimeWeeklyHours: 35, paymentsPerYear: 12, weeklyHoliday: false, effective: "2026-06-01" },
+    minimumWage: { hourly: 12.51, fullTimeWeeklyHours: 35, paymentsPerYear: 12, weeklyHoliday: false, effective: "2026-12-01" },
     // RSA forfaitaire : +50 % pour la 2e personne, +30 % pour chacune des suivantes
     minimumIncome: { perHousehold: [651.69, 977.54, 1_173.04, 1_368.55], basis: "fr-rsa" },
     seedTargets: [1_000, 10_000, 50_000],

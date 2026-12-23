@@ -228,9 +228,9 @@ export const COUNTRY_NOTES: Record<PlanCountry, CountryNotes> = {
       fr: "Référence : montant forfaitaire du RSA (651,69 € pour une personne seule au 1er avril 2026), +50 % pour la 2e personne, +30 % par personne ensuite.",
     },
     minimumWage: {
-      ko: "SMIC 시간당 12.31유로(2026년 6월 자동 인상), 주 35시간 = 월 151.67시간 1,867.02유로(세전).",
-      en: "SMIC €12.31 an hour (automatic rise in June 2026); 35 h/week = 151.67 h = €1,867.02 gross a month.",
-      fr: "SMIC à 12,31 € brut de l'heure (revalorisation automatique de juin 2026) ; 35 h = 151,67 h = 1 867,02 € brut par mois.",
+      ko: "SMIC 시간당 12.51유로(2026년 12월 1일부터), 주 35시간 = 월 151.67시간 1,897.35유로(세전).",
+      en: "SMIC €12.51 an hour (from 1 December 2026); 35 h/week = 151.67 h = €1,897.35 gross a month.",
+      fr: "SMIC à 12,51 € brut de l'heure (au 1er décembre 2026) ; 35 h = 151,67 h = 1 897,35 € brut par mois.",
     },
   },
   es: {

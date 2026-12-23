@@ -14,7 +14,7 @@ import {
 test("minimum wage: full-time monthly matches each country's published figure", () => {
   assert.equal(minimumPay("kr", 40).monthly, 2_156_880); // 10,320 × 209h
   assert.equal(Math.round(minimumPay("kr", 40).monthlyHours), 209);
-  assert.equal(minimumPay("fr", 35).monthly, 1_867.02); // 12,31 × 151,67
+  assert.equal(minimumPay("fr", 35).monthly, 1_897.35); // 12,51 × 151,67
   assert.equal(minimumPay("es", 40).monthly, 1_221);
   assert.equal(minimumPay("es", 40).annual, 17_094); // 14 pagas
   assert.equal(minimumPay("es", 40).monthlyAvg, 1_424.5); // 12개월로 나눈 값
