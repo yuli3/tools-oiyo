@@ -31,6 +31,7 @@ const verdict = (pay               , min               )          =>
 // ── France: SMIC ──
 const FR_SMIC                                                                                                                     = [
   { from: "2026-12-01", hourly: 12.51, monthly35: 1897.35, mayotteHourly: 9.71, mayotteMonthly: 1472.68 },
+  { from: "2026-06-01", hourly: 12.31, monthly35: 1867.02, mayotteHourly: 9.56, mayotteMonthly: 1449.93 },
   { from: "2026-01-01", hourly: 12.02, monthly35: 1823.03, mayotteHourly: 9.33, mayotteMonthly: 1415.05 },
 ];
 export function frSmic(x                                                                                                ) {
@@ -42,7 +43,7 @@ export function frSmic(x                                                        
   const v = verdict(payHourly, minHourly);
   const items           = row
     ? [
-        { tone: "info", text: `SMIC au ${date} : ${minHourly .toFixed(2).replace(".", ",")} € brut de l'heure${x.mayotte ? " (Mayotte)" : ""}, soit ${(x.mayotte ? row.mayotteMonthly : row.monthly35)?.toFixed(2).replace(".", ",")} € brut par mois pour 35 heures par semaine.`, cite: row.from === "2026-12-01" ? "service-public.gouv.fr, actualité A17008 (26/11/2026)" : "info.gouv.fr, SMIC au 1er janvier 2026" },
+        { tone: "info", text: `SMIC au ${date} : ${minHourly .toFixed(2).replace(".", ",")} € brut de l'heure${x.mayotte ? " (Mayotte)" : ""}, soit ${(x.mayotte ? row.mayotteMonthly : row.monthly35)?.toFixed(2).replace(".", ",")} € brut par mois pour 35 heures par semaine.`, cite: row.from === "2026-12-01" ? "service-public.gouv.fr, actualité A17008 (26/11/2026)" : row.from === "2026-06-01" ? "info.gouv.fr, Le SMIC revalorisé le 1er juin 2026" : "info.gouv.fr, SMIC au 1er janvier 2026" },
         { tone: "info", text: `Pour ${hours} h par semaine (${r2(monthlyHours)} h par mois), le minimum mensuel brut est de ${minMonthly .toFixed(2).replace(".", ",")} €.`, cite: "Calcul : SMIC horaire × heures × 52 ÷ 12" },
         v.below === null ? { tone: "info", text: "Saisissez votre salaire horaire ou mensuel brut pour le comparer.", cite: "—" }
           : v.below ? { tone: "warn", text: `Votre salaire horaire brut (${payHourly .toFixed(2).replace(".", ",")} €) est inférieur au SMIC de ${v.shortfall.toFixed(2).replace(".", ",")} € de l'heure, soit environ ${r2(v.shortfall * monthlyHours).toFixed(2).replace(".", ",")} € par mois.`, cite: "Calcul" }
