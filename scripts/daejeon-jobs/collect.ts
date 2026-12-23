@@ -12,7 +12,8 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
-import { SIDO } from "../../src/lib/kr-regions.ts";
+import { SIDO, type SidoCode } from "../../src/lib/kr-regions.ts";
+import { homeOfOrg, setOrgHomes } from "../../src/lib/kr-org-homes.ts";
 import {
   SOURCE_NAMES,
   classify,
@@ -30,6 +31,10 @@ import {
   NEC_SITES,
   necListUrl,
   parseSaeolBoard,
+  parseAlioDetail,
+  parseGojobsDetail,
+  withDetail,
+  isOpen,
   type Feed,
   type Job,
   type SourceId,
@@ -100,7 +105,7 @@ async function allowed(url: string): Promise<boolean> {
 
 async function get(
   url: string,
-  init: { method?: string; body?: string } = {},
+  init: { method?: string; body?: string; json?: boolean } = {},
 ): Promise<string> {
   if (!(await allowed(url))) throw new Error(`robots.txt가 막음: ${url}`);
   const res = await fetch(url, {
@@ -110,7 +115,11 @@ async function get(
       "user-agent": UA,
       "accept-language": "ko-KR,ko;q=0.9",
       ...(init.body
-        ? { "content-type": "application/x-www-form-urlencoded" }
+        ? {
+            "content-type": init.json
+              ? "application/json"
+              : "application/x-www-form-urlencoded",
+          }
         : {}),
     },
     redirect: "follow",
@@ -323,11 +332,110 @@ const PLANS: Plan[] = [
           console.log(`nec ${s.site}: ${(e as Error).message}`);
         }
       }
-      if (fails === NEC_SITES.length) throw new Error("선관위 누리집 모두 실패");
+      if (fails === NEC_SITES.length)
+        throw new Error("선관위 누리집 모두 실패");
       return out;
     },
   },
 ];
+
+/** ALIO 기관별 공시 목록의 소재지(addrCd)로 공공기관 본사 시도를 새로 읽는다. 실패하면 kr-org-homes.ts에 둔 목록을 쓴다. */
+const ADDR: Record<string, SidoCode> = {
+  서울특별시: "seoul",
+  부산광역시: "busan",
+  대구광역시: "daegu",
+  인천광역시: "incheon",
+  광주광역시: "gwangju-jeonnam",
+  전라남도: "gwangju-jeonnam",
+  전남광주통합특별시: "gwangju-jeonnam",
+  대전광역시: "daejeon",
+  울산광역시: "ulsan",
+  세종특별자치시: "sejong",
+  경기도: "gyeonggi",
+  강원도: "gangwon",
+  강원특별자치도: "gangwon",
+  충청북도: "chungbuk",
+  충청남도: "chungnam",
+  전라북도: "jeonbuk",
+  전북특별자치도: "jeonbuk",
+  경상북도: "gyeongbuk",
+  경상남도: "gyeongnam",
+  제주특별자치도: "jeju",
+};
+async function refreshOrgHomes(): Promise<number> {
+  const map: Partial<Record<SidoCode, string[]>> = {};
+  let n = 0;
+  for (const p of pages(30)) {
+    const body = await get("https://alio.go.kr/organ/findOrganApbaList.json", {
+      method: "POST",
+      json: true,
+      body: JSON.stringify({ apbaType: [], jidtDptm: [], area: [], pageNo: p }),
+    });
+    const list = (JSON.parse(body)?.data?.organList?.result ?? []) as {
+      apbaNa?: string;
+      addrCd?: string;
+    }[];
+    if (!list.length) break;
+    for (const o of list) {
+      const code = o.addrCd ? ADDR[o.addrCd] : undefined;
+      if (!o.apbaNa || !code) continue;
+      (map[code] ??= []).push(o.apbaNa);
+      n += 1;
+    }
+  }
+  if (n > 100) setOrgHomes(map);
+  return n;
+}
+
+/** 잡알리오·나라일터 상세에서 인원·직렬을 읽는다. 지난번에 읽은 공고는 다시 읽지 않고, 한 번에 많아야 limit건. */
+async function addDetails(
+  jobs: Job[],
+  prev: Job[],
+  limit: number,
+): Promise<Job[]> {
+  const before = new Map(prev.filter((j) => j.detail).map((j) => [j.id, j]));
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  let fetched = 0;
+  let failed = 0;
+  const out: Job[] = [];
+  for (const j of jobs) {
+    const old = before.get(j.id);
+    if (old) {
+      out.push({
+        ...j,
+        detail: true,
+        headcount: old.headcount,
+        series: old.series,
+        fields: old.fields ?? j.fields,
+        empType: old.empType ?? j.empType,
+      });
+      continue;
+    }
+    const canRead =
+      (j.source === "alio" || j.source === "gojobs") &&
+      isOpen(j, today) &&
+      fetched < limit &&
+      failed < 5;
+    if (!canRead) {
+      out.push(j);
+      continue;
+    }
+    try {
+      fetched += 1;
+      const html = await get(j.url);
+      const d =
+        j.source === "alio" ? parseAlioDetail(html) : parseGojobsDetail(html);
+      out.push({ ...withDetail(j, d), detail: true });
+    } catch {
+      failed += 1;
+      out.push(j);
+    }
+  }
+  console.log(
+    `상세: 새로 ${fetched}건 읽음(실패 ${failed}), 지난번 것 ${before.size}건 재사용`,
+  );
+  return out;
+}
 
 /** 지난번에 쓴 시도별 파일을 모두 읽어 한 목록으로(출처가 실패하면 그 출처의 지난 공고를 쓴다). */
 function previous(): Job[] {
@@ -348,6 +456,13 @@ function previous(): Job[] {
 
 async function main() {
   const prev = previous();
+  try {
+    console.log(`기관 본사: ALIO ${await refreshOrgHomes()}곳`);
+  } catch (e) {
+    console.log(
+      `기관 본사: ALIO 목록 못 읽음 (${String(e).slice(0, 120)}) — 저장해 둔 목록 사용`,
+    );
+  }
   const sources: Feed["sources"] = [];
   const all: Job[] = [];
   for (const plan of PLANS) {
@@ -385,9 +500,11 @@ async function main() {
   const cutoff = new Date(Date.now() - 60 * 86400000)
     .toISOString()
     .slice(0, 10);
-  const jobs = mergeJobs(
+  const merged = mergeJobs(
     all.filter((j) => (j.applyEnd ?? j.postedAt) >= cutoff),
-  );
+  ).map((j) => ({ ...j, home: homeOfOrg(j.org) }));
+  // 세운 12-24 "인원수 직렬 직군": 목록에 없어서 공고 상세를 읽는다(처음 한 번만, 1초 간격).
+  const jobs = await addDetails(merged, prev, Number(opt("--details") ?? 250));
   const updatedAt = new Date().toISOString();
   mkdirSync(OUT, { recursive: true });
   const counts: Record<string, number> = {};
@@ -401,7 +518,8 @@ async function main() {
         ? true
         : region === "etc"
           ? j.sidos.length === 0
-          : j.sidos.includes(region),
+          : // 세운 12-24: 그 지역에 본사가 있는 기관의 공고도 그 지역 파일에 넣는다(화면에서 「본사」로 표시·거르기).
+            j.sidos.includes(region) || j.home === region,
     );
     // 출처 건수는 이 시도 파일 안에서 센다(대전 구청 게시판은 대전 파일에만 나온다).
     const srcs = sources
@@ -414,14 +532,9 @@ async function main() {
           s.count > 0 ||
           region === "daejeon" ||
           region === "all" ||
-          ![
-            "djcity",
-            "junggu",
-            "seogu",
-            "daedeok",
-            "donggu",
-            "nts",
-          ].includes(s.id),
+          !["djcity", "junggu", "seogu", "daedeok", "donggu", "nts"].includes(
+            s.id,
+          ),
       );
     const feed: Feed = { updatedAt, region, sources: srcs, jobs: mine };
     writeFileSync(`${OUT}/${region}.json`, `${JSON.stringify(feed)}\n`);

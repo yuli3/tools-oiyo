@@ -150,3 +150,72 @@ test("선관위 공지사항: 구 위원회 이름·근무 시도", () => {
   assert.equal(necListUrl("jg", "2000641", 2), "https://jg.nec.go.kr/jg/bbs/B0000265/list.do?menuNo=2000641&pageIndex=2");
   assert.equal(NEC_SITES.length, 16);
 });
+
+// ---------- 2026-12-24 고용형태·인원·직렬·본사 ----------
+import { empTypeOf, empTypeOfLabel, headcountOf, parseAlioDetail, parseGojobsDetail, withDetail } from "./daejeon-jobs.ts";
+import { homeOfOrg } from "./kr-org-homes.ts";
+
+test("고용형태: 잡알리오 칸이 먼저, 없으면 제목으로", () => {
+  assert.equal(empTypeOfLabel("무기계약직"), "permanent");
+  assert.equal(empTypeOfLabel("비정규직"), "contract");
+  assert.equal(empTypeOfLabel("청년인턴(체험형)"), "intern");
+  assert.equal(empTypeOfLabel("정규직"), "regular");
+  const [a] = parseAlio(ALIO);
+  assert.equal(classify(a).empType, "contract", "목록의 '비정규직' 칸을 읽는다");
+  const e = (title: string, bucket: "A" | "B" | "C" | "D" = "A") => empTypeOf({ title, bucket });
+  assert.equal(e("한국폴리텍대학 구미캠퍼스 업무직(대학운영직_운전원) 채용"), "permanent");
+  assert.equal(e("대전 서구청 공무직(환경공무관) 채용"), "permanent");
+  assert.equal(e("2026년 제6회 금정구 임기제공무원 채용"), "term");
+  assert.equal(e("보건복지부 과장급 공모직위(자활정책과장) 공개모집"), "term");
+  assert.equal(e("휴직대체 기간제근로자(사무원) 채용"), "contract");
+  assert.equal(e("2027학년도 시간강사(국어) 채용공고"), "contract");
+  assert.equal(e("2027년 지방공무원 경력경쟁임용시험 시행계획"), "regular");
+  assert.equal(e("2026년 하반기 경력직 채용공고"), "regular");
+  assert.equal(e("2027 공공근로사업 참여자 모집", "C"), "public");
+  assert.equal(e("국립생태원 임원 모집 공고"), "term", "임원은 임기가 있다");
+  assert.equal(e("대전관광공사 2026년 하반기 통합채용 공고"), "other");
+});
+
+test("인원: 제목의 총 N명·N명, '각 1명'은 모름", () => {
+  assert.equal(headcountOf("기간제교사 (수학, 진로 총 6명) 채용"), 6);
+  assert.equal(headcountOf("기간제교원 채용공고(연극영화 2명, 음악 2명, 체육 1명)"), 5);
+  assert.equal(headcountOf("기간제교사 채용 공고(과학,미술 각1명)"), undefined);
+  assert.equal(headcountOf("기간제근로자 채용 공고"), undefined);
+});
+
+const ALIO_DETAIL = `<table><tr><th>표준직무(NCS)</th><td>보건.의료</td><th>학력정보</th><td>학력무관</td></tr>
+<tr><th>근무분야</th><td>기타(전산지원)</td><th>채용구분</th><td>신입</td></tr>
+<tr><th>고용형태</th><td>청년인턴(체험형)</td><th>대체인력여부</th><td>아니오</td></tr>
+<tr><th>근무지</th><td>경남</td><th>급여정보</th><td>신입 / 평균</td></tr>
+<tr><th>채용인원</th><td>2명</td></tr></table>`;
+const GOJOBS_DETAIL = `<table><tr> <th scope="row">채용직급</th> <td style="text-align:left;"> 지방시간선택제 임기제 마급(주20)&nbsp;1명<br> 지방시간선택제 임기제 가급(주35)&nbsp;1명<br> </td> </tr>
+<tr> <th scope="row">근무지역</th> <td colspan="3"> 부산광역시 금정구 </td> </tr></table>`;
+
+test("상세: 잡알리오 인원·근무분야, 나라일터 채용직급 줄 합계", () => {
+  const a = parseAlioDetail(ALIO_DETAIL);
+  assert.deepEqual(a, { headcount: 2, series: "전산지원", empLabel: "청년인턴(체험형)", place: "경남" });
+  const g = parseGojobsDetail(GOJOBS_DETAIL);
+  assert.equal(g.headcount, 2);
+  assert.equal(g.series, "지방시간선택제 임기제 마급(주20), 지방시간선택제 임기제 가급(주35)");
+  assert.equal(g.place, "부산광역시 금정구");
+  const job = classify({ source: "alio", url: "u", org: "부산대학교병원", title: "청년인턴 공개채용 모집 공고", postedAt: "2026-12-24", idKey: "1", place: "경남" });
+  const j = withDetail(job, a);
+  assert.equal(j.headcount, 2);
+  assert.ok(j.fields?.includes("it"), "근무분야 '전산지원'으로 직무를 다시 고른다");
+  assert.equal(j.empType, "intern");
+});
+
+test("본사: 공공기관 목록 + 출연연·정부대전청사, 앞머리 일치", () => {
+  assert.equal(homeOfOrg("한국수자원공사"), "daejeon");
+  assert.equal(homeOfOrg("(주)한국가스기술공사"), "daejeon");
+  assert.equal(homeOfOrg("한국가스기술공사"), "daejeon", "법인 꼬리표 없이도");
+  assert.equal(homeOfOrg("한국전자통신연구원"), "daejeon");
+  assert.equal(homeOfOrg("관세청 부산본부세관"), "daejeon", "기관 본사는 대전(근무지는 따로 부산)");
+  assert.equal(homeOfOrg("국민건강보험공단"), "gangwon");
+  assert.equal(homeOfOrg("국민건강보험공단 일산병원"), "gyeonggi", "더 긴 이름이 먼저");
+  assert.equal(homeOfOrg("한국전력공사"), "gwangju-jeonnam");
+  assert.equal(homeOfOrg("대전 중구청"), undefined);
+  const j = classify({ source: "alio", url: "u", org: "한국철도공사", title: "2027년 상반기 신입사원 채용", postedAt: "2026-12-24", idKey: "2", place: "서울" });
+  assert.equal(j.home, "daejeon");
+  assert.deepEqual(j.sidos, ["seoul"]);
+});

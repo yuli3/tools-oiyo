@@ -7,6 +7,7 @@
 export type Bucket = "A" | "B" | "C" | "D";
 export type Target = "청년" | "어르신" | "저소득" | "장애인" | "누구나";
 import { fieldsOf } from "./job-fields.ts";
+import { homeOfOrg } from "./kr-org-homes.ts";
 import {
   SIDO,
   SIDO_BY_CODE,
@@ -50,6 +51,173 @@ export interface Job {
   stage: Stage;
   /** 제목으로 고른 직무 꼬리표(job-fields.ts). 옛 자료에는 없어서 화면이 제목으로 다시 고른다. */
   fields?: string[];
+  /** 고용형태(정규직·무기계약직·임기제·기간제·인턴·공공근로). 옛 자료에는 없어서 화면이 empTypeOf로 다시 고른다. */
+  empType?: EmpType;
+  /** 뽑는 사람 수(공고 상세나 제목에 적힌 것만). 모르면 없음. */
+  headcount?: number;
+  /** 직렬·근무분야 원문(잡알리오 "근무분야", 나라일터 "채용직급"). 예: "간호직", "기간제근로자(사무원)" */
+  series?: string;
+  /** 기관 본사 시도(kr-org-homes.ts). 근무지와 다를 수 있다. */
+  home?: SidoCode;
+  /** 공고 상세를 읽었으면 true(수집기가 다시 읽지 않으려고 쓴다). */
+  detail?: boolean;
+}
+
+// ---------- 고용형태 ----------
+// 세운 12-24: "공공일자리를 정규직과 비정규직, 무기계약직 등 전부 포함." "정규직 or 무기계약직 or 기간제 등"
+
+export type EmpType =
+  "regular" | "permanent" | "term" | "contract" | "intern" | "public" | "other";
+
+export const EMP_TYPES: { id: EmpType; label: string; hint: string }[] = [
+  { id: "regular", label: "정규직", hint: "공무원 공채·공공기관 정규직" },
+  {
+    id: "permanent",
+    label: "무기계약직",
+    hint: "공무직·업무직처럼 기간 없는 계약",
+  },
+  { id: "term", label: "임기제", hint: "임기제 공무원·개방형 직위" },
+  { id: "contract", label: "기간제", hint: "기간제·계약직·대체인력·시간강사" },
+  { id: "intern", label: "인턴", hint: "체험형·채용형 인턴" },
+  { id: "public", label: "공공근로", hint: "공공근로·노인일자리·지역공동체" },
+  { id: "other", label: "모름", hint: "공고에 고용형태가 안 적힘" },
+];
+
+/** 잡알리오 "고용형태" 칸 → EmpType */
+export function empTypeOfLabel(label: string | undefined): EmpType | undefined {
+  if (!label) return undefined;
+  if (/인턴/.test(label)) return "intern";
+  if (/무기계약/.test(label)) return "permanent";
+  if (/비정규|계약/.test(label)) return "contract";
+  if (/정규/.test(label)) return "regular";
+  return undefined;
+}
+
+/** 제목(+직렬 원문)과 묶음으로 고용형태를 고른다. 잡알리오처럼 출처가 준 값이 있으면 그쪽이 먼저. */
+export function empTypeOf(
+  job: Pick<Job, "title" | "bucket"> & { series?: string; label?: string },
+): EmpType {
+  const fromLabel = empTypeOfLabel(job.label);
+  if (fromLabel) return fromLabel;
+  const t = `${job.title} ${job.series ?? ""}`;
+  if (job.bucket === "C") return "public";
+  if (
+    /임기제|개방형\s*직위|공모\s*직위|임기\s*\d년|임원|(?:상임|비상임)\s*(?:이사|감사)|이사장|원장\s*(?:초빙|공모|모집)/.test(
+      t,
+    )
+  )
+    return "term";
+  if (
+    /무기계약|공무직|업무직|운영직|무기직|교육공무직|환경공무관|상용직/.test(t)
+  )
+    return "permanent";
+  if (/인턴/.test(t)) return "intern";
+  if (
+    /기간제|계약직|계약근로|대체\s*(인력|근로)|휴직\s*대체|단기|일용|시간강사|기간제\s*교|촉탁|위촉|비정규|조사원|상시계약|한시|파트타임|시간제\s*근로|국비계약|프로젝트\s*계약|연구\s*보조|계약제|계약집배원|소포원|겸임|강사|코치|지킴이|전담인력|전문위원|수련생|레지던트|임상\s*\(?진료\)?\s*교수|박사후|위촉연구/.test(
+      t,
+    )
+  )
+    return "contract";
+  if (
+    /공개경쟁|경력경쟁|임용시험|채용시험|정규직|신규\s*(직원|채용)|신입\s*(직원|사원)|공무원|직원\s*(채용|공개)|경력직|별정직|일반직|전문직|연구직|기술직|사무행정직|약무직|보건직|간호직|전입/.test(
+      t,
+    )
+  )
+    return "regular";
+  return "other";
+}
+
+/** 제목·직렬 글에서 뽑는 사람 수. "총 6명", "각 1명"(여러 칸이면 더함), "○명"은 모름. */
+export function headcountOf(text: string): number | undefined {
+  const total = text.match(/총\s*(\d{1,4})\s*명/);
+  if (total) return Number(total[1]);
+  let sum = 0;
+  let found = false;
+  for (const m of text.matchAll(/(\d{1,4})\s*명/g)) {
+    // "각 1명"은 앞에 나열된 수만큼 곱해야 해서 모른다고 둔다.
+    if (/각\s*$/.test(text.slice(0, m.index))) return undefined;
+    sum += Number(m[1]);
+    found = true;
+  }
+  return found && sum > 0 ? sum : undefined;
+}
+
+/** 공고 상세의 표(th → td) */
+export function thTable(html: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of html.matchAll(
+    /<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>/gi,
+  )) {
+    const k = text(m[1]);
+    if (k && !(k in out))
+      out[k] = m[2]
+        .split(/<br\s*\/?>/i)
+        .map(text)
+        .filter(Boolean)
+        .join("\n");
+  }
+  return out;
+}
+
+export interface Detail {
+  headcount?: number;
+  series?: string;
+  empLabel?: string;
+  place?: string;
+}
+
+/** 잡알리오 상세(recruitview.do): 근무분야·고용형태·근무지·채용인원 */
+export function parseAlioDetail(html: string): Detail {
+  const t = thTable(html);
+  const n = t["채용인원"]?.match(/(\d{1,4})\s*명/);
+  return {
+    headcount: n ? Number(n[1]) : undefined,
+    series: t["근무분야"]?.replace(/^기타\((.+)\)$/, "$1") || undefined,
+    empLabel: t["고용형태"] || undefined,
+    place: t["근무지"] || undefined,
+  };
+}
+
+/** 나라일터 상세(apmView.do): 채용직급 줄마다 "직급 N명", 근무지역 */
+export function parseGojobsDetail(html: string): Detail {
+  const t = thTable(html);
+  const lines = (t["채용직급"] ?? "")
+    .split("\n")
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  let sum = 0;
+  let known = lines.length > 0;
+  const names: string[] = [];
+  for (const l of lines) {
+    const m = l.match(/^(.*?)\s*(\d{1,4})\s*명$/);
+    if (m) {
+      sum += Number(m[2]);
+      names.push(m[1].trim());
+    } else {
+      known = false;
+      names.push(l);
+    }
+  }
+  return {
+    headcount: known && sum > 0 ? sum : undefined,
+    series: names.filter(Boolean).join(", ").slice(0, 120) || undefined,
+    place: t["근무지역"] || undefined,
+  };
+}
+
+/** 상세에서 읽은 값을 공고에 붙인다(직무 꼬리표·고용형태도 다시 고른다). */
+export function withDetail(job: Job, d: Detail): Job {
+  const series = d.series ?? job.series;
+  const fields = [
+    ...new Set([...fieldsOf(job.title), ...(series ? fieldsOf(series) : [])]),
+  ];
+  return {
+    ...job,
+    headcount: d.headcount ?? job.headcount,
+    series,
+    fields,
+    empType: empTypeOf({ ...job, series, label: d.empLabel }),
+  };
 }
 
 export interface Feed {
@@ -386,6 +554,8 @@ export function classify(raw: {
   applyEnd?: string;
   idKey: string;
   place?: string;
+  /** 출처가 준 고용형태 글(잡알리오 "정규직"·"무기계약직"·"비정규직"·"청년인턴(체험형)") */
+  empLabel?: string;
 }): Job {
   const org = raw.org.replace(/^\[|\]$/g, "").trim();
   const bucket = bucketOf(raw.title, org);
@@ -415,6 +585,9 @@ export function classify(raw: {
     sidos,
     stage: stageOf(raw.title),
     fields: fieldsOf(raw.title),
+    empType: empTypeOf({ title: raw.title, bucket, label: raw.empLabel }),
+    headcount: headcountOf(raw.title),
+    home: homeOfOrg(org),
   };
 }
 
@@ -495,6 +668,7 @@ export function parseAlio(html: string): Raw[] {
     const title = td[ti];
     const org = td[ti + 1] ?? "";
     const place = td[ti + 2] ?? "";
+    const empLabel = td[ti + 3] || undefined;
     const postedAt = ymd(td[ti + 4]);
     const applyEnd = ymd(td[ti + 5]);
     if (!postedAt) continue;
@@ -507,6 +681,7 @@ export function parseAlio(html: string): Raw[] {
       applyEnd,
       idKey: idx[1],
       place: place || "전국",
+      empLabel,
     });
   }
   return out;
@@ -702,7 +877,8 @@ export function parseNec(html: string, site: string, sido: SidoCode): Raw[] {
       .trim();
     const postedAt = ymd(m[4]);
     if (!title || !postedAt) continue;
-    const local = cate && !SIDO.some((s) => s.name === cate || s.short === cate);
+    const local =
+      cate && !SIDO.some((s) => s.name === cate || s.short === cate);
     const org = local
       ? `${sidoName} ${cate}선거관리위원회`
       : `${sidoName}선거관리위원회`;
@@ -767,6 +943,8 @@ export function mergeJobs(list: Job[]): Job[] {
       district: / 전역$|^전국$/.test(better.district)
         ? other.district
         : better.district,
+      headcount: better.headcount ?? other.headcount,
+      series: better.series ?? other.series,
     });
   }
   return [...byKey.values()].sort((a, b) =>
