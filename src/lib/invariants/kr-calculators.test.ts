@@ -11,6 +11,7 @@ import { retirementIncomeTax } from "../kr-retirement-tax.ts";
 import { comprehensiveIncomeTax, freelancerSettlement } from "../kr-income-tax-2026.ts";
 import { settleYearEnd, type YearEndInput } from "../kr-year-end-2026.ts";
 import { computeSalaryBreakdownWon } from "../finance/salary-calculator.ts";
+import { simplifiedWithholding } from "../kr-payroll-month-2026.ts";
 import { severanceEstimate } from "../kr-tax-scenarios.ts";
 import { acquisitionTax, capitalGainsTax, propertyTax, type GainsInput, type HouseCount } from "../kr-real-estate-tax.ts";
 import { comprehensiveRealEstateTax } from "../kr-home-tax-2026.ts";
@@ -69,16 +70,23 @@ test("근로소득세액공제: 산출세액을 넘지 않고, 세액에는 늘�
 const MONTHLY_EDGES = [610_000, 2_156_880, 6_590_000, 6_790_000, 10_000_000];
 const toolsNet = (m: number, d = 1) => computeSalaryBreakdownWon(m, d, 200_000);
 const apiNet = (m: number, d = 1) => {
-  const r = rates.netSalary2026({ salary: m, nonTaxable: 200_000, dependents: d });
+  const r = rates.netSalary2026({ salary: m, nonTaxable: 200_000, dependents: d, withholding: simplifiedWithholding });
   return { net: r.netPayMonthly, incomeTax: r.taxes.incomeTax, totalDed: r.totalDeductions, gross: r.grossMonthly };
 };
 for (const [name, net] of [["tools·토스", toolsNet], ["api·MCP", apiNet]] as const) {
   test(`실수령액(${name}): 0 ≤ 실수령 ≤ 월급, 월급이 오르면 실수령도 줄지 않는다`, () => {
     const xs = samples(5, N, 610_000, 100_000_000, MONTHLY_EDGES);
     assert.equal(firstBreak(xs, (m) => net(m).net >= 0 && net(m).net <= net(m).gross && net(m).totalDed >= 0), undefined);
-    // 보험료·세금은 항목마다 10원 미만을 버려서(고시 절사) 월급 1원 차이에 실수령이 수십 원 덜 나올 수 있다.
-    // 그 이상 줄면 공식 오류로 본다.
-    assert.equal(monotoneBreak((m) => net(m).net, xs, 1, 60), null);
+    // 소득세는 간이세액표 줄(월급여 5천·1만·2만 원 단위)마다 계단으로 오른다(소득세법 시행령 별표2). 그래서 월급 1원
+    // 차이로 줄이 바뀌면 실수령이 그 계단만큼 줄 수 있다. 법이 정한 계단이라, 가장 넓은 줄(2만 원) 넘게 올리면
+    // 실수령이 줄지 않는지를 본다. 보험료 10원 절사 오차 60원은 허용.
+    // 표 전체에서 계단이 줄 폭의 60%를 넘는 곳은 월급여 584만 원 줄 하나뿐이다(1인 450,470 → 470,380원).
+    // 연 총급여 7천만 원을 넘으면 근로소득세액공제 한도가 66만 → 50만 원으로 줄어서다(소득세법 제59조 ②).
+    // 월급여 1천만 원을 1원이라도 넘으면 별표2 계산식이 정액 25,000원을 더한다(1천만~1,400만 원 구간).
+    const crosses = (m: number, edge: number) => m - 200_000 < edge && m + 20_000 - 200_000 >= edge;
+    const crossesCliff = (m: number) => crosses(m, 5_840_000) || crosses(m, 10_000_001);
+    const bad = firstBreak(xs, (m) => crossesCliff(m) || net(m + 20_000).net >= net(m).net - 60);
+    assert.equal(bad, undefined, `월급 ${bad} → ${bad && net(bad).net}, +2만 → ${bad && net(bad + 20_000).net}`);
   });
   test(`실수령액(${name}): 부양가족이 늘면 소득세는 늘지 않는다`, () => {
     const xs = samples(6, 300, 1_000_000, 30_000_000);
@@ -86,17 +94,35 @@ for (const [name, net] of [["tools·토스", toolsNet], ["api·MCP", apiNet]] as
   });
 }
 
-// 아래 두 개는 이 검사로 찾은 실제 차이예요. 고치는 것은 세금 계산 변경이라 세운 승인 뒤에 한다.
-// 승인 전에는 todo로 돌려 결과만 보이고 CI를 막지 않는다. 고친 PR에서 todo를 지운다.
-test("실수령액: 같은 월급이면 tools 화면·토스와 api·MCP가 10원 안에서 같다", { todo: "2026-12-23 발견: api만 표준세액공제 13만을 빼서 월 약 11,900원 차이(세운 승인 대기)" }, () => {
-  const xs = samples(21, N, 610_000, 100_000_000, MONTHLY_EDGES);
-  const bad = firstBreak(xs, (m) => Math.abs(toolsNet(m).net - apiNet(m).net) <= 10);
+// 2026-12-23 이 검사로 찾은 두 차이(① tools·api 월 약 1.2만 원 차이 ② api 월급 0원 → 실수령 -30,875원)를
+// 세운 결정 「간이세액표에 맞춰 하나로 통일」로 고쳤다. 다시 갈라지지 않게 지킨다.
+test("실수령액: 같은 월급·가족 수면 tools 화면·토스와 api·MCP가 1원도 다르지 않다", () => {
+  const xs = samples(21, N, 0, 100_000_000, [0, 200_000, 970_000, ...MONTHLY_EDGES]);
+  const bad = firstBreak(xs, (m) => [1, 2, 4, 11].every((d) => toolsNet(m, d).net === apiNet(m, d).net && toolsNet(m, d).incomeTax === apiNet(m, d).incomeTax));
   assert.equal(bad, undefined, `월급 ${bad}: tools ${bad && toolsNet(bad).net}, api ${bad && apiNet(bad).net}`);
 });
 
-test("실수령액(api·MCP): 월급이 0이면 공제도 0이고 실수령이 마이너스가 되지 않는다", { todo: "2026-12-23 발견: 월급 0원에 연금·건보 하한을 매겨 실수령 -30,875원(세운 승인 대기)" }, () => {
+test("실수령액: 소득세는 국세청 간이세액표(100%) 그 칸 값이다", () => {
+  const xs = samples(23, N, 0, 100_000_000, [970_000, 10_200_000, 10_200_001, 14_200_000, 30_200_000]);
+  const bad = firstBreak(xs, (m) => [1, 3, 11].every((d) => toolsNet(m, d).incomeTax === simplifiedWithholding({ pay: Math.max(0, m - 200_000), family: d }).incomeTax));
+  assert.equal(bad, undefined, `월급 ${bad}`);
+  // 표에서 손으로 읽은 칸: 월급여 330만~332만 1인 102,770원(별표2 2026-02-27 개정).
+  assert.equal(toolsNet(3_500_000).incomeTax, 102_770);
+});
+
+test("간이세액표: 월급여가 늘면 세액이 줄지 않고, 가족이 늘면 늘지 않는다", () => {
+  const xs = samples(24, N, 0, 60_000_000, [770_000, 1_500_000, 3_000_000, 10_000_000, 14_000_000, 28_000_000, 30_000_000, 45_000_000]);
+  for (const family of [1, 2, 5, 11]) {
+    assert.equal(monotoneBreak((p) => simplifiedWithholding({ pay: p, family }).incomeTax, xs), null, `가족 ${family}명`);
+  }
+  assert.equal(firstBreak(xs, (p) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every((f) => simplifiedWithholding({ pay: p, family: f + 1 }).incomeTax <= simplifiedWithholding({ pay: p, family: f }).incomeTax)), undefined);
+});
+
+test("실수령액: 월급이 0이면 공제도 0이고, 어떤 월급에서도 실수령이 마이너스가 되지 않는다", () => {
   assert.equal(apiNet(0).net, 0);
-  assert.equal(firstBreak(samples(22, 200, 0, 610_000), (m) => apiNet(m).net >= 0), undefined);
+  assert.equal(apiNet(0).totalDed, 0);
+  assert.equal(toolsNet(0).net, 0);
+  assert.equal(firstBreak(samples(22, 200, 0, 610_000), (m) => apiNet(m).net >= 0 && toolsNet(m).net >= 0), undefined);
 });
 
 // ── 5. 퇴직소득세(제48조·제55조)와 퇴직금 ──

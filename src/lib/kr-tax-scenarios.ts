@@ -276,11 +276,11 @@ export function salaryPlain(i: SalaryInput, top?: TornadoBar) {
   const r = salaryBreakdown(i);
   const ins = r.pension + r.health + r.ltc + r.employment;
   const tax = r.incomeTax + r.localTax;
-  const headline = `월급 ${roughWon(r.gross)} 중 약 ${roughWon(r.net)}이 통장에 들어와요(추정).`;
+  const headline = `월급 ${roughWon(r.gross)} 중 약 ${roughWon(r.net)}이 통장에 들어와요.`;
   const reasons = [
     `4대 보험으로 ${roughWon(ins)}, 세금으로 ${roughWon(tax)}을 떼요. 보험료가 세금보다 큰 경우가 많아요.`,
     i.nonTaxable > 0 ? `비과세 수당 ${roughWon(i.nonTaxable)}에는 보험료와 세금이 붙지 않아요.` : "식대 같은 비과세 수당이 있으면 그만큼 떼는 돈이 줄어요.",
-    "회사가 떼는 세금은 간이세액표라 이 추정과 조금 달라요. 차이는 연말정산 때 맞춰져요.",
+    "소득세는 회사가 쓰는 국세청 간이세액표(100%)에서 찾은 값이에요. 1년 세금은 연말정산 때 확정돼요.",
   ];
   return { headline, driver: driverLine(top, "실수령액"), reasons };
 }

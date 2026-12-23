@@ -68,20 +68,23 @@ export default function KrSalaryScenario() {
       sweepCaption={(a) => (a.key === "monthly" ? "국민연금은 월 637만 원 위로는 더 늘지 않아서, 월급이 아주 높으면 곡선이 조금 가팔라져요." : undefined)}
       charts={(i, s) => <BridgeChart title="월급에서 떼는 돈" steps={salaryBridge(i)} format={s.money} />}
       ask={[
-        "회사 원천징수는 간이세액표(80%·100%·120% 선택)를 써서 이 추정과 다를 수 있어요. 차이는 연말정산 때 돌려받거나 더 내요.",
-        "8~20세 자녀가 있으면 자녀 세액공제로 세금이 더 줄어요.",
+        "소득세는 국세청 간이세액표 100% 칸이에요. 회사가 80%나 120%를 골랐다면 매달 떼는 세금이 달라지고, 차이는 연말정산 때 돌려받거나 더 내요.",
+        "8~20세 자녀가 있으면 간이세액표에서 자녀 1명 20,830원, 2명 45,830원(셋째부터 1명당 33,330원 더)을 빼요.",
       ]}
       expertFooter={(i) => {
         const r = salaryBreakdown(i);
-        const a = r.annual;
+        const w = r.withholding;
+        const row = w.bracket
+          ? `월급여 ${exactWon(w.bracket.from * 1000)} 이상 ${exactWon(w.bracket.to * 1000)} 미만 줄`
+          : w.belowTable ? "77만 원 미만(세금 없음)" : "1천만 원 초과 계산식";
         return (
           <ResultSteps
             steps={[
-              `과세 급여 ${exactWon(r.taxablePay)}(비과세 ${exactWon(i.nonTaxable)} 제외), 연 ${exactWon(a.totalPay)}`,
+              `과세 급여 ${exactWon(r.taxablePay)}(비과세 ${exactWon(i.nonTaxable)} 제외)`,
               `국민연금 ${exactWon(r.pension)}, 건강보험 ${exactWon(r.health)}, 장기요양 ${exactWon(r.ltc)}, 고용보험 ${exactWon(r.employment)}`,
-              `근로소득공제 ${exactWon(a.earnedIncomeDeduction)}, 인적공제 ${exactWon(a.personalDeduction)}, 보험료공제 ${exactWon(a.insuranceDeduction)} → 과세표준 ${exactWon(a.taxBase)}`,
-              `산출세액 ${exactWon(a.calculatedTax)} − 근로소득세액공제 ${exactWon(a.taxCredit)} = 결정세액 ${exactWon(a.determinedTax)} ÷ 12 = 월 ${exactWon(r.incomeTax)}`,
-              "간이세액표가 아니라 연간 추정액이에요. 자녀세액공제·특별공제는 넣지 않았어요.",
+              `간이세액표 ${row}, 공제대상가족 ${w.family}명 칸 → 소득세 ${exactWon(r.incomeTax)}`,
+              `지방소득세(소득세의 10%) ${exactWon(r.localTax)}`,
+              "근거: 소득세법 시행령 별표2 근로소득 간이세액표(2026-02-27 개정), 100% 기준이에요. 8~20세 자녀 차감은 넣지 않았어요.",
             ]}
             next={[
               { href: "/ko/year-end-settlement-calculator/", label: "연말정산 계산기" },

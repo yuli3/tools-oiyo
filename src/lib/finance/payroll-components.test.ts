@@ -20,7 +20,8 @@ test('원 단위 버전은 만원 단위 버전과 같은 결과를 낸다', () 
 test('연봉 5,000만 원(협상 계산기 기본값) 월 급여 공제', () => {
   const r = computeSalaryBreakdownWon(Math.round(50_000_000 / 12), 1, 0);
   assert.equal(r.gross, 4_166_667);
-  assert.equal(r.pension, 197_880); // 기준소득월액 4,166,000 × 4.75% = 197,885 → 197,880
+  // 2026-12-23 api와 한 엔진(kr-rates-2026): 연금·건강보험은 전체 보험료(9.5%·7.19%)를 10원 미만 절사한 뒤 반씩 낸다.
+  assert.equal(r.pension, 197_885); // 4,166,000 × 9.5% = 395,770 ÷ 2
   assert.equal(r.health, 149_790); // 4,166,667 × 3.595% = 149,791.7 → 149,790
   assert.equal(r.ltc, 19_680); // 149,790 × 13.14% = 19,682.4 → 19,680
   assert.equal(r.employment, 37_500); // 4,166,667 × 0.9% = 37,500.0 → 37,500
@@ -32,16 +33,16 @@ test('사업주 부담: 월 300만·비과세 식대 20만·150인 미만·산�
   const e = computeEmployerInsurance(2_800_000, { stabilityRate: EMPLOYER_EMPLOYMENT_STABILITY.under150, workCompRate: 0.015 });
   assert.equal(e.pension, 133_000); // 2,800,000 × 4.75%
   assert.equal(e.health, 100_660); // 2,800,000 × 3.595%
-  assert.equal(e.ltc, 13_220); // 100,660 × 13.14% = 13,226.7 → 13,220
+  assert.equal(e.ltc, 13_225); // 전체 장기요양 26,450 ÷ 2
   assert.equal(e.employment, 32_200); // 2,800,000 × (0.9% + 0.25%)
   assert.equal(e.workComp, 42_000);
-  assert.equal(e.total, 321_080);
+  assert.equal(e.total, 321_085);
 });
 
 test('국민연금 근로자분: 상한·하한·0원', () => {
   assert.equal(computePensionContribution(0), 0);
-  assert.equal(computePensionContribution(100_000), 19_470); // 하한 41만 × 4.75%
-  assert.equal(computePensionContribution(20_000_000), 313_020); // 상한 659만 × 4.75% = 313,025 → 313,020
+  assert.equal(computePensionContribution(100_000), 19_475); // 하한 41만 × 9.5% = 38,950 ÷ 2
+  assert.equal(computePensionContribution(20_000_000), 313_025); // 상한 659만 × 9.5% = 626,050 ÷ 2
   assert.equal(pensionBaseLimits().max, 6_590_000);
 });
 
