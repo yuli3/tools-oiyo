@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-22T23:03:43.159Z",
+ "updatedAt": "2026-12-23T02:13:01.480Z",
  "counts": {
-  "seoul": 256,
-  "busan": 99,
-  "daegu": 52,
-  "incheon": 100,
+  "seoul": 262,
+  "busan": 100,
+  "daegu": 54,
+  "incheon": 105,
   "gwangju-jeonnam": 56,
-  "daejeon": 144,
+  "daejeon": 143,
   "ulsan": 19,
-  "sejong": 55,
-  "gyeonggi": 195,
-  "gangwon": 72,
-  "chungbuk": 62,
-  "chungnam": 76,
-  "jeonbuk": 45,
+  "sejong": 56,
+  "gyeonggi": 201,
+  "gangwon": 74,
+  "chungbuk": 64,
+  "chungnam": 77,
+  "jeonbuk": 47,
   "gyeongbuk": 69,
-  "gyeongnam": 92,
-  "jeju": 21,
+  "gyeongnam": 94,
+  "jeju": 22,
   "etc": 218,
-  "all": 1595
+  "all": 1624
  },
  "sources": [
   {
@@ -33,14 +33,14 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 344
+   "count": 353
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 930
+   "count": 954
   },
   {
    "id": "koreakr",
@@ -68,7 +68,7 @@
    "name": "대덕구청 채용공고",
    "url": "https://www.daedeok.go.kr/dpt/dpt04/DPT040202_cmmBoardList.do",
    "ok": true,
-   "count": 15
+   "count": 13
   },
   {
    "id": "nts",
