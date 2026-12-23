@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { auNationalMinimumWage, caFederalMinimumWage, cnMinimumWage, esSmi, frSmic, twMinimumWage } from "./world-minimum-wage-2026.ts";
 
-test("FR SMIC switches on 1 Dec 2026 and scales with weekly hours", () => {
-  assert.equal(frSmic({ date: "2026-06-01" }).minHourly, 12.02);
+test("FR SMIC steps on 1 Jun and 1 Dec 2026 and scales with weekly hours", () => {
+  assert.equal(frSmic({ date: "2026-05-31" }).minHourly, 12.02);
+  assert.equal(frSmic({ date: "2026-06-01" }).minHourly, 12.31);
+  assert.equal(frSmic({ date: "2026-11-30", mayotte: true }).minHourly, 9.56);
+  assert.equal(frSmic({ date: "2026-06-01" }).minMonthly, 1867.02);
   const dec = frSmic({ date: "2026-12-15", hourly: 12.2 });
   assert.equal(dec.minHourly, 12.51);
   assert.equal(dec.below, true);
