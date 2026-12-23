@@ -36,6 +36,9 @@ jobs:
         run: node --experimental-strip-types --test src/lib/kr-2027-comparison.test.ts
       - name: Quartile convention and parser regression
         run: node --experimental-strip-types --test src/lib/quartile.test.ts
+      # 2026-12-23 Rattle식 불변식: "입력이 이러면 결과는 반드시 이래야 한다"를 무작위·경계값 수천 개로 확인한다.
+      - name: Korean calculator invariants (property checks)
+        run: node --experimental-strip-types --test src/lib/invariants/*.test.ts
       - run: npm run build
       - name: OIYO 결 rendered-HTML ratchet
         run: python3 scripts/audit-gyeol-rendered.py dist
