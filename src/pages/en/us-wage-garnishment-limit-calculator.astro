@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UsGarnishment as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "How much of my pay can be garnished?",
+  "intro": "Pick your pay period and type your disposable earnings. The tool shows the federal maximum and what you keep.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Ordinary debts",
+      "body": "The lesser of 25% of disposable earnings or the amount over 30 × $7.25: $217.50 a week, $435 every two weeks, $471.25 twice a month, $942.50 a month."
+    },
+    {
+      "title": "Support orders",
+      "body": "Up to 50% if you support another spouse or child, 60% if not, plus 5% when arrears are over 12 weeks."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose your pay period.",
+    "Type disposable earnings (after legally required deductions).",
+    "Say whether it is for child support or alimony."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What are disposable earnings?",
+      "answer": "Pay left after deductions required by law, like taxes and Social Security."
+    },
+    {
+      "question": "Does my state matter?",
+      "answer": "Yes. If state law allows less to be garnished, the state limit applies."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not legal advice."
+};
+const sources: [string, string][] = [
+  [
+    "U.S. Department of Labor: Fact Sheet #30, Federal Wage Garnishment Law",
+    "https://www.dol.gov/agencies/whd/fact-sheets/30-cppa"
+  ]
+];
+---
+<DebtReliefPage slug="us-wage-garnishment-limit-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="dol.gov read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

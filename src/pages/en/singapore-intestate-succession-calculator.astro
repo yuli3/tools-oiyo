@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgIntestateSuccession as T } from '../../components/tools/world/Inheritance2.tsx';
+// Country × domain batch 6: inheritance (2026-12-23). Engine: lib/world-inheritance-2-2026.ts
+const c = {
+  "introTitle": "Who inherits if there is no will?",
+  "intro": "Enter the surviving relatives. The tool applies the rules of section 7 in order and shows each share.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Spouse and children",
+      "body": "Spouse one-half; children share the other half, with a deceased child's children taking that child's share."
+    },
+    {
+      "title": "Spouse and parents",
+      "body": "Spouse one-half, parents the other half. Spouse alone takes everything."
+    },
+    {
+      "title": "Further relatives",
+      "body": "Then parents, brothers and sisters, grandparents, uncles and aunts, and finally the Government."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Say whether there is a spouse.",
+    "Enter children, parents and other relatives.",
+    "Read each share."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Does this apply to Muslims?",
+      "answer": "No. A Muslim's estate goes by the Administration of Muslim Law Act."
+    },
+    {
+      "question": "What if there is a will?",
+      "answer": "A valid will decides instead."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not legal advice."
+};
+const sources: [string, string][] = [
+  [
+    "Singapore Statutes Online: Intestate Succession Act 1967",
+    "https://sso.agc.gov.sg/Act/ISA1967"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-intestate-succession-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="sso.agc.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

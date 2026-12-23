@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { JpGarnishment as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "給料はいくら差し押さえられる？",
+  "intro": "支払いの種類と手取り額を入れると、差し押さえられる額と手元に残る額をすぐ表示します。",
+  "formulaTitle": "計算のルール",
+  "formulas": [
+    {
+      "title": "差押禁止の範囲",
+      "body": "手取りの4分の3。ただし月給で33万円（半月16.5万円、10日11万円、日払い1.1万円、賞与33万円）を超える部分は差し押さえできます。"
+    },
+    {
+      "title": "退職手当",
+      "body": "4分の3が差押禁止で、上限はありません。"
+    },
+    {
+      "title": "養育費など",
+      "body": "扶養義務の債権では4分の3が2分の1になります。"
+    }
+  ],
+  "howToTitle": "使い方",
+  "steps": [
+    "支払いの種類を選ぶ。",
+    "手取り額を入れる。",
+    "養育費の差押えかどうかを選ぶ。"
+  ],
+  "faqTitle": "よくある質問",
+  "faqs": [
+    {
+      "question": "手取りとは？",
+      "answer": "給料から所得税・住民税・社会保険料を引いた額です。"
+    },
+    {
+      "question": "禁止範囲は変えられる？",
+      "answer": "生活が苦しいときは裁判所に申し立てて広げてもらえることがあります（第153条）。"
+    },
+    {
+      "question": "入力は保存される？",
+      "answer": "いいえ。ブラウザの中だけで計算します。"
+    }
+  ],
+  "disclaimer": "一般的な法律情報です。法テラスなどに相談できます。"
+};
+const sources: [string, string][] = [
+  [
+    "e-Gov法令検索：民事執行法",
+    "https://laws.e-gov.go.jp/law/354AC0000000004"
+  ],
+  [
+    "e-Gov法令検索：民事執行法施行令",
+    "https://laws.e-gov.go.jp/law/355CO0000000230"
+  ]
+];
+---
+<DebtReliefPage slug="kyuryo-sashiosae-calculator" c={c} sources={sources} sourcesTitle="出典" checked="2026-12-23 確認">
+  <T client:load />
+</DebtReliefPage>

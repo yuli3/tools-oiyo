@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuDebtRelief as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "Can I propose a debt agreement?",
+  "intro": "Type your debts, property and income. The tool checks each AFSA limit.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Limits",
+      "body": "Unsecured debts up to $155,773.80, divisible property up to $311,547.60, after-tax income up to $116,830.35."
+    },
+    {
+      "title": "Other conditions",
+      "body": "You cannot pay your debts when due, and you have not been bankrupt or had a debt agreement or personal insolvency agreement in the last 10 years."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type unsecured debts, property and income.",
+    "Answer the two questions.",
+    "Read which limits are met."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "How often do the limits change?",
+      "answer": "AFSA updates them on 20 March and 20 September."
+    },
+    {
+      "question": "What is divisible property?",
+      "answer": "Property a trustee could sell if you were bankrupt."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not legal or financial advice."
+};
+const sources: [string, string][] = [
+  [
+    "AFSA: Indexed amounts",
+    "https://www.afsa.gov.au/professionals/resource-hub/indexed-amounts"
+  ]
+];
+---
+<DebtReliefPage slug="australia-debt-agreement-eligibility-check" c={c} sources={sources} sourcesTitle="Sources" checked="afsa.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

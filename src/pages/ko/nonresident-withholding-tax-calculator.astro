@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { KrWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "해외에 돈을 보낼 때 얼마를 떼야 하나요?",
+  "intro": "돈의 종류와 금액을 고르면 떼야 하는 세금과 상대가 받는 금액을 바로 보여 줘요. 조세조약 세율은 넣지 않았어요.",
+  "formulaTitle": "계산 기준",
+  "formulas": [
+    {
+      "title": "세율",
+      "body": "이자 20%(국가·지방자치단체·내국법인이 발행한 채권 이자 14%), 배당 20%, 사용료 20%, 인적용역 20%, 선박·항공기 등 임대와 사업소득 2%."
+    },
+    {
+      "title": "납부",
+      "body": "원천징수한 달의 다음 달 10일까지 내요."
+    }
+  ],
+  "howToTitle": "쓰는 법",
+  "steps": [
+    "돈의 종류를 고르세요.",
+    "지급액을 넣으세요.",
+    "조세조약이 있으면 제한세율을 따로 확인하세요."
+  ],
+  "faqTitle": "자주 묻는 질문",
+  "faqs": [
+    {
+      "question": "지방소득세도 떼나요?",
+      "answer": "네, 소득세의 10%를 따로 떼요. 이 계산에는 넣지 않았어요."
+    },
+    {
+      "question": "조세조약이 있으면요?",
+      "answer": "조약에서 정한 제한세율이 더 낮으면 그 세율을 써요. 받는 사람이 거주자증명서 등을 내야 해요."
+    },
+    {
+      "question": "입력한 값이 저장되나요?",
+      "answer": "아니요. 브라우저에서만 계산해요."
+    }
+  ],
+  "disclaimer": "세금 일반 안내예요. 실제 신고는 홈택스나 126 국세상담센터에 물어보세요."
+};
+const sources: [string, string][] = [
+  [
+    "국가법령정보센터: 소득세법 제156조",
+    "https://www.law.go.kr/법령/소득세법/제156조"
+  ]
+];
+---
+<DebtReliefPage slug="nonresident-withholding-tax-calculator" c={c} sources={sources} sourcesTitle="출처" checked="2026-12-23 확인">
+  <T client:load />
+</DebtReliefPage>

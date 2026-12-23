@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "How much Part XIII tax do I withhold?",
+  "intro": "Pick the payment type and gross amount. The tool shows the 25% tax and the net payment.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rate",
+      "body": "25% Part XIII tax on pensions, annuities, management fees, interest, dividends, rents, royalties and estate or trust income."
+    },
+    {
+      "title": "Remitting",
+      "body": "Send the tax to the CRA by the 15th of the month after the payment."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the payment type.",
+    "Type the gross amount.",
+    "Check the treaty rate and exemptions."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is all interest taxed?",
+      "answer": "No. Much arm's-length interest is exempt; exemptions are not applied here."
+    },
+    {
+      "question": "Can rent be taxed on the net amount?",
+      "answer": "A non-resident can elect to file and pay on net rent; not applied here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "Canada.ca: Part XIII withholding tax",
+    "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/payments-non-residents/nr4-part-xiii-tax/part-xiii-withholding-tax.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-part-xiii-non-resident-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

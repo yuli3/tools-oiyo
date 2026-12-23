@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuInheritedHouseCgt as T } from '../../components/tools/world/Inheritance2.tsx';
+// Country × domain batch 6: inheritance (2026-12-23). Engine: lib/world-inheritance-2-2026.ts
+const c = {
+  "introTitle": "Do I pay CGT when I sell an inherited home?",
+  "intro": "Answer a few questions. The tool shows whether the full main-residence exemption applies.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Full exemption",
+      "body": "Death before 20 September 1985; or the deceased acquired it before that date, or it was their main residence not producing income just before death, and the sale settles within 2 years."
+    },
+    {
+      "title": "After-death residence",
+      "body": "Also exempt if, from the death until sale, it was the main residence of the spouse, a person allowed to live there under the will, or you, and did not produce income."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Answer the date questions.",
+    "Answer how the home was used.",
+    "Read the result."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Can the 2 years be extended?",
+      "answer": "The Commissioner can extend it in some situations."
+    },
+    {
+      "question": "How is a partial exemption worked out?",
+      "answer": "Not calculated here; the ATO has a separate page."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Inherited property and CGT",
+    "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/inherited-assets-and-capital-gains-tax/inherited-property-and-cgt"
+  ]
+];
+---
+<DebtReliefPage slug="australia-inherited-house-cgt-exemption-check" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

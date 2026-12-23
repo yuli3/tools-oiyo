@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "How much withholding tax do I pay to IRAS?",
+  "intro": "Pick the payment type and gross amount. The tool shows the withholding tax and the net payment.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rates",
+      "body": "Interest 15%, royalties 10%, technical and management fees at the corporate rate of 17%, non-resident director fees 24%, rent of movable property 15%."
+    },
+    {
+      "title": "Base",
+      "body": "The gross payment. It is a final tax for services performed outside Singapore."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the payment type.",
+    "Type the gross amount.",
+    "Check if a treaty rate applies."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Are dividends taxed?",
+      "answer": "Dividends are not on the IRAS rate list used here."
+    },
+    {
+      "question": "What if the work is done in Singapore?",
+      "answer": "Companies are taxed at the corporate rate and individuals at 24%; IRAS has separate rules for professionals."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS: Types of payment and withholding tax rates",
+    "https://www.iras.gov.sg/taxes/withholding-tax/basics-of-withholding-tax/types-of-payment-and-withholding-tax-rates"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-non-resident-withholding-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="iras.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UkWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "How much tax do I deduct before paying someone abroad?",
+  "intro": "Pick the payment type and amount. The tool shows the tax to deduct and what the recipient gets. Treaty rates are not applied.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Yearly interest",
+      "body": "Deduct tax at the savings rate, now the 20% basic rate, when paying yearly interest to someone whose usual place of abode is outside the UK."
+    },
+    {
+      "title": "Royalties",
+      "body": "Basic-rate income tax, currently 20%."
+    },
+    {
+      "title": "Rent",
+      "body": "Non-Resident Landlord Scheme: 20% of the net rent. Tenants deduct only if rent is over £100 a week; letting agents always deduct."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the payment type.",
+    "Type the gross amount.",
+    "Check if a treaty or HMRC approval lets you pay gross."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Can the landlord get rent paid gross?",
+      "answer": "Yes, if HMRC approves an application (NRL1 for individuals)."
+    },
+    {
+      "question": "What about dividends?",
+      "answer": "UK dividends are not on the withholding pages used here."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "GOV.UK: Paying tax on rent on behalf of landlords who are abroad",
+    "https://www.gov.uk/guidance/paying-tax-on-rent-to-landlords-abroad"
+  ],
+  [
+    "HMRC SAIM9070: Deduction of tax: yearly interest",
+    "https://www.gov.uk/hmrc-internal-manuals/savings-and-investment-manual/saim9070"
+  ]
+];
+---
+<DebtReliefPage slug="uk-non-resident-withholding-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="gov.uk read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
