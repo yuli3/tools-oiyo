@@ -105,6 +105,8 @@ export function ledgerJson() {
     url: "https://tools.oiyo.net/ko/kr-values-ledger/",
     asOf: KR_LEDGER_AS_OF,
     note: "원문을 읽은 값만 실어요. status가 announced인 값은 발표만 확인했고 시행령·고시 원문은 확인 전이에요.",
+    license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    repository: "https://github.com/yuli3/korea-public-values",
     values: KR_LEDGER.map(({ tools, ...e }) => ({ ...e, cite: `https://tools.oiyo.net/ko/kr-values-ledger/#${e.id}`, tools: tools.map((t) => `https://tools.oiyo.net${t.href}`) })),
   };
 }

@@ -36,8 +36,12 @@ const label = (e: LedgerEntry) => {
 const dataset = {
   "@context": "https://schema.org", "@type": "Dataset", name: ledgerJson().name, description, url: "https://tools.oiyo.net/ko/kr-values-ledger/",
   inLanguage: "ko", dateModified: KR_LEDGER_AS_OF, isAccessibleForFree: true,
+  license: "https://creativecommons.org/licenses/by/4.0/", sameAs: "https://github.com/yuli3/korea-public-values",
   creator: { "@type": "Organization", name: "OIYO", url: "https://oiyo.net/" },
-  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://tools.oiyo.net/data/kr-values.json" }],
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://tools.oiyo.net/data/kr-values.json" },
+    { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: "https://raw.githubusercontent.com/yuli3/korea-public-values/main/data/kr-values.csv" },
+  ],
 };
 ---
 <KrFinancePage slug="kr-values-ledger" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
@@ -72,6 +76,6 @@ const dataset = {
       </section>
     ))}
   </div>
-  <p class="mt-6 text-xs text-muted-foreground">같은 내용의 기계용 사본: <a class="underline" href="/data/kr-values.json">/data/kr-values.json</a>. 값이 틀렸거나 원문이 바뀌었으면 <a class="underline" href="mailto:support@oiyo.net">support@oiyo.net</a>으로 알려 주세요. 기준일 {KR_LEDGER_AS_OF}.</p>
+  <p class="mt-6 text-xs text-muted-foreground">같은 내용의 기계용 사본: <a class="underline" href="/data/kr-values.json">/data/kr-values.json</a>. 공개 저장소 <a class="underline" href="https://github.com/yuli3/korea-public-values">한국 공공 값 장부</a>에서 JSON·CSV로 받아 쓸 수 있어요(데이터 CC BY 4.0, 출처 표기하면 상업 이용 가능). 값이 틀렸거나 원문이 바뀌었으면 <a class="underline" href="mailto:support@oiyo.net">support@oiyo.net</a>으로 알려 주세요. 기준일 {KR_LEDGER_AS_OF}.</p>
   <script type="application/ld+json" set:html={JSON.stringify(dataset)} />
 </KrFinancePage>
