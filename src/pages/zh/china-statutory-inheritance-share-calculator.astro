@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnInheritanceShares as T } from '../../components/tools/world/Inheritance2.tsx';
+// Country × domain batch 6: inheritance (2026-12-23). Engine: lib/world-inheritance-2-2026.ts
+const c = {
+  "introTitle": "没有遗嘱，遗产怎么分？",
+  "intro": "填写在世的亲属人数，立即看到由哪一顺序继承以及每人份额。",
+  "formulaTitle": "计算依据",
+  "formulas": [
+    {
+      "title": "继承顺序",
+      "body": "第一顺序：配偶、子女、父母。第二顺序：兄弟姐妹、祖父母、外祖父母。有第一顺序继承人的，第二顺序不继承。"
+    },
+    {
+      "title": "代位继承",
+      "body": "子女先于被继承人死亡的，由其晚辈直系血亲代位继承；兄弟姐妹先于被继承人死亡的，由其子女代位继承。"
+    },
+    {
+      "title": "份额",
+      "body": "同一顺序继承人一般应当均等，特殊情况可以多分、少分或协商不均等。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "选择配偶是否在世。",
+    "填写子女、父母等人数。",
+    "查看每人份额。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "有遗嘱怎么办？",
+      "answer": "遗嘱和遗赠扶养协议优先，本工具只算法定继承。"
+    },
+    {
+      "question": "份额一定均等吗？",
+      "answer": "一般均等，法院可根据扶养情况调整。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只在浏览器中计算。"
+    }
+  ],
+  "disclaimer": "一般性法律说明，不构成法律意见。"
+};
+const sources: [string, string][] = [
+  [
+    "国家法律法规数据库（民法典）",
+    "https://flk.npc.gov.cn/"
+  ]
+];
+---
+<DebtReliefPage slug="china-statutory-inheritance-share-calculator" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-23 核对">
+  <T client:load />
+</DebtReliefPage>

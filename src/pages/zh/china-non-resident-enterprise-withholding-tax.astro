@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "向境外企业付款要扣多少税？",
+  "intro": "选择支付类型并输入金额，立即显示应扣缴的企业所得税和对方实收金额。不适用税收协定税率。",
+  "formulaTitle": "计算依据",
+  "formulas": [
+    {
+      "title": "税率",
+      "body": "在中国境内未设立机构、场所的非居民企业，取得股息、利息、特许权使用费、租金等所得，减按10%征收企业所得税。"
+    },
+    {
+      "title": "计税依据",
+      "body": "收入全额，即向支付人收取的全部价款和价外费用。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "选择支付类型。",
+    "输入支付金额。",
+    "有税收协定的，另行确认协定税率。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "支付给个人怎么办？",
+      "answer": "个人适用个人所得税，本工具不计算。"
+    },
+    {
+      "question": "劳务费也是10%吗？",
+      "answer": "劳务所得另有规定，本工具不计算。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只在浏览器中计算。"
+    }
+  ],
+  "disclaimer": "一般性税务说明，具体以主管税务机关为准。"
+};
+const sources: [string, string][] = [
+  [
+    "国家税务总局政策法规库：企业所得税法实施条例",
+    "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194417/content.html"
+  ]
+];
+---
+<DebtReliefPage slug="china-non-resident-enterprise-withholding-tax" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-23 核对">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrGarnishment as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "Combien peut-on saisir sur mon salaire ?",
+  "intro": "Saisissez votre salaire net mensuel et vos personnes à charge. L'outil applique le barème tranche par tranche.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Barème mensuel",
+      "body": "Jusqu'à 373,33 € : 1/20 ; jusqu'à 727,50 € : 1/10 ; jusqu'à 1 083,33 € : 1/5 ; jusqu'à 1 435,83 € : 1/4 ; jusqu'à 1 789,17 € : 1/3 ; jusqu'à 2 150,83 € : 2/3 ; au-delà : la totalité."
+    },
+    {
+      "title": "Personnes à charge",
+      "body": "Chaque seuil augmente de 145 € par personne à charge."
+    },
+    {
+      "title": "Pension alimentaire",
+      "body": "Tout le salaire peut être saisi, sauf le solde bancaire insaisissable de 651,69 €."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Saisissez le salaire net mensuel.",
+    "Indiquez le nombre de personnes à charge.",
+    "Précisez s'il s'agit d'une pension alimentaire."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Sur quel salaire se calcule la saisie ?",
+      "answer": "En principe la moyenne des salaires nets des 12 derniers mois."
+    },
+    {
+      "question": "Et mon compte bancaire ?",
+      "answer": "La banque doit laisser au moins le solde bancaire insaisissable."
+    },
+    {
+      "question": "Mes données sont-elles enregistrées ?",
+      "answer": "Non, tout reste dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale, pas un conseil juridique."
+};
+const sources: [string, string][] = [
+  [
+    "Service-public.fr : Saisie sur salaire",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F115"
+  ]
+];
+---
+<DebtReliefPage slug="saisie-sur-salaire-bareme-2026" c={c} sources={sources} sourcesTitle="Sources" checked="service-public.gouv.fr vérifié le 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

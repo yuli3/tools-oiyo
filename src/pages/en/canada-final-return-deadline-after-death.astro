@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaEstateDeadlines as T } from '../../components/tools/world/Inheritance2.tsx';
+// Country × domain batch 6: inheritance (2026-12-23). Engine: lib/world-inheritance-2-2026.ts
+const c = {
+  "introTitle": "When are the tax returns due after someone dies?",
+  "intro": "Enter the date of death and a few facts. The tool lists every due date in order.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Final return",
+      "body": "Death Jan 1 to Oct 31: due April 30 next year. Death Nov 1 to Dec 31: 6 months after death. With business income: June 15 (6 months after death if Dec 16–31); balance still due on the regular date."
+    },
+    {
+      "title": "Other returns",
+      "body": "Rights or things: later of 1 year after death or 90 days after the notice of assessment. T3: 90 days after the trust's year-end."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the date of death.",
+    "Say whether there was business income and whether last year's return was filed.",
+    "Add the notice of assessment and trust year-end dates if you have them."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What if last year's return was not filed?",
+      "answer": "If the person died early in the year before filing it, it is due 6 months after death."
+    },
+    {
+      "question": "Is the payment date different?",
+      "answer": "With business income, the return is due June 15 but any balance is due April 30."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "Canada.ca: Filing and payment due dates (someone who died)",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/doing-taxes-someone-died/prepare-returns/filing-deadlines.html"
+  ],
+  [
+    "Canada.ca: Return for rights or things",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/what-when-someone-died/optional-returns/return-rights-things.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-final-return-deadline-after-death" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

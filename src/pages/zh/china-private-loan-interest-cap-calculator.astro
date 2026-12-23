@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CnLoanInterestCap as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "借款利息最高能要多少？",
+  "intro": "输入本金、约定年利率和合同成立时的一年期LPR，立即显示上限和可主张的利息。",
+  "formulaTitle": "计算依据",
+  "formulas": [
+    {
+      "title": "利率上限",
+      "body": "约定利率超过合同成立时一年期贷款市场报价利率（LPR）四倍的，超过部分不予支持。"
+    },
+    {
+      "title": "逾期利息和费用",
+      "body": "逾期利率、违约金和其他费用可以一并主张，但总计超过LPR四倍的部分不予支持。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入借款本金。",
+    "输入约定年利率。",
+    "输入合同成立时的一年期LPR。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "LPR在哪里查？",
+      "answer": "全国银行间同业拆借中心每月公布。"
+    },
+    {
+      "question": "2019年8月20日以前的借款呢？",
+      "answer": "参照起诉时一年期LPR的四倍。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只在浏览器中计算。"
+    }
+  ],
+  "disclaimer": "一般性法律说明，不构成法律意见。"
+};
+const sources: [string, string][] = [
+  [
+    "最高人民法院：关于审理民间借贷案件适用法律若干问题的规定",
+    "https://www.court.gov.cn/fabu/xiangqing/249031.html"
+  ]
+];
+---
+<DebtReliefPage slug="china-private-loan-interest-cap-calculator" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-23 核对">
+  <T client:load />
+</DebtReliefPage>

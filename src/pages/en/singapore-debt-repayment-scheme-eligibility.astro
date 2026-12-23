@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgDebtRelief as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "Can I use the Debt Repayment Scheme?",
+  "intro": "Answer five questions. The tool checks each DRS condition and the $15,000 bankruptcy threshold.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "DRS conditions",
+      "body": "Total liabilities not more than $150,000; gainfully employed with regular income; no bankruptcy or DRS in the last 5 years; no court-based arrangement in 5 years; not a sole proprietor or partner."
+    },
+    {
+      "title": "Bankruptcy",
+      "body": "A bankruptcy application needs debts of at least $15,000 that you cannot pay."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type your total liabilities.",
+    "Answer the yes or no questions.",
+    "Read which conditions are met."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "How do I get into the DRS?",
+      "answer": "A bankruptcy application is filed and the Official Assignee decides whether to refer you to the DRS."
+    },
+    {
+      "question": "Does it cover business debts?",
+      "answer": "Not for sole proprietors or partners."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not legal advice."
+};
+const sources: [string, string][] = [
+  [
+    "MinLaw: Debt Repayment Scheme (DRS)",
+    "https://www.mlaw.gov.sg/services/insolvency/personal-insolvency/for-debtors/drs/"
+  ],
+  [
+    "Singapore Statutes Online: Insolvency, Restructuring and Dissolution Act 2018",
+    "https://sso.agc.gov.sg/Act/IRDA2018"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-debt-repayment-scheme-eligibility" c={c} sources={sources} sourcesTitle="Sources" checked="mlaw.gov.sg and sso.agc.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuWithholding as T } from '../../components/tools/world/Withholding2.tsx';
+// Country × domain batch 6: non-resident withholding (2026-12-23). Engine: lib/world-withholding-2-2026.ts
+const c = {
+  "introTitle": "How much do I withhold from a foreign resident?",
+  "intro": "Pick the payment type and amount. The tool shows the withholding and the net payment.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rates",
+      "body": "Interest 10%. Unfranked dividends 30%. Royalties 30%."
+    },
+    {
+      "title": "Treaties",
+      "body": "A lower rate applies if the recipient lives in a country with a tax treaty."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose the payment type.",
+    "Type the amount.",
+    "Check the treaty rate for the recipient's country."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What about franked dividends?",
+      "answer": "Not covered on the page used here."
+    },
+    {
+      "question": "Rent and services?",
+      "answer": "Not on the page used here, so not calculated."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice."
+};
+const sources: [string, string][] = [
+  [
+    "ATO: Withholding rate",
+    "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-investment-income/investment-income-and-royalties-paid-to-foreign-residents/withholding-rate"
+  ]
+];
+---
+<DebtReliefPage slug="australia-non-resident-withholding-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ato.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

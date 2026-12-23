@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaDebtRelief as T } from '../../components/tools/world/DebtRelief2.tsx';
+// Country × domain batch 6: wage garnishment and debt relief (2026-12-23). Engine: lib/world-debt-relief-2-2026.ts
+const c = {
+  "introTitle": "Can I file a consumer proposal?",
+  "intro": "Type your debts, not counting your home mortgage. The tool compares them with the $250,000 limit.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Limit",
+      "body": "Total debts of $250,000 or less, not including debts such as a mortgage on your principal residence."
+    },
+    {
+      "title": "Proposed change",
+      "body": "A regulation published in the Canada Gazette would raise the limit to $325,000 one year after registration. Not applied here."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Add up your debts.",
+    "Leave out your home mortgage.",
+    "Read the result."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Who files it?",
+      "answer": "A Licensed Insolvency Trustee."
+    },
+    {
+      "question": "What if I'm over the limit?",
+      "answer": "A Division I proposal or bankruptcy are the other routes."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not legal or financial advice."
+};
+const sources: [string, string][] = [
+  [
+    "OSB: Options for individuals",
+    "https://ised-isde.canada.ca/site/office-superintendent-bankruptcy/en/node/1887"
+  ],
+  [
+    "Canada Gazette Part I, 29 November 2025",
+    "https://gazette.gc.ca/rp-pr/p1/2025/2025-11-29/html/reg3-eng.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-consumer-proposal-eligibility-check" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca and gazette.gc.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
