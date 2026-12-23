@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaEmployerCost as T } from '../../components/tools/world/EmployerCost2';
+// Country × domain fill 2026-12-23, employer cost. Engine: lib/world-employer-cost-2-2026.ts
+const c = {
+  "introTitle": "What does this hire cost the employer?",
+  "intro": "Type the annual salary. The tool adds the employer CPP, CPP2 and EI and shows each part as a bar.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "CPP and CPP2",
+      "body": "The employer pays the same CPP and CPP2 as the employee, up to the yearly maximums."
+    },
+    {
+      "title": "EI",
+      "body": "The employer pays 1.4 times the employee premium, up to the yearly maximum."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the year.",
+    "Type the annual salary.",
+    "Read the total and the parts."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Is provincial payroll tax included?",
+      "answer": "No. Provincial health or payroll taxes and workers' compensation premiums are not included."
+    },
+    {
+      "question": "Does it cover Quebec?",
+      "answer": "No. QPP and QPIP are not modelled."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not payroll or tax advice. Check the CRA payroll deductions tools before you remit."
+};
+const sources: [string, string][] = [
+  [
+    "CRA: CPP contribution rates, maximums and exemptions",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"
+  ],
+  [
+    "ESDC: 2027 EI premium rate summary",
+    "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-employer-payroll-cost-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca tables as stored in our CPP and EI calculator">
+  <T client:load />
+</DebtReliefPage>

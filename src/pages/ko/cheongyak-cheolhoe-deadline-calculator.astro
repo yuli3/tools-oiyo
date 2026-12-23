@@ -1,0 +1,59 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { KrWithdrawal as T } from '../../components/tools/world/CoolingOff2';
+// Country × domain fill 2026-12-23, cooling-off. Engine: lib/world-cooling-off-2-2026.ts
+const c = {
+  "introTitle": "아직 반품(청약철회)할 수 있나요?",
+  "intro": "어떻게 샀는지와 받은 날을 고르면 철회할 수 있는 마지막 날과 남은 날을 바로 보여 줘요.",
+  "formulaTitle": "계산 기준",
+  "formulas": [
+    {
+      "title": "기간",
+      "body": "온라인·통신판매 7일, 방문·전화권유판매 14일, 할부 7일. 받은 날 다음 날부터 세고, 마지막 날이 공휴일이면 다음 날까지예요."
+    },
+    {
+      "title": "광고와 다를 때",
+      "body": "받은 날부터 3개월, 그 사실을 안 날부터 30일 중 먼저 오는 날까지예요."
+    }
+  ],
+  "howToTitle": "쓰는 법",
+  "steps": [
+    "어떻게 샀는지 고르세요.",
+    "계약서나 물건을 받은 날을 넣으세요.",
+    "광고와 달랐다면 안 날도 넣으세요."
+  ],
+  "faqTitle": "자주 묻는 질문",
+  "faqs": [
+    {
+      "question": "환불은 언제 받나요?",
+      "answer": "온라인 구매는 판매자가 물건을 돌려받은 날부터 3영업일 안에 환급해야 해요."
+    },
+    {
+      "question": "반품 배송비는 누가 내나요?",
+      "answer": "단순변심이면 소비자가, 광고와 달라서 반품하면 판매자가 내요."
+    },
+    {
+      "question": "입력한 날짜가 저장되나요?",
+      "answer": "아니요. 브라우저에서만 계산해요."
+    }
+  ],
+  "disclaimer": "법률 일반 안내예요. 다툼이 있으면 1372 소비자상담센터에 물어보세요."
+};
+const sources: [string, string][] = [
+  [
+    "국가법령정보센터: 전자상거래 등에서의 소비자보호에 관한 법률 제17조",
+    "https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률/제17조"
+  ],
+  [
+    "국가법령정보센터: 방문판매 등에 관한 법률 제8조",
+    "https://www.law.go.kr/법령/방문판매등에관한법률/제8조"
+  ],
+  [
+    "국가법령정보센터: 할부거래에 관한 법률 제8조",
+    "https://www.law.go.kr/법령/할부거래에관한법률/제8조"
+  ]
+];
+---
+<DebtReliefPage slug="cheongyak-cheolhoe-deadline-calculator" c={c} sources={sources} sourcesTitle="출처" checked="2026-12-23 확인">
+  <T client:load />
+</DebtReliefPage>

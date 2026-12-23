@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaCca as T } from '../../components/tools/world/Depreciation2';
+// Country × domain fill 2026-12-23, depreciation. Engine: lib/world-depreciation-2-2026.ts
+const c = {
+  "introTitle": "How much CCA can I claim each year?",
+  "intro": "Pick the CCA class and type the cost. The tool shows the deduction and the undepreciated capital cost for each year.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rates",
+      "body": "Class 1 4%, class 8 20%, class 10 and 10.1 30%, class 12 100%, class 50 55%, class 54 30%, on a declining balance."
+    },
+    {
+      "title": "Half-year rule",
+      "body": "In the first year, CCA is worked out on half of the net addition."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the class.",
+    "Type the cost.",
+    "Choose how many years to show."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "What about the accelerated investment incentive?",
+      "answer": "AIIP, zero-emission vehicle rules and immediate expensing can raise the first year; they are not computed here."
+    },
+    {
+      "question": "Do I have to claim the maximum?",
+      "answer": "No, CCA is optional each year; this shows the maximum."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. Check the CRA guide for your situation."
+};
+const sources: [string, string][] = [
+  [
+    "canada.ca T4002: CCA rates (2026-04-16)",
+    "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-10.html"
+  ],
+  [
+    "canada.ca T4002: Chapter 4, Capital cost allowance",
+    "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-6.html"
+  ]
+];
+---
+<DebtReliefPage slug="canada-cca-depreciation-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

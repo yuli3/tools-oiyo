@@ -1,0 +1,55 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { FrMaternity as T } from '../../components/tools/world/ParentalPay2';
+// Country × domain fill 2026-12-23, parental pay. Engine: lib/world-parental-pay-2-2026.ts
+const c = {
+  "introTitle": "Combien vais-je toucher pendant mon congé maternité ?",
+  "intro": "Saisissez votre salaire brut et votre situation. L'outil donne la durée du congé, avant et après la naissance, et l'indemnité journalière versée par l'Assurance Maladie en 2026.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Indemnité journalière",
+      "body": "Somme des 3 derniers salaires bruts, chacun plafonné à 4 005 € (PMSS 2026), divisée par 91,25, moins 21 %. Minimum 11,12 €, maximum 104,02 € par jour en 2026."
+    },
+    {
+      "title": "Durée",
+      "body": "1er ou 2e enfant : 6 + 10 semaines. 3e enfant ou plus : 8 + 18. Jumeaux : 12 + 22. Triplés ou plus : 24 + 22."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Choisissez votre situation.",
+    "Saisissez votre salaire mensuel brut moyen des 3 derniers mois.",
+    "Lisez l'indemnité par jour et le total."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Mon employeur maintient-il mon salaire ?",
+      "answer": "Cela dépend de votre convention collective. Ce maintien n'est pas calculé ici."
+    },
+    {
+      "question": "Le congé peut-il être plus court ?",
+      "answer": "Il faut cesser de travailler au moins 8 semaines, dont 6 après l'accouchement."
+    },
+    {
+      "question": "Ce que je saisis est-il enregistré ?",
+      "answer": "Non. Le calcul se fait dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale. Votre CPAM calcule le montant exact."
+};
+const sources: [string, string][] = [
+  [
+    "code.travail.gouv.fr : Congé maternité, quelles indemnités ? (06/01/2026)",
+    "https://code.travail.gouv.fr/contribution/quelles-sont-les-conditions-dindemnisation-pendant-le-conge-de-maternite"
+  ],
+  [
+    "service-public.gouv.fr : Congé de maternité d'une salariée (F2265)",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F2265"
+  ]
+];
+---
+<DebtReliefPage slug="conge-maternite-indemnites-2026" c={c} sources={sources} sourcesTitle="Sources" checked="code.travail.gouv.fr et service-public.gouv.fr lus le 23/12/2026">
+  <T client:load />
+</DebtReliefPage>

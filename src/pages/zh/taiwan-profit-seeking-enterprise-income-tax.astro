@@ -1,0 +1,50 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { TwProfitSeekingTax as T } from '../../components/tools/world/CorpTax2';
+// Country × domain fill 2026-12-23, corporate tax. Engine: lib/world-corporate-tax-2-2026.ts
+const c = {
+  "introTitle": "公司要繳多少營所稅？",
+  "intro": "輸入全年課稅所得額，看應納稅額和有效稅率。小額所得有免徵和半數上限。",
+  "formulaTitle": "計算方式",
+  "formulas": [
+    {
+      "title": "免徵",
+      "body": "全年課稅所得額12萬元以下免徵。"
+    },
+    {
+      "title": "稅率",
+      "body": "超過12萬元者全部課20%，但應納稅額不得超過超過12萬元部分之半數。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入全年課稅所得額。",
+    "看應納稅額。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "未分配盈餘要加徵嗎？",
+      "answer": "有另外的規定，這裡不計算。"
+    },
+    {
+      "question": "暫繳怎麼算？",
+      "answer": "這裡不計算暫繳。"
+    },
+    {
+      "question": "輸入的內容會被儲存嗎？",
+      "answer": "不會，只在您的瀏覽器計算。"
+    }
+  ],
+  "disclaimer": "一般說明，申報以財政部規定為準。"
+};
+const sources: [string, string][] = [
+  [
+    "全國法規資料庫：所得稅法第5條（修正 115-09-11）",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003"
+  ]
+];
+---
+<DebtReliefPage slug="taiwan-profit-seeking-enterprise-income-tax" c={c} sources={sources} sourcesTitle="資料來源" checked="law.moj.gov.tw 於2026-12-23閱讀">
+  <T client:load />
+</DebtReliefPage>

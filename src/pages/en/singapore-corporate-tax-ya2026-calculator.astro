@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgCorporateTax as T } from '../../components/tools/world/CorpTax2';
+// Country × domain fill 2026-12-23, corporate tax. Engine: lib/world-corporate-tax-2-2026.ts
+const c = {
+  "introTitle": "How much corporate tax for YA 2026?",
+  "intro": "Type your chargeable income and pick the exemption. The tool applies 17%, then the YA 2026 rebate announced by IRAS.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Exemptions",
+      "body": "Partial: 75% of the first $10,000 and 50% of the next $190,000. New start-ups, first 3 YAs: 75% of the first $100,000 and 50% of the next $100,000."
+    },
+    {
+      "title": "YA 2026 rebate",
+      "body": "50% of tax payable; active companies with a local employee in 2025 get at least $2,000 as a cash grant; total up to $40,000."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose partial or start-up exemption.",
+    "Say whether you employed a local employee in 2025.",
+    "Type chargeable income."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Who can use the start-up exemption?",
+      "answer": "New companies incorporated and tax resident in Singapore, held by 20 shareholders or fewer, except investment holding and property development."
+    },
+    {
+      "question": "Is the cash grant paid separately?",
+      "answer": "It is part of the total benefit; IRAS pays it to qualifying companies."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It is calculated in your browser."
+    }
+  ],
+  "disclaimer": "General information. IRAS computes the final tax."
+};
+const sources: [string, string][] = [
+  [
+    "IRAS: Corporate Income Tax rate, rebates and tax exemption schemes",
+    "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes"
+  ]
+];
+---
+<DebtReliefPage slug="singapore-corporate-tax-ya2026-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="iras.gov.sg read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>

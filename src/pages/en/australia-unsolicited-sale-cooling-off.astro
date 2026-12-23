@@ -1,0 +1,51 @@
+---
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuUnsolicitedCoolingOff as T } from '../../components/tools/world/CoolingOff2';
+// Country × domain fill 2026-12-23, cooling-off. Engine: lib/world-cooling-off-2-2026.ts
+const c = {
+  "introTitle": "Can I still cancel this door-to-door or phone sale?",
+  "intro": "Type the day you signed or received the agreement and say whether the seller broke the rules.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Cooling-off",
+      "body": "10 business days, starting the first business day after you signed or received the agreement document."
+    },
+    {
+      "title": "Longer periods",
+      "body": "3 months if the seller called or visited outside allowed hours; 6 months if they supplied or took payment during the cooling-off period."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Type the day you signed or got the agreement.",
+    "Choose whether the seller broke the rules.",
+    "Read the last day."
+  ],
+  "faqTitle": "FAQ",
+  "faqs": [
+    {
+      "question": "Can they take payment now?",
+      "answer": "No, not during the cooling-off period, except for electricity, gas or emergency repairs."
+    },
+    {
+      "question": "Are public holidays counted?",
+      "answer": "They are not skipped here; a holiday in the period gives you an extra day."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No. It stays in your browser."
+    }
+  ],
+  "disclaimer": "General information. Contact your state consumer agency if the seller refuses."
+};
+const sources: [string, string][] = [
+  [
+    "ACCC: Telemarketing and door-to-door sales",
+    "https://www.accc.gov.au/consumers/buying-products-and-services/telemarketing-and-door-to-door-sales"
+  ]
+];
+---
+<DebtReliefPage slug="australia-unsolicited-sale-cooling-off" c={c} sources={sources} sourcesTitle="Sources" checked="accc.gov.au read on 2026-12-23">
+  <T client:load />
+</DebtReliefPage>
