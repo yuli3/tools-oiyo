@@ -139,6 +139,7 @@ document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e
         </div>
         <div class="pt-4 border-t border-border/50 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Oiyo Tech · <a href={licenseURL ?? `https://blog.oiyo.net/${locale}/license/`} class="hover:text-primary">{copy.license}</a> · {copy.note}</p>
+          <nav aria-label="OIYO 공식 채널" class="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1"><a href="https://www.youtube.com/channel/UCPce2JW_e3dJlsPinikQB8Q" target="_blank" rel="me noopener" class="hover:text-primary">YouTube</a><a href="https://www.instagram.com/oiyo_net/" target="_blank" rel="me noopener" class="hover:text-primary">Instagram</a><a href="https://x.com/oiyo_net" target="_blank" rel="me noopener" class="hover:text-primary">X</a></nav>
         </div>
       </div>
     </footer>
