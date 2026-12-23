@@ -1,35 +1,99 @@
-// 거래처 점검 (2026-12-23). 표 올리기 → 국세청 상태 조회 → 확인할 거래만 → 가져가기.
-// 계산과 판정: lib/partner-check.ts. 서버로 보내는 것은 사업자등록번호뿐이고, 상호·금액·날짜는 브라우저 안에 있어요.
+// 거래처 점검 (2026-12-23). 세운 원칙: 한 가지씩 묻고, 그림 먼저, 질문도 우리가 먼저, 자세한 정보는 펼치면 차례로.
+// 계산과 판정: lib/partner-check.ts, 질문과 답: lib/partner-guide.ts.
+// 서버로 보내는 것은 사업자등록번호뿐이고, 상호·금액·날짜는 브라우저 안에 있어요.
 import { useMemo, useRef, useState } from "react";
 import {
   PARTNER_AS_OF, PARTNER_MAX_NUMBERS, PARTNER_SAMPLE, PARTNER_SAMPLE_STATUS, checkPartners, fetchStatuses, formatBizNo, inquiryText,
   partnerReceipt, partnersCsv, readPartners, uniqueNumbers, type PartnerLine, type VendorStatus,
 } from "../../../lib/partner-check";
-import CompareBars from "../viz/CompareBars";
+import { groupLines, type PartnerGroup } from "../../../lib/partner-guide";
 import { track } from "../viz/track";
 import { copyText, saveBlob } from "./copyText";
+import { AskFirst, LawLinks, Pick, PickFace, PickGrid, ReadyAnswers, button, field, more, pickClass, textLink, wide } from "./GuideParts";
+import PartnerPicture, { ClosedLine } from "./PartnerPicture";
 import { readTableFile } from "./readTableFile";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
+const num = (n: number) => n.toLocaleString("ko-KR");
 const TOOL = { tool_id: "business-partner-check" };
-const SHOWN = 50;
+const SHOWN = 5;
+const MANY = 50;
 const toMap = (list: VendorStatus[]) => new Map(list.map((s) => [s.businessNumber.replace(/\D/g, ""), s]));
 const kst = (iso: string) => (iso ? new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) : "");
-const button = "min-h-11 rounded-md border border-border px-4 text-sm font-semibold text-foreground hover:bg-muted disabled:opacity-50";
-const primary = "min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50";
+const nameOf = (l: PartnerLine) => l.row.name || (l.row.digits ? formatBizNo(l.row.digits) : l.row.raw);
+
+/** 문자 복사 단추. 결과를 단추 자리에서 바로 알려 줘요. */
+function CopyButton({ text, label, className = button }: { text: string; label: string; className?: string }) {
+  const [state, setState] = useState("");
+  return (
+    <button type="button" className={className} onClick={async () => { setState((await copyText(text)) ? "복사했어요" : "복사가 막혔어요"); setTimeout(() => setState(""), 1800); }}>
+      <span aria-live="polite">{state || label}</span>
+    </button>
+  );
+}
+
+function Deal({ line, ask }: { line: PartnerLine; ask: boolean }) {
+  const { row, status } = line;
+  return (
+    <li className="py-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-foreground">{nameOf(line)}</p>
+          <p className="text-xs tabular-nums text-muted-foreground">{[row.date, row.supply !== null ? won(row.supply) : ""].filter(Boolean).join(" · ") || `${row.line}번째 줄`}</p>
+        </div>
+        {ask && <CopyButton text={inquiryText(line)} label="문자 복사" className={`shrink-0 ${button}`} />}
+      </div>
+      {status?.statusCode === "03" && status.closedDate && row.date && <ClosedLine closed={status.closedDate} deal={row.date} />}
+    </li>
+  );
+}
+
+function Group({ group: g }: { group: PartnerGroup }) {
+  const [all, setAll] = useState(false);
+  const check = g.level === "check";
+  return (
+    <article className="border-t border-border py-4">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-lg font-bold leading-7 text-foreground">{g.guide.plain}</h3>
+        <span className={`shrink-0 rounded-md px-2 py-1 text-sm font-bold tabular-nums ${check ? "bg-warning text-warning-foreground" : "bg-muted text-foreground"}`}>{num(g.lines.length)}건</span>
+      </div>
+      <p className="mt-1 text-sm leading-6 text-foreground">{g.guide.what}</p>
+      <ul className="mt-1 divide-y divide-border">{g.lines.slice(0, all ? MANY : SHOWN).map((l) => <Deal key={l.row.line} line={l} ask={check} />)}</ul>
+      {!all && g.lines.length > SHOWN && <button type="button" className={textLink} onClick={() => setAll(true)}>{num(g.lines.length - SHOWN)}건 더 보기</button>}
+      {all && g.lines.length > MANY && <p className="text-xs text-muted-foreground">화면에는 {MANY}건까지 보여요. 전체는 아래 점검표에 있어요.</p>}
+      <AskFirst ask={g.guide.ask} onPick={() => track("partner_ask", { ...TOOL, topic: g.tag }, true)} />
+      <ReadyAnswers ready={g.guide.ready} onOpen={() => track("partner_ready", { ...TOOL, topic: g.tag }, true)} />
+      <details className="mt-2">
+        <summary className={more}>더 자세히 보기</summary>
+        <dl className="space-y-2 pb-2 text-sm leading-6 text-foreground">
+          <div><dt className="font-semibold">판정 이름</dt><dd>{g.tag}</dd></div>
+          {g.lines.slice(0, SHOWN).map((l) => (
+            <div key={l.row.line}>
+              <dt className="font-semibold">{nameOf(l)}{l.row.digits && l.row.name ? ` (${formatBizNo(l.row.digits)})` : ""}</dt>
+              <dd>{l.verdict.why}{l.row.vat ? ` 적힌 세액은 ${won(l.row.vat)}이에요.` : ""}</dd>
+            </div>
+          ))}
+          <div><dt className="font-semibold">법 근거</dt><dd>{g.guide.basis}</dd></div>
+        </dl>
+        <p className="flex flex-wrap gap-x-4 text-sm"><LawLinks basis={g.guide.basis} /></p>
+      </details>
+    </article>
+  );
+}
 
 export default function PartnerCheck() {
   const [text, setText] = useState("");
   const [fileName, setFileName] = useState("");
   const [column, setColumn] = useState<number | undefined>();
   const [paste, setPaste] = useState("");
+  const [mode, setMode] = useState<"start" | "paste" | "help">("start");
+  const run = useRef(0);
   const [statuses, setStatuses] = useState<Map<string, VendorStatus>>(new Map());
   const [checkedAt, setCheckedAt] = useState("");
   const [sample, setSample] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState("");
   const input = useRef<HTMLInputElement>(null);
 
   const table = useMemo(() => readPartners(text, column), [text, column]);
@@ -38,14 +102,42 @@ export default function PartnerCheck() {
   const left = numbers.filter((n) => !statuses.has(n));
   const looked = statuses.size > 0;
 
-  const load = (next: string, name: string) => {
-    setText(next);
-    setFileName(name);
+  const groups = useMemo(() => groupLines(result), [result]);
+
+  const lookUp = async (targets: string[]) => {
+    const mine = ++run.current;
+    setBusy(true);
+    setError("");
+    setDone(0);
+    const r = await fetchStatuses(targets.slice(0, PARTNER_MAX_NUMBERS), (n) => { if (mine === run.current) setDone(n); });
+    // 그 사이에 다른 표를 올렸으면 앞의 결과는 버려요.
+    if (mine !== run.current) return;
+    setStatuses((prev) => new Map([...prev, ...r.got]));
+    if (r.checkedAt) setCheckedAt(r.checkedAt);
+    setError(r.error);
+    setBusy(false);
+    track("partner_check_lookup", { ...TOOL, ok: String(!r.error) }, true);
+  };
+  const reset = () => {
+    run.current++;
+    setText("");
+    setFileName("");
     setColumn(undefined);
     setStatuses(new Map());
     setCheckedAt("");
     setSample(false);
+    setBusy(false);
     setError("");
+    setMode("start");
+  };
+  const load = (next: string, name: string) => {
+    reset();
+    const read = readPartners(next);
+    if (read.column === null) return setError("사업자등록번호를 찾지 못했어요. 숫자 10자리 번호가 있는 열이 있는지 확인해 주세요.");
+    setText(next);
+    setFileName(name);
+    const targets = uniqueNumbers(read.rows);
+    if (targets.length) void lookUp(targets);
   };
   const onFile = async (file: File | undefined) => {
     if (!file) return;
@@ -54,143 +146,141 @@ export default function PartnerCheck() {
       load(await readTableFile(file), file.name);
       track("partner_check_file", TOOL, true);
     } catch (e) {
-      load("", "");
+      reset();
       setError(e instanceof Error && /[가-힣]/.test(e.message) ? e.message : "파일을 읽지 못했어요. CSV나 .xlsx로 저장해 다시 올려 주세요.");
     }
     if (input.current) input.current.value = "";
   };
   const showSample = () => {
-    load(PARTNER_SAMPLE, "예시 매입 목록");
+    reset();
+    setText(PARTNER_SAMPLE);
+    setFileName("예시 매입 목록");
     setStatuses(toMap(PARTNER_SAMPLE_STATUS));
     setSample(true);
   };
-  const lookUp = async () => {
-    setBusy(true);
-    setError("");
-    setDone(0);
-    const r = await fetchStatuses(left.slice(0, PARTNER_MAX_NUMBERS), setDone);
-    setStatuses((prev) => new Map([...prev, ...r.got]));
-    if (r.checkedAt) setCheckedAt(r.checkedAt);
-    setError(r.error);
-    setBusy(false);
-    track("partner_check_lookup", { ...TOOL, ok: String(!r.error) }, true);
+  const changeColumn = (next: number) => {
+    setColumn(next);
+    setStatuses(new Map());
+    const targets = uniqueNumbers(readPartners(text, next).rows);
+    if (targets.length) void lookUp(targets);
   };
-  const copy = async (key: string, value: string) => {
-    setCopied((await copyText(value)) ? key : `${key}-fail`);
-    setTimeout(() => setCopied(""), 1800);
-  };
-  const copyLabel = (key: string, label: string) => (copied === key ? "복사했어요" : copied === `${key}-fail` ? "복사가 막혔어요" : label);
-
-  const card = (l: PartnerLine) => (
-    <li key={l.row.line} className="rounded-md border border-border bg-background p-3 text-sm">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-semibold text-foreground">{l.row.name || (l.row.digits ? formatBizNo(l.row.digits) : l.row.raw)}</p>
-        <span className="rounded bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">{l.verdict.tag}</span>
-      </div>
-      <p className="mt-1 text-xs tabular-nums text-muted-foreground">
-        {[l.row.digits ? formatBizNo(l.row.digits) : l.row.raw, l.row.date, l.row.supply !== null ? `공급가액 ${won(l.row.supply)}` : "", l.row.vat ? `세액 ${won(l.row.vat)}` : ""].filter(Boolean).join(" · ")}
-      </p>
-      <p className="mt-2 leading-6 text-foreground">{l.verdict.why}</p>
-      {l.verdict.level === "check" && (
-        <button type="button" onClick={() => void copy(`ask-${l.row.line}`, inquiryText(l))} className={`mt-2 ${button}`}>{copyLabel(`ask-${l.row.line}`, "물어볼 문자 복사")}</button>
-      )}
-    </li>
-  );
+  // 번호가 모두 틀렸으면 조회할 것이 없어도 결과를 보여요.
+  const show = !!text && !busy && (looked || numbers.length === 0);
+  const stamp = sample ? "예시" : kst(checkedAt);
+  const checked = result.lines.length - result.pending.length;
 
   return (
-    <div className="space-y-6">
-      <section aria-labelledby="pc-file" className="space-y-3">
-        <h3 id="pc-file" className="text-base font-semibold text-foreground">1. 매입 목록 올리기</h3>
-        <p className="text-sm leading-6 text-muted-foreground">홈택스에서 내려받은 세금계산서 목록이나 거래처 엑셀이면 돼요. 사업자등록번호 열을 알아서 찾아요.</p>
-        <div className="flex flex-wrap gap-2">
-          <label className={`inline-flex cursor-pointer items-center ${primary}`}>
-            파일 고르기
-            <input ref={input} type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
-          </label>
-          <button type="button" onClick={showSample} className={button}>예시로 먼저 보기</button>
-        </div>
-        <details>
-          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">표나 번호를 붙여 넣기</summary>
-          <label className="mt-1 block">
-            <span className="text-xs text-muted-foreground">엑셀에서 머리글까지 복사하거나, 번호만 한 줄에 하나씩 적으세요.</span>
-            <textarea value={paste} onChange={(e) => setPaste(e.target.value)} spellCheck={false} className="mt-1 h-32 w-full rounded-md border border-border bg-background p-3 font-mono text-base text-foreground" />
-          </label>
-          <button type="button" onClick={() => load(paste, "붙여 넣은 표")} disabled={!paste.trim()} className={`mt-2 ${button}`}>이 표 읽기</button>
-        </details>
-        <p className="text-xs leading-5 text-muted-foreground">국세청 조회를 위해 사업자등록번호만 저희 서버로 보내고, 서버는 번호를 저장하지 않아요. 상호·금액·날짜는 이 브라우저 밖으로 나가지 않아요.</p>
-        {error && <p role="alert" className="rounded-md bg-muted p-3 text-sm text-foreground">{error}</p>}
+    <div className="space-y-8">
+      <section aria-label="점검할 목록 고르기">
+        {!text ? (
+          <div key={mode} className="motion-step-in">
+            {mode === "start" && (
+              <>
+                <h2 className="text-xl font-bold text-foreground">무엇을 가지고 있나요?</h2>
+                <PickGrid>
+                  <label className={pickClass}>
+                    <PickFace icon="📄" label="엑셀·CSV 파일" hint="홈택스 매입 목록, 거래처 표" />
+                    <input ref={input} type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
+                  </label>
+                  <Pick icon="🔢" label="번호만 있어요" hint="한 개도 괜찮아요" onClick={() => setMode("paste")} />
+                  <Pick icon="🏠" label="아직 없어요" hint="받는 방법 보기" onClick={() => setMode("help")} />
+                  <Pick icon="👀" label="예시로 볼래요" hint="지어낸 거래처 6곳" onClick={showSample} />
+                </PickGrid>
+              </>
+            )}
+            {mode === "paste" && (
+              <>
+                <h2 className="text-xl font-bold text-foreground">번호를 붙여 넣으세요</h2>
+                <label className="mt-1 block text-sm text-muted-foreground">
+                  한 줄에 하나씩이면 돼요. 엑셀 표를 머리글까지 복사해 넣어도 읽어요.
+                  <textarea value={paste} onChange={(e) => setPaste(e.target.value)} spellCheck={false} placeholder="123-45-67890" className="mt-2 h-32 w-full rounded-md border border-border bg-background p-3 text-base text-foreground" />
+                </label>
+                <button type="button" onClick={() => load(paste, "붙여 넣은 번호")} disabled={!paste.trim()} className={`mt-2 ${wide}`}>국세청에 조회하기</button>
+                <button type="button" className={`mt-2 ${textLink}`} onClick={() => setMode("start")}>이전으로</button>
+              </>
+            )}
+            {mode === "help" && (
+              <>
+                <h2 className="text-xl font-bold text-foreground">홈택스에서 이렇게 받아요</h2>
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-foreground">
+                  <li><a className="text-primary underline" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>에 로그인해요.</li>
+                  <li>전자세금계산서 목록 조회에서 「매입」과 기간을 골라요.</li>
+                  <li>목록을 엑셀로 내려받아 여기로 가져와요.</li>
+                </ol>
+                <p className="mt-2 text-sm text-muted-foreground">로그인은 홈택스에서만 하세요. 여기서는 비밀번호나 인증서를 묻지 않아요.</p>
+                <button type="button" className={`mt-2 ${textLink}`} onClick={() => setMode("start")}>이전으로</button>
+              </>
+            )}
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">고르면 바로 국세청에 조회해요. 사업자등록번호만 저희 서버로 보내고, 서버는 번호를 저장하지 않아요. 상호·금액·날짜는 이 브라우저 밖으로 나가지 않아요.</p>
+          </div>
+        ) : (
+          <p className="flex items-center justify-between gap-3 text-sm text-foreground">
+            <span className="min-w-0 break-words">{fileName} · 거래 {num(table.rows.length)}건, 거래처 {num(numbers.length)}곳</span>
+            <button type="button" className="min-h-11 shrink-0 font-semibold text-primary underline" onClick={reset}>다시 고르기</button>
+          </p>
+        )}
+        {busy && <p className="mt-3 text-base font-semibold text-foreground" role="status">국세청에 묻고 있어요. {num(done)} / {num(Math.min(left.length, PARTNER_MAX_NUMBERS))}곳</p>}
+        {error && <p role="alert" className="mt-3 border-l-4 border-warning pl-3 text-sm leading-6 text-foreground">{error}</p>}
+        {text && !busy && !sample && left.length > 0 && <button type="button" onClick={() => void lookUp(left)} className={`mt-3 ${wide}`}>{looked ? `남은 ${num(left.length)}곳 이어서 조회` : `${num(Math.min(left.length, PARTNER_MAX_NUMBERS))}곳 다시 조회`}</button>}
       </section>
 
-      {text && (
-        <section aria-labelledby="pc-look" className="space-y-3">
-          <h3 id="pc-look" className="text-base font-semibold text-foreground">2. 국세청 상태 조회</h3>
-          {table.column === null ? (
-            <p className="text-sm text-foreground">사업자등록번호를 찾지 못했어요. 숫자 10자리 번호가 있는 열이 있는지 확인해 주세요.</p>
-          ) : (
-            <>
-              <p className="text-sm text-foreground" aria-live="polite">
-                {busy ? `조회하고 있어요. ${done.toLocaleString("ko-KR")} / ${left.length.toLocaleString("ko-KR")}곳` : `${fileName}: 거래 ${table.rows.length.toLocaleString("ko-KR")}건, 거래처 ${numbers.length.toLocaleString("ko-KR")}곳을 읽었어요.`}
-              </p>
-              {!table.hasDate && <p className="text-xs text-muted-foreground">거래일 열이 없어 폐업일과 견주지는 못해요. 지금 상태만 알려 드려요.</p>}
-              {table.columns.length > 1 && (
-                <label className="block text-sm text-foreground">
-                  거래처 번호가 있는 열
-                  <select value={table.column} onChange={(e) => setColumn(Number(e.target.value))} className="mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-2 text-base text-foreground sm:w-auto">
-                    {table.columns.map((c) => <option key={c.index} value={c.index}>{c.label} ({c.distinct}곳)</option>)}
-                  </select>
-                </label>
-              )}
-              {!sample && left.length > 0 && (
-                <button type="button" onClick={() => void lookUp()} disabled={busy} className={primary}>{looked ? `남은 ${left.length}곳 이어서 조회` : `${Math.min(left.length, PARTNER_MAX_NUMBERS)}곳 조회하기`}</button>
-              )}
-              {left.length > PARTNER_MAX_NUMBERS && <p className="text-xs text-muted-foreground">한 번에 {PARTNER_MAX_NUMBERS.toLocaleString("ko-KR")}곳까지 조회해요. 끝나면 이어서 조회할 수 있어요.</p>}
-              {sample && <p className="text-xs text-muted-foreground">지어낸 거래처와 상태예요. 국세청에 조회하지 않았어요.</p>}
-            </>
-          )}
-        </section>
-      )}
-
-      {looked && (
+      {show && (
         <>
-          <section aria-labelledby="pc-result" className="space-y-3">
-            <h3 id="pc-result" className="text-base font-semibold text-foreground">3. {result.check.length ? `신고 전에 확인할 거래 ${result.check.length}건` : "신고 전에 확인할 거래가 없어요"}</h3>
-            {result.vatToCheck > 0 && <p className="text-sm text-foreground">이 거래들에 적힌 세액은 모두 <strong className="tabular-nums">{won(result.vatToCheck)}</strong>이에요.</p>}
-            <CompareBars
-              title="거래를 이렇게 나눴어요"
-              items={[
-                { label: "확인 필요", value: result.check.length },
-                { label: "참고", value: result.note.length },
-                { label: "이상 없음", value: result.ok.length },
-                ...(result.pending.length ? [{ label: "조회 전", value: result.pending.length }] : []),
-              ]}
-              format={(n) => `${n.toLocaleString("ko-KR")}건`}
-            />
-            {result.check.length > 0 && <ul className="space-y-2">{result.check.slice(0, SHOWN).map(card)}</ul>}
-            {result.check.length > SHOWN && <p className="text-xs text-muted-foreground">화면에는 {SHOWN}건까지 보여요. 전체는 아래 점검표에 있어요.</p>}
-            {result.note.length > 0 && (
-              <details>
-                <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">참고할 거래 {result.note.length}건</summary>
-                <ul className="mt-1 space-y-2">{result.note.slice(0, SHOWN).map(card)}</ul>
-              </details>
-            )}
+          <section aria-labelledby="pc-result">
+            <h2 id="pc-result" className="text-2xl font-bold leading-9 text-foreground">
+              {result.check.length ? <>거래 {num(checked)}건 중 <span className="text-primary">{num(result.check.length)}건</span>만 다시 보세요</> : <>다시 볼 거래가 <span className="text-primary">없어요</span></>}
+            </h2>
+            <p className="mb-4 mt-1 text-sm text-muted-foreground">
+              {sample ? "지어낸 거래처예요. 국세청에 조회하지 않았어요." : `${stamp} 국세청 상태예요.`}
+              {result.vatToCheck > 0 && ` 다시 볼 거래에 적힌 세액은 모두 ${won(result.vatToCheck)}이에요.`}
+              {!table.hasDate && " 거래일이 없는 목록이라 지금 상태만 알려 드려요."}
+            </p>
+            <PartnerPicture lines={result.lines} />
           </section>
 
+          {groups.some((g) => g.level === "check") && (
+            <section aria-labelledby="pc-check">
+              <h2 id="pc-check" className="mb-2 text-base font-semibold text-foreground">이렇게 확인하세요</h2>
+              {groups.filter((g) => g.level === "check").map((g) => <Group key={g.key} group={g} />)}
+            </section>
+          )}
+          {groups.some((g) => g.level === "note") && (
+            <details>
+              <summary className={more}>알아만 두면 되는 거래 {num(result.note.length)}건</summary>
+              {groups.filter((g) => g.level === "note").map((g) => <Group key={g.key} group={g} />)}
+            </details>
+          )}
+
           <section aria-labelledby="pc-take" className="space-y-3">
-            <h3 id="pc-take" className="text-base font-semibold text-foreground">4. 가져가기</h3>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className={primary}
-                onClick={() => {
-                  saveBlob(new Blob(["\uFEFF" + partnersCsv(result.lines, sample ? "예시" : kst(checkedAt))], { type: "text/csv;charset=utf-8" }), "거래처-점검표.csv");
-                  track("partner_check_download", TOOL, true);
-                }}
-              >
-                점검표(CSV) 내려받기
-              </button>
-              <button type="button" className={button} onClick={() => void copy("receipt", partnerReceipt(result, sample ? "예시" : kst(checkedAt)))}>{copyLabel("receipt", "점검 기록 복사")}</button>
-            </div>
-            <p className="text-xs leading-5 text-muted-foreground">점검 기록에는 조회 시각, 건수, 근거 조문만 있고 거래처 이름과 번호는 없어요.</p>
+            <h2 id="pc-take" className="text-xl font-bold text-foreground">점검한 결과를 남겨 두세요</h2>
+            <p className="text-sm leading-6 text-muted-foreground">거래마다 판정과 이유가 적힌 표예요. 신고 자료에 붙이거나 세무 대리인에게 보내면 돼요.</p>
+            <button
+              type="button"
+              className={wide}
+              onClick={() => {
+                saveBlob(new Blob(["\uFEFF" + partnersCsv(result.lines, stamp)], { type: "text/csv;charset=utf-8" }), "거래처-점검표.csv");
+                track("partner_check_download", TOOL, true);
+              }}
+            >
+              점검표 내려받기 (엑셀에서 열려요)
+            </button>
+            <details>
+              <summary className={more}>점검 기록과 조회 방법 보기</summary>
+              <div className="space-y-3 pb-2">
+                {table.columns.length > 1 && !sample && (
+                  <label className="block text-sm font-semibold text-foreground">
+                    거래처 번호가 있는 열
+                    <select value={table.column ?? undefined} onChange={(e) => changeColumn(Number(e.target.value))} className={field}>
+                      {table.columns.map((c) => <option key={c.index} value={c.index}>{c.label} ({c.distinct}곳)</option>)}
+                    </select>
+                    <span className="mt-1 block text-xs font-normal text-muted-foreground">서로 다른 번호가 가장 많은 열을 거래처로 봤어요. 틀리면 바꾸세요. 다시 조회해요.</span>
+                  </label>
+                )}
+                <pre className="whitespace-pre-wrap break-words border-l-4 border-border pl-3 font-sans text-sm leading-6 text-muted-foreground">{partnerReceipt(result, stamp)}</pre>
+                <CopyButton text={partnerReceipt(result, stamp)} label="점검 기록 복사" />
+                <p className="text-xs leading-5 text-muted-foreground">점검 기록에는 거래처 이름과 번호가 없어요.</p>
+              </div>
+            </details>
           </section>
         </>
       )}

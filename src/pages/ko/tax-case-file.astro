@@ -10,7 +10,7 @@ const ko = {
   introTitle: "같은 설명을 두 번 하지 않게",
   intro: "계산기마다, 상담마다 같은 사실을 다시 말하게 돼요. 한 번 적어 두면 계산기가 읽고, AI가 이어서 묻고, 세무 대리인에게 그대로 넘어가요.",
   howToTitle: "사용 방법",
-  steps: ["어떤 일인지 고르고 아는 것만 적어요. 모르는 칸은 비워 둬요.", "계산기로 가서 「사건 파일 값 불러오기」로 계산하고 「사건 파일에 담기」를 눌러요.", "파일을 내려받거나 정리한 글을 복사해 AI나 세무 대리인에게 넘겨요."],
+  steps: ["어떤 일인지 고르고 한 가지씩 답해요. 모르면 「아직 몰라요」를 눌러요.", "계산기로 가서 「사건 파일 값 불러오기」로 계산하고 「사건 파일에 담기」를 눌러요.", "정리한 글을 복사하거나 파일을 내려받아 AI나 세무 대리인에게 넘겨요."],
   highlightsTitle: "파일에 담기는 것",
   highlights: [
     { title: "사실과 남은 질문", body: "답한 것과, 답이 달라지면 결론이 바뀌는 질문." },
@@ -27,5 +27,6 @@ const faqs = [
 ---
 <KrFinancePage slug="tax-case-file" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
   <TaxCaseFile client:load />
+  <span data-ads-after class="block h-px" aria-hidden="true"></span>
   <p class="mt-4 text-xs text-muted-foreground">이어서: <a class="underline" href="/ko/business-partner-check/">거래처 휴폐업 점검</a> · <a class="underline" href="/ko/tax-calendar/">세금 달력</a> · <a class="underline" href="/ko/tax-office-ai-kit/">세무사무소 AI 도구 모음</a></p>
 </KrFinancePage>

@@ -27,7 +27,7 @@ export interface TaskGuide {
 }
 
 const EXTEND: Ready = { q: "아프거나 사고가 나면 미룰 수 있나요?", a: "재해나 도난, 6개월 이상 치료가 필요한 병, 가족상 같은 사유면 세무서에 기한 연장을 신청할 수 있어요. 기한을 넘기기 전에 신청하세요.", basis: "국세기본법 제6조, 시행령 제2조" };
-const LATE: Ready = { q: "깜빡하고 넘기면 어떻게 되나요?", a: "신고를 안 하면 낼 세금의 20%가 가산세로 붙어요. 먼저 신고하면 줄어요. 1개월 안이면 그 가산세의 절반, 3개월 안이면 30%, 6개월 안이면 20%가 빠져요. 늦게 낸 날만큼의 이자는 따로 붙어요.", basis: "국세기본법 제47조의2·제47조의4·제48조" };
+export const LATE: Ready = { q: "깜빡하고 넘기면 어떻게 되나요?", a: "신고를 안 하면 낼 세금의 20%가 가산세로 붙어요. 먼저 신고하면 줄어요. 1개월 안이면 그 가산세의 절반, 3개월 안이면 30%, 6개월 안이면 20%가 빠져요. 늦게 낸 날만큼의 이자는 따로 붙어요.", basis: "국세기본법 제47조의2·제47조의4·제48조" };
 
 export const TASK_GUIDES: TaskGuide[] = [
   {
@@ -159,7 +159,18 @@ export function lateSteps(kind: "none" | "withholding", due: string): { label: s
 }
 
 /** 근거 글에서 첫 조문의 국가법령정보센터 주소를 만들어요. */
-export function lawLink(basis: string): { label: string; url: string } | null {
-  const m = /^(.+?) (제\d+조(?:의\d+)?)/.exec(basis);
-  return m ? { label: `${m[1]} ${m[2]}`, url: `https://www.law.go.kr/법령/${encodeURIComponent(m[1].replace(/ /g, ""))}/${encodeURIComponent(m[2])}` } : null;
+/** 근거 한 줄에 적힌 조문을 모두 링크로. 「국세기본법 제47조의2·제48조, 시행령 제2조」처럼 법 이름을 줄여 쓴 것도 이어 읽어요. */
+export function lawLinks(basis: string): { label: string; url: string }[] {
+  const out = new Map<string, { label: string; url: string }>();
+  let parent = "", law = "";
+  for (const part of basis.split(/[·,]\s*/)) {
+    const m = /^(?:(.+?)\s)?(제\d+조(?:의\d+)?)/.exec(part.trim());
+    if (!m) continue;
+    if (m[1] === "시행령" || m[1] === "시행규칙") law = `${parent} ${m[1]}`;
+    else if (m[1]) { law = m[1]; parent = m[1].replace(/ 시행(령|규칙)$/, ""); }
+    if (!law) continue;
+    const url = `https://www.law.go.kr/법령/${encodeURIComponent(law.replace(/ /g, ""))}/${encodeURIComponent(m[2])}`;
+    out.set(url, { label: `${law} ${m[2]}`, url });
+  }
+  return [...out.values()];
 }
