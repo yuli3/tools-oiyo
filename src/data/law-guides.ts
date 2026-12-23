@@ -82,6 +82,7 @@ export const lawGuides: { slug: string; domain?: DomainId; title: string; descri
   { slug: "shop-ai-helper", title: "우리 가게 AI 도입 도우미", description: "업종과 덜고 싶은 일을 고르면 리뷰 답글·문의 자동응답·매출 대시보드·재고·예약·근무표 같은 AI 활용법을 가게에 맞는 순서로 제안하고, 대시보드 시안과 AI 비서 지침·문장 템플릿·구글 시트 표를 무료로 만들어 줘요." },
   { slug: "ai-company-blueprint", title: "AI 회사 설계도", description: "업종과 정리하고 싶은 일을 고르면 데이터베이스 표·칸, 대시보드 숫자와 수식, AI 직원 역할과 승인선, 엑셀에서 옮겨 오는 순서를 설계도로 만들고, ChatGPT·Claude·Gemini에 붙여 넣어 구글 시트·노션·에어테이블·SQLite·Supabase에 만들게 해 줘요. Claude 스킬·MCP·API로도 무료예요." },
   { slug: "my-books-desk", title: "내 사업 자료 작업대", description: "통장·카드 거래내역 파일(CSV·엑셀)을 여러 개 올리면 계정과목을 자동 추천하고, 달별 들어온 돈·나간 돈·쓴 곳, 과세기간별 카드 매입세액 공제 후보와 증빙 확인, 연도별 경비 합계를 정리해요. 무료이고 파일은 브라우저 밖으로 나가지 않아요." },
+  { slug: "ai-tax-brief", title: "세금 알림 브리프", description: "사업 형태만 고르면 클로드 듀엣·피클·뮤즈 같은 AI 비서가 세금·급여 마감과 바뀌는 기준값을 필요한 날에만 먼저 알려 줘요. 붙여 넣을 글을 만들어 줘요." },
   { slug: "tax-case-file", title: "세금 사건 파일", description: "집 팔기·상속·증여·신고 고치기 일을 파일 하나로 정리해요. 남은 질문과 신고 기한을 보여 주고, 계산 결과와 근거 조문을 모아 AI나 세무 대리인에게 넘겨요. 내 기기에만 저장해요." },
   { slug: "business-partner-check", title: "거래처 휴폐업 점검", description: "세금계산서 목록이나 거래처 엑셀을 올리면 국세청 상태를 100곳씩 조회해 폐업 뒤 거래·휴업·간이과세·없는 번호를 골라 줘요. 점검표와 물어볼 문자도 무료로 만들어요." },
   { slug: "bookkeeping-data-bridge", title: "장부 입력 자료 정리기", description: "통장·카드 내역을 붙여 넣으면 계정과목 추천, 차변·대변 분개, 카드 매입세액과 불공제, 3만 원 초과 증빙 확인을 하고 세무 프로그램 엑셀 업로드 순서로 CSV를 만들어요." },
