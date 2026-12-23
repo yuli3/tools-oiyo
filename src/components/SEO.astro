@@ -126,7 +126,19 @@ const alternateHref = (lang: string) => `https://tools.oiyo.net/${lang}/${altern
       adLoader.setAttribute('data-overlays', 'bottom');
       document.head.appendChild(adLoader);
     };
-    if (document.readyState === 'complete') loadAds();
-    else window.addEventListener('load', loadAds, { once: true });
+    // 2026-12-23: 질문과 답이 첫 화면인 쪽은 [data-ads-after]까지 읽은 뒤에 광고를 붙인다.
+    // 자동 광고가 질문 위에 끼고 하단 앵커가 답 버튼을 덮어서(세금 알림 브리프, 휴대폰 실측). 표시가 없는 쪽은 그대로다.
+    var startAds = function () {
+      var gate = document.querySelector('[data-ads-after]');
+      if (!gate || !('IntersectionObserver' in window)) return loadAds();
+      setTimeout(function () {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadAds(); }
+        });
+        io.observe(gate);
+      }, 1500);
+    };
+    if (document.readyState === 'complete') startAds();
+    else window.addEventListener('load', startAds, { once: true });
   }
 </script>}
