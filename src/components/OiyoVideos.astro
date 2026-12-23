@@ -1,0 +1,34 @@
+---
+// 이 도구로 만든 「오이요 1분 도구」 쇼츠 (세운 2026-12-23: 계산기 ↔ 1분 도구 영상 서로 잇기).
+// 접힌 상태라 도구가 먼저 보이고, 펼치기 전에는 플레이어를 불러오지 않는다.
+// 예약 영상은 공개 날(from, KST) 전까지 숨긴다. 숨길 영상만 남으면 상자째 숨긴다.
+import { oiyoVideosFor } from '../data/oiyo-videos';
+const videos = oiyoVideosFor(Astro.url.pathname);
+---
+{videos.length > 0 && (
+  <section data-oiyo-videos class="mx-auto max-w-3xl px-4 pb-6">
+    <details class="rounded-lg border border-border bg-muted/20 p-4">
+      <summary class="cursor-pointer text-base font-semibold">이 계산을 1분 영상으로 보기</summary>
+      <div class="mt-4 flex flex-wrap gap-4">
+        {videos.map((v) => (
+          <figure data-from={v.from} class="w-full max-w-70 space-y-2">
+            <div class="aspect-9/16 w-full overflow-hidden rounded-md bg-muted">
+              <iframe class="h-full w-full" data-src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.title} loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <figcaption class="text-sm leading-relaxed text-muted-foreground">
+              <a class="underline underline-offset-2" href={`https://www.youtube.com/shorts/${v.id}`} target="_blank" rel="noopener">{v.title}</a> · OIYO 유튜브
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </details>
+    <script is:inline>
+(function(){var s=document.querySelector('[data-oiyo-videos]');if(!s)return;
+var t=new Date(Date.now()+324e5).toISOString().slice(0,10),n=0;
+s.querySelectorAll('[data-from]').forEach(function(f){if(f.getAttribute('data-from')>t)f.remove();else n++});
+if(!n){s.remove();return}
+var d=s.querySelector('details');d.addEventListener('toggle',function(){if(!d.open)return;d.querySelectorAll('iframe[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})},{once:true});})();
+    </script>
+  </section>
+)}

@@ -3,6 +3,7 @@ import SEO from "./SEO.astro";
 import ManualAds from "./ManualAds.astro";
 import AdAnchorGuard from "./AdAnchorGuard.astro";
 import ToolTelemetry from "./ToolTelemetry.astro";
+import OiyoVideos from "./OiyoVideos.astro";
 import "../styles/global.css";
 import { shellCopy, type Locale } from '../lib/i18n';
 
@@ -115,6 +116,7 @@ document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e
     <!-- Content Slot -->
     <main id="main-content" class="flex-1">
       <slot />
+      <OiyoVideos />
       <ManualAds noindex={noindex} locale={locale} />
       {!noindex && <AdAnchorGuard />}
       {!noindex && <ToolTelemetry />}
