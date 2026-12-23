@@ -1,0 +1,9 @@
+---
+// 3D 출력비·시간 계산기 (2026-12-23, Claude 3D Builds 활용처 1순위). 문구: src/data/small-utilities.ts, 계산: src/lib/print-cost.ts.
+import SmallUtilityPage from '../../components/SmallUtilityPage.astro';
+import Tool from '../../components/tools/maker/PrintCostCalculator';
+import {locales,type Locale} from '../../lib/i18n';
+export function getStaticPaths(){return locales.map(locale=>({params:{locale},props:{locale}}));}
+const {locale}=Astro.props as {locale:Locale};
+---
+<SmallUtilityPage slug="3d-print-cost-calculator" locale={locale}><Tool locale={locale} client:load/></SmallUtilityPage>

@@ -2110,5 +2110,273 @@ export const smallUtilities:Record<string,Record<Locale,{meta:{title:string;desc
         "disclaimer": "Esta herramienta solo muestra la entrada que recibe el navegador; no diagnostica el hardware. Para reparaciones o cambios sigue las normas del fabricante y del vendedor."
       }
     }
+  },
+  "3d-print-cost-calculator": {
+    "ko": {
+      "meta": {
+        "title": "3D 프린팅 비용 계산기 — 출력비·시간·판매가 (PLA·PETG·레진)",
+        "description": "무게(g)와 재료만 고르면 3D 프린터 출력 시간과 한 개 원가(재료·전기·프린터 마모·실패 대비·손질 시간)를 계산해요. 판매가와 무엇이 원가를 가장 크게 바꾸는지 그래프로 보고, 프린터가 없으면 공공 메이커스페이스를 찾아요."
+      },
+      "content": {
+        "introTitle": "3D 출력 한 개는 얼마일까요?",
+        "intro": "Claude 3D Builds 같은 도구로 모델을 만들고 나면 다음 질문은 '뽑는 데 얼마나 들고 몇 시간 걸리나'예요. 이 계산기는 슬라이서가 알려 주는 무게(g)에 재료 단가를 곱하고, 출력 시간 동안의 전기요금과 프린터 마모, 실패해서 다시 뽑을 확률, 손질 시간까지 더해 한 개 원가를 보여 줘요. 쉬운 설명 모드는 크기와 프린터만 고르면 되고, 전문가 모드에서는 모든 값을 직접 넣어요.",
+        "formulaTitle": "계산 방법",
+        "formulas": [
+          {
+            "title": "재료",
+            "body": "무게(g) × (1 + 버리는 비율) ÷ 1000 × 1kg 값. 서포트·브림으로 버리는 재료를 더해요."
+          },
+          {
+            "title": "전기",
+            "body": "프린터 평균 전력(W) × 시간 ÷ 1000 × 1kWh 요금. 한국은 한전 주택용 2구간에서 더 쓰는 1kWh 값을 예시로 넣어요."
+          },
+          {
+            "title": "마모·실패",
+            "body": "프린터 값 ÷ 수명 시간 × 출력 시간, 그리고 실패 확률 p일 때 재료·전기·마모 × p/(1−p)를 더해요."
+          }
+        ],
+        "howToTitle": "사용 방법",
+        "steps": [
+          "재료(PLA·PETG·레진 등)를 고릅니다.",
+          "크기와 프린터를 고르거나, 슬라이서에 나온 무게·시간을 넣습니다.",
+          "원가 막대와 '무엇이 가장 크게 바꾸나'를 보고, 팔 거라면 판매가 배수를 정합니다."
+        ],
+        "faqTitle": "자주 묻는 질문",
+        "faqs": [
+          {
+            "question": "무게는 어디서 보나요?",
+            "answer": "Bambu Studio·PrusaSlicer·Cura 같은 슬라이서에 3MF·STL 파일을 열고 슬라이스하면 필라멘트 사용량(g)과 예상 시간이 나와요."
+          },
+          {
+            "question": "출력 시간을 모르면요?",
+            "answer": "비워 두면 보통 프린터 15g/시간, 빠른 프린터 35g/시간으로 어림해요. 실제 시간은 층 높이·채움·속도에 따라 크게 달라져요."
+          },
+          {
+            "question": "프린터가 없어요.",
+            "answer": "중소벤처기업부·창업진흥원이 지원하는 메이커스페이스나 공공도서관·대학 장비실에서 빌릴 수 있어요. 아래 목록의 공식 창구에서 확인하세요."
+          }
+        ],
+        "disclaimer": "예시 단가·속도·전력은 흔한 값으로 넣은 어림값이에요. 영수증과 슬라이서 값을 넣으면 정확해져요. 무게를 버티거나 아이가 쓰는 물건은 실제로 시험한 뒤 쓰세요."
+      }
+    },
+    "en": {
+      "meta": {
+        "title": "3D Printing Cost Calculator — Print Cost, Time and Price (PLA, PETG, Resin)",
+        "description": "Pick a material and weight to estimate print time and the cost of one 3D print: filament, electricity, printer wear, failed prints and hands-on time. See a selling price, what moves the cost most, and where to find a public makerspace."
+      },
+      "content": {
+        "introTitle": "How much does one 3D print cost?",
+        "intro": "Once you have a model, from Claude 3D Builds or any CAD tool, the next question is how long it takes to print and what it costs. This calculator multiplies the grams your slicer reports by your filament price, then adds electricity for the print time, printer wear, the expected cost of failed prints and your hands-on time. Simple mode asks only size and printer; Expert mode lets you enter every value.",
+        "formulaTitle": "How it is calculated",
+        "formulas": [
+          {
+            "title": "Material",
+            "body": "grams × (1 + waste) ÷ 1000 × price per kg, so supports and brims are included."
+          },
+          {
+            "title": "Electricity",
+            "body": "average printer power (W) × hours ÷ 1000 × price per kWh."
+          },
+          {
+            "title": "Wear and failures",
+            "body": "printer price ÷ lifetime hours × print hours, plus (material + power + wear) × p/(1−p) for a failure rate p."
+          }
+        ],
+        "howToTitle": "How to use",
+        "steps": [
+          "Choose the material (PLA, PETG, resin…).",
+          "Pick a size and printer, or enter the grams and time from your slicer.",
+          "Read the cost bar and the 'what moves it most' chart; set a markup if you sell."
+        ],
+        "faqTitle": "FAQ",
+        "faqs": [
+          {
+            "question": "Where do I find the weight?",
+            "answer": "Open the 3MF or STL in a slicer such as Bambu Studio, PrusaSlicer or Cura and slice it: it shows filament grams and estimated time."
+          },
+          {
+            "question": "I don't know the print time.",
+            "answer": "Leave it at 0 and the tool estimates 15 g/h for a typical printer and 35 g/h for a fast one. Real time depends on layer height, infill and speed."
+          },
+          {
+            "question": "I don't own a printer.",
+            "answer": "Fab labs, public libraries and universities often have printers. Search the fablabs.io directory linked below."
+          }
+        ],
+        "disclaimer": "Example prices, speeds and power draw are typical values. Use your own receipts and slicer numbers. Test anything load-bearing or for children before use."
+      }
+    },
+    "ja": {
+      "meta": {
+        "title": "3Dプリント費用計算機 — 出力コスト・時間・販売価格",
+        "description": "素材と重さ(g)から3Dプリンターの出力時間と1個あたりの原価(材料・電気・プリンター消耗・失敗・手作業)を計算します。販売価格と、何が原価を最も動かすかをグラフで確認できます。"
+      },
+      "content": {
+        "introTitle": "3Dプリント1個はいくら？",
+        "intro": "Claude 3D Buildsなどでモデルを作ったら、次は「何時間かかり、いくらかかるか」です。スライサーが示す重さ(g)に材料単価を掛け、電気代、プリンターの消耗、失敗して刷り直す期待コスト、手作業の時間を足して1個の原価を出します。",
+        "formulaTitle": "計算方法",
+        "formulas": [
+          {
+            "title": "材料",
+            "body": "重さ(g)×(1+廃棄率)÷1000×1kgの価格。"
+          },
+          {
+            "title": "電気",
+            "body": "平均消費電力(W)×時間÷1000×1kWhの料金。"
+          },
+          {
+            "title": "消耗・失敗",
+            "body": "本体価格÷寿命時間×出力時間に、失敗率pのとき(材料+電気+消耗)×p/(1−p)を加えます。"
+          }
+        ],
+        "howToTitle": "使い方",
+        "steps": [
+          "素材を選びます。",
+          "大きさとプリンターを選ぶか、スライサーの重さ・時間を入力します。",
+          "原価の内訳と感度グラフを見て、販売するなら倍率を決めます。"
+        ],
+        "faqTitle": "よくある質問",
+        "faqs": [
+          {
+            "question": "重さはどこで分かりますか？",
+            "answer": "3MF・STLをスライサー(Bambu Studio、PrusaSlicer、Cura など)で開いてスライスすると、使用量(g)と予想時間が表示されます。"
+          },
+          {
+            "question": "プリンターがありません。",
+            "answer": "ファブラボや公共図書館、大学で使える場合があります。下のfablabs.ioで探せます。"
+          }
+        ],
+        "disclaimer": "例示の単価・速度・電力は一般的な目安です。実際の値を入力してください。荷重がかかる物や子ども向けの物は使う前に必ず試験してください。"
+      }
+    },
+    "zh": {
+      "meta": {
+        "title": "3D打印成本计算器 — 打印费用、时间与售价",
+        "description": "选择材料和重量(克)，估算3D打印时间和单件成本(材料、电费、打印机损耗、失败重打、手工时间)，并查看售价以及影响成本最大的因素。"
+      },
+      "content": {
+        "introTitle": "打印一件要花多少钱？",
+        "intro": "用 Claude 3D Builds 等工具做好模型后，下一个问题是要打印多久、花多少钱。本工具用切片软件给出的克数乘以耗材单价，再加上电费、打印机损耗、失败重打的期望成本和手工时间，得出单件成本。",
+        "formulaTitle": "计算方法",
+        "formulas": [
+          {
+            "title": "材料",
+            "body": "克数×(1+损耗率)÷1000×每公斤价格。"
+          },
+          {
+            "title": "电费",
+            "body": "平均功率(W)×小时÷1000×每度电价。"
+          },
+          {
+            "title": "损耗与失败",
+            "body": "打印机价格÷寿命小时×打印小时，再加上失败率p时(材料+电+损耗)×p/(1−p)。"
+          }
+        ],
+        "howToTitle": "使用方法",
+        "steps": [
+          "选择材料。",
+          "选择大小和打印机，或输入切片软件给出的克数和时间。",
+          "查看成本构成和敏感度图，如需出售再设定加价倍数。"
+        ],
+        "faqTitle": "常见问题",
+        "faqs": [
+          {
+            "question": "重量在哪里看？",
+            "answer": "在 Bambu Studio、PrusaSlicer、Cura 等切片软件中打开3MF或STL并切片，即可看到耗材克数和预计时间。"
+          },
+          {
+            "question": "没有打印机怎么办？",
+            "answer": "可以去创客空间(Fab Lab)、公共图书馆或大学。可在下方 fablabs.io 目录中查找。"
+          }
+        ],
+        "disclaimer": "示例单价、速度和功率为常见参考值，请输入实际数值。承重物品或儿童用品请先实际测试再使用。"
+      }
+    },
+    "fr": {
+      "meta": {
+        "title": "Calculateur de coût d'impression 3D — coût, durée et prix de vente",
+        "description": "Choisissez le matériau et le poids pour estimer la durée et le coût d'une impression 3D : filament, électricité, usure, échecs et temps de finition. Voyez un prix de vente et ce qui pèse le plus."
+      },
+      "content": {
+        "introTitle": "Combien coûte une impression 3D ?",
+        "intro": "Une fois le modèle prêt (Claude 3D Builds ou tout logiciel de CAO), reste à savoir combien de temps et d'argent l'impression demande. Le calcul multiplie les grammes indiqués par le trancheur par le prix du filament, puis ajoute l'électricité, l'usure de l'imprimante, le coût attendu des échecs et votre temps de finition.",
+        "formulaTitle": "Méthode de calcul",
+        "formulas": [
+          {
+            "title": "Matériau",
+            "body": "grammes × (1 + pertes) ÷ 1000 × prix au kg."
+          },
+          {
+            "title": "Électricité",
+            "body": "puissance moyenne (W) × heures ÷ 1000 × prix du kWh."
+          },
+          {
+            "title": "Usure et échecs",
+            "body": "prix de l'imprimante ÷ durée de vie × heures, plus (matériau + électricité + usure) × p/(1−p) pour un taux d'échec p."
+          }
+        ],
+        "howToTitle": "Mode d'emploi",
+        "steps": [
+          "Choisissez le matériau.",
+          "Choisissez la taille et l'imprimante, ou saisissez grammes et durée du trancheur.",
+          "Lisez la répartition des coûts et fixez une marge si vous vendez."
+        ],
+        "faqTitle": "Questions fréquentes",
+        "faqs": [
+          {
+            "question": "Où trouver le poids ?",
+            "answer": "Ouvrez le 3MF ou STL dans un trancheur (Bambu Studio, PrusaSlicer, Cura) : il affiche les grammes de filament et la durée estimée."
+          },
+          {
+            "question": "Je n'ai pas d'imprimante.",
+            "answer": "Les fab labs, médiathèques et universités en prêtent souvent. Cherchez dans l'annuaire fablabs.io ci-dessous."
+          }
+        ],
+        "disclaimer": "Les prix, vitesses et puissances d'exemple sont indicatifs. Saisissez vos propres valeurs. Testez tout objet porteur ou destiné aux enfants avant usage."
+      }
+    },
+    "es": {
+      "meta": {
+        "title": "Calculadora de coste de impresión 3D — coste, tiempo y precio de venta",
+        "description": "Elige material y peso para estimar el tiempo y el coste de una impresión 3D: filamento, electricidad, desgaste, fallos y tiempo de acabado. Ve un precio de venta y qué pesa más en el coste."
+      },
+      "content": {
+        "introTitle": "¿Cuánto cuesta una impresión 3D?",
+        "intro": "Con el modelo listo (Claude 3D Builds o cualquier CAD), la siguiente pregunta es cuánto tarda y cuánto cuesta imprimirlo. El cálculo multiplica los gramos que indica el laminador por el precio del filamento y suma electricidad, desgaste de la impresora, el coste esperado de los fallos y tu tiempo de acabado.",
+        "formulaTitle": "Cómo se calcula",
+        "formulas": [
+          {
+            "title": "Material",
+            "body": "gramos × (1 + desperdicio) ÷ 1000 × precio por kg."
+          },
+          {
+            "title": "Electricidad",
+            "body": "potencia media (W) × horas ÷ 1000 × precio del kWh."
+          },
+          {
+            "title": "Desgaste y fallos",
+            "body": "precio de la impresora ÷ vida útil × horas, más (material + electricidad + desgaste) × p/(1−p) con tasa de fallo p."
+          }
+        ],
+        "howToTitle": "Cómo usarla",
+        "steps": [
+          "Elige el material.",
+          "Elige tamaño e impresora, o introduce gramos y tiempo del laminador.",
+          "Mira el reparto del coste y fija un margen si vas a vender."
+        ],
+        "faqTitle": "Preguntas frecuentes",
+        "faqs": [
+          {
+            "question": "¿Dónde veo el peso?",
+            "answer": "Abre el 3MF o STL en un laminador (Bambu Studio, PrusaSlicer, Cura) y lamínalo: muestra los gramos de filamento y el tiempo estimado."
+          },
+          {
+            "question": "No tengo impresora.",
+            "answer": "Fab labs, bibliotecas públicas y universidades suelen tenerlas. Busca en el directorio fablabs.io de abajo."
+          }
+        ],
+        "disclaimer": "Los precios, velocidades y potencias de ejemplo son valores típicos. Usa tus propios datos. Prueba cualquier objeto que soporte peso o sea para niños antes de usarlo."
+      }
+    }
   }
 };
