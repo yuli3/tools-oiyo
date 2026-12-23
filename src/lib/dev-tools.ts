@@ -1,12 +1,14 @@
 // 개발·AI 도구 계산 (2026-11-16, Gemini 이전 D). 화면: components/tools/dev/*. 모두 브라우저 안에서만 계산한다.
 
 // ───────────────────────── LLM API 비용 ─────────────────────────
-// WHY: Claude 가격은 claude-api 스킬 표(2026-11-03 캐시)에서 옮겼다. 다른 회사 모델은 가격이 자주 바뀌어
+// WHY: Claude 가격은 claude-api 스킬 표와 Anthropic 공식 발표(2026-12-21 Opus 5.6·Sonnet 5.6)에서 옮겼다. 다른 회사 모델은 가격이 자주 바뀌어
 // 고정값을 두지 않고 "직접 입력" 줄로 받는다(낡은 가격표가 틀린 답을 내는 것보다 낫다).
-export const LLM_PRICES_AS_OF = '2026-11-03';
+export const LLM_PRICES_AS_OF = '2026-12-23';
 export interface LlmPrice { id: string; label: string; input: number; output: number; cacheRead: number; longInput?: number; longOutput?: number; longFrom?: number }
 export const LLM_PRICES: LlmPrice[] = [
   { id: 'claude-fable-5-2', label: 'Claude Fable 5.2', input: 8, output: 40, cacheRead: 0.2 },
+  { id: 'claude-opus-5-6', label: 'Claude Opus 5.6', input: 4, output: 20, cacheRead: 0.2 },
+  { id: 'claude-sonnet-5-6', label: 'Claude Sonnet 5.6', input: 2, output: 10, cacheRead: 0.1 },
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', input: 4, output: 20, cacheRead: 0.2 },
   { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', input: 2, output: 10, cacheRead: 0.1 },
   // Haiku 5.5: 입력 100K 토큰 넘는 요청은 $0.50/$2.50. 캐시 읽기 가격은 표에 없어 입력의 10%로 둔다.
