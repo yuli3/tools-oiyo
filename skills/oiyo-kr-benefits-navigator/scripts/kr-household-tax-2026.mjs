@@ -975,7 +975,7 @@ export function inheritedValuation(input                         ) {
 // 말일부터 3개월), 제69조(기한 안 신고 3% 공제), 제4조④(금전 외 증여재산을 신고기한 안에 돌려주면 처음부터 증여 아님, 그 뒤 3개월 안이면
 // 돌려준 것만 비과세). 지방세법 제20조①(상속 취득세 6개월·국외 9개월, 증여 취득세 3개월). 소득세법 제74조(피상속인 종합소득세 6개월).
 // 민법 제1019조(상속포기·한정승인: 상속을 안 날부터 3개월), 가족관계의 등록 등에 관한 법률 제84조·제85조(사망신고 1개월).
-// 국세기본법 제47조의2(무신고 가산세 20%), 제48조②2호(기한 뒤 1개월 안 신고 50%, 3개월 30%, 6개월 20% 감면), 제47조의4(납부지연 하루 0.022%).
+// 국세기본법 제47조의2(무신고 가산세 20%), 제48조②2호(기한 뒤 1개월 안 신고 50%, 3개월 30%, 6개월 20% 감면; 2027-01-01 이후 신고는 1주일 안 75%), 제47조의4(납부지연 하루 0.022%).
 
 export const FILING_PENALTY = { noFiling: 0.2, daily: 0.00022, credit: 0.03 }         ;
 
@@ -1035,7 +1035,9 @@ export function filingDeadlines(input                     ) {
   const late = Math.max(0, Math.floor(clamp0(input.lateDays)));
   const P = FILING_PENALTY;
   const credit = Math.floor(tax * P.credit);
-  const relief = late === 0 ? 1 : late <= 30 ? 0.5 : late <= 90 ? 0.3 : late <= 180 ? 0.2 : 0;
+  // 2027-01-01 이후 기한 후 신고는 1주일 이내 75% (국세기본법 제48조②2호가목, 법률 제22143호 부칙 제6조: 신고일 기준).
+  const filedOn = new Date(Date.parse(`${filingDue}T00:00:00Z`) + late * 86_400_000).toISOString().slice(0, 10);
+  const relief = late === 0 ? 1 : late <= 7 && filedOn >= "2027-01-01" ? 0.75 : late <= 30 ? 0.5 : late <= 90 ? 0.3 : late <= 180 ? 0.2 : 0;
   const noFiling = late === 0 ? 0 : Math.floor(tax * P.noFiling * (1 - relief));
   const latePayment = Math.floor(tax * P.daily * late);
   const onTime = tax - credit;

@@ -1,5 +1,5 @@
 // Korean VAT practice rules for 2026, shared by the VAT penalty calculator and the
-// deemed rent (간주임대료) calculator. Values were checked on 2026-10-12; see
+// deemed rent (간주임대료) calculator. Values were checked on 2026-10-12 (2027 국세기본법 개정은 2026-12-24 law.go.kr 원문 대조); see
 // company-brain projects/oiyo-ecosystem/tax-practice-toolkit-plan-2026-10-12.md for sources.
 // When a rule changes, update the tables and the tests, not the formulas.
 
@@ -27,6 +27,17 @@ export type InvoiceIssue = keyof typeof INVOICE_PENALTIES;
 
 /** [법정신고기한 후 몇 개월 이내, 감면율] — 국세기본법 제48조 제2항 */
 export const LATE_FILING_RELIEF: readonly (readonly [number, number])[] = [[1, 0.5], [3, 0.3], [6, 0.2]];
+/**
+ * 기한 후 신고 1주일 이내 75% (국세기본법 제48조②2호가목, 법률 제22143호 2026-12-22 공포·2027-01-01 시행).
+ * 부칙 제6조: 시행 이후 기한 후 신고를 하는 경우부터라서 기한이 아니라 신고일로 고른다. 1주일 초과~1개월은 그대로 50%.
+ */
+export const LATE_FILING_WEEK_RELIEF = { days: 7, rate: 0.75, from: "2027-01-01" } as const;
+/**
+ * 납부지연 날수에 납부한 날을 넣는지 (국세기본법 제47조의4①1호).
+ * 법률 제21212호(2026-07-01 시행)는 납부일의 전날까지 셌고, 법률 제22143호(2027-01-01 시행, 부칙 제5조: 그 뒤 법정납부기한이
+ * 도래하는 분부터)는 다시 "납부고지일 전에 납부한 경우에는 그 납부일"까지 센다. 그래서 기한이 이 구간 안일 때만 하루를 뺀다.
+ */
+export const PAYMENT_DAY_EXCLUDED = { from: "2026-07-01", until: "2027-01-01" } as const;
 export const AMENDED_FILING_RELIEF: readonly (readonly [number, number])[] = [[1, 0.9], [3, 0.75], [6, 0.5], [12, 0.3], [18, 0.2], [24, 0.1]];
 
 // ---- dates as "YYYY-MM-DD" strings, computed in UTC so the browser time zone never shifts a day
@@ -112,7 +123,16 @@ export interface PenaltyResult {
   reliefBand: string | null;
 }
 
-function reliefFor(table: readonly (readonly [number, number])[], deadline: string, filed: string): { rate: number; band: string | null } {
+/** 법정납부기한 다음 날부터 납부일까지의 날수 (2026-07-01~2026-12-31 기한만 납부일을 뺀다). */
+export function paymentDaysLate(deadline: string, paid: string): number {
+  if (paid <= deadline) return 0;
+  const days = daysBetween(deadline, paid);
+  return deadline >= PAYMENT_DAY_EXCLUDED.from && deadline < PAYMENT_DAY_EXCLUDED.until ? days - 1 : days;
+}
+
+function reliefFor(table: readonly (readonly [number, number])[], deadline: string, filed: string, lateFiling = false): { rate: number; band: string | null } {
+  const week = LATE_FILING_WEEK_RELIEF;
+  if (lateFiling && filed >= week.from && filed > deadline && daysBetween(deadline, filed) <= week.days) return { rate: week.rate, band: `1주일 이내 ${Math.round(week.rate * 100)}%` };
   for (const [months, rate] of table) {
     if (filed <= addMonths(deadline, months)) return { rate, band: `${months}개월 이내 ${Math.round(rate * 100)}%` };
   }
@@ -121,15 +141,14 @@ function reliefFor(table: readonly (readonly [number, number])[], deadline: stri
 
 export function vatPenalty(input: PenaltyInput): PenaltyResult {
   const { filing, tax, fraud, deadline, filed, invoice, supply } = input;
-  // 2026-07-01 이후 기한은 납부한 날을 빼고 센다 (국세기본법 제47조의4①1호, 법률 제21212호).
-  const daysLate = Math.max(0, daysBetween(deadline, filed) - (deadline >= "2026-07-01" && filed > deadline ? 1 : 0));
+  const daysLate = Math.max(0, paymentDaysLate(deadline, filed));
   const lines: PenaltyLine[] = [];
   let reliefRate = 0;
   let reliefBand: string | null = null;
 
   if (filing !== "none" && tax > 0) {
     const rate = fraud ? VAT_RATES.fraud : filing === "late" ? VAT_RATES.noFiling : VAT_RATES.underFiling;
-    const relief = reliefFor(filing === "late" ? LATE_FILING_RELIEF : AMENDED_FILING_RELIEF, deadline, filed);
+    const relief = reliefFor(filing === "late" ? LATE_FILING_RELIEF : AMENDED_FILING_RELIEF, deadline, filed, filing === "late");
     reliefRate = relief.rate;
     reliefBand = relief.band;
     const gross = floorWon(tax * rate);

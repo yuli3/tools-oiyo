@@ -240,4 +240,7 @@ test("상속·증여 신고기한: 속한 달 말일부터 6개월·3개월, 늦
   assert.equal(g.filingDue, "2027-02-28");
   assert.equal(g.onTime, 9_700_000);
   assert.equal(g.steps.at(-1)?.due, "2027-05-31");
+  // 2027-01-01 이후 기한 후 신고는 1주일 안 75% 감면 (국세기본법 제48조②2호가목, 법률 제22143호)
+  assert.equal(filingDeadlines({ kind: "gift", date: "2026-11-16", tax: 10_000_000, lateDays: 7 }).relief, 0.75);
+  assert.equal(filingDeadlines({ kind: "gift", date: "2026-11-16", tax: 10_000_000, lateDays: 8 }).relief, 0.5);
 });
