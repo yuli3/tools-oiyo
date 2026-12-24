@@ -35,8 +35,8 @@ export default function VatPenaltyCalculator() {
   const [filing, setFiling] = useState<FilingIssue>("late");
   const [tax, setTax] = useState(3_000_000);
   const [fraud, setFraud] = useState(false);
-  const [deadline, setDeadline] = useState("2026-07-27");
-  const [filed, setFiled] = useState("2026-08-10");
+  const [deadline, setDeadline] = useState("2027-01-25");
+  const [filed, setFiled] = useState("2027-02-01");
   const [invoice, setInvoice] = useState<InvoiceIssue | "none">("none");
   const [supply, setSupply] = useState(0);
 
@@ -80,7 +80,7 @@ export default function VatPenaltyCalculator() {
       <OneLineInput
         label="무슨 일이 있었는지 한 줄로 적어 보세요"
         placeholder="예: 1기 확정 기한후신고 세액 300만원 8월 10일 신고"
-        examples={["1기 확정 기한후신고 세액 300만원 8월 10일 신고", "매출 누락 수정신고 세액 100만원 2026-07-27 기한, 2026-11-30 신고", "종이 세금계산서 공급가액 1000만원"]}
+        examples={["2기 확정 기한후신고 세액 300만원 7일 늦게", "1기 확정 기한후신고 세액 300만원 8월 10일 신고", "매출 누락 수정신고 세액 100만원 2026-07-27 기한, 2026-11-30 신고", "종이 세금계산서 공급가액 1000만원"]}
         onApply={applyText}
       />
 

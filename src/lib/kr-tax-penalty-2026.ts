@@ -5,21 +5,25 @@
 // - 과소신고·초과환급 제47조의3: 일반 10%, 부정 40%.
 // - 납부지연 제47조의4: 미납세액 × 경과일수 × 0.022%. 원천징수 납부지연은 3% + 일 0.022%, 합계 10% 한도(제47조의5).
 //   경과일수: 2026-07-01 시행(법률 제21212호, 2025-12-23 공포)부터 "법정납부기한의 다음 날부터 납부일의 전날까지"라 납부한 날은 빼요.
-//   그 전에는 "납부일까지"(납부한 날 포함). 여기서는 법정납부기한이 2026-07-01 이후면 새 셈법을 써요(2026-12-22 법제처 OPEN LAW MCP로 대조).
+//   2027-01-01 시행(법률 제22143호, 2026-12-22 공포)은 다시 "납부고지일 전에 납부한 경우에는 그 납부일"까지라 납부한 날을 넣어요
+//   (부칙 제5조: 시행 이후 법정납부기한이 도래하는 분부터). 그래서 법정납부기한이 2026-07-01~2026-12-31일 때만 하루를 빼요
+//   (2026-12-24 law.go.kr 원문 대조).
 // - 감면 제48조 ②: 수정신고 1개월 90%·3개월 75%·6개월 50%·1년 30%·1년 6개월 20%·2년 10%,
-//   기한후신고 1개월 50%·3개월 30%·6개월 20%. 경정할 것을 미리 알고 낸 경우(세무조사 통지 등)는 감면이 없어요. 납부지연 가산세는 감면되지 않아요.
-export const PENALTY_AS_OF = "2026-12-22";
+//   기한후신고 1개월 50%·3개월 30%·6개월 20%. 2027-01-01 이후 기한 후 신고는 1주일 이내 75%가 생겨요(제48조②2호가목, 법률 제22143호,
+//   부칙 제6조: 기한이 아니라 신고일 기준). 1주일 초과~1개월은 50% 그대로예요. 경정할 것을 미리 알고 낸 경우(세무조사 통지 등)는 감면이 없어요. 납부지연 가산세는 감면되지 않아요.
+export const PENALTY_AS_OF = "2026-12-24";
 const floor10 = (n: number) => Math.floor(Math.round(n) / 10) * 10;
 const pos = (n: number | undefined) => Math.max(0, Number(n) || 0);
 const DAY = 86_400_000;
-/** 납부지연 경과일수 셈법이 바뀐 날 (국세기본법 제47조의4①1호·제47조의5①2호, 2026-07-01 시행). */
+/** 납부한 날을 빼고 세던 구간 (국세기본법 제47조의4①1호·제47조의5①2호; 법률 제21212호 2026-07-01 시행 ~ 법률 제22143호 2027-01-01 시행 전). */
 export const LATE_DAYS_RULE_FROM = "2026-07-01";
-/** 법정납부기한 다음 날부터 납부일(2026-07-01 이후 기한은 납부일의 전날)까지의 일수. */
+export const LATE_DAYS_RULE_UNTIL = "2027-01-01";
+/** 법정납부기한 다음 날부터 납부일까지의 일수 (법정납부기한이 2026-07-01~2026-12-31이면 납부일의 전날까지). */
 export function lateDays(due: string, paid: string): number {
   const d = parse(due), p = parse(paid);
   if (!d || !p || p <= d) return 0;
   const n = Math.round((p.getTime() - d.getTime()) / DAY);
-  return due >= LATE_DAYS_RULE_FROM ? n - 1 : n;
+  return due >= LATE_DAYS_RULE_FROM && due < LATE_DAYS_RULE_UNTIL ? n - 1 : n;
 }
 const parse = (s?: string) => (s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00Z`) : null);
 const addMonths = (d: Date, m: number) => {
@@ -30,11 +34,15 @@ const addMonths = (d: Date, m: number) => {
 
 const AMEND_STEPS: [number, number][] = [[1, 0.9], [3, 0.75], [6, 0.5], [12, 0.3], [18, 0.2], [24, 0.1]];
 const LATE_STEPS: [number, number][] = [[1, 0.5], [3, 0.3], [6, 0.2]];
+/** 기한 후 신고 1주일 이내 75% (제48조②2호가목, 2027-01-01 이후 신고분). */
+export const LATE_WEEK_STEP = { days: 7, rate: 0.75, from: "2027-01-01" } as const;
+const inLateWeek = (d: Date, f: Date, filed: string) => filed >= LATE_WEEK_STEP.from && f.getTime() - d.getTime() <= LATE_WEEK_STEP.days * DAY;
 
 /** 법정신고기한(due) 뒤 filed까지 지난 개월 구간에 맞는 감면율. */
 export function reductionRate(kind: "none" | "under", due: string, filed: string): number {
   const d = parse(due), f = parse(filed);
   if (!d || !f || f <= d) return 0;
+  if (kind === "none" && inLateWeek(d, f, filed)) return LATE_WEEK_STEP.rate;
   for (const [m, r] of kind === "none" ? LATE_STEPS : AMEND_STEPS) if (f <= addMonths(d, m)) return r;
   return 0;
 }
@@ -82,6 +90,7 @@ export function taxPenalty(x: PenaltyInput, today?: string) {
 export function nextReductionStep(kind: "none" | "under", due: string, filed: string): { until: string; rate: number } | null {
   const d = parse(due), f = parse(filed);
   if (!d || !f) return null;
+  if (kind === "none" && f > d && inLateWeek(d, f, filed)) return { until: new Date(d.getTime() + LATE_WEEK_STEP.days * DAY).toISOString().slice(0, 10), rate: LATE_WEEK_STEP.rate };
   for (const [m, r] of kind === "none" ? LATE_STEPS : AMEND_STEPS) {
     const end = addMonths(d, m);
     if (f <= end) return { until: end.toISOString().slice(0, 10), rate: r };
