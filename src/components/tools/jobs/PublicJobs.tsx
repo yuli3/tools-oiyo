@@ -26,6 +26,15 @@ import {
   type Target,
 } from "../../../lib/daejeon-jobs";
 import {
+  addMonth,
+  byDeadline,
+  jobsIcs,
+  monthGrid,
+  monthKey,
+  startMonth,
+  type Month,
+} from "../../../lib/job-calendar";
+import {
   FIELD_BY_ID,
   FIELD_GROUPS,
   JOB_FIELDS,
@@ -59,6 +68,10 @@ const PEOPLE: { id: People; label: string }[] = [
 ];
 const KEY = "oiyo.daejeonJobs.v1";
 
+const addDays = (day: string, n: number) =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000)
+    .toISOString()
+    .slice(0, 10);
 const kst = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
 const btn = "min-h-11 rounded-md border px-3 text-sm font-semibold";
 const chipBase =
@@ -176,6 +189,10 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState("");
   const [shown, setShown] = useState(60);
+  // 달력 보기(12-24): 마감일 기준 월 달력. day = 고른 날, "none" = 마감일 없는 공고.
+  const [view, setView] = useState<"list" | "cal">("list");
+  const [calMonth, setCalMonth] = useState<Month | null>(null);
+  const [calDay, setCalDay] = useState<string | null>(null);
   const today = kst();
 
   useEffect(() => {
@@ -202,6 +219,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     setFieldKeys(start.keys);
     const empParam = (params.get("emp") ?? "").split(",").filter(isEmp);
     if (empParam.length) setEmp(empParam);
+    if (params.get("view") === "cal") setView("cal");
     setSido(isView(fromUrl) ? fromUrl : (s.sido ?? defaultSido ?? "all"));
     setReady(true);
     if (fromLink)
@@ -373,6 +391,46 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     });
   }, [base, tab, emp, fieldFilter, people, district, target, q, sort, profile]);
 
+  const cal = useMemo(() => byDeadline(list), [list]);
+  const month = calMonth ?? startMonth(cal.days, today);
+  const inMonth = useMemo(
+    () =>
+      list
+        .filter((j) => j.applyEnd?.startsWith(monthKey(month)))
+        .sort((a, b) => ((a.applyEnd ?? "") < (b.applyEnd ?? "") ? -1 : 1)),
+    [list, month.y, month.m],
+  );
+  /** 아래 줄 목록에 보일 공고: 목록 보기면 전부, 달력이면 고른 날·마감일 없음·그 달 전체. */
+  const rows =
+    view === "list"
+      ? list
+      : calDay === "none"
+        ? cal.none
+        : calDay
+          ? (cal.days.get(calDay) ?? [])
+          : inMonth;
+  const goMonth = (n: number) => {
+    setCalMonth(addMonth(month, n));
+    setCalDay(null);
+    setShown(60);
+  };
+  const pickDay = (d: string | null) => {
+    setCalDay((c) => (c === d ? null : d));
+    setShown(60);
+  };
+  const icsAll = () => {
+    const withDay = list.filter((j) => j.applyEnd);
+    const blob = new Blob([jobsIcs(withDay, new Date().toISOString())], {
+      type: "text/calendar",
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `public-jobs-${sido}-${today}.ics`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    track("daejeon_jobs_action", { action: "ics_all" });
+  };
+
   const empCounts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const j of except("emp")) c[empOf(j)] = (c[empOf(j)] ?? 0) + 1;
@@ -513,6 +571,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
     if (emp.length) p.set("emp", emp.join(","));
     if (fieldKeys.length)
       p.set(fieldMode === "in" ? "inc" : "exc", fieldKeys.join(","));
+    if (view === "cal") p.set("view", "cal");
     const qs = p.toString();
     return `${location.origin}${location.pathname}${qs ? `?${qs}` : ""}`;
   };
@@ -1046,18 +1105,49 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
               "공고를 불러오고 있어요."
             )}
           </p>
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            정렬
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as Sort)}
-              className="min-h-11 rounded-md border border-border bg-background px-2 text-sm text-foreground"
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="radiogroup"
+              aria-label="보는 방식"
+              className="inline-flex rounded-md bg-muted p-0.5"
             >
-              <option value="deadline">마감 가까운 순</option>
-              <option value="new">새로 올라온 순</option>
-              <option value="people">인원 많은 순</option>
-            </select>
-          </label>
+              {(
+                [
+                  ["list", "목록"],
+                  ["cal", "달력"],
+                ] as ["list" | "cal", string][]
+              ).map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="radio"
+                  aria-checked={view === v}
+                  onClick={() => {
+                    setView(v);
+                    setShown(60);
+                    track("daejeon_jobs_action", { action: `view_${v}` });
+                  }}
+                  className={`min-h-10 rounded px-3 text-sm font-semibold ${view === v ? "bg-foreground text-background" : "text-muted-foreground hover:bg-background"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {view === "list" && (
+              <label className="flex items-center gap-2 text-sm text-muted-foreground">
+                정렬
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as Sort)}
+                  className="min-h-11 rounded-md border border-border bg-background px-2 text-sm text-foreground"
+                >
+                  <option value="deadline">마감 가까운 순</option>
+                  <option value="new">새로 올라온 순</option>
+                  <option value="people">인원 많은 순</option>
+                </select>
+              </label>
+            )}
+          </div>
         </div>
         {active.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
@@ -1100,9 +1190,157 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
         </p>
       )}
 
+      {/* 4-1. 달력: 마감일 기준 월 달력. 거르기는 목록과 같다. */}
+      {feed && view === "cal" && (
+        <section aria-label="마감 달력" className="space-y-3">
+          {cal.none.length > 0 && (
+            <button
+              type="button"
+              onClick={() => pickDay("none")}
+              aria-pressed={calDay === "none"}
+              className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm ${calDay === "none" ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-border"}`}
+            >
+              <span>
+                마감일이 목록에 안 적힌 공고{" "}
+                <strong>{cal.none.length}건</strong> · 달력에 못 올려서 여기
+                모았어요
+              </span>
+              <span aria-hidden="true" className="shrink-0 whitespace-nowrap">
+                {calDay === "none" ? "✕" : "보기"}
+              </span>
+            </button>
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => goMonth(-1)}
+              aria-label="이전 달"
+              className={`${btn} min-w-11 border-border text-foreground hover:bg-muted`}
+            >
+              ‹
+            </button>
+            <h3 className="text-base font-bold" aria-live="polite">
+              {month.y}년 {month.m}월{" "}
+              <span className="text-sm font-normal text-muted-foreground">
+                마감 {inMonth.length}건
+              </span>
+            </h3>
+            <button
+              type="button"
+              onClick={() => goMonth(1)}
+              aria-label="다음 달"
+              className={`${btn} min-w-11 border-border text-foreground hover:bg-muted`}
+            >
+              ›
+            </button>
+          </div>
+          <table className="w-full table-fixed border-collapse text-center">
+            <caption className="sr-only">
+              {month.y}년 {month.m}월 날짜별 마감 공고 수. 날짜를 누르면 그날
+              마감 공고가 아래에 나와요.
+            </caption>
+            <thead>
+              <tr>
+                {["일", "월", "화", "수", "목", "금", "토"].map((w, i) => (
+                  <th
+                    key={w}
+                    scope="col"
+                    className={`pb-1 text-xs font-semibold ${i === 0 ? "text-destructive" : "text-muted-foreground"}`}
+                  >
+                    {w}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {monthGrid(month)
+                .filter((week) =>
+                  week.some((d) => d && (d >= today || cal.days.has(d))),
+                )
+                .map((week, wi) => (
+                  <tr key={wi}>
+                    {week.map((d, di) => {
+                      if (!d)
+                        return (
+                          <td
+                            key={di}
+                            className="border border-border bg-muted/40"
+                          />
+                        );
+                      const n = cal.days.get(d)?.length ?? 0;
+                      const past = d < today;
+                      const isToday = d === today;
+                      const on = calDay === d;
+                      const soon = !past && n > 0 && d <= addDays(today, 2);
+                      return (
+                        <td
+                          key={di}
+                          className="border border-border p-0 align-top"
+                        >
+                          <button
+                            type="button"
+                            disabled={n === 0}
+                            onClick={() => pickDay(d)}
+                            aria-pressed={on}
+                            aria-label={`${Number(d.slice(5, 7))}월 ${Number(d.slice(8))}일${isToday ? " 오늘" : ""}, 마감 ${n}건`}
+                            className={`flex min-h-14 w-full flex-col items-center justify-start gap-0.5 px-0.5 py-1 sm:min-h-16 ${on ? "bg-foreground text-background" : n > 0 ? "hover:bg-muted" : ""} ${past && !on ? "opacity-50" : ""}`}
+                          >
+                            <span
+                              className={`text-xs ${isToday && !on ? "rounded-full bg-primary px-1.5 font-bold text-primary-foreground" : di === 0 && !on ? "text-destructive" : ""}`}
+                            >
+                              {Number(d.slice(8))}
+                            </span>
+                            {n > 0 && (
+                              <span
+                                className={`rounded-full px-1.5 text-xs font-bold sm:text-sm ${on ? "bg-background text-foreground" : soon ? "bg-destructive text-background" : "bg-primary/15 text-primary"}`}
+                              >
+                                {n}
+                                <span className="hidden sm:inline">건</span>
+                              </span>
+                            )}
+                          </button>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted-foreground">
+              {calDay === "none"
+                ? `마감일 안 적힌 공고 ${cal.none.length}건 · 원문에서 기한을 확인하세요`
+                : calDay
+                  ? `${Number(calDay.slice(5, 7))}월 ${Number(calDay.slice(8))}일 마감 ${rows.length}건`
+                  : "날짜를 누르면 그날 마감 공고만 아래에 보여요. 지난 주는 접어 두었어요."}
+              {calDay && (
+                <>
+                  {" "}
+                  <button
+                    type="button"
+                    onClick={() => pickDay(null)}
+                    className="min-h-9 px-1 text-primary underline underline-offset-2"
+                  >
+                    {month.m}월 전체 보기
+                  </button>
+                </>
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={icsAll}
+              disabled={list.length === cal.none.length}
+              className={`${btn} border-border text-foreground hover:bg-muted disabled:opacity-50`}
+            >
+              보이는 공고 {list.length - cal.none.length}건 내 달력에 넣기
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* 5. 목록: 카드 대신 줄 */}
       <ul className="divide-y divide-border border-y border-border">
-        {list.slice(0, shown).flatMap((j, idx) => {
+        {rows.slice(0, shown).flatMap((j, idx) => {
           const d = daysLeft(j, today);
           const urgent = d !== undefined && d <= 2 && d >= 0;
           const want = picks.want.includes(j.id);
@@ -1242,7 +1480,7 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
             </li>,
           ];
           // 2026-12-19 OIYO 결 A2: 긴 목록은 20줄마다 인피드 광고 자리를 하나씩 둔다.
-          if ((idx + 1) % 20 === 0 && idx + 1 < Math.min(shown, list.length)) {
+          if ((idx + 1) % 20 === 0 && idx + 1 < Math.min(shown, rows.length)) {
             nodes.push(
               <li
                 key={`ad-after-${idx + 1}`}
@@ -1255,13 +1493,13 @@ export default function PublicJobs({ defaultSido, pagePath }: Props) {
           return nodes;
         })}
       </ul>
-      {list.length > shown && (
+      {rows.length > shown && (
         <button
           type="button"
           onClick={() => setShown((n) => n + 60)}
           className={`${btn} w-full border-border text-foreground hover:bg-muted`}
         >
-          더 보기 ({list.length - shown}건 남음)
+          더 보기 ({rows.length - shown}건 남음)
         </button>
       )}
 
