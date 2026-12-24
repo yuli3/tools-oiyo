@@ -272,7 +272,7 @@ const CorporateTaxTab: React.FC = () => {
           <ul className="text-xs text-primary space-y-0.5 list-disc list-inside">
             <li>법인세 신고: 사업연도 종료 후 3개월 내</li>
             <li>중간예납: 사업연도 개시 후 6개월 내</li>
-            <li>지방소득세 별도 (법인세의 10%)</li>
+            <li>지방소득세 별도 (과세표준 × 법인세율의 1/10, 국세 세액공제는 안 빠져요)</li>
           </ul>
         </div>
       </div>
