@@ -16,7 +16,7 @@ const EXAMPLES = {
   "family-business": { businessValue: 10000000000, unrelatedAssetRatio: 0.1, years: 15, size: "sme", otherEstate: 2000000000, netFinancial: 300000000, debts: 0, funeralSpent: 10000000, hasSpouse: true, spouseInherited: 500000000 },
   "incorporation-conversion": { business: "general", realEstateMarket: 1000000000, realEstateCost: 400000000, holdYears: 10, otherAssets: 300000000, liabilities: 500000000, acquisitionBase: 0 },
   dcf: { revenue0: 10000000000, growth: 0.1, ebitMargin: 0.12, taxRate: 0.22, daRatio: 0.03, capexRatio: 0.04, nwcRatio: 0.15, wacc: 0.1, terminalGrowth: 0.02, netDebt: 2000000000, shares: 1000000, years: 5, midYear: false },
-  "corp-tax": { size: "sme", profit: 500000000, addBack: 0, deduct: 0, months: 12, revenue: 15000000000, relatedRevenue: 0, entertainment: 80000000, cultureEntertainment: 0, entertainmentNoProof: 0, specialDonation: 0, generalDonation: 10000000, losses: 0, credits: 0, creditsOutside: 0, prepaid: 0, smallRealEstate: false },
+  "corp-tax": { size: "sme", profit: 500000000, addBack: 0, deduct: 0, months: 12, revenue: 15000000000, relatedRevenue: 0, entertainment: 80000000, cultureEntertainment: 0, entertainmentNoProof: 0, specialDonation: 0, generalDonation: 10000000, losses: 0, credits: 0, creditsOutside: 0, prepaid: 0, localCredits: 0, smallRealEstate: false },
   entertainment: { size: "sme", months: 12, revenue: 15000000000, relatedRevenue: 0, spent: 80000000, cultureSpent: 0, noProof: 0 },
   penalty: { kind: "none", tax: 10000000, fraud: false, revenue: 0, due: "2026-06-01", filed: "2026-06-21", paid: "", noticed: false },
   "deemed-input": { type: "restaurant-individual", purchases: 60000000, taxBase: 150000000, corp: false },

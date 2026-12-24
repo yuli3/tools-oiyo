@@ -48,10 +48,26 @@ test("최저한세: 중소기업 7% 아래로는 공제가 잘려요", () => {
   assert.equal(r.creditsAllowed, 4500 * MAN);
   assert.equal(r.creditsCut, 1500 * MAN);
   assert.equal(r.determined, 3500 * MAN);
+  // 법인지방소득세는 국세 세액공제와 상관없이 과세표준에서 따로(지방세법 제103조의19·20·22)
+  assert.equal(r.local, 800 * MAN);
   assert.equal(minimumTaxRate(500 * EOK, "general"), 0.12);
 });
 
 test("중간예납: 중소기업 50만 원 미만이면 안 내요", () => {
   assert.equal(interimPrepay(90 * MAN, "sme").exempt, true);
   assert.equal(interimPrepay(90 * MAN, "general").amount, 45 * MAN);
+});
+
+test("법인지방소득세: 조특법 공제는 안 빠지고 지특법 공제만 빠져요", () => {
+  const r = corpTax({ size: "sme", profit: 182_181_810, credits: 500 * MAN });
+  assert.equal(r.computed, 18_218_180);
+  assert.equal(r.determined, 13_218_180);
+  assert.equal(r.localComputed, 1_821_810);
+  assert.equal(r.local, 1_821_810);
+  assert.equal(corpTax({ size: "sme", profit: 182_181_810, credits: 500 * MAN, localCredits: 30 * MAN }).local, 1_521_810);
+});
+
+test("법인지방소득세: 사업연도 6개월이면 1년으로 환산해 세율 적용", () => {
+  const r = corpTax({ size: "sme", profit: 3 * EOK, months: 6 });
+  assert.equal(r.local, Math.floor(r.computed / 10 / 10) * 10);
 });

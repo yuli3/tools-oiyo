@@ -9,7 +9,7 @@ import { track } from "../viz/track";
 const TOOL_ID = "corporate-tax-adjustment-calculator";
 const MAN = 10_000;
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
-type ManKey = "profit" | "addBack" | "deduct" | "revenue" | "relatedRevenue" | "entertainment" | "cultureEntertainment" | "entertainmentNoProof" | "specialDonation" | "generalDonation" | "losses" | "credits" | "prepaid";
+type ManKey = "profit" | "addBack" | "deduct" | "revenue" | "relatedRevenue" | "entertainment" | "cultureEntertainment" | "entertainmentNoProof" | "specialDonation" | "generalDonation" | "losses" | "credits" | "prepaid" | "localCredits";
 const FIELDS: { key: ManKey; label: string; expert?: boolean }[] = [
   { key: "profit", label: "법인세 차감 전 당기순이익" },
   { key: "revenue", label: "매출(수입금액)" },
@@ -24,6 +24,7 @@ const FIELDS: { key: ManKey; label: string; expert?: boolean }[] = [
   { key: "addBack", label: "그 밖의 익금산입·손금불산입 합계", expert: true },
   { key: "deduct", label: "그 밖의 손금산입·익금불산입 합계", expert: true },
   { key: "prepaid", label: "이미 낸 중간예납·원천징수", expert: true },
+  { key: "localCredits", label: "지방소득세 공제·감면(지방세특례제한법분만)", expert: true },
 ];
 
 export default function CorpTaxAdjustment() {
@@ -44,7 +45,7 @@ export default function CorpTaxAdjustment() {
     [`최저한세(${Math.round(r.minRate * 100)}%)`, r.minTax],
     ["최저한세로 잘린 공제", r.creditsCut],
     ["결정세액(법인세)", r.determined],
-    ["지방소득세(어림)", r.local],
+    ["지방소득세(과세표준 × 법인세율 1/10)", r.local],
   ];
   return (
     <CurveShell

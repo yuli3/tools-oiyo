@@ -8,7 +8,10 @@
 //   특수관계인 수입금액분은 10%), 조세특례제한법 제136조 ③(문화비 추가 한도 = 일반 한도의 20%). 전통시장 추가 한도는 적용 기한이 바뀔 수 있어 넣지 않았어요.
 // - 최저한세: 조세특례제한법 제132조 ①(중소기업 7%, 그 밖은 과세표준 100억 이하 10%, 1,000억 이하 12%, 초과 17%).
 // - 중간예납: 법인세법 제63조(사업연도 첫 6개월, 끝난 날부터 2개월 안에 납부; 직전 사업연도 기준 금액이 50만 원 미만인 중소기업은 안 내요), 제63조의2(직전 세액 1/2 또는 가결산).
-// - 지방소득세 법인분은 같은 구간에 법인세율의 1/10이라 산출세액의 10%로 어림해요.
+// - 법인지방소득세는 따로 매기는 세금이에요: 과세표준(법인세 과세표준과 같음) × 법인세율의 1/10(지방세법 제103조의19·제103조의20).
+//   조특법 세액공제·감면은 법인지방소득세에서 빠지지 않고, 지방세특례제한법에 있는 공제·감면만 빠져요(지방세법 제103조의22).
+//   그래서 '결정세액의 10%'가 아니라 과세표준에서 따로 계산하고, 지특법 공제는 localCredits로 받아요.
+//   (2026-12-24 고침: 예전엔 결정세액 × 10%라 국세 세액공제가 있으면 지방소득세를 덜 잡았어요.)
 import { corporateTax2026 } from "./kr-incorporation-2026.ts";
 
 export const CORP_TAX_AS_OF = "2026-11-20";
@@ -97,6 +100,8 @@ export type CorpTaxInput = {
   /** 최저한세 밖 공제(외국납부세액 등). */
   creditsOutside?: number;
   prepaid?: number;
+  /** 법인지방소득세에서 빠지는 공제·감면(지방세특례제한법에 있는 것만). 조특법 공제는 여기 넣지 않아요. */
+  localCredits?: number;
   smallRealEstate?: boolean;
 };
 
@@ -120,6 +125,9 @@ export function corpTax(x: CorpTaxInput) {
   const creditsAllowed = afterCredits < minTax ? Math.max(0, computed - minTax) : credits;
   const determined = Math.max(0, computed - creditsAllowed - pos(x.creditsOutside));
   const due = floor10(determined - pos(x.prepaid));
+  // 법인지방소득세: 과세표준 × 지방세율(법인세율의 1/10), 1년 미만이면 같은 방식으로 환산(지방세법 제103조의20).
+  const localComputed = floor10((corporateTax2026(annual, x.smallRealEstate) * months) / 12 / 10);
+  const local = Math.max(0, floor10(localComputed - pos(x.localCredits)));
   return {
     entertainment: ent,
     donation: don,
@@ -132,7 +140,8 @@ export function corpTax(x: CorpTaxInput) {
     creditsAllowed,
     creditsCut: credits - creditsAllowed,
     determined,
-    local: floor10(determined * 0.1),
+    localComputed,
+    local,
     due,
     interim: interimPrepay(determined, x.size),
   };
