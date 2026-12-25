@@ -55,6 +55,33 @@ function Hero({ title, amount, sub }: { title: string; amount: string; sub?: Rea
   );
 }
 
+/** 연차 하루를 점 하나로. 쓴 날은 회색, 남은 날은 파랑. */
+function Dots({ total, used, usedLabel, leftLabel }: { total: number; used: number; usedLabel?: string; leftLabel: string }) {
+  const n = Math.min(40, Math.ceil(total));
+  if (n <= 0) return null;
+  return (
+    <figure className="viz">
+      <ul className="dots" role="img" aria-label={`전체 ${total}일 중 ${usedLabel ? `${usedLabel} ${used}일, ` : ""}${leftLabel} ${total - used}일`}>
+        {Array.from({ length: n }, (_, i) => (
+          <li key={i} className={i < used ? "used" : undefined} />
+        ))}
+      </ul>
+      <ul className="legend">
+        {usedLabel ? (
+          <li>
+            <i className="g" />
+            {usedLabel} <b>{used}일</b>
+          </li>
+        ) : null}
+        <li>
+          <i className="b" />
+          {leftLabel} <b>{total - used}일</b>
+        </li>
+      </ul>
+    </figure>
+  );
+}
+
 export default function App() {
   const [s, setS] = useState<State>(load);
   const set = (patch: Partial<State>) => setS((prev) => ({ ...prev, ...patch }));
@@ -70,7 +97,7 @@ export default function App() {
   const pay = leavePay({ unusedDays: s.unusedDays, monthlyOrdinary: s.monthlyOrdinary, dailyHours: s.dailyHours });
 
   return (
-    <main className="app">
+    <main className="page">
       <header className="head">
         <h1>연차·수당 계산기</h1>
         <p>입사일만 넣으면 생긴 연차와 못 쓴 연차의 수당을 보여 드려요.</p>
@@ -91,6 +118,7 @@ export default function App() {
             amount={summary ? `${summary.remaining}일` : "날짜 확인"}
             sub={summary ? `발생 ${summary.current}일 · 사용 ${summary.used}일 (${summary.currentKind === "yearly" ? `${summary.completedYears}년 근속` : `1년 미만 ${summary.completedMonths}개월`})` : "입사일이 기준일보다 앞서야 해요"}
           />
+          {summary ? <Dots total={summary.current} used={summary.used} usedLabel="쓴 연차" leftLabel="남은 연차" /> : null}
           <div className="fields">
             <TextField variant="box" label="입사일 (YYYY-MM-DD)" labelOption="sustain" value={s.startDate} onChange={(e) => set({ startDate: e.target.value })} />
             <TextField variant="box" label="기준일 (YYYY-MM-DD)" labelOption="sustain" value={s.asOfDate} onChange={(e) => set({ asOfDate: e.target.value })} />
@@ -111,6 +139,7 @@ export default function App() {
             amount={won(pay.pay)}
             sub={`1일 통상임금 약 ${won(pay.dailyWage)} × ${s.unusedDays}일`}
           />
+          <Dots total={Math.max(0, Math.floor(s.unusedDays || 0))} used={0} leftLabel={`하루 ${won(pay.dailyWage)}씩`} />
           <div className="fields">
             <TextField variant="box" label="남은 연차 일수" labelOption="sustain" inputMode="numeric" suffix="일" value={fmt(s.unusedDays)} onChange={(e) => set({ unusedDays: digits(e.target.value) })} />
             <TextField variant="box" label="월 통상임금 (기본급+고정수당)" labelOption="sustain" inputMode="numeric" suffix="원" value={fmt(s.monthlyOrdinary)} onChange={(e) => set({ monthlyOrdinary: digits(e.target.value) })} />

@@ -7,6 +7,19 @@ export const BASIS = `2026년 고용보험법 기준 · 1일 하한 ${KR_RATES_2
 
 export type InsuredPeriod = "p1" | "p2" | "p3" | "p4" | "p5";
 
+export const PERIODS: { id: InsuredPeriod; label: string }[] = [
+  { id: "p1", label: "1년 미만" },
+  { id: "p2", label: "1~3년" },
+  { id: "p3", label: "3~5년" },
+  { id: "p4", label: "5~10년" },
+  { id: "p5", label: "10년 이상" },
+];
+
+/** 가입 기간 구간별 소정급여일수 (그림용, 원본 표를 그대로 읽는다). */
+export function daysTable(age50OrDisabled: boolean) {
+  return PERIODS.map((p) => ({ ...p, days: unemploymentDays2026(age50OrDisabled ? "over" : "under", p.id) as number }));
+}
+
 export interface UnemploymentForm {
   monthlyWage: number;
   hoursPerDay: number;
