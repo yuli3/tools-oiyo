@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ukEnergyPriceCap, ontarioRpp } from './world-energy-2026.ts';
+import { ukEnergyPriceCap, ontarioRpp, sgElectricityTariff, auDefaultMarketOffer } from './world-energy-2026.ts';
 
 test('Ofgem price cap Q4 2026 and Q1 2027', () => {
   const a = ukEnergyPriceCap({ elecKwh: 3000, gasKwh: 12000 });
@@ -23,4 +23,13 @@ test('Ontario RPP 1 Nov 2026: TOU, ULO and tiered', () => {
   assert.equal(a.best, 'ulo');
   assert.equal(ontarioRpp({ monthlyKwh: 700, season: 'summer' }).threshold, 600);
   assert.equal(ontarioRpp({ monthlyKwh: 700, smallBusiness: true }).threshold, 750);
+});
+
+test('Singapore SP tariff Q4 2026 and Australia DMO 2026-27', () => {
+  const s = sgElectricityTariff({ elecKwh: 350, gasKwh: 100 });
+  assert.equal(s.elec, 109.06); assert.equal(s.gas, 23.38); assert.equal(s.total, 132.44);
+  const a = auDefaultMarketOffer({ zone: 'energex', planVsRefPct: -12 });
+  assert.equal(a.reference, 1988); assert.equal(a.plan, 1749.44); assert.equal(a.diff, -238.56);
+  assert.equal(auDefaultMarketOffer({ zone: 'sapn', planYearly: 2500 }).diff, 166);
+  assert.equal(auDefaultMarketOffer({ zone: 'ausgrid' }).plan, null);
 });
