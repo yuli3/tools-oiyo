@@ -1,4 +1,4 @@
-// Student loans batch 2 (2026-12-25): China 国家助学贷款 (生源地信用助学贷款), Taiwan 就學貸款, Canada Student Loans.
+// Student loans batch 2 (2026-12-25): China 国家助学贷款 (生源地信用助学贷款), Taiwan 就學貸款, Canada Student Loans, France prêt étudiant garanti par l'État.
 // General information only: not financial advice.
 // Sources: 财教〔2024〕188号 (2024-10-31, caps and LPR-70bp); 新华网 2026-07-21 (term, grace, subsidy); 深圳市教育局 2026 notice (min term);
 // 教育部圓夢助學網 寬緩協助措施 (115年8月1日起); 臺灣銀行就學貸款問答 Q24 (1 semester = 1 year, annuity monthly);
@@ -87,7 +87,44 @@ export function caStudentLoan(x: { federalBalance: number; householdIncome: numb
   return { asOf: STUDENT_LOAN2_AS_OF, standard, rapCap, payment, items };
 }
 
+
+// ── France: prêt étudiant garanti par l'État ───────────────────────
+// service-public.gouv.fr F986 (verified 13 Jan 2026): up to EUR 20,000 cumulated, State guarantees 70 %, under 28 at the loan date,
+// no income condition and no guarantor; repayment deferred (total, or interest only during studies) chosen at signing; rate set by the bank.
+export const FR_PGE = { cap: 20_000, guaranteeShare: 0.7, maxAge: 28 } as const;
+export type FrDeferral = "none" | "interest" | "total";
+export function frStudentLoan(x: { amount: number; ratePct: number; years: number; deferral?: FrDeferral; deferralMonths?: number; age?: number }) {
+  const amount = Math.min(money(x.amount), FR_PGE.cap);
+  const capped = money(x.amount) > FR_PGE.cap;
+  const rate = money(x.ratePct) / 100;
+  const months = Math.max(1, Math.round((Number(x.years) || 5) * 12));
+  const deferral: FrDeferral = x.deferral === "interest" || x.deferral === "total" ? x.deferral : "none";
+  const dMonths = deferral === "none" ? 0 : Math.max(0, Math.min(120, Math.round(Number(x.deferralMonths) || 0)));
+  const interestDuringStudies = deferral === "interest" ? r0(amount * rate / 12) : 0;
+  const principalAtStart = deferral === "total" ? amount * Math.pow(1 + rate / 12, dMonths) : amount;
+  const monthly = r0(annuity(principalAtStart, rate, months));
+  const totalCost = r0(monthly * months + interestDuringStudies * dMonths - amount);
+  const tooOld = x.age !== undefined && Number(x.age) >= FR_PGE.maxAge;
+  const items: LItem[] = [
+    capped
+      ? { tone: "warn", text: "Le montant cumulé des prêts garantis par l'État ne peut pas dépasser 20 000 €. Le calcul utilise 20 000 €.", cite: "service-public.gouv.fr F986" }
+      : { tone: "info", text: `Prêt de ${amount.toLocaleString("fr-FR")} € : l'État garantit 70 % du capital, sans caution et sans condition de ressources.`, cite: "service-public.gouv.fr F986" },
+    tooOld
+      ? { tone: "warn", text: "Il faut avoir moins de 28 ans à la date du prêt.", cite: "service-public.gouv.fr F986" }
+      : { tone: "info", text: "Conditions : être majeur (ou mineur émancipé) et avoir moins de 28 ans à la date du prêt. La banque peut refuser.", cite: "service-public.gouv.fr F986" },
+    deferral === "total"
+      ? { tone: "info", text: `Différé total pendant ${dMonths} mois : les intérêts s'ajoutent au capital (environ ${r0(principalAtStart).toLocaleString("fr-FR")} € à rembourser ensuite).`, cite: "service-public.gouv.fr F986" }
+      : deferral === "interest"
+        ? { tone: "info", text: `Différé partiel pendant ${dMonths} mois : environ ${interestDuringStudies.toLocaleString("fr-FR")} € d'intérêts par mois pendant les études.`, cite: "service-public.gouv.fr F986" }
+        : { tone: "info", text: "Sans différé, les mensualités commencent tout de suite.", cite: "service-public.gouv.fr F986" },
+    { tone: "info", text: `Ensuite environ ${monthly.toLocaleString("fr-FR")} € par mois pendant ${months} mois (taux ${(rate * 100).toFixed(2)} % saisi), coût total des intérêts environ ${Math.max(0, totalCost).toLocaleString("fr-FR")} €.`, cite: "—" },
+    { tone: "warn", text: "Le taux est fixé librement par la banque partenaire ; l'assurance éventuelle n'est pas comptée.", cite: "service-public.gouv.fr F986" },
+  ];
+  return { asOf: STUDENT_LOAN2_AS_OF, amount, interestDuringStudies, principalAtStart: r0(principalAtStart), months, monthly, totalCost: Math.max(0, totalCost), items };
+}
+
 export const STUDENT_LOAN2_SOURCES = {
+  fr: ["https://www.service-public.gouv.fr/particuliers/vosdroits/F986"],
   cn: ["https://www.news.cn/politics/20260721/7e9c46cfccc040eda2da39e3c73df08c/c.html", "https://osa.sustech.edu.cn/uploads/files/2026/07/08155930_59750.pdf", "https://szeb.sz.gov.cn/attachment/1/1719/1719615/12821913.docx"],
   tw: ["https://www.edu.tw/helpdreams/cp.aspx?n=D862A99E08414877"],
   ca: ["https://www.canada.ca/en/employment-social-development/news/2023/03/government-of-canada-provides-interest-free-loans-for-students-effective-april1.html", "https://www.canada.ca/en/employment-social-development/news/2022/11/the-repayment-assistance-plan.html", "https://www.csnpe-nslsc.canada.ca/en/first-steps-in-repayment"],

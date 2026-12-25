@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { annuity, caStudentLoan, cnStudentAidLoan, twStudentLoan } from "./world-student-loan-2-2026.ts";
+import { annuity, caStudentLoan, cnStudentAidLoan, frStudentLoan, twStudentLoan } from "./world-student-loan-2-2026.ts";
 
 test("annuity basics", () => {
   assert.equal(Math.round(annuity(1200, 0, 12)), 100);
@@ -29,4 +29,13 @@ test("CA: interest-free, RAP 40k and 10%", () => {
   assert.equal(r.standard, 200);
   assert.equal(r.rapCap, 500);
   assert.equal(r.payment, 200);
+});
+test("FR: cap 20,000, deferral options", () => {
+  const r = frStudentLoan({ amount: 25_000, ratePct: 0, years: 5 });
+  assert.equal(r.amount, 20_000);
+  assert.equal(r.monthly, 333);
+  const p = frStudentLoan({ amount: 12_000, ratePct: 3, years: 5, deferral: "interest", deferralMonths: 24 });
+  assert.equal(p.interestDuringStudies, 30);
+  const t = frStudentLoan({ amount: 12_000, ratePct: 3, years: 5, deferral: "total", deferralMonths: 24 });
+  assert.ok(t.principalAtStart > 12_700 && t.principalAtStart < 12_800);
 });

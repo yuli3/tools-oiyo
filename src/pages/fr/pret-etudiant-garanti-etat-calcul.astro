@@ -1,0 +1,46 @@
+---
+// Student loans batch 2, France (2026-12-25). Engine: lib/world-student-loan-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/StudentLoan2';
+const c = {
+  "introTitle": "Combien rembourser avec le prêt étudiant garanti par l'État ?",
+  "intro": "Le prêt étudiant garanti par l'État permet d'emprunter jusqu'à 20 000 € sans caution ni condition de ressources, si vous avez moins de 28 ans. L'État garantit 70 % du capital. Vous pouvez différer tout le remboursement jusqu'à la fin des études, ou ne payer que les intérêts pendant les études. Le taux est fixé par la banque.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Montant",
+      "body": "20 000 € maximum au total ; l'État garantit 70 % du capital."
+    },
+    {
+      "title": "Conditions",
+      "body": "Majeur (ou mineur émancipé) et moins de 28 ans à la date du prêt ; pas de caution ni de justificatif de revenus."
+    },
+    {
+      "title": "Différé",
+      "body": "Total (capital et intérêts reportés) ou partiel (intérêts payés pendant les études), choisi à la signature. Mensualités ensuite calculées à taux fixe."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Saisissez le montant et le taux proposé par la banque.",
+    "Choisissez le différé.",
+    "En mode expert, réglez la durée du différé et du remboursement."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Quelles banques le proposent ?",
+      "answer": "Les banques partenaires changent ; vérifiez sur la page de Bpifrance ou service-public.gouv.fr."
+    },
+    {
+      "question": "Mes données sont-elles enregistrées ?",
+      "answer": "Non, elles restent dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale, pas un conseil financier."
+};
+const sources: [string, string][] = [["service-public.gouv.fr — Prêt étudiant garanti par l'État (F986)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F986"]];
+---
+<DebtReliefPage slug="pret-etudiant-garanti-etat-calcul" c={c} sources={sources} sourcesTitle="Sources" checked="service-public.gouv.fr vérifié le 25/12/2026">
+  <T client:load country="fr" />
+</DebtReliefPage>
