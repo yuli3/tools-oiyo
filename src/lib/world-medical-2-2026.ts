@@ -28,3 +28,25 @@ export function auMedicareSafetyNet(x: { gapSoFar: number; outOfPocketSoFar: num
   ];
   return { asOf: MEDICAL2_AS_OF, year: 2026, thresholds: { original: AU_MSN_2026.original, extended: emsn }, omsnReached, emsnReached, originalRemaining: r2(Math.max(0, AU_MSN_2026.original - gap)), extendedRemaining: r2(Math.max(0, emsn - oop)), extraBack, items };
 }
+
+// ── England: NHS prescription charge and Prescription Prepayment Certificates (2026/27, frozen) ──
+const UK_CITE = "NHSBSA Prescription Prepayment Certificates; GOV.UK press release 21 Nov 2025 (charges frozen for 2026/27)";
+export const UK_RX_2026 = { item: 9.9, ppc3: 32.05, ppc12: 114.5, hrt12: 19.8 } as const;
+const gbp = (v: number) => `£${v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** itemsPerMonth = prescribed items you pay for each month (England). */
+export function ukPrescriptionCost(x: { itemsPerMonth: number; exempt?: boolean }) {
+  const perMonth = z(x.itemsPerMonth);
+  const payYear = r2(perMonth * 12 * UK_RX_2026.item);
+  const ppc3Year = r2(UK_RX_2026.ppc3 * 4);
+  const best = x.exempt ? "exempt" : payYear <= Math.min(UK_RX_2026.ppc12, ppc3Year) ? "pay" : "ppc12";
+  const saving = best === "ppc12" ? r2(payYear - UK_RX_2026.ppc12) : 0;
+  const items: MItem[] = x.exempt
+    ? [{ tone: "good", text: "You said you are exempt (for example under 16, 60 or over, pregnant, or on certain benefits): NHS prescriptions in England are free for you.", cite: UK_CITE }]
+    : [
+        { tone: "info", text: `Paying per item: ${perMonth} a month × ${gbp(UK_RX_2026.item)} = ${gbp(payYear)} a year.`, cite: UK_CITE },
+        { tone: best === "ppc12" ? "good" : "info", text: best === "ppc12" ? `A 12-month PPC costs ${gbp(UK_RX_2026.ppc12)} and covers every item: about ${gbp(saving)} saved this year.` : `A 12-month PPC (${gbp(UK_RX_2026.ppc12)}) only pays off with more than 11 items in 12 months; a 3-month PPC (${gbp(UK_RX_2026.ppc3)}) with more than 3 items in 3 months.`, cite: UK_CITE },
+        { tone: "info", text: `HRT PPC: ${gbp(UK_RX_2026.hrt12)} for 12 months, the price of 2 items, for certain HRT medicines only.`, cite: UK_CITE },
+        { tone: "warn", text: "England only: prescriptions are free in Scotland, Wales and Northern Ireland. Exemptions are not checked here.", cite: UK_CITE },
+      ];
+  return { asOf: MEDICAL2_AS_OF, prices: UK_RX_2026, payYear, ppc3Year, best, saving, items };
+}
