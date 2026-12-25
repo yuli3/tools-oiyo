@@ -596,6 +596,14 @@ export const LIFE_THEMES: LifeTheme[] = [
       "내 통상임금, 배우자 휴직 계획, 자녀 나이, 부부 합산 소득을 바탕으로 OIYO tools(/data/ai-themes.json의 family-parenting 테마 도구와 https://api.oiyo.net/mcp)를 순서대로 계산해 출산·육아 월별 현금흐름과 가족 지원 혜택을 정리해 줘.",
     tools: [
       {
+        slug: "baby-first-year-flow",
+        href: "/ko/baby-first-year-flow/",
+        title: "아이 첫해 한 장",
+        stepLabel: "출생일 하나로 · 첫 12달",
+        summary: "출생일과 부모 월급을 한 번 넣으면 출산휴가·배우자 휴가·6+6 육아휴직·부모급여·아동수당·연말정산을 이어 첫 12달 받는 돈과 출생신고·60일 신청 마감을 보여 줘요.",
+        keywords: ["아이첫해", "부모급여", "아동수당", "첫만남이용권", "출생신고", "아이맞이지원금"],
+      },
+      {
         slug: "maternity-leave-pay-calculator",
         href: "/ko/maternity-leave-pay-calculator/",
         title: "출산전후휴가 90일 급여 계산기",
