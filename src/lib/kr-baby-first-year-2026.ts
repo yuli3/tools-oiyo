@@ -217,7 +217,7 @@ export function babyFirstYear(x: BabyFlowInput) {
     ...(x.mom.insured ? [ev(matStart, "maternity-start", `출산전후휴가 시작(${spec.days}일, 출산 뒤 ${after}일 이상)`, "근로기준법 제74조①")] : []),
     ev(b, "birth", "아이가 태어나요", ""),
     file(addMonths(b, 1), "birth-report", "출생신고 마감(출생 후 1개월 안)", "가족관계등록법 제44조①"),
-    ev(addDays(b, 59), "apply-60", "부모급여·아동수당·첫만남이용권 신청: 출생일 포함 60일 안(이날까지)에 하면 태어난 달부터 받아요", "아동수당법 제10조②", true),
+    ev(addDays(b, 59), "apply-60", "부모급여·아동수당·첫만남이용권 신청: 출생일 포함 60일 안에 하면 태어난 달부터 받아요(법에 날수가 정해져 있어 휴일이어도 이날까지 하는 게 안전해요)", "아동수당법 제10조②", true),
     ev(addDays(b, 59), "postpartum-close", "산후도우미 바우처 신청 마감(출산 후 60일)", "보건소·복지로 안내", true),
     ...(x.dad.spouseLeave ? [ev(addDays(b, 119), "spouse-close", "배우자 출산전후휴가 마지막 날(출산일부터 120일 지나면 못 써요)", "남녀고용평등법 제18조의2③", true)] : []),
     ...(x.mom.insured ? [ev(matEnd, "maternity-end", "출산전후휴가 끝", "근로기준법 제74조①"), file(addMonths(matEnd, 12), "maternity-claim", "출산전후휴가 급여 신청 마감(휴가 끝난 날 이후 12개월)", "고용보험법 제75조 제2호")] : []),
@@ -236,7 +236,7 @@ export function babyFirstYear(x: BabyFlowInput) {
     const alt = parentalLeaveSchedule2026({ monthlyWage: pos(x.dad.monthlyWage) || 1, leaveMonths: 6, mode: "sixPlusSix", otherParentMonths: momMonths });
     const momAlt = parentalLeaveSchedule2026({ monthlyWage: pos(x.mom.monthlyWage) || 1, leaveMonths: momMonths, mode: "sixPlusSix", otherParentMonths: 6 });
     const gain = alt.totalBenefit + momAlt.totalBenefit - (momLeave?.totalBenefit ?? 0);
-    if (gain > 0) tips.push({ id: "six-plus-six", text: `아빠도 생후 18개월 안에 6개월 육아휴직을 쓰면 6+6으로 두 사람 합계가 약 ${Math.round(gain / 10_000).toLocaleString("ko-KR")}만 원 늘어요.` });
+    if (gain > 0) tips.push({ id: "six-plus-six", text: `아빠도 생후 18개월 안에 6개월 육아휴직을 쓰면 6+6으로 두 사람 육아휴직 급여 합계가 약 ${Math.round(gain / 10_000).toLocaleString("ko-KR")}만 원 늘어요(아빠 본인 휴직 급여 약 ${Math.round(alt.totalBenefit / 10_000).toLocaleString("ko-KR")}만 원 포함, 그동안 아빠 월급은 안 나와요).` });
   }
   if (sixPlusSix) tips.push({ id: "six-on", text: "두 분 다 생후 18개월 안에 육아휴직을 써서 6+6 상한(첫 6개월 250~450만 원)을 적용했어요." });
   if (daycare) tips.push({ id: "daycare", text: "어린이집에 다니면 부모급여 중 보육료만큼은 현금 대신 어린이집으로 가요. 아이 몫이 줄어드는 건 아니에요." });
