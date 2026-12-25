@@ -1,0 +1,50 @@
+---
+// Medical cost caps batch 2, AU (2026-12-25). Engine: lib/world-medical-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/AuSafetyNet';
+const c = {
+  "introTitle": "When does Medicare start paying back more?",
+  "intro": "Australia has two Medicare Safety Nets. Once your gap amounts for out-of-hospital services pass A$594.40 in a calendar year, Medicare pays 100 % of the schedule fee. Once your out-of-pocket costs pass A$2,699.10 (A$861.20 with a concession card or Family Tax Benefit Part A), you get 80 % of further out-of-pocket costs back, up to each item's benefit cap.",
+  "formulaTitle": "Thresholds for 2026",
+  "formulas": [
+    {
+      "title": "Original safety net",
+      "body": "A$594.40 of gap amounts, everyone in Medicare: then 100 % of the schedule fee for out-of-hospital services."
+    },
+    {
+      "title": "Extended safety net, general",
+      "body": "A$2,699.10 of out-of-pocket costs: then 80 % of further out-of-pocket costs back, or the item benefit cap."
+    },
+    {
+      "title": "Extended safety net, concessional",
+      "body": "A$861.20 for concession card holders and families eligible for Family Tax Benefit Part A."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your out-of-pocket costs for out-of-hospital services so far this year.",
+    "Enter the next bill you expect and whether you have a concession card or Family Tax Benefit Part A.",
+    "See how far you are from each threshold and how much of the next bill would come back."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Do I need to register?",
+      "answer": "Singles are tracked automatically. Couples and families register with Services Australia to combine their costs."
+    },
+    {
+      "question": "Does hospital care count?",
+      "answer": "The safety nets are for out-of-hospital services such as GP and specialist visits, tests and scans."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not medical or financial advice. Item benefit caps and the PBS safety net are not computed."
+};
+const sources: [string, string][] = [["MBS Online — Changes from 1 January 2026 (Medicare Safety Net thresholds)", "https://mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/news-260101"], ["Services Australia — Medicare Safety Nets thresholds", "https://www.servicesaustralia.gov.au/individuals/services/medicare/medicare-safety-nets/what-are-thresholds"]];
+---
+<DebtReliefPage slug="australia-medicare-safety-net-2026-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="MBS Online checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { auMedicareSafetyNet } from './world-medical-2-2026.ts';
+
+test('AU Medicare Safety Nets 2026', () => {
+  const a = auMedicareSafetyNet({ gapSoFar: 100, outOfPocketSoFar: 500 });
+  assert.equal(a.originalRemaining, 494.4); assert.equal(a.extendedRemaining, 2199.1); assert.equal(a.emsnReached, false);
+  const b = auMedicareSafetyNet({ gapSoFar: 600, outOfPocketSoFar: 800, concession: true, nextOutOfPocket: 161.2 });
+  assert.equal(b.omsnReached, true); assert.equal(b.thresholds.extended, 861.2); assert.equal(b.extraBack, 80);
+  const c = auMedicareSafetyNet({ gapSoFar: 0, outOfPocketSoFar: 3000, nextOutOfPocket: 100 });
+  assert.equal(c.extraBack, 80);
+});
