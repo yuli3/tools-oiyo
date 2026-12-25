@@ -14,3 +14,16 @@ body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "App
 .note { color: #6b7684; font-size: 13px; line-height: 1.6; margin: 12px 0 0; }
 .note.warn { color: #e42939; }
 .foot { margin-top: 28px; color: #8b95a1; font-size: 12px; line-height: 1.6; }
+.list { margin: 0 -20px; }
+.viz { margin: 16px 0 0; }
+.viz figcaption { font-size: 14px; color: #4e5968; margin-bottom: 10px; }
+.viz figcaption b { color: #191f28; }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: #8b95a1; margin-top: 6px; }
+.dots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.dots li { aspect-ratio: 1; border-radius: 30%; background: #3182f6; }
+.dots li.used { background: #d1d6db; }
+.legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; gap: 16px; font-size: 14px; color: #4e5968; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.legend i.g { background: #d1d6db; } .legend i.b { background: #3182f6; }
+.legend b { color: #191f28; }
