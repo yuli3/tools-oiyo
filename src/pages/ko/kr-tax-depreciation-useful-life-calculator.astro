@@ -1,0 +1,50 @@
+---
+// 법인세법 감가상각 내용연수 (2026-12-25). 계산: lib/kr-tax-depreciation-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/KrTaxDepreciation';
+const c = {
+  "introTitle": "법인세 감가상각, 몇 년에 나눠 비용으로 넣나요?",
+  "intro": "세법은 자산마다 기준내용연수를 정해 두고, 그 25% 안에서 법인이 연수를 골라 신고하게 해요. 신고하지 않으면 기준내용연수를 써요. 건물·차량·비품은 별표 5, 그 밖의 기계 등은 업종에 따라 별표 6을 보고, 연수별 상각률은 별표 4에 있어요.",
+  "formulaTitle": "쓰는 규칙",
+  "formulas": [
+    {
+      "title": "내용연수범위",
+      "body": "기준내용연수 ± 25% 안에서 골라 신고(시행령 제28조 ①2). 신고하지 않으면 기준내용연수."
+    },
+    {
+      "title": "상각범위액",
+      "body": "정액법 = 취득가액 × 상각률, 정률법 = 미상각잔액 × 상각률(별표 4)."
+    },
+    {
+      "title": "신고 기한",
+      "body": "영업 개시일 또는 새 자산 취득·새 업종 개시일이 속하는 사업연도의 법인세 신고기한까지(제28조 ③)."
+    }
+  ],
+  "howToTitle": "쓰는 법",
+  "steps": [
+    "건물·차량·비품이면 별표 5, 업종별 기계 등이면 별표 6을 고르세요.",
+    "취득가액과 상각 방법을 넣으면 내용연수와 첫해 상각범위액이 나와요.",
+    "전문가 모드에서 신고한 연수를 넣으면 연도별 표를 볼 수 있어요."
+  ],
+  "faqTitle": "자주 묻는 질문",
+  "faqs": [
+    {
+      "question": "업종 코드는 어디서 보나요?",
+      "answer": "별표 6은 한국표준산업분류 중분류(2자리)를 써요. 국세청 업종코드와 다를 수 있으니 통계청 분류로 확인하세요."
+    },
+    {
+      "question": "월할 계산도 되나요?",
+      "answer": "사업연도 중 취득분 월할, 1년 미만 사업연도, 정률법 잔존가액 처리는 넣지 않았어요."
+    },
+    {
+      "question": "입력이 저장되나요?",
+      "answer": "아니요. 브라우저 안에서만 계산해요."
+    }
+  ],
+  "disclaimer": "일반 정보이며 세무 대리나 상담이 아니에요. 신고 전에는 원문과 담당 세무서 안내를 확인하세요."
+};
+const sources: [string, string][] = [["법인세법 시행규칙 (2026. 7. 1. 시행) — 국가법령정보센터", "https://www.law.go.kr/법령/법인세법시행규칙"], ["별표 5 건축물 등의 기준내용연수 및 내용연수범위표 (PDF)", "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168515333&bylClsCd=110201"], ["별표 6 업종별자산의 기준내용연수 및 내용연수범위표 (PDF)", "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168517141&bylClsCd=110201"], ["별표 4 감가상각자산의 상각률표 (PDF)", "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168515325&bylClsCd=110201"], ["법인세법 시행령 (제28조 내용연수와 상각률)", "https://www.law.go.kr/법령/법인세법시행령"]];
+---
+<DebtReliefPage slug="kr-tax-depreciation-useful-life-calculator" c={c} sources={sources} sourcesTitle="출처" checked="국가법령정보센터 별표 원문 2026-12-25 확인">
+  <T client:load />
+</DebtReliefPage>
