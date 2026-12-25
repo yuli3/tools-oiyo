@@ -171,11 +171,8 @@ export const CLAUSES: ClauseDef[] = [
     text: "이 계약과 관련하여 분쟁이 있는 경우 임대인 또는 임차인은 법원에 소를 제기하기 전에 먼저 상가건물임대차분쟁조정위원회에 조정을 신청하여야 하며, 임차인이 조정을 신청한 경우 임대인은 조정 절차에 성실하게 응한다.",
     why: "법무부 상가 표준계약서(2026-05-12) 조정 특약이에요." },
   { id: "c-closure", kinds: ["shop-lease"], title: "집합금지로 폐업하면 해지",
-    text: "임차인은 감염병의 예방 및 관리에 관한 법률 제49조 제1항 제2호에 따른 집합 제한 또는 금지 조치를 3개월 이상 받음으로써 발생한 경제사정의 중대한 변동으로 폐업한 경우 이 계약을 해지할 수 있으며, 해지는 임대인이 통고를 받은 날부터 3개월이 지나면 효력이 생긴다.",
-    why: "상가건물 임대차보호법 제11조의2를 계약에 그대로 적은 법무부 표준 특약이에요." },
-  { id: "c-arrears", kinds: ["shop-lease"], title: "감염병 집합금지 기간 연체 특례",
-    text: "감염병으로 임차인이 집합금지 또는 집합제한 조치를 받은 기간에 연체한 차임은 상가건물 임대차보호법 제10조 제1항 제1호, 제10조의4 제1항 단서 및 제10조의8을 적용할 때 연체액으로 보지 아니하되, 6개월분을 넘지 않는다.",
-    why: "법무부 상가 표준계약서 연체 특약이에요(같은 법 부칙 내용)." },
+    text: "임차인은 「감염병의 예방 및 관리에 관한 법률」 제49조제1항제2호에 따른 집합 제한 또는 금지 조치(같은 항 제2호의2에 따라 운영시간을 제한한 조치를 포함한다)를 총 3개월 이상 받음으로써 발생한 경제사정의 중대한 변동으로 폐업한 경우에는 임대차계약을 해지할 수 있다. 이 해지는 임대인이 계약해지의 통고를 받은 날부터 3개월이 지나면 효력이 발생한다.",
+    why: "상가건물 임대차보호법 제11조의2 제1항·제2항 문장을 그대로 옮겼어요. 계약서에 안 적어도 법으로 인정되는 권리예요." },
   { id: "c-rentfree", kinds: ["shop-lease"], title: "공사 기간 월세 면제(렌트프리)",
     text: "임대인은 임차인의 내부 공사 기간을 고려하여 인도일부터 {months}개월 동안 차임을 받지 않는다. 관리비는 {fee}.",
     vars: [{ key: "months", label: "면제 개월 수", kind: "number" }, { key: "fee", label: "관리비는? (예: 임차인이 낸다)", kind: "text" }], why: "인테리어 기간 월세를 서로 어떻게 할지 적어 두면 첫 달 다툼이 없어요.", needsAgreement: true },
@@ -253,10 +250,9 @@ export function buildPropertyContract(x: ContractInput) {
   if (isDate(m.middleDate) && isDate(m.balanceDate) && m.middleDate! > m.balanceDate!) warnings.push("중도금 날짜가 잔금 날짜보다 늦어요.");
   if (isDate(x.contractDate) && isDate(m.balanceDate) && m.balanceDate! < x.contractDate!) warnings.push("잔금 날짜가 계약일보다 빨라요.");
   if (isLease && isDate(L.handoverDate) && isDate(L.endDate)) {
-    const months = monthsBetween(L.handoverDate!, L.endDate!);
     if (L.endDate! <= L.handoverDate!) warnings.push("임대차 끝나는 날이 인도일보다 빠르거나 같아요.");
-    else if (kind === "house-lease" && months < 24) warnings.push("주택 임대차를 2년보다 짧게 정해도 임차인은 2년을 주장할 수 있어요(주택임대차보호법 제4조 제1항). 임차인은 짧은 기간이 유효하다고 주장할 수도 있어요.");
-    else if (kind === "shop-lease" && months < 12) warnings.push("상가 임대차를 1년보다 짧게 정해도 임차인은 1년을 주장할 수 있어요(상가건물 임대차보호법 제9조 제1항).");
+    else if (kind === "house-lease" && shorterThanYears(L.handoverDate!, L.endDate!, 2)) warnings.push("주택 임대차를 2년보다 짧게 정해도 임차인은 2년을 주장할 수 있어요(주택임대차보호법 제4조 제1항). 임차인은 짧은 기간이 유효하다고 주장할 수도 있어요.");
+    else if (kind === "shop-lease" && shorterThanYears(L.handoverDate!, L.endDate!, 1)) warnings.push("상가 임대차를 1년보다 짧게 정해도 임차인은 1년을 주장할 수 있어요(상가건물 임대차보호법 제9조 제1항).");
   }
   if (x.seller?.agent?.name || x.buyer?.agent?.name) warnings.push("대리인이 있어요. 본인의 위임장과 인감증명서(본인서명사실확인서)를 받아 두고, 대금은 소유자 본인 계좌로만 보내요.");
   if (x.seller?.idNo || x.buyer?.idNo) warnings.push("주민등록번호를 넣었어요. 이 번호는 이 기기 화면과 인쇄물에만 쓰이고 보내기 링크에는 들어가지 않아요.");
@@ -351,7 +347,7 @@ export function buildPropertyContract(x: ContractInput) {
   } else {
     if (c30 && kind === "house-lease") deadlines.push({ label: "주택 임대차 신고", date: c30, basis: "부동산 거래신고 등에 관한 법률 제6조의2(계약일부터 30일)", note: "수도권·광역시·세종·도의 시 지역에서 보증금 6천만원 또는 월세 30만원을 넘으면 신고해요. 신고하면 확정일자가 함께 부여돼요.", link: "https://rtms.molit.go.kr/" });
     const move = plus(L.handoverDate, { days: 14 });
-    if (move && kind === "house-lease") deadlines.push({ label: "전입신고", date: move, basis: "주민등록법 제11조(새 거주지로 옮긴 날부터 14일)", note: "보증금을 지키려면 이사한 날 바로 전입신고·확정일자를 받는 게 좋아요. 대항력은 다음날 0시에 생겨요(주택임대차보호법 제3조 제1항).", link: "https://www.gov.kr/" });
+    if (move && kind === "house-lease") deadlines.push({ label: "전입신고", date: move, basis: "주민등록법 제16조 제1항(새 거주지로 옮긴 날부터 14일)", note: "보증금을 지키려면 이사한 날 바로 전입신고·확정일자를 받는 게 좋아요. 대항력은 다음날 0시에 생겨요(주택임대차보호법 제3조 제1항).", link: "https://www.gov.kr/" });
     if (kind === "shop-lease" && isDate(L.handoverDate)) deadlines.push({ label: "사업자등록·확정일자", date: L.handoverDate!, basis: "상가건물 임대차보호법 제3조·제5조", note: "인도와 사업자등록을 마친 다음날부터 대항력이 생겨요. 확정일자는 세무서에서 받아요.", link: "https://www.hometax.go.kr/" });
     if (isDate(L.endDate)) {
       const from = plus(L.endDate, { months: -6 });
@@ -379,9 +375,13 @@ function contractTypeLabel(t?: string): string {
   return t === "renew-agreed" ? "합의에 의한 재계약" : t === "renew-right" ? "계약갱신요구권 행사에 의한 갱신계약" : t === "new" ? "신규 계약" : "□ 신규 □ 합의 재계약 □ 갱신요구권 행사 갱신";
 }
 
-function monthsBetween(a: string, b: string): number {
-  const [y1, m1, d1] = a.split("-").map(Number); const [y2, m2, d2] = b.split("-").map(Number);
-  return (y2 - y1) * 12 + (m2 - m1) + (d2 >= d1 - 1 ? 0 : -1);
+// 시작일부터 끝나는 날까지(양 끝 포함)가 years년보다 짧은지. 보통 계약은 「시작일 + N년 - 1일」에 끝나므로
+// 끝나는 날 다음날과 시작일 + N년을 비교한다(2027-01-01 ~ 2028-12-31 = 2년, 2027-03-01 ~ 2029-02-28 = 2년).
+export function shorterThanYears(start: string, end: string, years: number): boolean {
+  const [y1, m1, d1] = start.split("-").map(Number); const [y2, m2, d2] = end.split("-").map(Number);
+  const dayAfterEnd = Date.UTC(y2, m2 - 1, d2 + 1);
+  const target = Date.UTC(y1 + years, m1 - 1, d1);
+  return dayAfterEnd < target;
 }
 
 function saleArticles(x: ContractInput, rA: string, rB: string) {

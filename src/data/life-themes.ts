@@ -421,7 +421,7 @@ export const LIFE_THEMES: LifeTheme[] = [
         href: "/ko/property-contract-writer/",
         title: "부동산 계약서 작성 도우미",
         stepLabel: "7단계 · 계약서 쓰기",
-        summary: "매매·전월세·상가 계약서를 법무부 표준계약서 틀에 빈칸만 채워 만들고, 인쇄·PDF·한글 파일·링크로 보내요.",
+        summary: "매매·전월세·상가 계약서를 법무부 표준계약서 틀에 빈칸만 채워 만들고, 인쇄·PDF·워드(.doc) 파일·링크로 보내요.",
         keywords: ["부동산계약서", "매매계약서", "전세계약서", "월세계약서", "상가임대차계약서", "직거래"],
       },
       {

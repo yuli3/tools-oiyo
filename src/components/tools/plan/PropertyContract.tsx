@@ -213,7 +213,7 @@ export default function PropertyContract() {
     a.download = `${r.title}-${x.contractDate ?? ""}.doc`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    setMsg("파일을 내려받았어요. 한글·워드에서 열어 고칠 수 있어요.");
+    setMsg("워드 형식(.doc) 파일을 내려받았어요. 워드나 한글에서 열어 고칠 수 있어요.");
   }
 
   const cur = STEPS[step].id;
@@ -434,11 +434,12 @@ export default function PropertyContract() {
             <div className="flex flex-wrap gap-2">
               <button type="button" className={btnPrimary} onClick={() => window.print()}>인쇄하기</button>
               <button type="button" className={btn} onClick={() => { window.print(); setMsg("인쇄 창에서 대상(프린터)을 「PDF로 저장」으로 고르면 PDF가 돼요."); }}>PDF로 저장</button>
-              <button type="button" className={btn} onClick={downloadDoc}>한글·워드 파일</button>
+              <button type="button" className={btn} onClick={downloadDoc}>워드 파일(.doc)</button>
               <button type="button" className={btn} onClick={shareLink}>보내기(카톡·문자)</button>
               <button type="button" className={btn} onClick={mail}>메일로 보내기</button>
               <button type="button" className={btn} onClick={() => navigator.clipboard?.writeText(r.text).then(() => setMsg("글을 복사했어요.")).catch(() => setMsg("복사하지 못했어요."))}>글 복사</button>
             </div>
+            <p className="text-sm text-muted-foreground">보내기 링크에는 이름·주소·연락처·금액이 담겨요(주민등록번호는 빠져요). 저희 서버엔 남지 않지만 받는 사람과 메신저는 볼 수 있으니 계약 상대에게만 보내세요.</p>
             {msg && <p className="text-sm font-semibold" role="status">{msg}</p>}
           </>
         )}

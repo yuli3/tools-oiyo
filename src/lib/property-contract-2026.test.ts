@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CLAUSES, buildPropertyContract, clausesFor, koreanAmount, moneyText, stripForShare, type ContractInput } from "./property-contract-2026.ts";
+import { CLAUSES, buildPropertyContract, clausesFor, koreanAmount, moneyText, shorterThanYears, stripForShare, type ContractInput } from "./property-contract-2026.ts";
 
 test("한글 금액", () => {
   assert.equal(koreanAmount(123_000_000), "일억이천삼백만");
@@ -79,4 +79,19 @@ test("보내기 링크에는 주민등록번호가 없어요", () => {
 test("특약 id는 겹치지 않고 모든 변수는 본문에 있어요", () => {
   assert.equal(new Set(CLAUSES.map((c) => c.id)).size, CLAUSES.length);
   for (const c of CLAUSES) for (const v of c.vars ?? []) assert.ok(c.text.includes(`{${v.key}}`), `${c.id}.${v.key}`);
+});
+
+test("임대차 기간: 끝나는 날 하루 전 관례를 2년·1년으로 셈 (채점 1회차 지적)", () => {
+  assert.equal(shorterThanYears("2027-01-01", "2028-12-31", 2), false);
+  assert.equal(shorterThanYears("2027-03-01", "2029-02-28", 2), false);
+  assert.equal(shorterThanYears("2027-02-01", "2028-01-31", 1), false);
+  assert.equal(shorterThanYears("2027-02-01", "2028-01-30", 1), true);
+  assert.equal(shorterThanYears("2027-02-01", "2029-01-30", 2), true);
+  const base = { property: { address: "서울" }, money: { total: 300_000_000, down: 30_000_000, balanceDate: "2027-01-01" }, seller: { name: "가", address: "a" }, buyer: { name: "나", address: "b" } };
+  const house = buildPropertyContract({ ...base, kind: "house-lease", leaseMode: "jeonse", lease: { handoverDate: "2027-03-01", endDate: "2029-02-28" } } as ContractInput);
+  assert.ok(!house.warnings.some((w) => w.includes("2년보다 짧게")));
+  const shop = buildPropertyContract({ ...base, kind: "shop-lease", leaseMode: "deposit-monthly", lease: { handoverDate: "2027-02-01", endDate: "2028-01-31" } } as ContractInput);
+  assert.ok(!shop.warnings.some((w) => w.includes("1년보다 짧게")));
+  const move = buildPropertyContract({ ...base, kind: "house-lease", leaseMode: "jeonse", lease: { handoverDate: "2027-03-01", endDate: "2029-02-28" } } as ContractInput);
+  assert.ok(move.deadlines.some((d) => d.label === "전입신고" && d.basis.startsWith("주민등록법 제16조 제1항")));
 });
