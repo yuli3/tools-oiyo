@@ -1,0 +1,137 @@
+---
+// 값 장부 2027년 1월호 (2026-12-25, 세운 "좋아요 계속 발전시킵시다" — 「OIYO 책장」 잡지형 첫 실전 자리).
+// 같은 내용을 두 가지로 내요: 이 글(색인·접근성용 정본)과 넘겨 보는 잡지(/magazine/, 정적 HTML, noindex).
+// 최저임금 숫자는 계산기 정본(kr-min-wage.ts)에서 읽어요. 잡지 HTML은 1월호 지면이라 숫자가 박혀 있으니, 값이 바뀌면 둘 다 고쳐요.
+import KrFinancePage from "../../../components/KrFinancePage.astro";
+import { KR_MIN_WAGE } from "../../../lib/kr-min-wage.ts";
+
+const w26: number = KR_MIN_WAGE[2026];
+const w27: number = KR_MIN_WAGE[2027];
+const won = (n: number) => n.toLocaleString("ko-KR");
+const up = w27 - w26;
+const upPct = ((up / w26) * 100).toFixed(1);
+const month = (h: number, wage: number = w27) => Math.round(h * wage);
+const probation = Math.round(w27 * 0.9);
+const rows = [
+  { label: "주 40시간", hours: 209, pay: month(209) },
+  { label: "주 30시간", hours: 156.4, pay: month(156.4) },
+  { label: "주 20시간", hours: 104.3, pay: month(104.3) },
+  { label: "수습(90%), 주 40시간", hours: 209, pay: month(209, probation) },
+];
+const monthDiff = month(209) - month(209, w26);
+const history: [number, number][] = [[2023, 9620], [2024, 9860], [2025, 10030], [2026, w26], [2027, w27]];
+const penalty = [
+  { when: "1주일 안", cut: 75, pay: 50000, isNew: true },
+  { when: "1개월 안", cut: 50, pay: 100000 },
+  { when: "3개월 안", cut: 30, pay: 140000 },
+  { when: "6개월 안", cut: 20, pay: 160000 },
+  { when: "그 뒤", cut: 0, pay: 200000 },
+];
+const title = "값 장부 2027년 1월호 — 최저시급 10,700원, 가산세 75% 감면, 1월에 챙길 날";
+const description = `2027년 1월 1일에 바뀐 값을 모았어요. 최저시급 ${won(w27)}원(한 달 ${won(month(209))}원), 수습 ${won(probation)}원, 기한후신고 1주일 안 무신고가산세 75% 감면, 1월 15일 간소화·25일 부가세 신고. 넘겨 보는 잡지로도 볼 수 있어요.`;
+const ko = {
+  introTitle: "1월호에 담은 것",
+  intro: "새해 첫 월급, 첫 신고, 첫 연말정산에 쓰는 숫자를 한 호로 묶었어요. 숫자마다 근거가 되는 법령·고시를 적었고, 같은 숫자는 값 장부와 계산기에서도 같은 값으로 써요.",
+  howToTitle: "읽는 방법",
+  steps: ["잡지로 넘겨 보거나 아래 글로 읽어요.", "내 경우에 맞는 표 줄을 찾아요.", "계산기로 내 숫자를 넣어 확인해요."],
+  highlightsTitle: "이번 호 숫자",
+  highlights: [
+    { title: `최저시급 ${won(w27)}원`, body: `작년보다 ${up}원(${upPct}%) 올라요.` },
+    { title: "가산세 75% 감면", body: "기한을 넘기고 1주일 안에 신고하면 무신고가산세가 4분의 1로 줄어요." },
+    { title: "1월 25일", body: "부가세 2기 확정 신고·납부 마감이에요." },
+    { title: "잡지 보기", body: "모서리를 잡고 끌어 넘기는 지면으로도 읽을 수 있어요." },
+  ],
+  disclaimer: "일반 정보예요. 실제 신고·계약에는 법령 원문과 고용노동부(1350)·국세청(126) 안내를 확인해요. 기준일 2026-12-25.",
+};
+const faqs = [
+  { q: "2027년 최저임금으로 한 달 월급은 얼마인가요?", a: `주 40시간, 주휴 포함 월 209시간 기준 ${won(month(209))}원이에요. 2026년(${won(month(209, w26))}원)보다 ${won(monthDiff)}원 많아요.` },
+  { q: "수습이면 최저임금보다 적게 줘도 되나요?", a: `근로계약 기간이 1년 이상이고 수습 시작 후 3개월 안이면 90%(${won(probation)}원)까지 줄 수 있어요. 단순노무 직종은 줄일 수 없어요.` },
+  { q: "기한후신고 75% 감면은 언제부터인가요?", a: "국세기본법(법률 제22143호, 2026-12-22 공포) 부칙에 따라 2027년 1월 1일 이후에 하는 신고부터예요." },
+];
+const max = 11000, min = 9000;
+---
+<KrFinancePage slug="kr-values-ledger/2027-01" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <a href="/ko/kr-values-ledger/2027-01/magazine/" class="group flex items-center gap-4 rounded-lg border border-border bg-card p-3 no-underline">
+    <img src="/ko/kr-values-ledger/2027-01/magazine/cover.jpg" alt="값 장부 1월호 표지, 서울 3D 지도" width="120" height="94" class="aspect-square w-24 shrink-0 rounded object-cover sm:w-28" loading="eager" />
+    <span>
+      <span class="block text-lg font-semibold text-foreground">잡지로 넘겨 보기</span>
+      <span class="mt-1 block text-base text-muted-foreground">표지부터 뒤표지까지 6면. 모서리를 잡고 끌면 종이처럼 넘어가요.</span>
+      <span class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary group-hover:underline">1월호 펼치기 →</span>
+    </span>
+  </a>
+
+  <article class="mt-8 space-y-10">
+    <section aria-labelledby="wage">
+      <p class="text-sm font-semibold text-primary">최저시급</p>
+      <h2 id="wage" class="mt-1 text-2xl font-semibold text-foreground">올해부터 시급 하한은 {won(w27)}원</h2>
+      <p class="mt-3 leading-relaxed">1월 1일 0시부터 일하는 사람의 시급 하한이 <strong>{won(w27)}원</strong>으로 올라요. 작년 {won(w26)}원에서 {up}원({upPct}%) 오른 값이에요. 회사 규모나 업종과 상관없이 모든 사업장에 똑같이 적용돼요. 주 40시간을 일하고 주휴수당을 받으면 한 달 기준시간은 209시간이라 <strong>{won(month(209))}원</strong>, 작년보다 한 달에 {won(monthDiff)}원 많아요.</p>
+      <figure class="mt-5">
+        <svg viewBox="0 0 300 140" class="h-auto w-full max-w-xl" role="img" aria-label={`최저시급 ${history.map(([y, v]) => `${y}년 ${won(v)}원`).join(", ")}`}>
+          <line x1="0" y1="122" x2="300" y2="122" stroke="currentColor" stroke-width="1" />
+          {history.map(([y, v], i) => {
+            const h = ((v - min) / (max - min)) * 100;
+            const last = i === history.length - 1;
+            return (
+              <g font-size="9" text-anchor="middle" fill="currentColor">
+                <rect x={10 + i * 60} y={122 - h} width="40" height={h} class={last ? "fill-primary" : "fill-primary/40"} />
+                <text x={30 + i * 60} y={116 - h} font-weight="700">{won(v)}</text>
+                <text x={30 + i * 60} y="135">{y}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption class="mt-2 text-sm text-muted-foreground">최저시급 5년(원, 세로축 9,000원부터). 출처: 고용노동부 최저임금 고시.</figcaption>
+      </figure>
+      <h3 class="mt-6 text-lg font-semibold text-foreground">주 몇 시간 일하면 한 달 얼마?</h3>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-base tabular-nums">
+          <thead><tr class="border-b-2 border-foreground text-left text-sm"><th class="py-2 pr-3">근무</th><th class="py-2 pr-3">월 기준시간</th><th class="py-2 text-right">월급(원)</th></tr></thead>
+          <tbody>{rows.map((r) => (<tr class="border-b border-border"><td class="py-2 pr-3">{r.label}</td><td class="whitespace-nowrap py-2 pr-3">{r.hours}시간</td><td class="py-2 text-right font-semibold">{won(r.pay)}</td></tr>))}</tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm text-muted-foreground">주휴수당 포함. 주 15시간 이상 일하면 주휴수당이 붙어요.</p>
+      <h3 class="mt-6 text-lg font-semibold text-foreground">수습이면 90%까지만</h3>
+      <p class="mt-2 leading-relaxed">수습기간에는 시급을 10%까지 낮출 수 있어요. 올해 기준 <strong>{won(probation)}원</strong>이에요. 계약 기간이 1년 이상이어야 하고, 수습 시작 후 3개월까지만 돼요. 단순노무 직종은 낮출 수 없어요. <a class="underline" href="/ko/probation-minimum-wage-checker/">수습 최저임금 점검</a></p>
+      <h3 class="mt-6 text-lg font-semibold text-foreground">내 월급이 맞는지 3단계</h3>
+      <ol class="mt-2 list-decimal space-y-1 pl-6 leading-relaxed">
+        <li>명세서에서 매달 고정으로 받는 돈(기본급·식대 등)을 더해요.</li>
+        <li>위 표의 월 기준시간으로 나눠요.</li>
+        <li>{won(w27)}원보다 적으면 고용노동부 상담센터(1350)에 물어요. <a class="underline" href="/ko/weekly-holiday-pay-calculator/">주휴수당 계산기</a>로 내 숫자를 넣어 볼 수 있어요.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="penalty">
+      <p class="text-sm font-semibold text-primary">세금</p>
+      <h2 id="penalty" class="mt-1 text-2xl font-semibold text-foreground">늦어도 1주일 안이면 가산세는 4분의 1</h2>
+      <p class="mt-3 leading-relaxed">세금 신고를 기한 안에 못 하면 무신고가산세가 붙어요. 보통 낼 세금의 20%예요. 늦게라도 스스로 신고하면(기한후신고) 빠를수록 많이 깎아 주는데, 2026년 12월 22일 공포된 국세기본법(법률 제22143호)이 <strong>‘1주일 안 75%’</strong> 칸을 새로 만들었어요. 2027년 1월 1일 이후 하는 신고부터 적용돼요. 1월 25일 부가세 신고를 놓쳤다면 2월 1일까지가 이 칸이에요.</p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-base tabular-nums">
+          <thead><tr class="border-b-2 border-foreground text-left text-sm"><th class="py-2 pr-3">기한후신고 시점</th><th class="py-2 pr-3">감면</th><th class="py-2 text-right">세금 100만 원일 때 가산세</th></tr></thead>
+          <tbody>{penalty.map((p) => (<tr class="border-b border-border"><td class="py-2 pr-3">{p.when}{p.isNew && <span class="ml-2 text-sm font-semibold text-primary">새로</span>}</td><td class="py-2 pr-3">{p.cut}%</td><td class="py-2 text-right font-semibold">{won(p.pay)}원</td></tr>))}</tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm text-muted-foreground">일반 무신고가산세 20% 기준. 부정행위가 있으면 세율이 달라요.</p>
+      <p class="mt-3 leading-relaxed">납부가 늦어 붙는 납부지연가산세는 이제 낸 날도 하루로 세요(2027년 이후 기한분). 하루라도 빨리 내는 편이 나아요. <a class="underline" href="/ko/tax-penalty-calculator/">가산세 계산기</a></p>
+    </section>
+
+    <section aria-labelledby="jan">
+      <p class="text-sm font-semibold text-primary">1월 달력</p>
+      <h2 id="jan" class="mt-1 text-2xl font-semibold text-foreground">1월에 챙길 날</h2>
+      <dl class="mt-3 grid grid-cols-4 gap-x-3 gap-y-2 leading-relaxed">
+        <dt class="font-semibold text-primary">1일</dt><dd class="col-span-3">새 최저시급과 기한후신고 감면 시행</dd>
+        <dt class="font-semibold text-primary">15일께</dt><dd class="col-span-3">국세청 홈택스 연말정산 간소화 자료 열림. <a class="underline" href="/ko/year-end-settlement-preview-2026/">연말정산 미리보기</a></dd>
+        <dt class="font-semibold text-primary">25일</dt><dd class="col-span-3">부가세 2기 확정 신고·납부 마감. <a class="underline" href="/ko/vat-calculator/">부가세 계산기</a></dd>
+      </dl>
+      <h3 class="mt-6 text-lg font-semibold text-foreground">집사 가계부 점검표</h3>
+      <ul class="mt-2 list-disc space-y-1 pl-6 leading-relaxed">
+        <li>1월 월급명세서 시급 칸 확인({won(w27)}원)</li>
+        <li>아르바이트 계약서 새 시급으로 다시 쓰기</li>
+        <li>15일 간소화 자료 내려받기</li>
+        <li>사업자라면 25일 부가세 신고</li>
+        <li>놓쳤다면 1주일 안에 기한후신고</li>
+        <li>반려동물 병원비·사료비 한 줄 따로</li>
+      </ul>
+      <p class="mt-3 text-sm text-muted-foreground">물어볼 곳: 노동 1350 · 국세 126. 모든 기준값과 근거 원문은 <a class="underline" href="/ko/kr-values-ledger/">값 장부</a>에 있어요.</p>
+    </section>
+  </article>
+</KrFinancePage>
