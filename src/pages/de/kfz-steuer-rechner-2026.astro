@@ -1,0 +1,34 @@
+---
+// Vehicle tax batch 2, Germany (2026-12-25). Engine: lib/world-car-tax-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/family/DeKfzSteuer';
+const c = {
+  "introTitle": "Wie viel Kfz-Steuer zahle ich für mein Auto?",
+  "intro": "Die Kfz-Steuer für Pkw mit Erstzulassung ab 1. Juli 2009 hat zwei Teile: einen Sockelbetrag nach Hubraum und einen Anteil nach CO2-Ausstoß. Für Erstzulassungen ab 2021 steigt der CO2-Satz je Gramm stufenweise. Elektroautos sind zehn Jahre steuerfrei, längstens bis Ende 2035.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    { "title": "Sockelbetrag (§ 9 Abs. 1 Nr. 2 KraftStG)", "body": "Je angefangene 100 cm³ Hubraum 2 € beim Benziner, 9,50 € beim Diesel." },
+    { "title": "CO2 ab Erstzulassung 2021", "body": "Je g/km über 95: bis 115 g 2,00 €, bis 135 g 2,20 €, bis 155 g 2,50 €, bis 175 g 2,90 €, bis 195 g 3,40 €, darüber 4,00 €." },
+    { "title": "CO2 von Juli 2009 bis 2020", "body": "2 € je g/km über 120 g (bis 2011), über 110 g (2012–2013) bzw. über 95 g (ab 2014)." },
+    { "title": "Elektroautos (§ 3d)", "body": "Erstzulassung 18.05.2011 bis 31.12.2030: zehn Jahre steuerfrei, längstens bis 31.12.2035." },
+    { "title": "Abrunden und Zahlweise (§ 11)", "body": "Auf volle Euro abrunden. Jährlich im Voraus; ab 500 € halbjährlich (+3 %), ab 1.000 € vierteljährlich (+6 %)." }
+  ],
+  "howToTitle": "So geht's",
+  "steps": [
+    "Antrieb wählen.",
+    "Hubraum (P.1) und CO2-Wert (V.7) aus dem Fahrzeugschein eintragen.",
+    "Im Expertenmodus das Datum der Erstzulassung anpassen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    { "question": "Wer zieht die Kfz-Steuer ein?", "answer": "Der Zoll, per Lastschrift vom angegebenen Konto." },
+    { "question": "Gilt das auch für ältere Autos?", "answer": "Für Erstzulassungen bis 30. Juni 2009 gelten Sätze nach Schadstoffklasse; die rechnet dieses Werkzeug nicht." },
+    { "question": "Werden meine Eingaben gespeichert?", "answer": "Nein, sie bleiben im Browser." }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung. Wohnmobile, Motorräder und Lkw sind nicht erfasst."
+};
+const sources: [string, string][] = [["§ 9 KraftStG Steuersätze", "https://www.gesetze-im-internet.de/kraftstg/__9.html"], ["§ 3d KraftStG Steuerbefreiung für Elektrofahrzeuge", "https://www.gesetze-im-internet.de/kraftstg/__3d.html"], ["§ 11 KraftStG Entrichtungszeiträume", "https://www.gesetze-im-internet.de/kraftstg/__11.html"]];
+---
+<DeToolPage slug="kfz-steuer-rechner-2026" c={c} sources={sources} checked="gesetze-im-internet.de am 2026-12-25 geprüft">
+  <T client:load />
+</DeToolPage>
