@@ -1,0 +1,33 @@
+---
+// 청년 혜택 한 장 (2026-12-26, 「잘 되는 도구 엮기」 4번째 흐름). 계산: lib/kr-youth-benefits-flow-2026.ts
+// 나이·연봉·월세를 한 번 넣으면 중소기업 감면 → 월세 세액공제(남은 세금 안) + 청년월세 지원 + 청년미래적금 기여금을 이어 계산해요.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import YouthBenefitsFlow from "../../components/tools/plan/YouthBenefitsFlow";
+import { YOUTH_FLOW_AS_OF } from "../../lib/kr-youth-benefits-flow-2026";
+
+const title = "청년 혜택 한 장 — 중소기업 감면·월세 공제·청년월세·미래적금을 겹치지 않게";
+const description = "나이·연봉·월세를 한 번 넣으면 중소기업 취업 청년 소득세 감면(90%), 월세 세액공제, 청년월세 지원(월 20만 원), 청년미래적금 정부기여금을 이어서 계산해요. 감면과 공제가 같은 세금을 두 번 돌려받지 않도록 한 번의 연말정산으로 맞춰요.";
+const ko = {
+  introTitle: "따로 계산하면 두 번 세는 돈",
+  intro: "청년 혜택 계산기는 하나씩 따로 있어서, 결과를 더하면 실제보다 크게 보여요. 특히 중소기업 소득세 감면과 월세 세액공제는 같은 세금에서 빠지기 때문에, 감면을 받으면 월세 공제가 거의 남지 않기도 해요. 여기서는 한 번 넣은 나이·연봉·월세를 네 계산에 그대로 넘기고, 세금은 한 번의 연말정산으로 맞춰서 첫 1년 실제로 받는 돈을 보여 줘요.",
+  howToTitle: "사용 방법",
+  steps: ["나이·연봉·월세·적금에 넣을 돈을 넣어요.", "중소기업 감면, 월세 공제, 청년월세 요건을 직접 확인해 표시해요.", "전문가 모드에서 보증금·재산·부모님 소득과 2027년 월세분을 바꿔 볼 수 있어요."],
+  highlightsTitle: "이어지는 계산",
+  highlights: [
+    { title: "중소기업 감면", body: "입사할 때 만 15~34세, 감면 업종 중소기업이면 소득세 90%, 연 200만 원까지 5년(조특법 제30조)." },
+    { title: "월세 세액공제", body: "총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%. 감면 뒤 남은 세금을 넘지 못해요(조특법 제95조의2)." },
+    { title: "청년월세 지원", body: "만 19~34세, 소득·재산 기준 안이면 월 최대 20만 원, 최대 24개월(국토교통부)." },
+    { title: "청년미래적금", body: "월 50만 원까지, 정부기여금 일반 6%·우대 12%, 3년(금융위원회)." },
+  ],
+  disclaimer: `일반 정보예요. 세금은 1인 가구 어림이고, 청년월세·청년미래적금은 기관 심사로 정해져요. 기준일 ${YOUTH_FLOW_AS_OF}.`,
+};
+const faqs = [
+  { q: "중소기업 감면과 월세 세액공제를 둘 다 받을 수 있나요?", a: "둘 다 신청할 수는 있지만, 세액공제는 감면하고 남은 세금 안에서만 돌려받아요. 연봉이 낮으면 감면만으로 세금이 거의 0원이 돼 월세 공제가 남지 않을 수 있어요. 이 계산기는 한 번의 연말정산으로 둘을 같이 계산해요." },
+  { q: "중소기업 감면 신청은 언제 하나요?", a: "취업한 달의 다음 달 말일까지 회사에 감면신청서를 내요(조특법 시행령 제27조 제5항). 늦었으면 5년 안에 홈택스 경정청구로 돌려받을 수 있어요." },
+  { q: "2027년에 바뀌는 건 뭐예요?", a: "2027-01-01 시행 개정으로 중소기업 청년 감면 기간이 일하는 곳 권역에 따라 5·6·7·10년이 되고, 2027년에 낸 월세는 공제 한도가 1,400만 원이 돼요. 권역은 시행령이 정해서, 이 계산기는 아직 5년으로만 셈해요." },
+];
+---
+<KrFinancePage slug="youth-benefits-flow" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <YouthBenefitsFlow client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: <a class="underline" href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법</a> 제30조·제95조의2, <a class="underline" href="https://www.law.go.kr/법령/조세특례제한법시행령" target="_blank" rel="noopener">시행령</a> 제27조, 국세기본법 제45조의2, 국토교통부 청년월세 지원(2026), 금융위원회 청년미래적금(2026-06 출시). 이어 보기: <a class="underline" href="/ko/sme-youth-income-tax-reduction-calculator/">중소기업 청년 감면</a> · <a class="underline" href="/ko/monthly-rent-tax-credit-calculator/">월세 세액공제</a> · <a class="underline" href="/ko/youth-monthly-rent-support-checker/">청년월세 지원</a> · <a class="underline" href="/ko/youth-future-savings-calculator/">청년미래적금</a> · <a class="underline" href="/ko/kkok-2027-youth/">꼭 챙기세요 2027 청년호</a></p>
+</KrFinancePage>
