@@ -1,0 +1,46 @@
+---
+// Work rights and tenancy (2026-12-25). Engine: lib/world-work-tenancy-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/labor/WorkTenancy';
+const c = {
+  "introTitle": "How much deposit and how big a rent increase are allowed?",
+  "intro": "A landlord in Ontario can ask for a rent deposit of no more than one month's rent, and it can only be used for the last month, not for damage. Every year the landlord pays interest on it at the rent increase guideline. Most rents can rise once every 12 months, by no more than the guideline, with 90 days' written notice. Units first lived in after 15 November 2018 are exempt from the cap.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Deposit",
+      "body": "At most one month's rent; only for the last month's rent."
+    },
+    {
+      "title": "Interest",
+      "body": "Paid every year at the rent increase guideline rate."
+    },
+    {
+      "title": "Increases",
+      "body": "At least 12 months apart, 90 days' written notice, capped at the guideline: 2.1% in 2026 and 1.9% in 2027, except units first occupied after 15 Nov 2018."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the monthly rent and the deposit you paid.",
+    "Pick the year.",
+    "In expert mode, say whether the unit was first lived in after 15 November 2018."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Can the landlord keep the deposit for damage?",
+      "answer": "No, it can only pay the last month's rent."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["Landlord and Tenant Board — A Guide to the Residential Tenancies Act", "https://tribunalsontario.ca/documents/ltb/Brochures/Guide to RTA (English).html"], ["ontario.ca — Residential rent increases", "https://www.ontario.ca/page/rent-increase-guideline"], ["Durham Region — Rent Increase Guideline for 2026 (2.1%)", "https://www.durham.ca/en/doing-business/resources/Documents/HousingDevelopment/Directives/INF-05-03-Rent-Increase-Guideline-for-2026.pdf"], ["Durham Region — Rent Increase Guideline for 2027 (1.9%)", "https://tourismdirectory2.durham.ca/media/osspp10q/inf-05-03-rent-increase-guideline-for-2027.pdf"]];
+---
+<DebtReliefPage slug="ontario-rent-deposit-interest-increase-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Landlord and Tenant Board and ontario.ca checked 2026-12-25">
+  <T client:load kind="on-rent" />
+</DebtReliefPage>

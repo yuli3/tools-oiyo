@@ -1,0 +1,46 @@
+---
+// Work rights and tenancy (2026-12-25). Engine: lib/world-work-tenancy-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/labor/WorkTenancy';
+const c = {
+  "introTitle": "How many days of annual leave do you get?",
+  "intro": "Employees covered by the Employment Act get paid annual leave once they have worked for the employer for at least 3 months. The minimum is 7 days in the first year of service, rising by one day a year to 14 days from the 8th year. If you have not finished the year, the days are pro-rated by completed months.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Eligibility",
+      "body": "At least 3 months of service with the employer."
+    },
+    {
+      "title": "Days by year",
+      "body": "7 days in year 1, plus one day each year, 14 days from year 8."
+    },
+    {
+      "title": "Pro-rating",
+      "body": "Completed months ÷ 12 × yearly days; a fraction under one-half rounds down, one-half or more rounds up."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter how many months you have worked for this employer.",
+    "In expert mode, enter completed months in the current leave year.",
+    "Read the days and the reason behind them."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Can my contract give more?",
+      "answer": "Yes. This is the legal minimum."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["MOM — Annual leave: eligibility and entitlement", "https://www.mom.gov.sg/employment-practices/leave/annual-leave/eligibility-and-entitlement"]];
+---
+<DebtReliefPage slug="singapore-annual-leave-entitlement-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="MOM checked 2026-12-25">
+  <T client:load kind="sg-leave" />
+</DebtReliefPage>
