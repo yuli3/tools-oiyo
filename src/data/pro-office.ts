@@ -204,7 +204,7 @@ function worldRoom(fl: FloorId, id: Exclude<BaseRoomId, "plan" | "trade">): Room
 // ── 통관·무역실 (2026-11-23, 세운 요청: 다른 직업·사무소) ──
 // 한국 본관은 관세(customs) 직업 도구를 이 방으로 옮겼어요. 해외 층은 소액 수입(직구·소포) 면세·과세 기준을
 // 공식 원문으로 확인한 나라만 열어요(일본·영국·캐나다, 2026-12-25 독일·프랑스·스페인(EU 3 € 정액)·호주·싱가포르).
-// 미국(2025-08 de minimis 정지 뒤 규칙이 계속 바뀜)·대만·중국은 비워 둬요.
+// 2026-12-25 중국 跨境电商零售进口(5,000/26,000元, 관세 0%·증치세 70%) 추가. 미국(2025-08 de minimis 정지 뒤 규칙이 계속 바뀜)·대만은 비워 둬요.
 // 관세 분류·통관 대리·세율 계산은 하지 않아요.
 const TRADE_TOOLS: Partial<Record<FloorId, OfficeTool[]>> = {
   JP: [{ href: "/ja/japan-import-10000-yen-duty-free/", title: "個人輸入1万円以下の免税チェック", who: "public" }],
@@ -215,6 +215,7 @@ const TRADE_TOOLS: Partial<Record<FloorId, OfficeTool[]>> = {
   ES: [{ href: "/es/aduana-paquetes-150-euros-calculo/", title: "Paquetes de hasta 150 €: arancel fijo de 3 €", who: "public" }],
   AU: [{ href: "/en/australia-overseas-purchase-gst-1000/", title: "Overseas purchase: GST at checkout or border", who: "public" }],
   SG: [{ href: "/en/singapore-low-value-goods-gst-400/", title: "Low-value goods: the S$400 GST rule", who: "public" }],
+  CN: [{ href: "/zh/china-cross-border-ecommerce-import-tax/", title: "跨境电商零售进口税：5000元·26000元限值", who: "public" }],
 };
 const TRADE_HELP: Partial<Record<FloorId, string[]>> = {
   JP: ["税関 カスタムスアンサー"],

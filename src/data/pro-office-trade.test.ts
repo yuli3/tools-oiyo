@@ -8,7 +8,7 @@ test("통관·무역실은 모든 층에 있고, 해외 층은 원문을 확인�
   assert.ok(ROOMS.includes("trade"));
   for (const id of Object.keys(FLAGS) as FloorId[]) assert.ok(floor(id).rooms.some((r) => r.id === "trade"), id);
   const open = (Object.keys(FLAGS) as FloorId[]).filter((id) => id !== "KR" && floor(id).rooms.find((r) => r.id === "trade")!.tools.length > 0);
-  assert.deepEqual(open.sort(), ["AU", "CA", "DE", "ES", "FR", "JP", "SG", "UK"]); // 2026-12-25 EU 3 € 정액·호주·싱가포르 원문 확인
+  assert.deepEqual(open.sort(), ["AU", "CA", "CN", "DE", "ES", "FR", "JP", "SG", "UK"]); // 2026-12-25 EU 3 € 정액·호주·싱가포르·중국 跨境电商 원문 확인
 });
 
 test("한국 본관 관세 직업 도구는 행정실이 아니라 통관·무역실에 있어요", () => {
