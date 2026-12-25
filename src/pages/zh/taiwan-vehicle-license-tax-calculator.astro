@@ -1,0 +1,82 @@
+---
+// Vehicle tax batch 4, Taiwan (2026-12-25). Engine: lib/world-car-tax-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/TwCarTax';
+const c = {
+  "introTitle": "我的車一年要繳多少使用牌照稅？",
+  "intro": "自用小客車的使用牌照稅依汽缸總排氣量分級，每年4月1日至4月30日開徵。純電動車免徵至民國119年（2030年）12月31日。輸入行照上的排氣量，就能看到全年稅額。",
+  "formulaTitle": "自用小客車稅額（元／年）",
+  "formulas": [
+    {
+      "title": "500 cc以下",
+      "body": "1,620元"
+    },
+    {
+      "title": "501–600 cc",
+      "body": "2,160元"
+    },
+    {
+      "title": "601–1,200 cc",
+      "body": "4,320元"
+    },
+    {
+      "title": "1,201–1,800 cc",
+      "body": "7,120元"
+    },
+    {
+      "title": "1,801–2,400 cc",
+      "body": "11,230元"
+    },
+    {
+      "title": "2,401–3,000 cc",
+      "body": "15,210元"
+    },
+    {
+      "title": "3,001–4,200 cc",
+      "body": "28,220元"
+    },
+    {
+      "title": "4,201–5,400 cc",
+      "body": "46,170元"
+    },
+    {
+      "title": "5,401–6,600 cc",
+      "body": "69,690元"
+    },
+    {
+      "title": "6,601–7,800 cc",
+      "body": "117,000元"
+    },
+    {
+      "title": "7,801 cc以上",
+      "body": "151,200元"
+    }
+  ],
+  "howToTitle": "怎麼用",
+  "steps": [
+    "看行照上的汽缸總排氣量（cc）。",
+    "選擇動力並輸入排氣量。",
+    "在4月開徵期間依稅單繳納。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "油電混合車也要繳嗎？",
+      "answer": "要，依汽缸總排氣量計算。只有純電動車在免稅期間內免徵。"
+    },
+    {
+      "question": "燃料費也包含在內嗎？",
+      "answer": "不包含。汽車燃料使用費由交通部另行徵收。"
+    },
+    {
+      "question": "輸入的資料會被保存嗎？",
+      "answer": "不會，資料只留在您的瀏覽器。"
+    }
+  ],
+  "disclaimer": "一般資訊，依財政部稅務入口網公告；實際稅額以地方稅務局稅單為準。"
+};
+const sources: [string, string][] = [["財政部稅務入口網 — 使用牌照稅", "https://www.etax.nat.gov.tw/"]];
+---
+<DebtReliefPage slug="taiwan-vehicle-license-tax-calculator" c={c} sources={sources} sourcesTitle="資料來源" checked="財政部稅務入口網 2026-12-25 查核">
+  <T client:load />
+</DebtReliefPage>
