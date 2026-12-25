@@ -1,0 +1,46 @@
+---
+// Tax residency batch 2, bundle C (2026-12-25). Engine: lib/world-tax-residency-2-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/residency/WorldResidency2';
+const c = {
+  "introTitle": "Bin ich in Deutschland unbeschränkt steuerpflichtig?",
+  "intro": "Wer in Deutschland einen Wohnsitz oder seinen gewöhnlichen Aufenthalt hat, ist unbeschränkt einkommensteuerpflichtig, also mit dem Welteinkommen. Einen gewöhnlichen Aufenthalt hat immer, wer sich zusammenhängend mehr als sechs Monate im Inland aufhält; kurze Unterbrechungen zählen nicht. Reine Besuchs-, Erholungs- oder Kuraufenthalte bis zu einem Jahr reichen nicht.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Wohnsitz (§ 8 AO)",
+      "body": "Eine Wohnung, die Sie unter Umständen innehaben, die darauf schließen lassen, dass Sie sie beibehalten und benutzen werden."
+    },
+    {
+      "title": "Gewöhnlicher Aufenthalt (§ 9 AO)",
+      "body": "Zusammenhängend mehr als sechs Monate; kurzfristige Unterbrechungen bleiben unberücksichtigt. Ausnahme: private Zwecke bis zu einem Jahr."
+    },
+    {
+      "title": "Antrag (§ 1 Abs. 3 EStG)",
+      "body": "Ohne Wohnsitz auf Antrag unbeschränkt steuerpflichtig, wenn mindestens 90 % der Einkünfte der deutschen Steuer unterliegen oder der Rest den Grundfreibetrag nicht übersteigt."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Geben Sie an, ob Sie eine Wohnung in Deutschland haben.",
+    "Tragen Sie die Dauer Ihres zusammenhängenden Aufenthalts ein.",
+    "Im Expertenmodus: angeben, ob der Aufenthalt nur privaten Zwecken dient."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was gilt bei einem Doppelbesteuerungsabkommen?",
+      "answer": "Das Abkommen kann bestimmen, welcher Staat besteuern darf. Das prüft dieser Rechner nicht."
+    },
+    {
+      "question": "Werden meine Eingaben gespeichert?",
+      "answer": "Nein, sie bleiben in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung."
+};
+const sources: [string, string][] = [["§ 8 AO Wohnsitz (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/ao_1977/__8.html"], ["§ 9 AO Gewöhnlicher Aufenthalt (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/ao_1977/__9.html"], ["§ 1 EStG Steuerpflicht (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/estg/__1.html"]];
+---
+<DeToolPage slug="unbeschraenkte-steuerpflicht-wohnsitz-6-monate" c={c} sources={sources} checked="gesetze-im-internet.de am 2026-12-25 geprüft">
+  <T client:load country="de" />
+</DeToolPage>

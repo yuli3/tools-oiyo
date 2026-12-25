@@ -1,0 +1,46 @@
+---
+// Tax residency batch 2, bundle C (2026-12-25). Engine: lib/world-tax-residency-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/residency/WorldResidency2';
+const c = {
+  "introTitle": "Are you a Singapore tax resident?",
+  "intro": "A foreigner is a Singapore tax resident for a Year of Assessment if they stayed or worked in Singapore at least 183 days in the calendar year before. IRAS also treats you as resident under two administrative concessions: 3 consecutive years of stay or work, or employment across 2 calendar years with a continuous stay of at least 183 days.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "183 days",
+      "body": "At least 183 days of stay or work in the previous calendar year."
+    },
+    {
+      "title": "Three-year concession",
+      "body": "Stayed or worked continuously for 3 consecutive years: resident for all 3 years, even with fewer than 183 days in the first and third years."
+    },
+    {
+      "title": "Two-year concession",
+      "body": "Employment across 2 calendar years and a continuous stay of at least 183 days, counting presence just before or after the job. Not for company directors, public entertainers or professionals."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the days you stayed or worked in Singapore in the year.",
+    "Say whether you have stayed 3 consecutive years.",
+    "In expert mode, check the two-year concession and your role."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this cover the Not Ordinarily Resident scheme?",
+      "answer": "No. It and tax treaties are not checked here."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice."
+};
+const sources: [string, string][] = [["IRAS — Working out my tax residency", "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency"]];
+---
+<DebtReliefPage slug="singapore-tax-residency-183-days-check" c={c} sources={sources} sourcesTitle="Sources" checked="IRAS checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>
