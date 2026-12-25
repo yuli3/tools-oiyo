@@ -1,0 +1,20 @@
+:root { color-scheme: light; }
+html, body { margin: 0; background: #fff; -webkit-text-size-adjust: 100%; }
+body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #191f28; }
+.page { padding: 8px 20px 40px; max-width: 560px; margin: 0 auto; }
+.head h1 { font-size: 22px; margin: 12px 0 4px; }
+.head p { margin: 0 0 16px; color: #6b7684; font-size: 14px; }
+.fields { display: grid; gap: 4px; margin: 16px 0 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hero { background: #f2f4f6; border-radius: 16px; padding: 18px 20px; margin: 12px 0; }
+.hero-title { margin: 0; color: #4e5968; font-size: 15px; }
+.hero-amount { margin: 4px 0; font-size: 30px; font-weight: 700; color: #3182f6; }
+.hero-sub { margin: 0; color: #6b7684; font-size: 14px; }
+.rows { list-style: none; padding: 0; margin: 0 -20px; }
+.note { color: #6b7684; font-size: 13px; line-height: 1.6; margin: 12px 0 0; }
+.note.warn { color: #e42939; }
+.foot { margin-top: 28px; color: #8b95a1; font-size: 12px; line-height: 1.6; }
+.hero-amount.minus { color: #e42939; }
+.sub { font-size: 16px; margin: 24px 0 4px; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 2px 14px; color: #4e5968; font-size: 14px; line-height: 1.5; }
+.check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: #3182f6; }
