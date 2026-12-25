@@ -1,0 +1,46 @@
+---
+// Company annual calendar batch 2, bundle C (2026-12-25). Engine: lib/world-company-calendar-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldCompanyCalendar2';
+const c = {
+  "introTitle": "公司一年里要赶的两个期限",
+  "intro": "企业每年1月1日至6月30日要通过国家企业信用信息公示系统报送上一年度的年度报告并公示，逾期会被列入经营异常名录。企业所得税要在纳税年度终了之日起5个月内完成汇算清缴；年度中间终止经营的，在实际终止之日起60日内。",
+  "formulaTitle": "使用的规定",
+  "formulas": [
+    {
+      "title": "年度报告",
+      "body": "每年1月1日至6月30日报送上一年度年报；当年设立的企业从次年起报送。"
+    },
+    {
+      "title": "经营异常名录",
+      "body": "未按期公示的列入；满3年未履行的列入严重违法企业名单。"
+    },
+    {
+      "title": "企业所得税",
+      "body": "纳税年度终了之日起5个月内汇算清缴；中途终止经营的60日内。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入纳税年度终了日（一般是12月31日）。",
+    "有中途终止经营的，在专家模式里输入终止日。",
+    "按顺序看期限和下一个要赶的日期。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "节假日会顺延吗？",
+      "answer": "这里只把周末顺延到周一；法定节假日请看当地税务机关的申报日历。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只留在浏览器里。"
+    }
+  ],
+  "disclaimer": "一般信息，不是税务或公司法意见。"
+};
+const sources: [string, string][] = [["企业信息公示暂行条例（国务院令第654号）", "https://www.gov.cn/zhengce/2014-08/23/content_2739774.htm"], ["国家税务总局江苏省税务局：企业所得税汇算清缴基本须知", "https://jiangsu.chinatax.gov.cn/col/col9657/index.html"]];
+---
+<DebtReliefPage slug="china-annual-report-cit-deadline-calendar" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-25 核对官方来源">
+  <T client:load country="cn" />
+</DebtReliefPage>

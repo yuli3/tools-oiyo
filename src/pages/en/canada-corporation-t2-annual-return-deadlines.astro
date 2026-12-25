@@ -1,0 +1,46 @@
+---
+// Company annual calendar batch 2, bundle C (2026-12-25). Engine: lib/world-company-calendar-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldCompanyCalendar2';
+const c = {
+  "introTitle": "Every federal deadline for your corporation",
+  "intro": "A corporation files its T2 return within 6 months of its tax year end and usually pays the balance of tax 2 months after the year end (3 months for a CCPC claiming the small business deduction). A federal (CBCA) corporation also files an annual return with Corporations Canada within 60 days after its incorporation anniversary.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "T2 return",
+      "body": "6 months after the tax year end."
+    },
+    {
+      "title": "Balance owing",
+      "body": "2 months; 3 months for a CCPC claiming the small business deduction, if the conditions are met."
+    },
+    {
+      "title": "Annual return",
+      "body": "Within 60 days after the anniversary date, $12 online, with individuals with significant control information."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the tax year end.",
+    "Enter the date of incorporation.",
+    "Say whether the CCPC 3-month rule applies."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this cover provincial corporations?",
+      "answer": "No. Provincial annual returns and provincial tax are not included."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice."
+};
+const sources: [string, string][] = [["CRA — Tax deadlines for businesses and self-employed individuals", "https://www.canada.ca/content/dam/cra-arc/camp-promo/smll-bsnss-wk-e.pdf"], ["Corporations Canada — Annual return, business corporations", "https://ised-isde.canada.ca/site/corporations-canada/en/node/337"]];
+---
+<DebtReliefPage slug="canada-corporation-t2-annual-return-deadlines" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca checked 2026-12-25">
+  <T client:load country="ca" />
+</DebtReliefPage>
