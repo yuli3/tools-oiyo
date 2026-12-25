@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 interface Labels {
   title: string;
@@ -17,7 +17,7 @@ interface Labels {
   invalid: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Ratio Calculator",
     subtitle: "Simplify a:b ratios and solve a:b = c:x proportions.",
@@ -31,6 +31,20 @@ const LABELS: Record<Locale, Labels> = {
     simplifyResult: (a, b) => `Simplified ratio: ${a}:${b}`,
     solveResult: (x) => `x = ${x}`,
     invalid: "Enter valid numbers. In a:b = c:x, a cannot be 0.",
+  },
+  de: {
+    title: "Verhältnisrechner",
+    subtitle: "Verhältnisse a:b kürzen und Dreisatz a:b = c:x lösen.",
+    simplifyTitle: "a:b kürzen",
+    solveTitle: "a:b = c:x lösen",
+    aLabel: "a",
+    bLabel: "b",
+    cLabel: "c",
+    valueLabel: "Wert",
+    placeholder: "Zahl eingeben",
+    simplifyResult: (a, b) => `Gekürztes Verhältnis: ${a}:${b}`,
+    solveResult: (x) => `x = ${x}`,
+    invalid: "Gültige Zahlen eingeben. Bei a:b = c:x darf a nicht 0 sein.",
   },
   ko: {
     title: "비율 계산기",
@@ -114,7 +128,7 @@ function fmt(n: number): string {
 }
 
 interface Props {
-  locale: Locale;
+  locale: ToolLocale;
 }
 
 export default function RatioCalculator({ locale }: Props) {
