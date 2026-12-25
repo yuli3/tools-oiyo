@@ -1,0 +1,46 @@
+---
+// Parcel import batch 3, US (2026-12-25). Engine: lib/world-parcel-import-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/UsParcel';
+const c = {
+  "introTitle": "Do small online orders still enter the US duty-free?",
+  "intro": "No. Since 24 June 2026 the $800 de minimis exemption is suspended indefinitely for courier and freight shipments, and since 24 July 2026 for mail too. Every purchase now owes the duty for its product. Real gifts of $100 or less sent by a person abroad stay duty-free. Shipments up to $2,500 can use informal entry.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "De minimis",
+      "body": "The $800 exemption under 19 U.S.C. 1321(a)(2)(C) is suspended indefinitely for all modes (non-postal from 24 Jun 2026, mail from 24 Jul 2026)."
+    },
+    {
+      "title": "Gifts",
+      "body": "Bona fide gifts of $100 or less are unaffected."
+    },
+    {
+      "title": "Entry",
+      "body": "Informal entry up to $2,500, formal entry above. By mail, the buyer or a licensed broker files and pays monthly; no collection on delivery."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the value of the goods.",
+    "Enter the total duty rate for the product (HTSUS rate plus any extra tariffs).",
+    "Choose mail or courier, and in expert mode whether it is a gift."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where do I find the duty rate?",
+      "answer": "In the Harmonized Tariff Schedule for your product; extra tariffs change often."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not customs advice."
+};
+const sources: [string, string][] = [["Federal Register 2026-12670 — de minimis suspended for all modes other than mail", "https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other"], ["Federal Register 2026-12669 — de minimis suspended for mail; new postal informal entry", "https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry"]];
+---
+<DebtReliefPage slug="us-de-minimis-suspended-import-duty-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Federal Register checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
