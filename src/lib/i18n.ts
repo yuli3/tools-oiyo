@@ -1,6 +1,8 @@
 // 2026-10-19: only the migrated file utilities expose six locales; KR calculators keep their scope.
 export const locales = ['ko', 'en', 'ja', 'zh', 'fr', 'es'] as const;
 export type Locale = typeof locales[number];
+// 2026-12-25: German edition of selected common tools. Not in `locales`, so the 6-locale catalogs stay as they are.
+export type ToolLocale = Locale | 'de';
 export const utilityLabels: Record<Locale, [string, string, string]> = {
   ko: ['이미지 변환·압축', 'PDF 합치기·나누기', 'QR 코드 생성'],
   en: ['Image converter', 'Merge and split PDF', 'QR code generator'],

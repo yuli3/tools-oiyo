@@ -14,7 +14,7 @@ interface Props {
   canonicalURL?: URL | string;
   noindex?: boolean;
   locale?: Locale;
-  availableLocales?: Locale[];
+  availableLocales?: import('../lib/i18n').ToolLocale[];
   languageTag?: string;
   ogLocale?: string;
   shellOverride?: typeof shellCopy.en;

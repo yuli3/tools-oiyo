@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 // ── i18n labels ───────────────────────────────────────────────────────────────
 interface Labels {
@@ -29,7 +29,7 @@ interface Labels {
   invalid: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Percentage Calculator",
     subtitle: "Four common percentage operations in one place.",
@@ -54,6 +54,31 @@ const LABELS: Record<Locale, Labels> = {
     discountResult: (price, saved) => `${price} · save ${saved}`,
     placeholder: "Enter a number",
     invalid: "Enter valid numbers",
+  },
+  de: {
+    title: "Prozentrechner",
+    subtitle: "Vier gängige Prozentrechnungen an einem Ort.",
+    ofTitle: "Wie viel sind A % von B?",
+    ofA: "Prozent (A)",
+    ofB: "Grundwert (B)",
+    ofResult: (a, b, r) => `${a} % von ${b} = ${r}`,
+    isTitle: "Wie viel Prozent von B ist A?",
+    isA: "Wert (A)",
+    isB: "Gesamtwert (B)",
+    isResult: (a, b, r) => `${a} sind ${r} % von ${b}`,
+    changeTitle: "Prozentuale Veränderung von A nach B",
+    changeA: "Von (A)",
+    changeB: "Nach (B)",
+    changeResult: (r, dir) => `${dir} um ${r} %`,
+    increase: "Zunahme",
+    decrease: "Abnahme",
+    nochange: "Keine Veränderung",
+    discountTitle: "Preis nach Rabatt",
+    price: "Ursprünglicher Preis",
+    discount: "Rabatt (%)",
+    discountResult: (price, saved) => `${price} · gespart ${saved}`,
+    placeholder: "Zahl eingeben",
+    invalid: "Gültige Zahlen eingeben",
   },
   ko: {
     title: "퍼센트 계산기",
@@ -188,7 +213,7 @@ function fmt(n: number): string {
 }
 
 interface Props {
-  locale: Locale;
+  locale: ToolLocale;
 }
 
 export default function PercentConverter({ locale }: Props) {

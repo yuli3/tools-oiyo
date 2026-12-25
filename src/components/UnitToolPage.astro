@@ -4,21 +4,28 @@ import ToolShell from './ToolShell.astro';
 import Layout from './Layout.astro';
 import UtilityArticle from './UtilityArticle.astro';
 import RelatedUtilities from './RelatedUtilities.astro';
+import RelatedLinkList from './RelatedLinkList.astro';
 import UnitConverter from './tools/UnitConverter';
 import PercentConverter from './tools/PercentConverter';
 import FractionConverter from './tools/FractionConverter';
 import ScientificNotationConverter from './tools/ScientificNotationConverter';
 import AngleConverter from './tools/AngleConverter';
 import UniversalConverter from './tools/UniversalConverter';
-import { locales, type Locale } from '../lib/i18n';
+import { locales, type Locale, type ToolLocale } from '../lib/i18n';
 import { utilityJsonLd } from '../lib/utility-jsonld';
-import { unitPages, type UnitPageSlug } from '../data/unit-pages';
+import { unitPages, unitPageSlugs, type UnitPageSlug } from '../data/unit-pages';
+import { unitPagesDe } from '../data/unit-pages-de';
 import { cmToFeet, feetInches, heightSlug, heightValues, kgToPounds, weightSlug, weightValues } from '../lib/unit-value-pages';
-interface Props { slug: UnitPageSlug; locale: Locale }
+interface Props { slug: UnitPageSlug; locale: ToolLocale }
 const { slug, locale } = Astro.props;
-const p = unitPages[slug][locale];
+const de = locale === 'de';
+const p = de ? unitPagesDe[slug] : unitPages[slug][locale];
+// 2026-12-25: German edition. German shell text on the English frame, like DeToolPage.
+const deShell = { all: 'Werkzeuge auf Deutsch', related: 'Weitere Werkzeuge', language: 'Sprache', license: 'Lizenz (Englisch)', note: 'Eingaben bleiben im Browser. Die Website verwendet Besuchsstatistiken und Werbung.' };
+const deLinks = unitPageSlugs.filter((s) => s !== slug).map((s) => ({ href: `/de/${s}/`, label: unitPagesDe[s].title.split(' — ')[0] }));
+const allLocales: ToolLocale[] = [...locales, 'de'];
 const url = `https://tools.oiyo.net/${locale}/${slug}/`;
-const schema = utilityJsonLd({ name: p.title, description: p.description, url, locale, steps: p.c.steps, faqs: p.c.faqs });
+const schema = utilityJsonLd({ name: p.title, description: p.description, url, locale: de ? 'de-DE' : locale, steps: p.c.steps, faqs: p.c.faqs });
 // Blog's UnitConverter keys: data-storage-converter reads the `data` category.
 // 2026-11-20: English per-value pages ("170 cm in feet", "70 kg in pounds") hang off these two tools.
 const valueLinks = locale !== 'en' ? null
@@ -27,7 +34,22 @@ const valueLinks = locale !== 'en' ? null
   : null;
 const category = slug === 'data-storage-converter' ? 'data' : slug.replace('-converter', '');
 ---
-<Layout title={p.title} description={p.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
+{de ? (
+<Layout title={p.title} description={p.description} locale="en" languageTag="de-DE" ogLocale="de_DE" availableLocales={allLocales} canonicalURL={url} shellOverride={deShell} homeURL="/de/" licenseURL="https://blog.oiyo.net/en/license/" familyTitle="OIYO-Websites">
+  <ToolShell title={p.title} description={p.description}>
+    {slug === 'percent-converter' ? <PercentConverter client:load locale="de" />
+      : slug === 'fraction-converter' ? <FractionConverter client:load locale="de" />
+      : slug === 'scientific-notation-converter' ? <ScientificNotationConverter client:load locale="de" />
+      : slug === 'angle-converter' ? <AngleConverter client:load locale="de" />
+      : slug === 'universal-converter' ? <UniversalConverter client:load locale="de" />
+      : <UnitConverter client:load locale="de" category={category} />}
+    <UtilityArticle c={p.c} />
+    <RelatedLinkList title="Weitere Umrechner" links={deLinks} locale="en" />
+  </ToolShell>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>
+) : (
+<Layout title={p.title} description={p.description} locale={locale} availableLocales={allLocales} canonicalURL={url}>
   <ToolShell title={p.title} description={p.description}>
     {slug === 'percent-converter' ? <PercentConverter client:load locale={locale} />
       : slug === 'fraction-converter' ? <FractionConverter client:load locale={locale} />
@@ -44,7 +66,8 @@ const category = slug === 'data-storage-converter' ? 'data' : slug.replace('-con
       </section>
     )}
     <UtilityArticle c={p.c} />
-    <RelatedUtilities locale={locale} current={slug} group={slug === 'universal-converter' ? 'dev' : 'units'} />
+    <RelatedUtilities locale={locale as Locale} current={slug} group={slug === 'universal-converter' ? 'dev' : 'units'} />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </Layout>
+)}

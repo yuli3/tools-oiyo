@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 // ── i18n labels ───────────────────────────────────────────────────────────────
 interface Labels {
@@ -29,7 +29,7 @@ interface Labels {
   invalid: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Universal Converter",
     subtitle: "Developer-friendly converters for text, number bases, binary, and dates.",
@@ -54,6 +54,31 @@ const LABELS: Record<Locale, Labels> = {
     romanInput: "Date",
     romanResult: "Roman numerals",
     invalid: "Invalid input",
+  },
+  de: {
+    title: "Universal-Umrechner",
+    subtitle: "Umrechner für Entwickler: Text, Zahlensysteme, Binär und Datum.",
+    tabs: { ascii: "Text", base: "Basis", binary: "Binär", roman: "Römisch" },
+    asciiTitle: "Text → Binär & Hex",
+    asciiInput: "Text",
+    asciiPlaceholder: "Beliebigen Text eingeben …",
+    asciiBinary: "Binär",
+    asciiHex: "Hexadezimal",
+    baseTitle: "Zahlensystem umrechnen",
+    baseInput: "Wert",
+    basePlaceholder: "Zahl eingeben",
+    fromBase: "Von Basis",
+    toBase: "Zu Basis",
+    binaryTitle: "Binär → Dezimal, Hex & Text",
+    binaryInput: "Binär",
+    binaryPlaceholder: "Binärzahl eingeben (z. B. 01001000) …",
+    binaryDecimal: "Dezimal",
+    binaryHex: "Hexadezimal",
+    binaryText: "ASCII-Text",
+    romanTitle: "Datum → Römische Zahlen",
+    romanInput: "Datum",
+    romanResult: "Römische Zahlen",
+    invalid: "Ungültige Eingabe",
   },
   ko: {
     title: "통합 변환기",
@@ -239,7 +264,7 @@ function dateToRoman(iso: string): string | null {
 const BASE_OPTIONS = [2, 8, 10, 16];
 
 interface Props {
-  locale: Locale;
+  locale: ToolLocale;
 }
 
 export default function UniversalConverter({ locale }: Props) {

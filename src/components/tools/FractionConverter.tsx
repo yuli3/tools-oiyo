@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 interface Labels {
   title: string;
@@ -18,7 +18,7 @@ interface Labels {
   fraction: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Fraction Converter",
     subtitle: "Convert fractions, decimals, and percentages with reduced fractions.",
@@ -33,6 +33,21 @@ const LABELS: Record<Locale, Labels> = {
     decimal: "Decimal",
     percent: "Percent",
     fraction: "Fraction",
+  },
+  de: {
+    title: "Bruchrechner",
+    subtitle: "Brüche, Dezimalzahlen und Prozent umrechnen, mit gekürztem Bruch.",
+    fractionTitle: "Bruch in Dezimalzahl und Prozent",
+    numeratorLabel: "Zähler",
+    denominatorLabel: "Nenner",
+    decimalTitle: "Dezimalzahl in gekürzten Bruch",
+    decimalLabel: "Dezimalzahl",
+    placeholder: "Zahl eingeben",
+    invalid: "Gültige Zahlen eingeben",
+    simplified: "Gekürzter Bruch",
+    decimal: "Dezimalzahl",
+    percent: "Prozent",
+    fraction: "Bruch",
   },
   ko: {
     title: "분수 변환기",
@@ -126,7 +141,7 @@ function fmt(n: number): string {
   return Number(n.toFixed(10)).toLocaleString(undefined, { maximumFractionDigits: 10 });
 }
 
-export default function FractionConverter({ locale }: { locale: Locale }) {
+export default function FractionConverter({ locale }: { locale: ToolLocale }) {
   const t = LABELS[locale] ?? LABELS.en;
   const [numerator, setNumerator] = useState("");
   const [denominator, setDenominator] = useState("");

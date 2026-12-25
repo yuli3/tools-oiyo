@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 interface Labels {
   title: string;
@@ -15,7 +15,7 @@ interface Labels {
   result: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Scientific Notation Converter",
     subtitle: "Convert regular numbers to a × 10^n notation and back.",
@@ -27,6 +27,18 @@ const LABELS: Record<Locale, Labels> = {
     placeholder: "Enter a number",
     invalid: "Enter valid numbers",
     result: "Result",
+  },
+  de: {
+    title: "Wissenschaftliche Schreibweise umrechnen",
+    subtitle: "Zahlen in die Form a × 10^n umwandeln und zurück.",
+    normalTitle: "Zahl in wissenschaftliche Schreibweise",
+    normalLabel: "Normale Zahl",
+    sciTitle: "Wissenschaftliche Schreibweise in Zahl",
+    mantissaLabel: "Koeffizient (a)",
+    exponentLabel: "Exponent (n)",
+    placeholder: "Zahl eingeben",
+    invalid: "Gültige Zahlen eingeben",
+    result: "Ergebnis",
   },
   ko: {
     title: "과학적 표기법 변환기",
@@ -105,7 +117,7 @@ function fmt(n: number): string {
   return Number(n.toPrecision(12)).toLocaleString(undefined, { maximumFractionDigits: 12 });
 }
 
-export default function ScientificNotationConverter({ locale }: { locale: Locale }) {
+export default function ScientificNotationConverter({ locale }: { locale: ToolLocale }) {
   const t = LABELS[locale] ?? LABELS.en;
   const [normal, setNormal] = useState("");
   const [mantissa, setMantissa] = useState("");
