@@ -36,7 +36,7 @@ export default function RentCredit() {
   if (r.overLimit) reasons.push(`1년에 낸 월세가 ${limitText}을 넘어서 ${limitText}까지만 계산했어요.`);
   if (y2027) reasons.push("2027년 1월 1일부터 낸 월세는 한도가 1,000만 원에서 1,400만 원으로 늘어요(조세특례제한법 제95조의2, 2026-12-22 공포). 2026년에 낸 월세(2027년 1월 연말정산)는 1,000만 원 그대로예요.");
   if (y2027 && input.youth && input.incomeType === "wage" && r.rate === 0.17 && input.income > RENT_CREDIT.high.wage) reasons.push("청년 근로자는 2027~2029년에 낸 월세를 총급여 8,000만 원 이하면 17%로 공제해요. 청년 나이 기준은 시행령으로 정해요.");
-  if (est && est.actual < r.total) reasons.push(`계산식으로는 ${roughWon(r.total)}이지만, 이 연봉이면 1년 세금이 약 ${roughWon(est.taxBefore)}이라 그보다 많이 돌려받지 못하고 표준세액공제 13만 원도 빠져서 실제로는 약 ${roughWon(est.actual)}이 줄어요(1인 가구·4대보험만 넣은 어림).`);
+  if (est && est.actual < r.total) reasons.push(`계산식으로는 ${roughWon(r.total)}이지만, 이 연봉이면 1년 세금이 약 ${roughWon(est.taxBefore)}이라 그보다 많이 돌려받지 못하고 표준세액공제 13만 원도 빠져서 실제로는 약 ${roughWon(est.actual)}이 줄어요(1인 가구·4대보험만 넣은 어림${y2027 ? ", 2027년 세율·공제는 2026년 기준으로 셈" : ""}).`);
   else if (est) reasons.push("표준세액공제 13만 원 대신 받는 것까지 따졌어요(1인 가구·4대보험만 넣은 어림).");
   if (r.limitedByTax) reasons.push("낼 세금보다 공제가 커서 낼 세금만큼만 줄어요(남는 몫은 돌려주지 않아요).");
   reasons.push("지방소득세(소득세의 10%)도 같이 줄어서 그만큼 더 돌려받아요.");
@@ -63,7 +63,7 @@ export default function RentCredit() {
           <NumberField label="올해 월세를 낸 달" value={input.months} onChange={(v) => edit({ months: Math.min(12, Math.max(0, Math.round(v))) })} suffix="개월" />
         </div>
         {y2027 && input.incomeType === "wage" && (
-          <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={input.youth === true} onChange={(e) => edit({ youth: e.target.checked })} />청년 근로자예요(2027~2029년 낸 월세는 총급여 8,000만 원 이하면 17%, 나이 기준은 시행령으로 정해요)</label>
+          <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={input.youth === true} onChange={(e) => edit({ youth: e.target.checked })} />청년 근로자예요(2027~2029년 낸 월세는 총급여 8,000만 원 이하·종합소득금액 7,000만 원 이하면 17%, 나이 기준은 시행령으로 정해요)</label>
         )}
         {!easy && (
           <MoneyField label="다른 세액공제 뒤 남은 산출세액(모르면 비워 두세요)" value={input.taxBeforeCredit ?? 0} onChange={(v) => edit({ taxBeforeCredit: v > 0 ? v : undefined })} hint="비우면 월급 기준 연말정산으로 어림해요" />
