@@ -84,7 +84,7 @@ export function youthBenefitsFlow(x: YouthFlowInput) {
 
   // 4) 청년미래적금
   const monthly = Math.min(YOUTH_SAVINGS.monthlyMax, clamp(x.savingsMonthly));
-  const cls = classifyYouthSavings({ work: x.work ?? "otherEmployee", pay: salary, revenue: 0, household: x.household ?? "upTo150" });
+  const cls = classifyYouthSavings({ work: x.work ?? (x.smeYouth ? "smeEmployee" : "otherEmployee"), pay: salary, revenue: 0, household: x.household ?? "upTo150" });
   const ageOk = x.age >= 19 && x.age <= 34;
   const savingsKind = ageOk ? cls.kind : "ineligible";
   const sav = savingsKind === "ineligible" || monthly <= 0 ? null : youthFutureSavings({ monthly, annualRate: YOUTH_SAVINGS.baseRate + (cls.lowIncomeBonus ? YOUTH_SAVINGS.lowIncomeBonusRate : 0), kind: savingsKind });
@@ -107,7 +107,7 @@ export function youthBenefitsFlow(x: YouthFlowInput) {
   const steps = [
     { id: "sme", when: "회사에 입사한 다음 달 말일까지", what: "중소기업 취업자 소득세 감면 신청서를 회사에 내요. 늦었으면 5년 안에 홈택스 경정청구로 돌려받아요.", law: "조세특례제한법 제30조 · 시행령 제27조 · 국세기본법 제45조의2", show: x.smeYouth },
     { id: "rent-support", when: "복지로·주민센터 신청 기간 안", what: "청년월세 지원을 신청해요. 지자체가 소득·재산을 심사하고 다음 달부터 매달 들어와요.", law: "국토교통부 청년월세 지원 2026", show: rentSupportState !== "no" },
-    { id: "rent-credit", when: "다음 해 1월 연말정산(놓치면 5월)", what: "임대차계약서 사본과 월세 이체 내역을 회사에 내요. 주민등록 주소가 그 집이어야 해요.", law: "조세특례제한법 제95조의2", show: rentCreditState !== "no" },
+    { id: "rent-credit", when: "다음 해 1월 연말정산(놓치면 5월)", what: "임대차계약서 사본과 월세 이체 내역을 회사에 내요. 주민등록 주소가 그 집이어야 해요.", law: "조세특례제한법 제95조의2", show: rentCreditState === "check" || (rentCreditState === "ok" && rentCreditActual > 0) },
     { id: "savings", when: "은행 앱 가입 기간", what: "청년미래적금을 신청해요. 가입 심사 뒤 매달 정부기여금이 쌓여요.", law: "금융위원회 청년미래적금", show: savingsState === "ok" },
   ].filter((s) => s.show);
 

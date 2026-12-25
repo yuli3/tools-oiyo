@@ -17,7 +17,7 @@ const BADGE: Record<FlowState, { text: string; cls: string }> = {
   check: { text: "확인 필요", cls: "bg-warning/15 text-foreground ring-1 ring-warning/40" },
   no: { text: "해당 없음", cls: "bg-muted text-muted-foreground ring-1 ring-border" },
 };
-const Badge = ({ s }: { s: FlowState }) => <span className={`ml-2 rounded px-1.5 py-0.5 text-xs font-medium ${BADGE[s].cls}`}>{BADGE[s].text}</span>;
+const Badge = ({ s, text }: { s: FlowState; text?: string }) => <span className={`ml-2 rounded px-1.5 py-0.5 text-xs font-medium ${BADGE[s].cls}`}>{text ?? BADGE[s].text}</span>;
 const SEG = [
   { key: "sme", label: "중소기업 감면", cls: "bg-primary" },
   { key: "rentCredit", label: "월세 세액공제", cls: "bg-primary/60" },
@@ -83,7 +83,7 @@ export default function YouthBenefitsFlow() {
           <MoneyField label="월세" value={rent} onChange={(v) => { setRent(v); touch(); }} quick={[50_000, 100_000]} />
           <MoneyField label="청년미래적금에 매달 넣을 돈 (최대 50만 원)" value={saving} onChange={(v) => { setSaving(v); touch(); }} quick={[100_000, 500_000]} />
         </div>
-        {check("중소기업에 다니고, 입사할 때 만 34세 이하였어요 (소득세 90% 감면)", sme, setSme)}
+        {check("중소기업에 다니고, 입사할 때 만 34세 이하였어요 (군 복무 기간은 최대 6년까지 빼고 셈, 소득세 90% 감면)", sme, setSme)}
         {check("무주택 세대주이고 집이 85㎡ 이하이거나 기준시가 4억 원 이하예요 (월세 세액공제)", eligible, setEligible)}
         {check("부모님과 따로 살고 내 집이 없어요 (청년월세 지원)", apart, setApart)}
         {expert && (
@@ -137,7 +137,7 @@ export default function YouthBenefitsFlow() {
               <a className="inline-block py-1 text-primary underline underline-offset-4" href="/ko/sme-youth-income-tax-reduction-calculator/">감면 자세히</a>
             </li>
             <li>
-              <p className="font-semibold">2 월세 세액공제<Badge s={r.rentCredit.state === "ok" && r.rentCredit.actual === 0 ? "no" : r.rentCredit.state} /></p>
+              <p className="font-semibold">2 월세 세액공제{r.rentCredit.state === "ok" && r.rentCredit.actual === 0 ? <Badge s="check" text={r.sme.on && r.rentCredit.alone > 0 ? "0원 (감면이 먼저 적용)" : "0원 (낼 세금 없음)"} /> : <Badge s={r.rentCredit.state} />}</p>
               <p>{r.rentCredit.state === "no" ? "월세가 없거나 연봉 8천만 원을 넘어요." : <>실제로 줄어드는 세금 <span className="font-semibold tabular-nums">{won(r.rentCredit.actual)}</span>{r.rentCredit.state === "check" && " — 요건 칸을 표시하면 합계에 넣어요."}</>}</p>
               {expert && r.rentCredit.state !== "no" && <p className="text-xs text-muted-foreground">공제 대상 월세 {won(r.rentCredit.rentBase)}(청년월세 지원 몫 뺌) × 12, {r.rentCredit.year}년분. 감면 없이 월세 공제만 받으면 {won(r.rentCredit.alone)}.</p>}
               <a className="inline-block py-1 text-primary underline underline-offset-4" href="/ko/monthly-rent-tax-credit-calculator/">월세 세액공제 자세히</a>

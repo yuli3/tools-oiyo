@@ -53,3 +53,9 @@ test("월세 요건을 확인하지 않으면 공제는 '확인 필요'로 합�
   assert.equal(r.rentCredit.state, "check");
   assert.equal(r.yearly.rentCredit, 0);
 });
+
+test("중소기업 감면 대상이면 적금 직장 기본값도 중소기업 재직, 공제 0원이면 신청 단계 숨김", () => {
+  const r = youthBenefitsFlow({ ...base, salary: 30_000_000, smeYouth: true });
+  assert.equal(r.savings.kind, "preferred"); // 중소기업 재직 + 총급여 3,600만 이하 + 가구 150% 이하
+  assert.equal(r.steps.some((s) => s.id === "rent-credit"), false);
+});
