@@ -468,6 +468,33 @@ export const DEMOS = {
       "내 숫자로 1분이면 끝. 오이요 퇴직소득세 계산기를 검색해 보세요.",
     ],
   },
+  // 기안서 8번(12-25): 깔기(추가 납부) → 착각(망했다) → 반전(뗀 세금 칸이 어림값이었다). 숫자는 화면에서 읽은 그대로.
+  thirteenth: {
+    no: 28,
+    path: "/ko/year-end-settlement-calculator/",
+    name: "연말정산 계산기",
+    hook: ["13월의 월급인 줄 알았는데", "계산기에 넣었더니", "<b>추가 납부?!</b>"],
+    fills: [
+      { label: "1년 연봉(식대 같은 비과세는 빼고)", text: "4000만", caption: "연봉 4천만 원" },
+    ],
+    shows: [
+      { text: "연말정산으로 약", caption: "더 내야 한대요… 망했다", hold: 3.0 },
+      { text: "회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)", exact: true, caption: "그런데 이 칸, 연봉으로 어림한 값이었어요", hold: 2.8 },
+      { fill: { label: "회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)", text: "1515000" }, text: "연말정산으로 약", caption: "원천징수영수증의 진짜 숫자를 넣으면", hold: 1.2 },
+      { text: "연말정산으로 약", caption: "돌려받는 쪽으로 뒤집혔어요", hold: 3.2 },
+    ],
+    outroNote: "연봉 4,000만 원·매달 120%로 뗀 경우 예시 · 추정 · 2026년 귀속",
+    comment: "뗀 세금은 원천징수영수증 「기납부세액」에서 확인해요",
+    narration: [
+      "13월의 월급인 줄 알았는데, 계산기에 넣었더니 추가 납부?",
+      "연봉 4천만 원을 넣어 볼게요.",
+      "더 내야 한대요. 망했다 싶죠?",
+      "그런데 이 칸, 회사가 뗀 세금을 연봉으로 어림한 값이었어요.",
+      "원천징수영수증에 적힌 진짜 숫자를 넣으면,",
+      "돌려받는 쪽으로 뒤집혔어요.",
+      "내 숫자로 1분이면 끝. 오이요 연말정산 계산기를 검색해 보세요.",
+    ],
+  },
   aikit: {
     no: 21,
     path: "/ko/tax-office-ai-kit/",
@@ -560,10 +587,10 @@ async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
   scene("hook");
   await snap(2.4);
 
-  for (const f of demo.fills) {
+  // 칸 하나를 사람 속도로 채운다(fills와 shows[].fill이 같이 쓴다).
+  const type = async (f) => {
     const box = page.getByLabel(f.label, { exact: !f.loose }).first();
     await center(box);
-    scene("step", f.caption);
     await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` }, hf);
     await snap(0.5);
     await box.click();
@@ -581,10 +608,17 @@ async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
     await box.evaluate((el) => el.blur()); // Tab은 다음 칸에 초점 테두리를 남겨 헷갈린다
     await page.waitForTimeout(250);
     await snap(0.7);
+  };
+
+  for (const f of demo.fills) {
+    scene("step", f.caption);
+    await type(f);
   }
 
   for (const s of demo.shows) {
     scene("step", s.caption);
+    // 결과를 한 번 보여 준 뒤 칸을 고쳐 결과가 뒤집히는 이야기(깔기→반전)에 쓴다.
+    if (s.fill) await type({ ...s.fill, caption: s.caption });
     if (s.tap) {
       const btn = page.getByRole("button", { name: s.tap, exact: true }).first();
       await center(btn);
