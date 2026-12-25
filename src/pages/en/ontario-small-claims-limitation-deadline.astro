@@ -1,0 +1,46 @@
+---
+// Small claims and limitation, bundle C (2026-12-25). Engine: lib/world-claims-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ClaimsDeadline';
+const c = {
+  "introTitle": "When is it too late to sue in Ontario?",
+  "intro": "Under Ontario's Limitations Act, 2002 you usually have 2 years from the day you discovered the claim. No claim can start more than 15 years after the act or omission. Small Claims Court hears claims up to $50,000.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Basic period",
+      "body": "2nd anniversary of the day the claim was discovered (s. 4)."
+    },
+    {
+      "title": "Ultimate period",
+      "body": "15th anniversary of the act or omission (s. 15)."
+    },
+    {
+      "title": "Court",
+      "body": "Small Claims Court up to $50,000 (O. Reg. 626/00); appeals to the Divisional Court only over $5,000."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the amount and when you discovered the claim.",
+    "In detailed mode, add the date of the act for the 15-year limit.",
+    "Read the last day to start."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What counts as discovering it?",
+      "answer": "The day you knew, or reasonably should have known, about the loss, who caused it and that a proceeding was the right remedy (s. 5)."
+    },
+    {
+      "question": "Do other provinces use the same rules?",
+      "answer": "No. This page covers Ontario only."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["Ontario e-Laws — O. Reg. 626/00, Small Claims Court jurisdiction and appeal limit", "https://www.ontario.ca/laws/regulation/000626"], ["Ontario e-Laws — Limitations Act, 2002", "https://www.ontario.ca/laws/statute/02l24"]];
+---
+<DebtReliefPage slug="ontario-small-claims-limitation-deadline" c={c} sources={sources} sourcesTitle="Sources" checked="Ontario e-Laws checked 2026-12-25">
+  <T client:load tool="on" />
+</DebtReliefPage>

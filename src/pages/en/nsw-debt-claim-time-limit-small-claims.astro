@@ -1,0 +1,46 @@
+---
+// Small claims and limitation, bundle C (2026-12-25). Engine: lib/world-claims-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ClaimsDeadline';
+const c = {
+  "introTitle": "How long do you have to recover a debt in NSW?",
+  "intro": "You have six years to start a court case to recover a debt, counted from the latest of when the money became owed, the last repayment and the last written acknowledgement. The Local Court's Small Claims Division hears claims up to $20,000 and the General Division up to $100,000.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Time limit",
+      "body": "6 years from the latest of: money owed, last repayment, last written acknowledgement (Legal Aid NSW)."
+    },
+    {
+      "title": "Small Claims Division",
+      "body": "Claims up to $20,000."
+    },
+    {
+      "title": "General Division",
+      "body": "Claims over $20,000 up to $100,000."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the amount and the date the money became owed.",
+    "In detailed mode, add the last repayment and written acknowledgement.",
+    "Read the deadline and the court division."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does a part payment restart the clock?",
+      "answer": "Yes, the six years run from the last repayment."
+    },
+    {
+      "question": "Does this apply to personal injury?",
+      "answer": "No. Other kinds of claims have different limits."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["Local Court of NSW — Civil jurisdiction", "https://localcourt.nsw.gov.au/about-us/jurisdictions0/civil-jurisdiction.html"], ["Legal Aid NSW — Before you make a claim for an unpaid debt", "https://www.legalaid.nsw.gov.au/my-problem-is-about/my-money/making-a-claim/before-you-make-a-claim-for-an-unpaid-debt"]];
+---
+<DebtReliefPage slug="nsw-debt-claim-time-limit-small-claims" c={c} sources={sources} sourcesTitle="Sources" checked="Local Court of NSW checked 2026-12-25">
+  <T client:load tool="nsw" />
+</DebtReliefPage>

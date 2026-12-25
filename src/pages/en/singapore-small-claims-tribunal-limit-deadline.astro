@@ -1,0 +1,46 @@
+---
+// Small claims and limitation, bundle C (2026-12-25). Engine: lib/world-claims-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ClaimsDeadline';
+const c = {
+  "introTitle": "Can you take it to the Small Claims Tribunals?",
+  "intro": "The Small Claims Tribunals hear claims up to $20,000, or up to $30,000 if both sides sign a Memorandum of Consent. You must file within 2 years of the event the claim is about, and the claim must be one of the listed kinds.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Limit",
+      "body": "$20,000; $30,000 with a Memorandum of Consent signed by both parties."
+    },
+    {
+      "title": "Time limit",
+      "body": "2 years from the date of the event that gives rise to the claim."
+    },
+    {
+      "title": "Claim types",
+      "body": "Sale of goods, provision of services, residential tenancy up to 2 years, property damage (not motor vehicles or neighbours), unfair practices, motor vehicle deposit refunds and some statutory claims."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the amount and the date of the event.",
+    "Tick consent if both sides will sign it.",
+    "Read the deadline and whether the Tribunals can hear it."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Can I split a big claim to fit?",
+      "answer": "No. Claims over the limit go to the civil courts; you can choose to give up the amount above the limit."
+    },
+    {
+      "question": "What about a dispute with a neighbour?",
+      "answer": "Neighbour disputes go to the Community Disputes Resolution Tribunals, not the Small Claims Tribunals."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["Singapore Courts — Cases eligible for a small claim", "https://judiciary.gov.sg/civil/cases-eligible-small-claim"]];
+---
+<DebtReliefPage slug="singapore-small-claims-tribunal-limit-deadline" c={c} sources={sources} sourcesTitle="Sources" checked="Singapore Courts checked 2026-12-25">
+  <T client:load tool="sg" />
+</DebtReliefPage>
