@@ -1,0 +1,50 @@
+---
+// Vehicle tax batch 1, UK (2026-12-25). Engine: lib/world-car-tax-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/UkVehicleTax';
+const c = {
+  "introTitle": "How much is the car tax on my car?",
+  "intro": "For cars first registered on or after 1 April 2017, the first payment of Vehicle Excise Duty depends on CO2 emissions: from £10 at 0 g/km to £5,690 above 255 g/km (diesels that do not meet RDE2 pay one band higher). From the second payment every car pays £200 a year, plus a £440 expensive car supplement for 5 years if the list price was over £40,000 (£50,000 for electric cars registered from 1 April 2025).",
+  "formulaTitle": "Rates from 1 April 2026",
+  "formulas": [
+    {
+      "title": "First payment",
+      "body": "By CO2 band: 0 g/km £10, 1–50 £115, 51–75 £135, 76–90 £280, 91–100 £365, 101–110 £405, 111–130 £455, 131–150 £560, 151–170 £1,410, 171–190 £2,270, 191–225 £3,420, 226–255 £4,850, over 255 £5,690."
+    },
+    {
+      "title": "Standard rate",
+      "body": "£200 a year from the second payment (£210 in 12 monthly Direct Debits)."
+    },
+    {
+      "title": "Expensive car supplement",
+      "body": "£440 a year for 5 years from the second payment, list price over £40,000 (electric: over £50,000, registered from 1 April 2025)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Pick the fuel and enter the CO2 figure from the V5C log book.",
+    "Enter the list price when new.",
+    "See the first payment, the yearly rate and whether the supplement applies."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "My car is older than April 2017",
+      "answer": "Older cars use the previous CO2 bands, which this calculator does not cover."
+    },
+    {
+      "question": "Do electric cars pay now?",
+      "answer": "Yes, since 1 April 2025 electric cars pay the £200 standard rate, and the supplement above £50,000 if registered from that date."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only. Check the exact amount on GOV.UK with your registration number."
+};
+const sources: [string, string][] = [["GOV.UK — Vehicle tax rates: cars registered on or after 1 April 2017", "https://www.gov.uk/vehicle-tax-rate-tables/cars-registered-on-or-after-1-april-2017"], ["DVLA — V149 rates of vehicle tax, April 2026", "https://assets.publishing.service.gov.uk/media/69a83810dcb774b435560510/v149-rates-of-vehicle-tax-for-cars-motorcycles-light-goods-vehicles-and-private-light-goods-vehicles-april-2026.pdf"]];
+---
+<DebtReliefPage slug="uk-car-tax-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="GOV.UK checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
