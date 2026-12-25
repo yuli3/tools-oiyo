@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "Wie viel BAföG muss ich zurückzahlen?",
+  "intro": "Beim Studierenden-BAföG ist meist die Hälfte ein zinsloses Darlehen. Zurückgezahlt werden höchstens 10.010 €, in der Regel 130 € im Monat, vierteljährlich abgebucht. Die Rückzahlung beginnt fünf Jahre nach dem Ende der Förderungshöchstdauer.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Obergrenze",
+      "body": "Höchstens 10.010 € vom Darlehensteil."
+    },
+    {
+      "title": "Rate",
+      "body": "130 € im Monat, 390 € pro Quartal."
+    },
+    {
+      "title": "Beginn und Erlass",
+      "body": "Fünf Jahre nach Ende der Förderungshöchstdauer. Bei geringem Einkommen Freistellung; mit kleineren Raten nach 77 Raten schuldenfrei."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Erhaltenen Darlehensteil eingeben.",
+    "Jahr eingeben, in dem die Förderungshöchstdauer endete.",
+    "Rückzahlungsbetrag, Raten und Beginn ablesen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Wer schickt den Rückzahlungsbescheid?",
+      "answer": "Das Bundesverwaltungsamt, etwa ein halbes Jahr vor der ersten Rate."
+    },
+    {
+      "question": "Gibt es Rabatt bei vorzeitiger Rückzahlung?",
+      "answer": "Ja, einen Nachlass gibt es auf Antrag beim Bundesverwaltungsamt."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Rechtsberatung. Maßgeblich ist der Bescheid des Bundesverwaltungsamts."
+};
+const sources: [string, string][] = [["Deutsches Studierendenwerk — FAQ BAföG (01/2026)", "https://www.studierendenwerke.de/fileadmin/user_upload/FAQ_BAfoeG_01-2026.pdf"]];
+---
+<DeToolPage slug="bafoeg-rueckzahlung-rechner" c={c} sources={sources} checked="Deutsches Studierendenwerk am 2026-12-25 geprüft">
+  <T client:load tool="de-bafoeg" />
+</DeToolPage>

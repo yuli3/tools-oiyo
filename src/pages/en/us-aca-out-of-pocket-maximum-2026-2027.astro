@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "Most you can pay for covered care in 2026 and 2027",
+  "intro": "Marketplace health plans cap what you pay for covered in-network care in a year. For 2026 the out-of-pocket maximum is at most $10,600 for one person and $21,200 for a family; for 2027 it is $12,000 and $24,000. After you reach it, the plan pays 100% of covered essential health benefits.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "2026",
+      "body": "$10,600 individual, $21,200 family."
+    },
+    {
+      "title": "2027",
+      "body": "$12,000 individual, $24,000 family."
+    },
+    {
+      "title": "What counts",
+      "body": "Deductibles, copayments and coinsurance for covered in-network care. Premiums and out-of-network care do not count."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter what you expect to pay in deductibles, copays and coinsurance.",
+    "Tick family plan or plan year 2027 if they apply.",
+    "See where the limit stops your costs."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Can my plan's limit be lower?",
+      "answer": "Yes. These are the highest limits allowed; many plans set a lower one. Check your plan's Summary of Benefits and Coverage."
+    },
+    {
+      "question": "Do job-based plans follow the same limit?",
+      "answer": "Most non-grandfathered plans must keep in-network cost sharing within this limit too."
+    }
+  ],
+  "disclaimer": "General information only. Your plan documents decide what you pay."
+};
+const sources: [string, string][] = [["HealthCare.gov — Out-of-pocket maximum/limit", "https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/"]];
+---
+<DebtReliefPage slug="us-aca-out-of-pocket-maximum-2026-2027" c={c} sources={sources} sourcesTitle="Sources" checked="HealthCare.gov checked 2026-12-25">
+  <T client:load tool="us-aca" />
+</DebtReliefPage>
