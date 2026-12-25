@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "How much home sale gain is tax free?",
+  "intro": "If you owned and lived in your main home for at least 2 of the 5 years before the sale, you can exclude up to $250,000 of gain, or $500,000 on a joint return. You can't use the exclusion if you used it on another home in the 2 years before.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Gain",
+      "body": "Sale price − selling costs − adjusted basis."
+    },
+    {
+      "title": "Exclusion",
+      "body": "$250,000, or $500,000 married filing jointly."
+    },
+    {
+      "title": "Tests",
+      "body": "Owned 24 months and used 24 months in the 5 years before the sale; no exclusion in the prior 2 years."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the sale price, basis and selling costs.",
+    "Tick the tests you meet.",
+    "Read the taxable part."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What if I don't meet 2 years?",
+      "answer": "A partial exclusion can apply after a move for work, health or unforeseen events; see IRS Publication 523."
+    },
+    {
+      "question": "Do I report the sale?",
+      "answer": "Yes if you get Form 1099-S or can't exclude all the gain: Form 8949 and Schedule D."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice."
+};
+const sources: [string, string][] = [["IRS — Topic no. 701, Sale of your home", "https://www.irs.gov/taxtopics/tc701"], ["IRS — Publication 523, Selling Your Home", "https://www.irs.gov/publications/p523"]];
+---
+<DebtReliefPage slug="us-home-sale-capital-gains-exclusion" c={c} sources={sources} sourcesTitle="Sources" checked="IRS checked 2026-12-25">
+  <T client:load tool="us-sale" />
+</DebtReliefPage>

@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Mortgage payment and the 4.5× loan-to-income line",
+  "intro": "Work out the monthly payment on a repayment mortgage and your loan to income ratio. Loans of 4.5 times income or more count as high LTI: across the market only 15% of new mortgages may be like this. From 28 October 2026 that limit applies to the market as a whole rather than to each lender.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Payment",
+      "body": "Level monthly repayment over the term at the rate you enter."
+    },
+    {
+      "title": "High LTI",
+      "body": "Loan ≥ 4.5 × gross income (joint income for two borrowers)."
+    },
+    {
+      "title": "Flow limit",
+      "body": "15% of all new regulated mortgages, measured across the market from 28 October 2026."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the loan, your income, the rate and the term.",
+    "Read the monthly payment and your LTI.",
+    "Compare interest with the loan."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Will a lender refuse me at 4.5×?",
+      "answer": "Not automatically. High-LTI loans are limited in total, so fewer lenders offer them and their own affordability test still applies."
+    },
+    {
+      "question": "Does this include fees and insurance?",
+      "answer": "No. Arrangement fees and insurance come on top."
+    }
+  ],
+  "disclaimer": "General information only. Your lender decides what you can borrow."
+};
+const sources: [string, string][] = [["Bank of England PRA — PS19/26 High loan to income lending (Oct 2026)", "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement"]];
+---
+<DebtReliefPage slug="uk-mortgage-loan-to-income-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Bank of England checked 2026-12-25">
+  <T client:load tool="uk" />
+</DebtReliefPage>

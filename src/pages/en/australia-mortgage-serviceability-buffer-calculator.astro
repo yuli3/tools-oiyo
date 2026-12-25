@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Home loan repayment and APRA's 3-point buffer",
+  "intro": "Banks must check that you could still repay if the rate were at least 3 percentage points higher. They may also write only 20% of new loans at a debt-to-income ratio of 6 or more. See your repayment at your rate and at the test rate.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Repayment",
+      "body": "Monthly principal and interest over the term."
+    },
+    {
+      "title": "Buffer",
+      "body": "Test rate = your rate + 3 percentage points."
+    },
+    {
+      "title": "DTI limit",
+      "body": "Up to 20% of new owner-occupied and investment loans at DTI ≥ 6."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the loan, rate, term and income.",
+    "Add other debts in expert mode.",
+    "Compare the two monthly amounts."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is the buffer the same at every bank?",
+      "answer": "3 points is APRA's minimum; banks can use more and add their own expense checks."
+    },
+    {
+      "question": "Does DTI 6 mean no loan?",
+      "answer": "No, but those loans are capped across each bank's lending."
+    }
+  ],
+  "disclaimer": "General information only. Your lender decides what you can borrow."
+};
+const sources: [string, string][] = [["APRA — Update on APRA's macroprudential settings (November 2026)", "https://apra.gov.au/news-and-publications/update-apras-macroprudential-settings-november-2026"]];
+---
+<DebtReliefPage slug="australia-mortgage-serviceability-buffer-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="APRA checked 2026-12-25">
+  <T client:load tool="au" />
+</DebtReliefPage>

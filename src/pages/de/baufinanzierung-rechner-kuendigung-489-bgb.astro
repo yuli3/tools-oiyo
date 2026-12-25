@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Baufinanzierung: Monatsrate und Kündigungsrecht nach § 489 BGB",
+  "intro": "Berechnen Sie die Monatsrate eines Annuitätendarlehens und sehen Sie, wann Sie ohne Vorfälligkeitsentschädigung kündigen können: zum Ende der Sollzinsbindung mit einem Monat Frist und in jedem Fall zehn Jahre nach vollständiger Auszahlung mit sechs Monaten Frist.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Rate",
+      "body": "Gleichbleibende Monatsrate über die Laufzeit zum eingegebenen Sollzins."
+    },
+    {
+      "title": "Ende der Zinsbindung",
+      "body": "Kündigung mit einem Monat Frist zum Ende der Bindung (§ 489 Abs. 1 Nr. 1 BGB)."
+    },
+    {
+      "title": "Nach 10 Jahren",
+      "body": "Kündigung mit sechs Monaten Frist, 10 Jahre nach vollständigem Empfang (§ 489 Abs. 1 Nr. 2 BGB)."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Darlehen, Zins, Laufzeit und Zinsbindung eingeben.",
+    "Monatsrate und Zinsen ablesen.",
+    "Kündigungsmöglichkeiten prüfen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was ist mit Sondertilgungen?",
+      "answer": "Sie hängen vom Vertrag ab und sind hier nicht berechnet."
+    },
+    {
+      "question": "Gilt das auch für variable Zinsen?",
+      "answer": "Darlehen mit veränderlichem Zins kann man jederzeit mit drei Monaten Frist kündigen (§ 489 Abs. 2 BGB); hier nicht berechnet."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Rechts- oder Finanzberatung."
+};
+const sources: [string, string][] = [["§ 489 BGB — Ordentliches Kündigungsrecht des Darlehensnehmers", "https://www.gesetze-im-internet.de/bgb/__489.html"]];
+---
+<DeToolPage slug="baufinanzierung-rechner-kuendigung-489-bgb" c={c} sources={sources} checked="gesetze-im-internet.de am 2026-12-25 geprüft">
+  <T client:load tool="de" />
+</DeToolPage>
