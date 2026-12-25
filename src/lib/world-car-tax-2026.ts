@@ -1,4 +1,4 @@
-// Vehicle tax (2026-12-25): batch 1 UK VED (cars from 1 April 2017); batch 2 Germany Kfz-Steuer; batch 3 Japan 自動車税種別割 and Singapore road tax (below).
+// Vehicle tax (2026-12-25): batch 1 UK VED (cars from 1 April 2017); batch 2 Germany Kfz-Steuer; batch 3 Japan 自動車税種別割 and Singapore road tax; batch 4 Taiwan 使用牌照稅 (below).
 // Values: GOV.UK "Vehicle tax rates: cars registered on or after 1 April 2017" and DVLA V149 (rates from 1 April 2026).
 export const CAR_TAX_AS_OF = "2026-12-25";
 type Tone = "good" | "warn" | "info";
@@ -142,4 +142,39 @@ export function sgRoadTax(x: { fuel: SgFuel; engineCc?: number; powerKw?: number
     { tone: "warn", text: "Diesel cars also pay a special tax, and rebates announced for a year are not included. Check the amount on OneMotoring before paying.", cite: SG_CITE },
   ];
   return { asOf: CAR_TAX_AS_OF, roadTax6, surchargePct, surcharge6, afc, sixMonthly, yearly: r2c(sixMonthly * 2), items };
+}
+
+// Batch 4 (2026-12-25): Taiwan 使用牌照稅, private passenger cars (自用小客車). Values: 財政部稅務入口網 使用牌照稅稅額表 (元/年) and 電動車免稅期間.
+const TW_CITE = "財政部稅務入口網 使用牌照稅（自用小客車稅額、電動車免稅、開徵期間）";
+const TW_RATES: readonly [number, number][] = [[500, 1620], [600, 2160], [1200, 4320], [1800, 7120], [2400, 11230], [3000, 15210], [4200, 28220], [5400, 46170], [6600, 69690], [7800, 117000], [Infinity, 151200]];
+export type TwFuel = "gasoline" | "electric";
+const ntd = (v: number) => `${v.toLocaleString("zh-TW")}元`;
+
+/** 自用小客車全年使用牌照稅 (cc = 汽缸總排氣量). Electric cars are exempt through 2030-12-31 (民國119年12月31日). */
+export function twVehicleLicenseTax(x: { fuel: TwFuel; cc?: number; year?: number }) {
+  const year = Math.round(Number(x.year) || 2027);
+  if (x.fuel === "electric") {
+    const exempt = year <= 2030;
+    return {
+      asOf: CAR_TAX_AS_OF, yearly: exempt ? 0 : null, exempt, band: null,
+      items: [
+        exempt
+          ? { tone: "good" as const, text: "電動車使用牌照稅免徵至民國119年（2030年）12月31日，目前全年應納0元。", cite: TW_CITE }
+          : { tone: "warn" as const, text: "電動車免稅期間至民國119年（2030年）12月31日，之後的稅額尚未公告，本工具不計算。", cite: TW_CITE },
+      ],
+    };
+  }
+  const cc = z(x.cc);
+  const i = TW_RATES.findIndex(([max]) => cc <= max);
+  const [max, tax] = TW_RATES[i];
+  const min = i === 0 ? 0 : TW_RATES[i - 1][0] + 1;
+  const band = max === Infinity ? `${min.toLocaleString("zh-TW")} cc以上` : `${min.toLocaleString("zh-TW")}–${max.toLocaleString("zh-TW")} cc`;
+  return {
+    asOf: CAR_TAX_AS_OF, yearly: tax, exempt: false, band,
+    items: [
+      { tone: "info" as const, text: `自用小客車 ${band}：使用牌照稅全年 ${ntd(tax)}。`, cite: TW_CITE },
+      { tone: "info" as const, text: "每年4月1日至4月30日開徵（全年一次繳納）。", cite: TW_CITE },
+      { tone: "warn" as const, text: "這是全年稅額。年中新領牌照、過戶、報停或身障免稅等情形，依地方稅務局通知為準；燃料費由交通部另行徵收，不含在內。", cite: TW_CITE },
+    ],
+  };
 }

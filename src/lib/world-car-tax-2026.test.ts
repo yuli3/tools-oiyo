@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax } from './world-car-tax-2026.ts';
+import { ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax, twVehicleLicenseTax } from './world-car-tax-2026.ts';
 
 test('UK VED from April 2026', () => {
   const a = ukVehicleTax({ co2: 120, fuel: 'petrol', listPrice: 30000, registered: '2026-05-01' });
@@ -54,4 +54,14 @@ test('Singapore road tax (LTA formulas)', () => {
   // 12 full years: 30 % surcharge
   assert.equal(sgRoadTax({ fuel: 'petrol', engineCc: 1598, ageYears: 12 }).surchargePct, 30);
   assert.equal(sgRoadTax({ fuel: 'petrol', engineCc: 1598, ageYears: 20 }).surchargePct, 50);
+});
+
+test('Taiwan 使用牌照稅 private cars', () => {
+  assert.equal(twVehicleLicenseTax({ fuel: 'gasoline', cc: 1798 }).yearly, 7120);
+  assert.equal(twVehicleLicenseTax({ fuel: 'gasoline', cc: 1800 }).yearly, 7120);
+  assert.equal(twVehicleLicenseTax({ fuel: 'gasoline', cc: 1801 }).yearly, 11230);
+  assert.equal(twVehicleLicenseTax({ fuel: 'gasoline', cc: 500 }).yearly, 1620);
+  assert.equal(twVehicleLicenseTax({ fuel: 'gasoline', cc: 8000 }).yearly, 151200);
+  assert.equal(twVehicleLicenseTax({ fuel: 'electric', year: 2027 }).yearly, 0);
+  assert.equal(twVehicleLicenseTax({ fuel: 'electric', year: 2031 }).yearly, null);
 });
