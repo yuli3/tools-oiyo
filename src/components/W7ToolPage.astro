@@ -26,15 +26,26 @@ import UnitPriceCalculator from './tools/UnitPriceCalculator';
 import FuelEfficiencyCalculator from './tools/FuelEfficiencyCalculator';
 import BasicCalculator from './tools/BasicCalculator';
 import WordCounterTool from './tools/WordCounterTool';
-import { locales, type Locale } from '../lib/i18n';
+import { locales, type Locale, type ToolLocale } from '../lib/i18n';
+import RelatedLinkList from './RelatedLinkList.astro';
+import { unitPageSlugs } from '../data/unit-pages';
+import { unitPagesDe } from '../data/unit-pages-de';
+import { w7DeSlugs, w7PagesDe, type W7DeSlug } from '../data/w7-pages-de';
 import { utilityJsonLd } from '../lib/utility-jsonld';
 import { SIMPLE_DETAIL, SIMPLE_TOOLS, SIMPLE_UI, SIMPLE_COPY, simpleHref } from '../data/simple-calculators';
 import { w7Pages, w7TimeSlugs, type W7Slug } from '../data/w7-pages';
-interface Props { slug: W7Slug; locale: Locale }
-const { slug, locale } = Astro.props;
-const p = w7Pages[slug][locale];
-const url = `https://tools.oiyo.net/${locale}/${slug}/`;
-const schema = utilityJsonLd({ name: p.title, description: p.description, url, locale, steps: p.c.steps, faqs: p.c.faqs });
+interface Props { slug: W7Slug; locale: ToolLocale }
+const { slug, locale: rawLocale } = Astro.props;
+// 2026-12-25: German edition for five tools (w7-pages-de.ts). German shell text on the English frame, like DeToolPage.
+const de = rawLocale === 'de';
+const hasDe = (w7DeSlugs as readonly string[]).includes(slug);
+const locale: Locale = de ? 'en' : (rawLocale as Locale);
+const p = de ? w7PagesDe[slug as W7DeSlug] : w7Pages[slug][locale];
+const allLocales: ToolLocale[] = hasDe ? [...locales, 'de'] : [...locales];
+const deShell = { all: 'Werkzeuge auf Deutsch', related: 'Weitere Werkzeuge', language: 'Sprache', license: 'Lizenz (Englisch)', note: 'Eingaben bleiben im Browser. Die Website verwendet Besuchsstatistiken und Werbung.' };
+const deLinks = [...w7DeSlugs.filter((s) => s !== slug).map((s) => ({ href: `/de/${s}/`, label: w7PagesDe[s].title.split(' — ')[0] })), ...unitPageSlugs.slice(0, 6).map((s) => ({ href: `/de/${s}/`, label: unitPagesDe[s].title.split(' — ')[0] }))];
+const url = `https://tools.oiyo.net/${rawLocale}/${slug}/`;
+const schema = utilityJsonLd({ name: p.title, description: p.description, url, locale: de ? 'de-DE' : locale, steps: p.c.steps, faqs: p.c.faqs });
 // Blog shipped dutch-pay and word-counter UI in Korean and English only.
 const koEn = locale === 'ko' ? 'ko' : 'en';
 // 2026-11-21: Black Friday cart page (coupons, tax, shipping) for the five non-Korean locales.
@@ -43,7 +54,21 @@ const bfLink: Record<Locale, string> = { ko: '', en: 'Black Friday cart: stacked
 const simple = SIMPLE_TOOLS.find((t) => SIMPLE_DETAIL[t] === slug);
 const group = (w7TimeSlugs as readonly string[]).includes(slug) ? 'time' : slug === 'word-counter' ? 'dev' : 'calc';
 ---
-<Layout title={p.title} description={p.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
+{de ? (
+<Layout title={p.title} description={p.description} locale="en" languageTag="de-DE" ogLocale="de_DE" availableLocales={allLocales} canonicalURL={url} shellOverride={deShell} homeURL="/de/" licenseURL="https://blog.oiyo.net/en/license/" familyTitle="OIYO-Websites">
+  <ToolShell title={p.title} description={p.description}>
+    {slug === 'date-calculator' ? <DateCalculator client:load locale="de" />
+      : slug === 'dday-counter' ? <DdayCounter client:load locale="de" />
+      : slug === 'hours-calculator' ? <HoursCalculator client:load locale="de" />
+      : slug === 'ratio-calculator' ? <RatioCalculator client:load locale="de" />
+      : <BasicCalculator client:load locale="de" />}
+    <UtilityArticle c={p.c} />
+    <RelatedLinkList title="Weitere Rechner" links={deLinks} locale="en" />
+  </ToolShell>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>
+) : (
+<Layout title={p.title} description={p.description} locale={locale} availableLocales={allLocales} canonicalURL={url}>
   <ToolShell title={p.title} description={p.description}>
     {simple && <a slot="meta" href={simpleHref(locale, simple)} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">🔍 {SIMPLE_UI[locale].brand}: {SIMPLE_COPY[locale][simple].name}</a>}
     {slug === 'date-calculator' ? <DateCalculator client:load locale={locale} />
@@ -74,3 +99,4 @@ const group = (w7TimeSlugs as readonly string[]).includes(slug) ? 'time' : slug 
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </Layout>
+)}

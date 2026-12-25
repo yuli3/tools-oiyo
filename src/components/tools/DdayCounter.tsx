@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 import { localIsoDate } from "../../lib/local-date";
 
 interface DdayEvent {
@@ -21,7 +21,7 @@ interface Labels {
   namePlaceholder: string;
 }
 
-const L: Record<Locale, Labels> = {
+const L: Record<ToolLocale, Labels> = {
   ko: {
     title: "D-Day 카운터",
     addEvent: "이벤트 추가",
@@ -45,6 +45,18 @@ const L: Record<Locale, Labels> = {
     today: "Today!",
     maxReached: "You can add up to 10 events.",
     namePlaceholder: "e.g. Birthday, Exam, Trip...",
+  },
+  de: {
+    title: "Countdown-Zähler",
+    addEvent: "Termin hinzufügen",
+    eventName: "Name des Termins",
+    eventDate: "Zieldatum",
+    addBtn: "Hinzufügen",
+    empty: "Noch keine Termine",
+    deleteBtn: "Löschen",
+    today: "Heute!",
+    maxReached: "Sie können bis zu 10 Termine anlegen.",
+    namePlaceholder: "z. B. Geburtstag, Prüfung, Reise …",
   },
   ja: {
     title: "Dデイカウンター",
@@ -130,7 +142,7 @@ function getMsUntilMidnight(targetStr: string): number {
 
 interface CardProps {
   event: DdayEvent;
-  locale: Locale;
+  locale: ToolLocale;
   onDelete: (id: string) => void;
 }
 
@@ -203,7 +215,7 @@ const DdayCard: React.FC<CardProps> = ({ event, locale, onDelete }) => {
   );
 };
 
-const DdayCounter: React.FC<{ locale?: Locale }> = ({ locale = "en" }) => {
+const DdayCounter: React.FC<{ locale?: ToolLocale }> = ({ locale = "en" }) => {
   const t = L[locale] ?? L.en;
 
   const [events, setEvents] = useState<DdayEvent[]>([]);
