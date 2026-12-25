@@ -3,6 +3,8 @@
 //   - 장면 사이: 오른쪽으로 닦이는 전환 0.9초(레지스트리 directional-wipe 응용) + 느린 확대
 //   - 자막: 아래쪽 알약. 내레이션이 있으면 낱말이 말 속도로 진해지고(caption-pill-karaoke 응용), 없으면 줄째로 나타남
 //   - 소리: 합성 배경음 + (있으면) 내레이션, 말할 때 배경음 0.32배로 덕킹, 마지막에 -14 LUFS로 맞춤
+//     bgm(곡 파일)·장면 sfx 를 주면 합성음 대신 그것을 쓴다(2026-12-25, company-brain projects/social/sound-design.md:
+//     음악은 Flow·유튜브 오디오 보관함, 효과음은 녹음 소리). 음원 파일은 공개 저장소에 두지 않으므로 경로만 받는다.
 // 질문 카드(hook)·끝 카드(outro) 장면에는 아래 자막을 띄우지 않는다(카드 글을 가리던 문제, 12-22 시험).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -42,10 +44,12 @@ export function wordTimes(text, start, seconds) {
 }
 
 /**
- * scenes: [{ kind: "hook"|"step"|"outro", frames: [[pngPath, seconds], ...], caption: "자막(HTML 없이)", voice?: wavPath, line?: "내레이션 글" }]
+ * scenes: [{ kind: "hook"|"step"|"outro", frames: [[pngPath, seconds], ...], caption: "자막(HTML 없이)", voice?: wavPath, line?: "내레이션 글",
+ *            sfx?: [{ file: wavPath, at: 장면 시작 기준 초(음수면 전환 중), volume?: 0~1 }] }]
+ * bgm: 배경곡 파일(없으면 bedScript 합성음). 장면 전체 길이에 맞춰 자르고, 짧으면 되풀이한다.
  * 내레이션이 있으면 장면 길이는 max(사진 길이 합, 내레이션 + 0.5초). 늘어난 시간은 장면 마지막 사진이 채운다.
  */
-export function compose({ id, no, scenes, workDir, bedScript, fontFile, out, crf = 24, python = "python3", seed = 10 }) {
+export function compose({ id, no, scenes, workDir, bedScript, fontFile, out, crf = 24, python = "python3", seed = 10, bgm = null }) {
   ensureHyperframes();
   const proj = join(workDir, "hf");
   rmSync(proj, { recursive: true, force: true });
@@ -58,7 +62,8 @@ export function compose({ id, no, scenes, workDir, bedScript, fontFile, out, crf
   const plan = scenes.map((sc, i) => {
     const pics = sc.frames.reduce((a, [, s]) => a + s, 0);
     const vo = sc.voice ? wavSeconds(sc.voice) : 0;
-    const len = Math.max(pics, vo ? vo + 0.5 : 0);
+    // 마지막 장면은 말이 끝난 뒤 1.2초를 더 둔다: 배경음 페이드가 말꼬리와 겹치면 끝이 뚝 끊겨 들린다(12-25 #28 tail 6.3dB).
+    const len = Math.max(pics, vo ? vo + (i === scenes.length - 1 ? 1.2 : 0.5) : 0);
     const start = t;
     t += len;
     const vStart = start + (i === 0 ? 0.25 : 0.35);
@@ -82,7 +87,11 @@ export function compose({ id, no, scenes, workDir, bedScript, fontFile, out, crf
 
   // 소리
   const bed = join(proj, "assets/bed.wav");
-  execFileSync(python, [bedScript, bed, "--seconds", String(total), "--seed", String(seed)], { stdio: "ignore" });
+  if (bgm) {
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-stream_loop", "-1", "-i", bgm, "-t", String(total), "-ar", "48000", "-ac", "2", bed]);
+  } else {
+    execFileSync(python, [bedScript, bed, "--seconds", String(total), "--seed", String(seed)], { stdio: "ignore" });
+  }
   const voiced = plan.filter((p) => p.voice);
   const audio = voiced.map((p) => {
     const name = `v${p.i}.wav`;
@@ -94,6 +103,12 @@ export function compose({ id, no, scenes, workDir, bedScript, fontFile, out, crf
     pts.push({ t: r2(Math.max(0, p.vStart - 0.25)), v: 1 }, { t: r2(p.vStart), v: DUCK }, { t: r2(p.vStart + p.vo), v: DUCK }, { t: r2(p.vStart + p.vo + 0.3), v: 1 });
   }
   const automation = voiced.length ? ` data-automation="${esc(JSON.stringify({ version: 1, lanes: [{ target: "volume", points: pts }] }))}"` : "";
+  plan.forEach((p) => (p.sfx || []).forEach((fx, k) => {
+    const name = `fx${p.i}-${k}.wav`;
+    copyFileSync(fx.file, join(proj, "assets", name));
+    const at = r2(Math.max(0, p.start + fx.at));
+    audio.push(`<audio id="fx${p.i}-${k}" src="assets/${name}" data-start="${at}" data-duration="${r2(Math.min(wavSeconds(fx.file), total - at))}" data-track-index="${13 + (k % 3)}" data-volume="${fx.volume ?? 0.5}"></audio>`);
+  }));
   audio.push(`<audio id="bed" src="assets/bed.wav" data-start="0" data-duration="${total}" data-track-index="12" data-volume="0.8" data-fade-out="0.8" data-audio-group="music"${automation}></audio>`);
 
   const caps = plan
@@ -183,7 +198,9 @@ tl.seek(0);
   const raw = join(workDir, `${id}.raw.mp4`);
   execFileSync(join(here, "node_modules/.bin/hyperframes"), ["render", proj, "-o", raw, "--crf", String(crf), "--quiet"], { stdio: "inherit", env });
   // 쇼츠 권장 크기(-14 LUFS). 화면은 다시 인코딩하지 않는다.
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]);
+  // 효과음 같은 짧은 소리는 loudnorm 한 번으로는 피크가 -1 dBTP를 넘는다(12-25 #28: -0.9) → 리미터로 -2.5 dBFS에서 막는다.
+  // loudnorm(동적)이 배경음 페이드를 도로 키우므로 끝 1.5초 페이드는 맨 마지막에 건다.
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", `loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.75:level=false,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5`, "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]);
   rmSync(raw, { force: true });
   return { out, total, name: basename(out) };
 }
