@@ -68,7 +68,7 @@ export default function QuitCalendar() {
   try {
     r = quitCalendar({ start, last, monthlyWage: wage, involuntary: inv, age50OrDisabled: over50, age55: over55, insuredYears: useIns ? ins : undefined, unusedLeaveDays: leaveDays });
   } catch (e) {
-    err = (e as Error).message === "order" ? "마지막 근무일이 입사일보다 앞서요." : "날짜와 월급을 확인해 주세요.";
+    err = (e as Error).message === "order" ? "마지막 근무일이 입사일보다 앞서요." : (e as Error).message === "date" ? "있는 날짜인지 확인해 주세요." : "월급을 확인해 주세요.";
   }
   const download = () => {
     if (!r) return;

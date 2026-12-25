@@ -45,5 +45,12 @@ test("자진 퇴사면 구직급여 날짜를 넣지 않고, 월 중간 상실�
 
 test("잘못된 입력은 막아요", () => {
   assert.throws(() => quitCalendar({ start: "2026-05-01", last: "2026-04-01", monthlyWage: 3e6, involuntary: true }));
+  assert.throws(() => quitCalendar({ start: "2025-01-01", last: "2026-02-30", monthlyWage: 3e6, involuntary: true }), /date/);
   assert.throws(() => quitCalendar({ start: "2026-5-1", last: "2026-06-01", monthlyWage: 3e6, involuntary: true }));
+});
+
+test("이전 직장을 합쳐 1년이 넘으면 임의계속가입 마감도 보여 줘요", () => {
+  const r = quitCalendar({ start: "2026-06-01", last: "2026-12-31", monthlyWage: 3e6, involuntary: true, insuredYears: 1.5 });
+  assert.equal(r.continueInsurance.eligible, true);
+  assert.equal(day(r, "continue"), "2027-04-10");
 });

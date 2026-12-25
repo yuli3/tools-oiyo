@@ -86,7 +86,8 @@ function insuranceMonthlyEmployee(monthlyWage: number, payMonth: string) {
 }
 
 export function quitCalendar(x: QuitCalendarInput) {
-  if (!RE.test(x.start) || !RE.test(x.last)) throw new Error("date");
+  const real = (v: string) => RE.test(v) && iso(utc(v)) === v; // 2026-02-30 같은 없는 날짜 막기
+  if (!real(x.start) || !real(x.last)) throw new Error("date");
   if (utc(x.last) < utc(x.start)) throw new Error("order");
   if (!(x.monthlyWage > 0) || x.monthlyWage > 1e9) throw new Error("monthlyWage");
   const hours = Math.min(8, Math.max(1, x.hoursPerDay ?? 8));
@@ -124,7 +125,8 @@ export function quitCalendar(x: QuitCalendarInput) {
   const firstDue = monthDay(qy, firstRegionMonth0 + 1, 10); // 그 달 보험료 → 다음 달 10일
   const [fy, fm] = firstDue.split("-").map(Number);
   const continueDeadline = monthDay(fy, fm - 1 + 2, 10);
-  const continueEligible = tenureDays >= 365; // 18개월 중 통산 1년: 이 회사만 보면 1년 이상
+  // 18개월 중 직장가입 통산 1년: 이 회사 1년 이상, 또는 이전 직장을 합친 기간이 1년 이상(어림, 공백이 18개월 안이어야 해요)
+  const continueEligible = tenureDays >= 365 || (x.insuredYears != null && x.insuredYears >= 1);
 
   const lastYear = Number(x.last.slice(0, 4));
   const mayDeadline = iso(krTaxDeadlineUTC(new Date(Date.UTC(lastYear + 1, 4, 31))).getTime());
@@ -147,7 +149,7 @@ export function quitCalendar(x: QuitCalendarInput) {
   }
   events.push(ev("may", mayDeadline, "tax", `${lastYear}년 소득 종합소득세 확정신고 마감`, "퇴사할 때 회사가 정산한 뒤 카드·의료비·월세 공제를 못 넣었으면 이때 넣어요. 같은 해 다시 취업하면 새 회사 연말정산에 합쳐요.", "소득세법 제70조 · 제137조"));
   if (severanceEligible) {
-    events.push(ev("severance-limit", periodEnd(quitDay, 36), "limit", "퇴직금 청구 시효 끝", "못 받았으면 이 날 전에 고용노동부 진정이나 소송을 해요.", "근로자퇴직급여 보장법 제10조"));
+    events.push(ev("severance-limit", periodEnd(quitDay, 36), "limit", "퇴직금 청구 시효 끝", "못 받았으면 이 날 전에 고용노동부 진정이나 소송을 해요. 퇴직일을 첫날로 세어 넉넉하게 하루 일찍 잡았어요.", "근로자퇴직급여 보장법 제10조"));
   }
   events.sort((a, b) => a.day - b.day);
 
