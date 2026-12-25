@@ -1,4 +1,4 @@
-// Childhood vaccination schedules (2026-12-25): UK, Australia, Singapore routine schedules.
+// Childhood vaccination schedules (2026-12-25): UK, Australia, Singapore routine schedules; France (batch 3, below).
 // Values: UKHSA "Complete routine immunisation schedule from 1 September 2026" (GOV.UK);
 // Australian Government "National Immunisation Program Schedule" current from June 2026 (health.gov.au);
 // Singapore CDA "National Childhood Immunisation Schedule" updated 12 October 2026.
@@ -109,6 +109,33 @@ export function sgVaccinationSchedule(x: { birthDate: string; today?: string }) 
     { tone: "info", text: "Annual influenza vaccination is recommended for all children from 6 months to under 5 years.", cite: SG_CITE },
     { tone: "warn", text: "Primary 5 and Secondary 1 and 2 doses (Tdap-IPV, HPV for girls, MMR catch-up) are given through the Health Promotion Board school programme.", cite: SG_CITE },
     { tone: "warn", text: "Babies of HBsAg-positive mothers get hepatitis B dose 2 at 1 month; PPSV23 and extra doses for medical conditions are not listed. Ask a doctor about subsidies. General information, not medical advice.", cite: SG_CITE },
+  ];
+  return { asOf: VACCINES_AS_OF, birthDate: birth, today, rows, next, items };
+}
+
+// Batch 3 (2026-12-25): France calendrier vaccinal, nourrissons et enfants (Santé.fr, publié le 03/05/2026, mis à jour le 30/10/2026)
+// and Service-Public actualité A15642 (29 avril 2026) on méningocoques B and ACWY becoming obligatory for children born from 1 January 2023.
+const FR_CITE = "Santé.fr, Vaccination : nourrissons et enfants (calendrier 2026) ; Service-Public, 29 avril 2026";
+export const FR_SCHEDULE: readonly Row[] = [
+  { id: "2m", age: "2 mois", due: { months: 2 }, vaccines: ["Hexavalent DTCaP-Hib-HepB (1re dose)", "Pneumocoque (1re dose)", "Rotavirus (recommandé)"] },
+  { id: "3m", age: "3 mois", due: { months: 3 }, vaccines: ["Méningocoque B (1re dose)"] },
+  { id: "4m", age: "4 mois", due: { months: 4 }, vaccines: ["Hexavalent (2e dose)", "Pneumocoque (2e dose)", "Rotavirus (recommandé)"] },
+  { id: "5m", age: "5 mois", due: { months: 5 }, vaccines: ["Méningocoque B (2e dose)"] },
+  { id: "6m", age: "6 mois", due: { months: 6 }, vaccines: ["Méningocoques ACWY (1re dose)"] },
+  { id: "11m", age: "11 mois", due: { months: 11 }, vaccines: ["Hexavalent (rappel)", "Pneumocoque (rappel)"] },
+  { id: "12m", age: "12 mois", due: { months: 12 }, vaccines: ["ROR (1re dose)", "Méningocoque B (rappel)", "Méningocoques ACWY (rappel)"] },
+  { id: "16m", age: "16 à 18 mois", due: { months: 16 }, vaccines: ["ROR (2e dose)"] },
+  { id: "6y", age: "6 ans", due: { months: 72 }, vaccines: ["DTCaP (rappel)"] },
+];
+
+/** France, calendrier vaccinal des nourrissons et enfants (2026), jusqu'à 6 ans. Texte en français. */
+export function frVaccinationSchedule(x: { birthDate: string; today?: string }) {
+  const { birth, today, rows, next } = build(FR_SCHEDULE, x);
+  const items: VItem[] = [
+    { tone: "info", text: next ? `Prochain rendez-vous : ${next.age}, à partir du ${next.dueFrom} : ${next.vaccines.join(", ")}.` : "Tous les rendez-vous du calendrier jusqu'à 6 ans sont passés ; vérifiez le carnet de santé avec votre médecin.", cite: FR_CITE },
+    { tone: "info", text: "Les méningocoques B et ACWY sont obligatoires pour les enfants nés à partir du 1er janvier 2023, avec un rattrapage prévu de 2 à 4 ans révolus.", cite: FR_CITE },
+    { tone: "info", text: "Bronchiolite (VRS) : si la mère n'a pas été vaccinée pendant la grossesse, des anticorps monoclonaux sont recommandés après la naissance.", cite: FR_CITE },
+    { tone: "warn", text: "Les vaccins de l'adolescence (11 à 14 ans) et ceux réservés à certains enfants (grippe, hépatite A, BCG selon le risque) ne sont pas listés. Information générale, pas un avis médical.", cite: FR_CITE },
   ];
   return { asOf: VACCINES_AS_OF, birthDate: birth, today, rows, next, items };
 }
