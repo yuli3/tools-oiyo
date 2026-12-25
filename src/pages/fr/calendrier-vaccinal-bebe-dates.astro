@@ -1,0 +1,58 @@
+---
+// Vaccination schedules batch 3, France (2026-12-25). Engine: lib/world-vaccines-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/CountryVaccines';
+const c = {
+  "introTitle": "Quand faire chaque vaccin de mon bébé ?",
+  "intro": "Le calendrier vaccinal prévoit des rendez-vous à 2, 3, 4, 5, 6, 11 et 12 mois, puis entre 16 et 18 mois et à 6 ans. Les méningocoques B et ACWY sont obligatoires pour les enfants nés à partir du 1er janvier 2023. Indiquez la date de naissance pour voir la date de chaque rendez-vous.",
+  "formulaTitle": "Calendrier des nourrissons et enfants (2026)",
+  "formulas": [
+    {
+      "title": "2 et 4 mois",
+      "body": "Hexavalent (diphtérie, tétanos, coqueluche, polio, Hib, hépatite B), pneumocoque ; rotavirus recommandé."
+    },
+    {
+      "title": "3 et 5 mois",
+      "body": "Méningocoque B."
+    },
+    {
+      "title": "6 mois",
+      "body": "Méningocoques ACWY."
+    },
+    {
+      "title": "11 et 12 mois",
+      "body": "Rappels hexavalent et pneumocoque à 11 mois ; ROR, rappels méningocoques B et ACWY à 12 mois."
+    },
+    {
+      "title": "16 à 18 mois et 6 ans",
+      "body": "2e dose de ROR, puis rappel DTCaP à 6 ans."
+    }
+  ],
+  "howToTitle": "Comment l'utiliser",
+  "steps": [
+    "Indiquez la date de naissance de votre enfant.",
+    "Lisez le prochain rendez-vous et la date à partir de laquelle il est prévu.",
+    "Prenez rendez-vous chez le médecin, en PMI ou chez la sage-femme."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Et si un vaccin a été oublié ?",
+      "answer": "Un rattrapage est souvent possible ; parlez-en à votre médecin."
+    },
+    {
+      "question": "Les vaccins des 11-14 ans sont-ils listés ?",
+      "answer": "Non, cet outil s'arrête à 6 ans."
+    },
+    {
+      "question": "La date est-elle enregistrée ?",
+      "answer": "Non, elle reste dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale, pas un avis médical. Les vaccins réservés à certains enfants (grippe, hépatite A, BCG selon le risque) ne sont pas listés."
+};
+const sources: [string, string][] = [["Santé.fr — Vaccination : nourrissons et enfants (calendrier vaccinal)", "https://www.sante.fr/vaccination-nourrissons-et-enfants-de-la-naissance-13-ans"], ["Service-Public — Vaccination : ce qui change (29 avril 2026)", "https://www.service-public.gouv.fr/particuliers/actualites/A15642"]];
+---
+<DebtReliefPage slug="calendrier-vaccinal-bebe-dates" c={c} sources={sources} sourcesTitle="Sources" checked="Santé.fr vérifié le 2026-12-25">
+  <T client:load country="fr" />
+</DebtReliefPage>
