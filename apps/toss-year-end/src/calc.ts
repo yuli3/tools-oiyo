@@ -1,4 +1,4 @@
-// 토스 미니앱 「연말정산 미리보기」. 계산식은 새로 적지 않고 tools.oiyo.net 원본을 그대로 불러요.
+// 토스 미니앱 「연말정산 환급계산」. 계산식은 새로 적지 않고 tools.oiyo.net 원본을 그대로 불러요.
 // 원본: src/lib/kr-year-end-2026.ts (2026 귀속 근로소득 연말정산), kr-tax-scenarios.ts (쉬운 입력), kr-year-end-preview-2026.ts (일정)
 import { taxSavingPlan, YEAR_END_AS_OF, YEAR_END_TAX_YEAR, type SavingLeverId } from "../../../src/lib/kr-year-end-2026.ts";
 import { estimateWithheld, yearEndInput, type YearEndLite } from "../../../src/lib/kr-tax-scenarios.ts";

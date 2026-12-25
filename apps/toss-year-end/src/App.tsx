@@ -99,7 +99,7 @@ export default function App() {
   return (
     <main className="page">
       <header className="head">
-        <h1>연말정산 미리보기</h1>
+        <h1>연말정산 환급계산</h1>
         <p>연봉과 쓴 돈만 넣으면 돌려받을지, 더 낼지 바로 보여 드려요.</p>
       </header>
 
