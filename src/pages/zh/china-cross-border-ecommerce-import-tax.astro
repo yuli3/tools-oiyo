@@ -1,0 +1,46 @@
+---
+// China cross-border e-commerce retail import tax, bundle C (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "跨境电商零售进口：要交多少税？",
+  "intro": "在跨境电商平台买进口商品，单次 5,000 元、个人年度 26,000 元以内，关税税率为 0%，进口环节增值税、消费税按法定应纳税额的 70% 征收。单件超过 5,000 元按货物税率全额征税，年度累计超过 26,000 元按一般贸易管理。",
+  "formulaTitle": "使用的规则",
+  "formulas": [
+    {
+      "title": "限值",
+      "body": "单次交易 5,000 元，个人年度 26,000 元（自 2019 年 1 月 1 日起，财关税〔2018〕49号）。"
+    },
+    {
+      "title": "限值内",
+      "body": "关税 0%；增值税、消费税取消免征税额，按法定应纳税额的 70% 征收（财关税〔2016〕18号）。"
+    },
+    {
+      "title": "超出限值",
+      "body": "单件超过 5,000 元：全额征收关税、增值税、消费税；年度超过 26,000 元：按一般贸易管理。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入订单金额（含运费、保险）。",
+    "输入今年已用额度。",
+    "核对增值税率和消费税率，查看税额。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "多数商品是多少？",
+      "answer": "增值税率 13% 的商品，限值内综合税约为货值的 9.1%。"
+    },
+    {
+      "question": "个人行邮物品也一样吗？",
+      "answer": "不一样。这里只算跨境电商零售进口，个人行李和邮递物品适用另外的规定。"
+    }
+  ],
+  "disclaimer": "一般信息，不是海关认定或税务意见。"
+};
+const sources: [string, string][] = [["财政部 — 关于跨境电子商务零售进口税收政策的通知（财关税〔2016〕18号）", "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html"], ["中国政府网 — 关于完善跨境电子商务零售进口税收政策的通知（2018）", "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5440499.htm"]];
+---
+<DebtReliefPage slug="china-cross-border-ecommerce-import-tax" c={c} sources={sources} sourcesTitle="资料来源" checked="财政部、中国政府网 2026-12-25 核对">
+  <T client:load country="cn" />
+</DebtReliefPage>

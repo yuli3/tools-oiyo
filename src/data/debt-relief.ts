@@ -317,6 +317,7 @@ export const debtReliefTools = [
   { locale: 'zh', languageTag: 'zh-CN', ogLocale: 'zh_CN', slug: "china-childcare-subsidy-3600-calculator", title: "育儿补贴计算：3周岁以下每孩每年3600元能领多少", description: "输入孩子出生日期，算出国家育儿补贴可领月数和金额：从2025年1月1日起每孩每年3600元，直至年满3周岁，2025年前出生的按月折算。", jurisdiction: "🇨🇳 中国 · 育儿补贴" },
   { locale: 'zh', languageTag: 'zh-Hant-TW', ogLocale: 'zh_TW', slug: "taiwan-childcare-allowance-calculator", title: "育兒津貼試算：0-6歲每月5,000／6,000／7,000元", description: "依胎次試算未滿6歲育兒津貼：第1胎每月5,000元、第2胎6,000元、第3胎以上7,000元，一年可領多少，依行政院少子女化對策。", jurisdiction: "🇹🇼 臺灣 · 育兒津貼" },
   { locale: 'en', languageTag: 'en-SG', ogLocale: 'en_SG', slug: "singapore-child-support-package-calculator", title: "SG Child Support Package calculator: what your child gets from April 2027", description: "See what the SG Child Support Package pays for your child from April 2027: $2,000 Child Credits a year to age 16, the $10,000 Baby Gift, CDA grant and the $10,000 PSEA top-up at 17.", jurisdiction: "🇸🇬 Singapore · Child support" },
+  { locale: 'zh', languageTag: 'zh-CN', ogLocale: 'zh_CN', slug: "china-cross-border-ecommerce-import-tax", title: "跨境电商零售进口税计算：5000元单次、26000元年度限值", description: "跨境电商买进口商品要交多少税：限值内关税 0%、增值税和消费税按 70% 征收，超过 5,000 元或年度 26,000 元怎么算，依据财政部通知。", jurisdiction: "🇨🇳 中国 · 跨境电商进口" },
 ] as const;
 
 export const debtReliefForLocale = (locale: Locale) => debtReliefTools.filter((t) => t.locale === locale);

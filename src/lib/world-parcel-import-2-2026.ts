@@ -136,3 +136,43 @@ export function sgParcel(x: { value: number; cif?: number; sellerRegistered?: bo
   items.push({ tone: "info", text: "GST rate: 9% since 1 January 2024.", cite: IRAS_CITE });
   return { asOf: PARCEL2_AS_OF, where, gst, items };
 }
+
+// China: cross-border e-commerce retail imports (跨境电商零售进口), added 2026-12-25 (bundle C).
+// 财关税〔2016〕18号 art. 3: within the limits, customs duty 0%; import VAT and consumption tax at 70% of the statutory amount.
+// 财关税〔2018〕49号 (gov.cn): single purchase limit raised to RMB 5,000, yearly personal limit to RMB 26,000, from 2019-01-01;
+// a single item over 5,000 within the yearly limit pays full duty, VAT and consumption tax; over the yearly limit = general trade.
+const CN_CITE = "财关税〔2016〕18号; 财关税〔2018〕49号 (gov.cn)";
+export const CN_SINGLE_LIMIT = 5000;
+export const CN_YEAR_LIMIT = 26000;
+export const CN_RATE_FACTOR = 0.7;
+
+/** China cross-border e-commerce retail import. `value` = price incl. shipping and insurance (RMB). Rates are fractions. */
+export function cnCrossBorder(x: { value: number; boughtThisYear?: number; vatRate?: number; consumptionRate?: number; singleItem?: boolean }) {
+  const v = Math.max(0, x.value || 0);
+  const before = Math.max(0, x.boughtThisYear || 0);
+  const vat = Math.min(0.2, Math.max(0, x.vatRate ?? 0.13));
+  const ct = Math.min(0.6, Math.max(0, x.consumptionRate ?? 0));
+  const consumption = ct > 0 ? v / (1 - ct) * ct : 0;
+  const vatAmount = (v + consumption) * vat;
+  const statutory = consumption + vatAmount;
+  const yearAfter = before + v;
+  const items: PItem[] = [];
+  let where: "limit" | "full" | "general";
+  let tax: number;
+  if (yearAfter > CN_YEAR_LIMIT) {
+    where = "general";
+    tax = 0;
+    items.push({ tone: "warn", text: `本次购买后年度累计 ${yearAfter.toLocaleString("zh-CN")} 元，超过个人年度限值 26,000 元：按一般贸易管理，不适用跨境电商零售进口政策（此处不计算关税）。`, cite: CN_CITE });
+  } else if (v > CN_SINGLE_LIMIT) {
+    where = x.singleItem === false ? "general" : "full";
+    tax = where === "full" ? round2(statutory) : 0;
+    items.push({ tone: "warn", text: x.singleItem === false ? "超过 5,000 元且不止一件商品：不能通过跨境电商零售渠道进口。" : `单件超过 5,000 元：按货物税率全额征收关税（此处不计算）、进口环节增值税和消费税，不含关税约 ${tax.toFixed(2)} 元。`, cite: CN_CITE });
+  } else {
+    where = "limit";
+    tax = round2(statutory * CN_RATE_FACTOR);
+    items.push({ tone: "info", text: `在单次 5,000 元、年度 26,000 元限值内：关税 0%，增值税${ct > 0 ? "和消费税" : ""}按法定应纳税额的 70% 征收，约 ${tax.toFixed(2)} 元。`, cite: CN_CITE });
+  }
+  items.push({ tone: "info", text: `今年累计 ${Math.min(yearAfter, 999_999_999).toLocaleString("zh-CN")} 元 / 年度限值 26,000 元。`, cite: CN_CITE });
+  items.push({ tone: "warn", text: "增值税率（多数商品 13%）和消费税视商品而定，请核对你的商品适用税率。", cite: CN_CITE });
+  return { asOf: PARCEL2_AS_OF, where, tax, yearRemaining: Math.max(0, CN_YEAR_LIMIT - yearAfter), items };
+}
