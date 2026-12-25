@@ -227,7 +227,7 @@ export default function UnlistedShareValuation() {
             </button>
             <button
               type="button"
-              onClick={() => (q < questions.length - 1 ? setQ(q + 1) : resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }))}
+              onClick={() => (q < questions.length - 1 ? setQ(q + 1) : resultRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }))}
               className="ml-auto min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
             >
               {q < questions.length - 1 ? "다음" : "결과 보기"}

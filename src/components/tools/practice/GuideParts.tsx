@@ -35,7 +35,7 @@ export function useAdsAfter(ready: boolean) {
 function useReveal<T extends HTMLElement>(key: number | null) {
   const ref = useRef<T>(null);
   useEffect(() => {
-    if (key !== null) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (key !== null) ref.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [key]);
   return ref;
 }

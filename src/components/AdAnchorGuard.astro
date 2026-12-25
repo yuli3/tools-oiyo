@@ -112,7 +112,7 @@
       if(!cur||!t||!t.matches||!t.matches("input,select,textarea,[contenteditable]"))return;
       setTimeout(function(){
         var r=t.getBoundingClientRect(),limit=(window.visualViewport?visualViewport.height:innerHeight)-cur-8;
-        if(r.bottom>limit)t.scrollIntoView({block:"center",behavior:"smooth"});
+        if(r.bottom>limit)t.scrollIntoView({block:"center",behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
       },60);
     });
   }

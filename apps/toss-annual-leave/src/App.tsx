@@ -71,6 +71,10 @@ export default function App() {
 
   return (
     <main className="app">
+      <header className="head">
+        <h1>연차·수당 계산기</h1>
+        <p>입사일만 넣으면 생긴 연차와 못 쓴 연차의 수당을 보여 드려요.</p>
+      </header>
       <SegmentedControl
         value={s.tab}
         onChange={(v) => set({ tab: v as Tab })}

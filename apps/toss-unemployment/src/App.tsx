@@ -83,7 +83,11 @@ export default function App() {
   });
 
   return (
-    <main className="app">
+    <main className="page">
+      <header className="head">
+        <h1>실업급여 계산기</h1>
+        <p>월급과 가입 기간만 넣으면 받을 실업급여를 바로 보여 드려요.</p>
+      </header>
       <SegmentedControl value={s.tab} onChange={(v) => set({ tab: v as Tab })} alignment="fluid">
         <SegmentedControl.Item value="unemployment">실업급여</SegmentedControl.Item>
         <SegmentedControl.Item value="quit">퇴사 원스톱</SegmentedControl.Item>
@@ -99,17 +103,21 @@ export default function App() {
           <div className="fields">
             <TextField variant="box" label="퇴직 전 월 평균급여 (세전)" labelOption="sustain" inputMode="numeric" suffix="원" value={fmt(s.monthlyWage)} onChange={(e) => set({ monthlyWage: digits(e.target.value) })} />
             <TextField variant="box" label="하루 소정근로시간 (1~8시간)" labelOption="sustain" inputMode="numeric" suffix="시간" value={fmt(s.hoursPerDay)} onChange={(e) => set({ hoursPerDay: digits(e.target.value) })} />
+            <p className="pick">나이</p>
             <SegmentedControl value={s.age50OrDisabled ? "over" : "under"} onChange={(v) => set({ age50OrDisabled: v === "over" })} alignment="fluid">
-              <SegmentedControl.Item value="under">만 50세 미만</SegmentedControl.Item>
-              <SegmentedControl.Item value="over">만 50세 이상·장애인</SegmentedControl.Item>
+              <SegmentedControl.Item value="under">50세 미만</SegmentedControl.Item>
+              <SegmentedControl.Item value="over">50세 이상·장애인</SegmentedControl.Item>
             </SegmentedControl>
+            <p className="pick">고용보험 가입 기간 (년)</p>
+            <div className="narrow">
             <SegmentedControl value={s.period} onChange={(v) => set({ period: v as InsuredPeriod })} alignment="fluid">
-              <SegmentedControl.Item value="p1">1년 미만</SegmentedControl.Item>
-              <SegmentedControl.Item value="p2">1~3년</SegmentedControl.Item>
-              <SegmentedControl.Item value="p3">3~5년</SegmentedControl.Item>
-              <SegmentedControl.Item value="p4">5~10년</SegmentedControl.Item>
-              <SegmentedControl.Item value="p5">10년+</SegmentedControl.Item>
-            </SegmentedControl>
+                <SegmentedControl.Item value="p1">~1</SegmentedControl.Item>
+                <SegmentedControl.Item value="p2">1~3</SegmentedControl.Item>
+                <SegmentedControl.Item value="p3">3~5</SegmentedControl.Item>
+                <SegmentedControl.Item value="p4">5~10</SegmentedControl.Item>
+                <SegmentedControl.Item value="p5">10~</SegmentedControl.Item>
+              </SegmentedControl>
+            </div>
           </div>
           <section className="list">
             <Row label="1일 구직급여액" value={won(ub.daily)} strong />
