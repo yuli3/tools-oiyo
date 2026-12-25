@@ -1,0 +1,46 @@
+---
+// Student loans batch 2 (2026-12-25). Engine: lib/world-student-loan-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/StudentLoan2';
+const c = {
+  "introTitle": "助学贷款毕业后要还多少？",
+  "intro": "全日制本专科学生每人每年最多可借2万元，研究生2.5万元。在读期间利息由财政全额补贴。毕业当年起自付利息，有5年还本宽限期，宽限期内只还利息；还款期限按学制加15年，最长22年、最短6年。利率按5年期LPR减70个基点。",
+  "formulaTitle": "使用的规定",
+  "formulas": [
+    {
+      "title": "额度",
+      "body": "本专科每年不超过20000元，研究生每年不超过25000元（2024年秋季学期起）。"
+    },
+    {
+      "title": "利率",
+      "body": "同期同档次5年期LPR减70个基点。"
+    },
+    {
+      "title": "期限与宽限期",
+      "body": "学制加15年，最长22年、最短6年；毕业后5年还本宽限期，只付利息。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入每年借款和学制。",
+    "输入签合同时的5年期LPR。",
+    "看宽限期内每年利息和之后的月供。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "在读期间要付利息吗？",
+      "answer": "不用，由财政全额补贴。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只留在浏览器里。"
+    }
+  ],
+  "disclaimer": "一般信息，不是金融建议。"
+};
+const sources: [string, string][] = [["财教〔2024〕188号 关于调整完善国家助学贷款有关政策的通知（南方科技大学转载）", "https://osa.sustech.edu.cn/uploads/files/2026/07/08155930_59750.pdf"], ["新华网 手把手教你申请国家助学贷款（2026-07-21）", "https://www.news.cn/politics/20260721/7e9c46cfccc040eda2da39e3c73df08c/c.html"], ["深圳市教育局 2026年生源地信用助学贷款通知（附件）", "https://szeb.sz.gov.cn/attachment/1/1719/1719615/12821913.docx"]];
+---
+<DebtReliefPage slug="china-national-student-loan-repayment-calculator" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-25 核对财政部等通知与新华网">
+  <T client:load country="cn" />
+</DebtReliefPage>
