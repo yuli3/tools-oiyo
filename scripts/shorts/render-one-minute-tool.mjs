@@ -20,6 +20,9 @@
 // --voice-dir: 데모에 narration(장면마다 한 줄: hook, fills…, shows…, outro)이 있으면
 //   <dir>/<id>/<장면번호>.wav 를 내레이션으로 깐다(맥에서 Qwen3-TTS로 만든 것. 클라우드에는 모델이 없다).
 //   `--lines` 를 주면 렌더하지 않고 내레이션 줄 목록(JSON)만 출력한다.
+// --bgm 곡파일 / --sfx-dir 폴더(hf만): 합성 배경음 대신 Flow·보관함 곡, 녹음 효과음을 깐다(2026-12-25, company-brain
+//   projects/social/sound-design.md). 폴더의 whoosh.wav(장면 전환)·click.wav(칸 입력)와 shows[].sfx 이름의 wav를 쓴다.
+//   음원은 저장소에 넣지 않는다(맥 ~/coding/_data/media/sfx/<묶음>/ 에 list.md와 함께).
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -468,6 +471,33 @@ export const DEMOS = {
       "내 숫자로 1분이면 끝. 오이요 퇴직소득세 계산기를 검색해 보세요.",
     ],
   },
+  // 기안서 8번(12-25): 깔기(추가 납부) → 착각(망했다) → 반전(뗀 세금 칸이 어림값이었다). 숫자는 화면에서 읽은 그대로.
+  thirteenth: {
+    no: 28,
+    path: "/ko/year-end-settlement-calculator/",
+    name: "연말정산 계산기",
+    hook: ["13월의 월급인 줄 알았는데", "계산기에 넣었더니", "<b>추가 납부?!</b>"],
+    fills: [
+      { label: "1년 연봉(식대 같은 비과세는 빼고)", text: "4000만", caption: "연봉 4천만 원" },
+    ],
+    shows: [
+      { text: "연말정산으로 약", caption: "더 내야 한대요… 망했다", hold: 3.0, sfx: "fail", sfxAt: 0.5 },
+      { text: "회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)", exact: true, caption: "그런데 이 칸, 연봉으로 어림한 값이었어요", hold: 2.8 },
+      { fill: { label: "회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)", text: "1515000" }, text: "연말정산으로 약", caption: "매달 120%로 뗐다면? 진짜 숫자를 넣으면", hold: 1.2 },
+      { text: "연말정산으로 약", caption: "돌려받는 쪽으로 뒤집혔어요", hold: 3.2, sfx: "success", sfxAt: 0.2 },
+    ],
+    outroNote: "연봉 4,000만 원·매달 120%로 뗀 경우 예시 · 추정 · 2026년 귀속",
+    comment: "뗀 세금은 원천징수영수증 「기납부세액」에서 확인해요",
+    narration: [
+      "13월의 월급인 줄 알았는데, 계산기에 넣었더니 추가 납부?",
+      "연봉 4천만 원을 넣어 볼게요.",
+      "더 내야 한대요. 망했다 싶죠?",
+      "그런데 이 칸, 회사가 뗀 세금을 연봉으로 어림한 값이었어요.",
+      "매달 120%로 떼 왔다면? 원천징수영수증 숫자를 넣으면,",
+      "돌려받는 쪽으로 뒤집혔어요.",
+      "내 숫자로 1분이면 끝. 오이요 연말정산 계산기를 검색해 보세요.",
+    ],
+  },
   aikit: {
     no: 21,
     path: "/ko/tax-office-ai-kit/",
@@ -532,14 +562,14 @@ const center = (loc) => loc.evaluate((el) => {
   window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 300), behavior: "instant" });
 });
 
-async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
+async function render(id, demo, { base, outDir, chromium, engine, voiceDir, bgm, sfxDir }) {
   const hf = engine === "hf";
   const dir = join(outDir, id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const frames = [];
   const scenes = []; // hf: 장면 단위로 사진을 묶는다(전환·자막 단위)
-  const scene = (kind, caption) => scenes.push({ kind, caption, frames: [] });
+  const scene = (kind, caption, fx = []) => scenes.push({ kind, caption, frames: [], fx });
   // Allow reusing an already-cached Chromium binary (e.g. Mac ms-playwright cache) without redownloading (2026-12-18).
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined);
   const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, locale: "ko-KR" });
@@ -560,10 +590,10 @@ async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
   scene("hook");
   await snap(2.4);
 
-  for (const f of demo.fills) {
+  // 칸 하나를 사람 속도로 채운다(fills와 shows[].fill이 같이 쓴다).
+  const type = async (f) => {
     const box = page.getByLabel(f.label, { exact: !f.loose }).first();
     await center(box);
-    scene("step", f.caption);
     await setOverlay(page, { caption: `<small>${tag}</small>${f.caption}` }, hf);
     await snap(0.5);
     await box.click();
@@ -581,10 +611,17 @@ async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
     await box.evaluate((el) => el.blur()); // Tab은 다음 칸에 초점 테두리를 남겨 헷갈린다
     await page.waitForTimeout(250);
     await snap(0.7);
+  };
+
+  for (const f of demo.fills) {
+    scene("step", f.caption, [{ name: "click", at: 0.5 }]); // 칸을 누르는 때(type 의 첫 snap 0.5초 뒤)
+    await type(f);
   }
 
   for (const s of demo.shows) {
-    scene("step", s.caption);
+    scene("step", s.caption, [...(s.fill ? [{ name: "click", at: 0.5 }] : []), ...(s.sfx ? [{ name: s.sfx, at: s.sfxAt ?? 0.4 }] : [])]);
+    // 결과를 한 번 보여 준 뒤 칸을 고쳐 결과가 뒤집히는 이야기(깔기→반전)에 쓴다.
+    if (s.fill) await type({ ...s.fill, caption: s.caption });
     if (s.tap) {
       const btn = page.getByRole("button", { name: s.tap, exact: true }).first();
       await center(btn);
@@ -617,10 +654,13 @@ async function render(id, demo, { base, outDir, chromium, engine, voiceDir }) {
     scenes.forEach((sc, i) => {
       const wav = voiceDir && join(voiceDir, id, `${i}.wav`);
       if (lines[i] && wav && existsSync(wav)) Object.assign(sc, { voice: wav, line: lines[i] });
+      // 효과음은 한 장면에 둘까지: 전환 whoosh(닦임 가운데, 장면 시작 0.45초 전) + 장면 소리 하나.
+      const fx = sfxDir ? [...(i > 0 ? [{ name: "whoosh", at: -0.45, volume: 0.35 }] : []), ...sc.fx.map((f) => ({ volume: 0.4, ...f }))] : [];
+      sc.sfx = fx.map((f) => ({ ...f, file: join(sfxDir, `${f.name}.wav`) })).filter((f) => existsSync(f.file)).slice(0, 2);
     });
     const out = join(outDir, `${id}.mp4`);
     const r = compose({ id, no: demo.no, scenes, workDir: dir, bedScript: join(here, "music-bed.py"),
-      fontFile: join(root, "public/fonts/GowunBatang-ks-400.woff2"), out, python: process.env.PYTHON_BIN || "python3", seed: demo.no + 10 });
+      fontFile: join(root, "public/fonts/GowunBatang-ks-400.woff2"), out, python: process.env.PYTHON_BIN || "python3", seed: demo.no + 10, bgm });
     console.log(out, `${r.total.toFixed(1)}s`, scenes.some((s) => s.voice) ? "voice" : "no-voice");
     return;
   }
@@ -646,6 +686,8 @@ async function main() {
   const base = opt("--base", "http://localhost:4321");
   const engine = opt("--engine", "hf");
   const voiceDir = args.includes("--voice-dir") ? resolve(opt("--voice-dir")) : null;
+  const bgm = args.includes("--bgm") ? resolve(opt("--bgm")) : null;
+  const sfxDir = args.includes("--sfx-dir") ? resolve(opt("--sfx-dir")) : null;
   const outDir = resolve(opt("--out", join(root, ".tmp/shorts/one-minute-tool")));
   const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--") && args[i - 1] !== "--lines"));
   if (args.includes("--lines")) {
@@ -657,7 +699,7 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   for (const id of ids.length ? ids : Object.keys(DEMOS)) {
     if (!DEMOS[id]) throw new Error(`모르는 데모: ${id} (${Object.keys(DEMOS).join(", ")})`);
-    await render(id, DEMOS[id], { base, outDir, chromium, engine, voiceDir });
+    await render(id, DEMOS[id], { base, outDir, chromium, engine, voiceDir, bgm, sfxDir });
   }
 }
 
