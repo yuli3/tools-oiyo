@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잡지로 보기 · 값 장부 2027년 1월호 | OIYO Tools</title>
+<meta name="description" content="2027년 1월에 바뀌는 값(최저시급 10,700원, 기한후신고 가산세 75% 감면, 1월 신고 날짜)을 넘겨 보는 잡지로 정리했어요.">
+<link rel="canonical" href="https://tools.oiyo.net/ko/kr-values-ledger/2027-01/">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap">
+<style>
+:root{
+  --desk:#141a20; --spot:#26313b;
+  --paper:#fbfaf5; --ink:#1d221e; --teal:#17675F; --teal-d:#0f4a44; --red:#b8322a; --navy:#1f3450;
+  --amber:#f6d9a8; --mint:#d9ece7; --lav:#dcdcec; --rose:#f0d2c8; --ice:#e3f1f5;
+  --W:500px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--desk);color:#e6ebef;font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.studio{position:fixed;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 44%,var(--spot) 0%,var(--desk) 72%,#0d1115 100%)}
+.studio::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgb(255 255 255/.02) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.02) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse 80% 75% at 50% 48%,#000 35%,transparent 90%)}
+.top{position:absolute;top:0;left:0;right:0;z-index:40;padding:12px 16px;text-align:center;font:500 13px/20px "Noto Sans KR";color:#cfd8de;background:linear-gradient(#11161bf0 70%,#11161b00)}
+.top b{color:#fff}
+.stage{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5d6a74 #0c1014}
+.area{display:grid;place-items:center;min-width:100%;min-height:100%;padding:56px 14px 78px;width:max-content}
+.shift{transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.book{position:relative;touch-action:pan-x pan-y}
+.book-shadow{position:absolute;inset:3% 0 -2%;background:rgb(0 0 0/.55);filter:blur(22px);transform:translateY(12px);border-radius:8px;transition:clip-path .7s cubic-bezier(.65,0,.35,1)}
+.stack{position:absolute;top:2px;bottom:2px;width:50%;background:#e9e7df;transition:opacity .3s}
+.stack.l{left:0;transform:translateX(-3px);box-shadow:-1px 0 0 #d6d3c9,-2px 0 0 #f4f2ec,-3px 0 0 #c9c6bb,-4px 0 7px rgb(0 0 0/.4)}
+.stack.r{right:0;transform:translateX(3px);box-shadow:1px 0 0 #d6d3c9,2px 0 0 #f4f2ec,3px 0 0 #c9c6bb,4px 0 7px rgb(0 0 0/.4)}
+
+/* pages */
+.pg{position:absolute;top:0;left:0;width:var(--W);height:calc(var(--W) * 1.41026);background:var(--paper);overflow:hidden;container-type:inline-size;transform-origin:0 0;color:var(--ink);display:none}
+.pg::before{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pg::after{content:"";position:absolute;inset:0;z-index:31;pointer-events:none}
+.pg.R::after{background:linear-gradient(90deg,rgb(20 24 30/.26) 0%,rgb(20 24 30/.08) 3.5%,rgb(255 255 255/.14) 8%,rgb(255 255 255/0) 18%,rgb(0 0 0/.03) 97%,rgb(0 0 0/.1) 100%)}
+.pg.L::after{background:linear-gradient(270deg,rgb(20 24 30/.26) 0%,rgb(20 24 30/.08) 3.5%,rgb(255 255 255/.14) 8%,rgb(255 255 255/0) 18%,rgb(0 0 0/.03) 97%,rgb(0 0 0/.1) 100%)}
+.pi{position:absolute;inset:0;font-size:2.36cqw;line-height:1.62}
+.x{position:absolute}
+.rh{top:3.3%;font:700 2.1cqw/1 "Noto Sans KR";color:var(--red);letter-spacing:.02em}
+.rh i{font-style:normal;color:var(--ink);font-weight:300;margin:0 .5em}
+.L .rh{left:7.5%} .R .rh{right:7.5%;text-align:right}
+.folio{bottom:2.6%;font:500 2.2cqw/1 "Noto Sans KR";display:flex;gap:1.4em;align-items:baseline}
+.folio b{font:400 3cqw/1 "Black Han Sans";color:var(--teal)}
+.L .folio{left:7.5%} .R .folio{right:7.5%;flex-direction:row-reverse}
+.folio span{font-size:1.9cqw;color:#6b706b;letter-spacing:.04em}
+.foot-rule{bottom:5.2%;height:.25cqw;background:var(--ink);opacity:.8}
+.L .foot-rule{left:7.5%;width:18%} .R .foot-rule{right:7.5%;width:18%}
+
+.body{font-size:2.36cqw;line-height:1.63;text-align:justify;column-gap:2.6cqw;column-fill:auto;font-weight:400;letter-spacing:-.01em}
+.body p{margin:0;text-indent:1em}
+.body p.ni,.body h4+p{text-indent:0}
+.body b{font-weight:700}
+.body .m{color:var(--teal);font-weight:700}
+.body h4{font:400 3.1cqw/1.25 "Do Hyeon";color:var(--red);margin:.7em 0 .3em;break-after:avoid}
+.dc::first-letter{float:left;font:400 9.2cqw/.86 "Black Han Sans";color:var(--teal);margin:.6cqw 1.4cqw 0 0}
+.cols2{column-count:2}
+.panel{box-shadow:.4cqw .5cqw .7cqw rgb(0 0 0/.12)}
+.cap{font:700 1.95cqw/1.5 "Noto Sans KR";color:#3c423d}
+.cap em{font-style:normal;color:var(--red)}
+.kicker{font:400 2.6cqw/1 "Do Hyeon";color:#fff;background:var(--red);padding:.6cqw 1.4cqw .5cqw;letter-spacing:.06em}
+.title{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.deck{font:400 3.25cqw/1.42 "Do Hyeon";color:#6d6278;letter-spacing:-.01em}
+.hand{font:400 4.4cqw/1 "Nanum Pen Script";color:var(--red)}
+	.bio{font:700 1.95cqw/1.45 "Noto Sans KR"}
+.polaroid{background:#fff;padding:1.3cqw 1.3cqw 4.6cqw;box-shadow:.3cqw .6cqw 1.2cqw rgb(0 0 0/.25)}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
+.tape{position:absolute;width:30%;height:3.6cqw;background:rgb(240 230 200/.75);box-shadow:0 .2cqw .4cqw rgb(0 0 0/.08);top:-1.6cqw;left:35%;transform:rotate(-4deg)}
+.pq{font:900 3.3cqw/1.38 "Noto Serif KR";color:var(--teal-d);letter-spacing:-.03em}
+.pq::before{content:"“";display:block;font:900 9cqw/.6 "Noto Serif KR";color:var(--red);margin-bottom:.8cqw}
+.tbl{width:100%;border-collapse:collapse;font-size:2.15cqw;font-variant-numeric:tabular-nums}
+.tbl th{font:700 1.95cqw/1.3 "Noto Sans KR";text-align:left;border-bottom:.3cqw solid var(--ink);padding:.6cqw .4cqw}
+.tbl td{padding:.75cqw .4cqw;border-bottom:.12cqw solid rgb(0 0 0/.18)}
+.tbl td.n{text-align:right;font-weight:700}
+.tbl tr.hl td{background:rgb(23 103 95/.12)}
+.chart text{font-family:"Noto Sans KR"}
+.grab{position:absolute;top:0;bottom:0;z-index:60;touch-action:none;cursor:grab}
+.grab:active{cursor:grabbing}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+.strip{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* toolbar */
+.bar{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:70;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1px solid rgb(255 255 255/.14);background:rgb(16 20 26/.86);box-shadow:0 8px 24px rgb(0 0 0/.4);backdrop-filter:blur(10px);font:700 14px/1 "Noto Sans KR";color:#e6ebef;user-select:none}
+.bar button{all:unset;display:grid;place-items:center;min-width:44px;height:44px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
+.bar button:hover{background:rgb(255 255 255/.1)}
+.bar button:focus-visible{outline:2px solid #fff}
+.bar button[disabled]{opacity:.35;cursor:default;background:none}
+.bar .pn{min-width:84px;font-size:13px;color:#cfd8de}
+.bar .sep{width:1px;height:20px;background:rgb(255 255 255/.18);margin:0 4px}
+.hint{position:fixed;left:50%;bottom:72px;translate:-50% 0;z-index:69;font:500 13px/1 "Noto Sans KR";color:#aebbc4;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.shift,.book-shadow{transition:none}}
+</style>
+</head>
+<body>
+<div class="studio">
+<p class="top"><b>OIYO 값 장부</b> · 2027년 1월호 · <a href="/ko/kr-values-ledger/2027-01/" style="color:#9fe0d6;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 4px;margin:-12px 0">글로 읽기</a></p>
+<div class="stage" id="stage"><div class="area"><div class="shift" id="shift">
+<div class="book" id="book" aria-label="값 장부 2027년 1월호, 넘겨 보는 잡지">
+<div class="book-shadow" id="bshadow"></div>
+<div class="stack l" id="stackL"></div><div class="stack r" id="stackR"></div>
+
+<!-- ============ 표지 (오른쪽) ============ -->
+<section class="pg R" aria-label="표지">
+ <div class="pi" style="background:#f4f1e8">
+  <img class="x" src="cover.jpg" alt="서울 시내를 위에서 본 3D 지도" style="left:0;top:0;width:100%;height:70%;object-fit:cover;object-position:50% 40%">
+  <div class="x" style="left:0;top:0;width:100%;height:70%;background:linear-gradient(180deg,rgb(10 20 18/.55) 0%,rgb(10 20 18/0) 32%,rgb(10 20 18/0) 52%,rgb(10 20 18/.78) 100%)"></div>
+  <p class="x" style="left:6%;top:3.2%;font:700 2.05cqw/1 'Noto Sans KR';color:#fff;letter-spacing:.32em">OIYO VALUE LEDGER</p>
+  <p class="x" style="right:6%;top:3.2%;font:500 2.05cqw/1 'Noto Sans KR';color:#fff;text-align:right">2027. 1 · 통권 1호</p>
+  <h1 class="x" style="left:4.6%;top:5.2%;font:400 27cqw/1 'Black Han Sans';color:#fff;letter-spacing:-.03em;text-shadow:0 .6cqw 2cqw rgb(0 0 0/.35)">값 장부</h1>
+  <p class="x" style="left:6%;top:25.4%;font:500 2.3cqw/1 'Noto Sans KR';color:#fff;background:rgb(15 74 68/.92);padding:1.1cqw 1.8cqw">출처와 날짜가 붙은 생활의 숫자</p>
+  <div class="x" style="left:6%;top:44.5%;width:66%">
+   <span class="kicker">신년 특집</span>
+   <p class="title" style="font-size:11.6cqw;color:#fff;margin-top:1.6cqw;text-shadow:0 .5cqw 1.6cqw rgb(0 0 0/.45)">2027,<br>바뀌는 값</p>
+  </div>
+  <div class="x" style="right:5.5%;top:47%;width:27%;text-align:right;color:#fff;font:700 2.35cqw/1.45 'Noto Sans KR';text-shadow:0 .2cqw .7cqw rgb(0 0 0/.6)">
+   <p style="font:400 6.4cqw/1 'Black Han Sans';color:#ffd77a">10,700원</p>
+   <p>새 최저시급,<br>한 달 223만 6,300원</p>
+  </div>
+  <div class="x" style="left:0;top:70%;width:100%;height:.9cqw;background:var(--teal)"></div>
+  <div class="x" style="left:6%;top:73.6%;width:88%;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:3.4cqw">
+   <div><p style="font:400 7.6cqw/1 'Black Han Sans';color:var(--teal)">+380</p><p style="font:700 2.25cqw/1.45 'Noto Sans KR';margin-top:1cqw">시급이 오르면 내 월급은 얼마? 주 20·30·40시간 표</p></div>
+   <div style="border-left:.2cqw solid #0003;padding-left:3cqw"><p style="font:400 7.6cqw/1 'Black Han Sans';color:var(--red)">75%</p><p style="font:700 2.25cqw/1.45 'Noto Sans KR';margin-top:1cqw">신고를 놓쳤다면 1주일 안에. 가산세가 이렇게 깎인다</p></div>
+   <div style="border-left:.2cqw solid #0003;padding-left:3cqw"><p style="font:400 7.6cqw/1 'Black Han Sans';color:var(--navy)">1·25</p><p style="font:700 2.25cqw/1.45 'Noto Sans KR';margin-top:1cqw">부가세 신고 마감. 1월에 챙길 날 한눈에</p></div>
+  </div>
+  <div class="x" style="left:6%;top:90.4%;font:400 4.4cqw/1 'Nanum Pen Script';color:var(--red);transform:rotate(-2deg)">부록 · 집사 가계부 점검표</div>
+  <div class="x" style="right:6%;bottom:3.4%;width:23%;height:7.2%;background:#fff;padding:1cqw 1.2cqw .6cqw">
+   <div style="height:70%;background:repeating-linear-gradient(90deg,#111 0 .35cqw,#fff 0 .6cqw,#111 0 .75cqw,#fff 0 1.25cqw,#111 0 1.9cqw,#fff 0 2.2cqw)"></div>
+   <p style="font:500 1.6cqw/1.6 'Noto Sans KR';color:#111;letter-spacing:.18em;text-align:center">9 772027 010010</p>
+  </div>
+  <p class="x" style="left:6%;bottom:3.4%;font:500 1.9cqw/1.4 'Noto Sans KR';color:#555">무료 · tools.oiyo.net/ko/kr-values-ledger</p>
+ </div>
+</section>
+
+<!-- ============ 2면 (왼쪽) 특집 여는 면 ============ -->
+<section class="pg L" aria-label="2면">
+ <div class="pi">
+  <div class="x panel" style="left:-4%;top:73.2%;width:96%;height:21.8%;background:var(--amber)"></div>
+  <p class="x rh">값 장부<i>|</i>2027 바뀌는 값</p>
+  <h2 class="x title" style="left:6.5%;top:6.6%;font-size:10cqw;width:62%">올해부터<br><span style="color:var(--teal)">달라지는 값</span></h2>
+  <p class="x deck" style="left:7.5%;top:23.6%;width:58%">새해 첫 월급, 첫 신고, 첫 연말정산. 1월 1일에 바뀐 숫자와 그 숫자가 적힌 공식 문서를 함께 모았습니다.</p>
+  <div class="x polaroid" style="left:69.5%;top:5.4%;width:24%;height:19.6%;transform:rotate(3deg)"><div class="tape"></div><img src="daon.jpg" alt="윤다온 진행자 사진"></div>
+  <p class="x hand" style="left:70.5%;top:24.6%;transform:rotate(2deg)">윤다온</p>
+  <p class="x bio" style="left:70.5%;top:27.6%;width:23%;transform:rotate(2deg)">OIYO 가상 진행자(AI). 숫자를 생활 말로 옮깁니다.</p>
+  <div class="x body cols2" style="left:7.5%;top:34.2%;width:85%;height:38%">
+   <p class="ni dc">1월 1일 0시, 편의점 계산대 앞에서 바뀌는 것은 달력만이 아닙니다. 그 시각부터 일하는 사람의 시급 하한이 <b>1만 700원</b>으로 오릅니다. 작년 1만 320원에서 <span class="m">380원(3.7%)</span> 오른 값입니다. 최저임금위원회가 지난해 여름 정하고 고용노동부가 고시한 숫자로, 회사 규모나 업종과 상관없이 모든 사업장에 똑같이 적용됩니다.</p>
+   <p>380원은 작아 보이지만 시간을 곱하면 달라집니다. 주 40시간을 일하고 주휴수당을 받는 사람의 한 달 기준시간은 209시간입니다. 여기에 새 시급을 곱하면 <b>223만 6,300원</b>, 작년보다 한 달에 7만 9,420원이 많습니다. 일 년이면 95만 원이 넘습니다.</p>
+   <h4>월급명세서에서 먼저 볼 칸</h4>
+   <p class="ni">1월분 월급을 받으면 매달 고정으로 받는 돈을 209로 나눠 보십시오. 1만 700원보다 적다면 새 시급이 반영되지 않은 것입니다. 식대처럼 매달 돈으로 주는 복리후생비도 이제 최저임금 계산에 들어갑니다. 헷갈리면 고용노동부 상담센터(국번 없이 1350)에 명세서를 들고 묻는 것이 가장 빠릅니다. 사장님이라면 아르바이트 계약서의 시급 칸부터 바꿔 두십시오.</p>
+  </div>
+  <svg class="x chart" style="left:7.5%;top:74.6%;width:58%;height:19%" viewBox="0 0 300 140" role="img" aria-label="최저시급 2023년 9,620원, 2024년 9,860원, 2025년 10,030원, 2026년 10,320원, 2027년 10,700원">
+   <text x="0" y="12" font-size="10.5" font-weight="700" fill="#1d221e">최저시급 5년 (원)</text>
+   <line x1="0" y1="122" x2="300" y2="122" stroke="#1d221e" stroke-width="1"/>
+   <g font-size="8.6" text-anchor="middle" fill="#1d221e">
+    <rect x="10" y="68" width="40" height="54" fill="#8fb2ab"/><text x="30" y="63" font-weight="700">9,620</text><text x="30" y="134">2023</text>
+    <rect x="70" y="62.6" width="40" height="59.4" fill="#8fb2ab"/><text x="90" y="57.6" font-weight="700">9,860</text><text x="90" y="134">2024</text>
+    <rect x="130" y="58.8" width="40" height="63.2" fill="#8fb2ab"/><text x="150" y="53.8" font-weight="700">10,030</text><text x="150" y="134">2025</text>
+    <rect x="190" y="52.2" width="40" height="69.8" fill="#5f9088"/><text x="210" y="47.2" font-weight="700">10,320</text><text x="210" y="134">2026</text>
+    <rect x="250" y="43.7" width="40" height="78.3" fill="#17675F"/><text x="270" y="38.7" font-weight="900" font-size="10" fill="#17675F">10,700</text><text x="270" y="134" font-weight="700">2027</text>
+   </g>
+   <g font-size="7.6" fill="#b8322a" font-weight="700" text-anchor="middle"><text x="60" y="30">+2.5%</text><text x="120" y="30">+1.7%</text><text x="180" y="30">+2.9%</text><text x="240" y="30">+3.7%</text></g>
+   <text x="300" y="12" font-size="7" text-anchor="end" fill="#5b615c">세로축 9,000원부터</text>
+  </svg>
+  <p class="x cap" style="left:68.5%;top:76.6%;width:24%">5년 동안 1,080원이 올랐다. 올해 오름폭 <em>3.7%</em>는 5년 가운데 가장 크다.<br><span style="font-weight:400;color:#5b615c">출처: 고용노동부 최저임금 고시(2022~2026년 고시분)</span></p>
+  <div class="x foot-rule"></div>
+  <p class="x folio"><b>2</b><span>값 장부 2027.01</span></p>
+ </div>
+</section>
+
+<!-- ============ 3면 (오른쪽) ============ -->
+<section class="pg R" aria-label="3면">
+ <div class="pi">
+  <div class="x panel" style="left:7.5%;top:58.2%;width:47%;height:36.4%;background:var(--lav)"></div>
+  <div class="x panel" style="left:60%;top:3%;right:-4%;height:52%;background:var(--mint)"></div>
+  <p class="x rh" style="right:auto;left:7.5%;text-align:left">값 장부<i>|</i>최저시급</p>
+  <div class="x body cols2" style="left:7.5%;top:7.5%;width:47%;height:33%;column-count:1">
+   <p class="ni">시간제로 일해도 계산법은 같습니다. 주 15시간 이상이면 주휴수당이 붙고, 그 시간을 더한 값이 한 달 기준시간입니다. 주 30시간이면 156.4시간, 주 20시간이면 104.3시간. 새 시급을 곱한 값은 오른쪽 표에 있습니다.</p>
+   <h4>수습이면 90%까지만</h4>
+   <p class="ni">수습기간에는 시급을 10%까지 낮출 수 있습니다. 올해 기준 <b>9,630원</b>. 다만 계약 기간이 1년 이상이어야 하고, 수습 시작 후 3개월까지만입니다. 단순노무 직종은 깎을 수 없습니다.</p>
+  </div>
+  <blockquote class="x pq" style="left:7.5%;top:41.6%;width:47%">한 시간에 380원. 한 달이면 7만 9,420원, 일 년이면 95만 3,040원.</blockquote>
+  <div class="x" style="left:63.5%;top:6.4%;width:30%">
+   <p style="font:400 3.3cqw/1.2 'Do Hyeon';color:var(--teal-d)">주 몇 시간 일하면<br>한 달 얼마?</p>
+   <table class="tbl" style="margin-top:2cqw">
+    <tr><th>주</th><th>월 기준</th><th style="text-align:right">월급</th></tr>
+    <tr class="hl"><td>40시간</td><td>209h</td><td class="n">2,236,300</td></tr>
+    <tr><td>30시간</td><td>156.4h</td><td class="n">1,673,480</td></tr>
+    <tr><td>20시간</td><td>104.3h</td><td class="n">1,116,010</td></tr>
+    <tr><td>수습 40</td><td>209h</td><td class="n">2,012,670</td></tr>
+   </table>
+   <p class="cap" style="margin-top:1.8cqw;font-weight:400">주휴수당 포함, 원 단위. 수습은 시급 9,630원(90%).</p>
+   <p style="font:400 3.3cqw/1.2 'Do Hyeon';color:var(--teal-d);margin-top:4cqw">작년과 비교하면</p>
+   <div style="margin-top:1.6cqw;font-size:2.05cqw;font-variant-numeric:tabular-nums">
+    <div style="display:flex;align-items:center;gap:1cqw;margin-bottom:1cqw"><span style="width:6.5cqw">2026</span><span style="height:2.6cqw;width:52%;background:#8fb2ab"></span><b style="white-space:nowrap">215.7만</b></div>
+    <div style="display:flex;align-items:center;gap:1cqw"><span style="width:6.5cqw">2027</span><span style="height:2.6cqw;width:54%;background:var(--teal)"></span><b style="color:var(--teal);white-space:nowrap">223.6만</b></div>
+   </div>
+   <p class="cap" style="margin-top:1.4cqw;font-weight:400">주 40시간, 월 209시간 기준</p>
+  </div>
+  <div class="x" style="left:10.5%;top:60.8%;width:41%">
+   <p style="font:400 3.3cqw/1.2 'Do Hyeon';color:var(--navy)">내 월급이 맞는지 3단계</p>
+   <ol style="list-style:none;margin-top:1.6cqw;font-size:2.25cqw;line-height:1.55;counter-reset:s">
+    <li style="display:flex;gap:1.4cqw;margin-bottom:1.3cqw"><b style="font:400 4.2cqw/1 'Black Han Sans';color:var(--navy)">1</b><span>명세서에서 매달 고정으로 받는 돈(기본급·식대 등)을 더한다.</span></li>
+    <li style="display:flex;gap:1.4cqw;margin-bottom:1.3cqw"><b style="font:400 4.2cqw/1 'Black Han Sans';color:var(--navy)">2</b><span>위 표의 월 기준시간으로 나눈다.</span></li>
+    <li style="display:flex;gap:1.4cqw"><b style="font:400 4.2cqw/1 'Black Han Sans';color:var(--navy)">3</b><span>1만 700원보다 적으면 1350에 묻는다. 계산기는 아래 주소.</span></li>
+   </ol>
+   <p style="margin-top:2cqw;font:700 2.05cqw/1.4 'Noto Sans KR'"><a href="/ko/weekly-holiday-pay-calculator/" style="color:var(--teal)">주휴수당 계산기 →</a></p>
+  </div>
+  <div class="x polaroid" style="left:60.5%;top:61.5%;width:33%;height:23.5%;transform:rotate(-2.5deg)"><div class="tape" style="transform:rotate(3deg)"></div><img src="pets.jpg" alt="상자 안의 고양이와 옆에 앉은 강아지"></div>
+  <p class="x hand" style="left:61.5%;top:86.4%;width:34%;font-size:3.9cqw;line-height:1.05;transform:rotate(-2deg)">보리·콩이 몫도 장부에!<br>5면 집사 가계부 →</p>
+  <div class="x foot-rule"></div>
+  <p class="x folio"><b>3</b><span>값 장부 2027.01</span></p>
+ </div>
+</section>
+
+<!-- ============ 4면 (왼쪽) 가산세 ============ -->
+<section class="pg L" aria-label="4면">
+ <div class="pi">
+  <div class="x panel" style="left:-4%;top:3%;width:41%;height:40.5%;background:var(--rose)"></div>
+  <p class="x rh">값 장부<i>|</i>세금</p>
+  <p class="x" style="left:7.5%;top:7.4%;font:400 20cqw/.9 'Black Han Sans';color:var(--red);letter-spacing:-.04em">75<span style="font-size:11cqw">%</span></p>
+  <p class="x" style="left:8%;top:22.6%;width:27%;font:700 2.3cqw/1.45 'Noto Sans KR'">신고 기한을 넘기고 1주일 안에 신고하면 깎이는 무신고가산세 비율</p>
+  <span class="x kicker" style="left:41%;top:7.2%">세금</span>
+  <h2 class="x title" style="left:41%;top:11.2%;width:52%;font-size:7.4cqw">늦어도 1주일,<br>가산세는<br><span style="color:var(--red)">4분의 1만</span></h2>
+  <p class="x deck" style="left:41%;top:30.4%;width:52%">국세기본법이 바뀌어 1월 1일부터 기한후신고 감면에 ‘1주일 안’ 칸이 새로 생겼습니다.</p>
+  <svg class="x chart" style="left:7.5%;top:46.2%;width:85%;height:18%" viewBox="0 0 400 126" role="img" aria-label="기한후신고 시점별 무신고가산세 감면율: 1주일 안 75%, 1개월 안 50%, 3개월 안 30%, 6개월 안 20%, 그 뒤 0%">
+   <text x="0" y="11" font-size="10" font-weight="700" fill="#1d221e">언제 신고하느냐에 따라 깎이는 비율</text><text x="400" y="11" font-size="7.6" text-anchor="end" fill="#5b615c">아래 금액: 세금 100만 원, 일반 무신고가산세 20%일 때 낼 가산세</text>
+   <line x1="0" y1="96" x2="400" y2="96" stroke="#1d221e"/>
+   <g font-size="9" font-weight="700" text-anchor="middle">
+    <rect x="0" y="24" width="56" height="72" fill="#b8322a"/><text x="28" y="44" fill="#fff" font-size="13">75%</text>
+    <rect x="58" y="48" width="96" height="48" fill="#d9776b"/><text x="106" y="66" fill="#fff" font-size="12">50%</text>
+    <rect x="156" y="67" width="110" height="29" fill="#e6a59b"/><text x="211" y="85" fill="#1d221e">30%</text>
+    <rect x="268" y="77" width="96" height="19" fill="#f0c9c1"/><text x="316" y="91" fill="#1d221e">20%</text>
+    <text x="384" y="91" fill="#5b615c">0%</text>
+   </g>
+   <g font-size="8" fill="#1d221e" text-anchor="middle"><text x="28" y="108">1주일 안 · 새로</text><text x="106" y="108">1개월 안</text><text x="211" y="108">3개월 안</text><text x="316" y="108">6개월 안</text><text x="388" y="108">그 뒤</text></g><g font-size="9" font-weight="900" text-anchor="middle"><text x="28" y="121" fill="#b8322a">5만 원</text><text x="106" y="121" fill="#1d221e">10만 원</text><text x="211" y="121" fill="#1d221e">14만 원</text><text x="316" y="121" fill="#1d221e">16만 원</text><text x="388" y="121" fill="#1d221e">20만</text></g>
+  </svg>
+  <div class="x body cols2" style="left:7.5%;top:67.4%;width:85%;height:25.6%">
+   <p class="ni">세금 신고를 기한 안에 못 하면 <b>무신고가산세</b>가 붙습니다. 보통 낼 세금의 20%입니다. 늦게라도 스스로 신고하면(기한후신고) 빠를수록 많이 깎아 주는데, 지금까지는 ‘1개월 안 50%’가 가장 큰 감면이었습니다.</p>
+   <p>2026년 12월 22일 공포된 국세기본법(법률 제22143호)이 여기에 <span class="m">‘1주일 안 75%’</span>를 더했습니다. 2027년 1월 1일 이후 하는 신고부터 적용됩니다. 1월 25일 부가세 신고를 놓쳤다면 2월 1일까지가 이 칸입니다.</p>
+   <p>납부가 늦어 붙는 납부지연가산세는 이제 낸 날도 하루로 셉니다(2027년 이후 기한분). 하루라도 빨리 내는 편이 낫습니다.</p>
+  </div>
+  <div class="x polaroid" style="left:9%;top:30.4%;width:13%;height:11%;padding:.9cqw .9cqw 3cqw;transform:rotate(-3deg)"><img src="doha.jpg" alt="서도하 진행자 사진"></div>
+  <p class="x hand" style="left:24%;top:36.2%;font-size:3.8cqw;transform:rotate(-3deg)">정리 서도하</p>
+  <div class="x foot-rule"></div>
+  <p class="x folio"><b>4</b><span>값 장부 2027.01</span></p>
+ </div>
+</section>
+
+<!-- ============ 5면 (오른쪽) 1월 달력 + 집사 가계부 ============ -->
+<section class="pg R" aria-label="5면">
+ <div class="pi">
+  <img class="x" src="desk.jpg" alt="눈 오는 밤 책상에서 노트북으로 장부를 쓰는 사람, 수채화" style="right:0;top:0;width:44%;height:52%;object-fit:cover">
+  <div class="x" style="right:0;top:0;width:44%;height:52%;background:linear-gradient(90deg,var(--paper) 0%,rgb(251 250 245/0) 16%)"></div>
+  <p class="x rh" style="right:auto;left:7.5%;text-align:left">값 장부<i>|</i>1월 달력</p>
+  <h2 class="x title" style="left:7.5%;top:7%;font-size:8cqw;width:50%">1월에<br>챙길 날</h2>
+  <div class="x" style="left:7.5%;top:21.4%;width:48%;font-variant-numeric:tabular-nums">
+   <div style="display:grid;grid-template-columns:repeat(7,1fr);font:700 1.9cqw/1 'Noto Sans KR';text-align:center;padding-bottom:1cqw;border-bottom:.3cqw solid var(--ink)"><span style="color:var(--red)">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+   <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);row-gap:.4cqw;margin-top:1cqw;font:500 2.2cqw/1 'Noto Sans KR';text-align:center"></div>
+  </div>
+  <div class="x" style="left:7.5%;top:44%;width:48%;font-size:2.15cqw;line-height:1.5">
+   <p style="display:flex;gap:1.2cqw;margin-bottom:.8cqw"><b style="color:var(--teal);min-width:5cqw">1일</b><span>새 최저시급·가산세 감면 시행</span></p>
+   <p style="display:flex;gap:1.2cqw;margin-bottom:.8cqw"><b style="color:var(--teal);min-width:5cqw">15일</b><span>연말정산 간소화 자료 열림(국세청 홈택스, 해마다 15일께)</span></p>
+   <p style="display:flex;gap:1.2cqw"><b style="color:var(--red);min-width:5cqw">25일</b><span>부가세 2기 확정 신고·납부 마감</span></p>
+  </div>
+  <p class="x hand" style="left:60%;top:53.4%;width:36%;font-size:3.8cqw;transform:rotate(-1.5deg)">새해 첫 장부는 눈 오는 밤에</p>
+  <div class="x panel" style="left:7.5%;top:61%;right:-4%;height:33.6%;background:var(--mint)"></div>
+  <div class="x" style="left:10.5%;top:63.4%;width:82%">
+   <p style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 4.6cqw/1 'Black Han Sans';color:var(--teal-d)">부록 · 집사 가계부 점검표</span><span style="font:700 1.9cqw/1 'Noto Sans KR';color:var(--teal-d)">오려서 냉장고에</span></p>
+   <ul style="list-style:none;margin-top:2.2cqw;columns:2;column-gap:4cqw;font-size:2.25cqw;line-height:1.5">
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>1월 월급명세서 시급 칸 확인(1만 700원)</span></li>
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>아르바이트 계약서 새 시급으로 다시 쓰기</span></li>
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>15일 간소화 자료 내려받기</span></li>
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>사업자라면 25일 부가세 신고</span></li>
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>놓쳤다면 1주일 안에 기한후신고</span></li>
+    <li style="display:flex;gap:1.3cqw;margin-bottom:1.5cqw;break-inside:avoid"><span style="flex:none;width:3cqw;height:3cqw;border:.3cqw solid var(--teal-d);margin-top:.3cqw"></span><span>반려동물 병원비·사료비 한 줄 따로</span></li>
+   </ul>
+   <p style="margin-top:1.4cqw;font:500 1.95cqw/1.5 'Noto Sans KR';color:#3c423d">물어볼 곳 · 노동 1350 · 국세 126 · 계산기 tools.oiyo.net</p>
+  </div>
+  <p class="x" style="left:7.5%;bottom:6.4%;font:400 1.95cqw/1 'Noto Sans KR';color:#6b706b">그림·사진: AI 생성(Gemini) · 표지 3D 지도: OIYO</p>
+  <div class="x foot-rule"></div>
+  <p class="x folio"><b>5</b><span>값 장부 2027.01</span></p>
+ </div>
+</section>
+
+<!-- ============ 뒤표지 (왼쪽) ============ -->
+<section class="pg L" aria-label="뒤표지">
+ <div class="pi" style="background:var(--teal-d);color:#fff">
+  <p class="x" style="left:8%;top:7%;font:700 2.1cqw/1 'Noto Sans KR';letter-spacing:.3em;opacity:.8">OIYO TOOLS</p>
+  <h2 class="x title" style="left:7.5%;top:11%;width:84%;font-size:10.4cqw;color:#fff">복잡한 계산은<br>우리가 대신해요</h2>
+  <p class="x" style="left:8%;top:30%;width:70%;font:400 3.2cqw/1.5 'Do Hyeon';color:#bfe0da">이 호에 나온 숫자는 모두 계산기로 바로 확인할 수 있습니다. 법령 원문과 날짜도 함께 붙어 있습니다.</p>
+  <div class="x" style="left:8%;top:44%;width:84%;display:grid;grid-template-columns:1fr 1fr;gap:3cqw 4cqw">
+   <div style="border-top:.4cqw solid #fff;padding-top:1.6cqw"><p style="font:400 4.4cqw/1 'Black Han Sans'"><a href="/ko/weekly-holiday-pay-calculator/" style="color:#fff;text-decoration:none">최저시급 →</a></p><p style="font-size:2.2cqw;line-height:1.5;margin-top:1cqw;opacity:.85">시급·월급·주휴수당, 수습 90%까지</p></div>
+   <div style="border-top:.4cqw solid #fff;padding-top:1.6cqw"><p style="font:400 4.4cqw/1 'Black Han Sans'"><a href="/ko/tax-penalty-calculator/" style="color:#fff;text-decoration:none">가산세 →</a></p><p style="font-size:2.2cqw;line-height:1.5;margin-top:1cqw;opacity:.85">기한후신고 감면, 납부지연 날수</p></div>
+   <div style="border-top:.4cqw solid #fff;padding-top:1.6cqw"><p style="font:400 4.4cqw/1 'Black Han Sans'"><a href="/ko/year-end-settlement-preview-2026/" style="color:#fff;text-decoration:none">연말정산 →</a></p><p style="font-size:2.2cqw;line-height:1.5;margin-top:1cqw;opacity:.85">간소화 자료로 환급 미리 보기</p></div>
+   <div style="border-top:.4cqw solid #fff;padding-top:1.6cqw"><p style="font:400 4.4cqw/1 'Black Han Sans'"><a href="/ko/kr-values-ledger/" style="color:#fff;text-decoration:none">값 장부 →</a></p><p style="font-size:2.2cqw;line-height:1.5;margin-top:1cqw;opacity:.85">출처와 날짜가 붙은 숫자 모음</p></div>
+  </div>
+  <p class="x" style="left:8%;top:78%;font:400 6cqw/1 'Black Han Sans';color:#ffd77a">tools.oiyo.net</p>
+  <p class="x" style="left:8%;top:84.4%;font:400 4.2cqw/1 'Nanum Pen Script';color:#fff;opacity:.9">다음 호(2월) · 연말정산 한 번에 끝내기</p>
+  <div class="x" style="right:8%;bottom:5%;width:22%;height:7%;background:#fff;padding:1cqw 1.2cqw .6cqw"><div style="height:70%;background:repeating-linear-gradient(90deg,#111 0 .35cqw,#fff 0 .6cqw,#111 0 .75cqw,#fff 0 1.25cqw,#111 0 1.9cqw,#fff 0 2.2cqw)"></div></div>
+ </div>
+</section>
+
+<div class="fx" id="fxUnder"><div class="strip" id="stUnder"></div></div>
+<div class="fx" id="fxFront"><div class="strip" id="stFront"></div></div>
+<div class="fx" id="fxDrop" style="overflow:visible"><div id="drop" style="position:absolute;inset:0;background:rgb(0 0 0/.42)"></div></div>
+<div class="fx" id="fxFlap"><div class="strip" id="stFlap"></div></div>
+<div class="grab" id="grabL" aria-hidden="true"></div>
+<div class="grab" id="grabR" aria-hidden="true"></div>
+</div>
+</div></div></div>
+<div id="small" hidden style="position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgb(10 14 18/.72);padding:20px">
+ <div role="dialog" aria-modal="true" aria-labelledby="smallT" style="max-width:340px;background:#fbfaf5;color:#1d221e;border-radius:12px;padding:22px 20px;font:400 16px/1.6 'Noto Sans KR'">
+  <p id="smallT" style="font:700 19px/1.4 'Gowun Batang',serif">휴대폰에서는 글로 읽기가 편해요</p>
+  <p style="margin-top:8px">잡지는 큰 화면에 맞춘 지면이라, 휴대폰에서는 크게 키워 옆으로 밀며 봐야 해요.</p>
+  <a href="/ko/kr-values-ledger/2027-01/" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:8px;background:#17675F;color:#fff;font-weight:700;text-decoration:none">글로 읽기</a>
+  <button id="smallGo" style="all:unset;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border-radius:8px;border:1px solid #17675F;color:#0f4a44;font-weight:700;cursor:pointer;box-sizing:border-box">그래도 잡지로 보기</button>
+ </div>
+</div>
+<p class="hint" id="hint">페이지 모서리를 잡고 끌어 보세요</p>
+<nav class="bar" aria-label="잡지 넘기기">
+ <button id="prev" aria-label="앞 장">‹</button>
+ <button class="pn" id="pn" aria-live="polite">표지</button>
+ <button id="next" aria-label="다음 장">›</button>
+ <span class="sep"></span>
+ <button id="zout" aria-label="작게">−</button>
+ <button id="zval" aria-label="크기 맞춤">100%</button>
+ <button id="zin" aria-label="크게">+</button>
+ <span class="sep"></span>
+ <button id="snd" aria-label="소리 끄기" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+</nav>
+</div>
+<script>
+(()=>{
+// January 2027 calendar (Jan 1 = Friday)
+const cal=document.getElementById('cal');const marks={1:'t',15:'t',25:'r'};
+for(let i=0;i<5;i++)cal.insertAdjacentHTML('beforeend','<span></span>');
+for(let d=1;d<=31;d++){const dow=(d+4)%7;const m=marks[d];let st='padding:.9cqw 0;';
+ if(m==='t')st+='background:var(--teal);color:#fff;font-weight:700;border-radius:50%;';
+ if(m==='r')st+='background:var(--red);color:#fff;font-weight:700;border-radius:50%;';
+ if(!m&&dow===0)st+='color:var(--red);';
+ cal.insertAdjacentHTML('beforeend',`<span style="${st}">${d}</span>`);}
+
+const book=document.getElementById('book'),shift=document.getElementById('shift'),stage=document.getElementById('stage');
+const pages=[...book.querySelectorAll('.pg')],LEAVES=pages.length/2;
+const $=id=>document.getElementById(id);
+const fx={under:$('fxUnder'),front:$('fxFront'),drop:$('fxDrop'),flap:$('fxFlap')};
+const st={under:$('stUnder'),front:$('stFront'),flap:$('stFlap')};
+const grabL=$('grabL'),grabR=$('grabR');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n=0,W=500,H=705,zoom=1,narrow=false,busy=false,drag=null;
+
+function layout(){
+ const vw=innerWidth,vh=innerHeight;narrow=vw<760;
+ let w=narrow?680:Math.min((vw-64)/2,(vh-150)/1.41026,660);
+ W=Math.round(Math.max(240,w)*zoom);H=Math.round(W*1.41026);
+ book.style.setProperty('--W',W+'px');book.style.width=2*W+'px';book.style.height=H+'px';
+ const g=Math.round(W*(narrow?.3:.36));
+ grabR.style.left=(2*W-g)+'px';grabR.style.width=g+'px';grabL.style.left='0';grabL.style.width=g+'px';
+ $('drop').parentElement.style.filter=`blur(${W*.02}px)`;
+ renderStatic();
+}
+function stackEdge(el,k,dir){const sh=[];for(let i=1;i<=k*2;i++)sh.push(`${dir*i}px 0 0 ${i%2?'#d6d3c9':'#f4f2ec'}`);sh.push(`${dir*(k*2+1)}px 0 7px rgb(0 0 0/.4)`);el.style.boxShadow=sh.join(',');el.style.transform=`translateX(${dir}px)`}
+// ---- sound (Web Audio 합성, 파일 없음) ----
+// 넘김 소리는 파일 없이 Web Audio로 합성해요(걸러 낸 잡음 + 바스락 알갱이, 주파수를 내리며 사라짐).
+let soundOn=localStorage.getItem('oiyo:mag-sound')!=='off',ac=null;
+function play(k){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const lift=k==='lift',sr=ac.sampleRate,d=lift?.2:.46,n=Math.floor(sr*d),buf=ac.createBuffer(1,n,sr),x=buf.getChannelData(0);let b=0;
+ for(let i=0;i<n;i++){const t=i/n,env=lift?Math.sin(Math.PI*t)*.55:(t<.12?t/.12:Math.pow(1-(t-.12)/.88,1.7));
+  b=.55*b+.45*(Math.random()*2-1);const grain=Math.random()<(lift?.01:.025)?(Math.random()*2-1)*1.4:0;x[i]=(b*.7+grain)*env*.5}
+ const src=ac.createBufferSource();src.buffer=buf;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.8;const t0=ac.currentTime;bp.frequency.setValueAtTime(lift?2600:4200,t0);bp.frequency.exponentialRampToValueAtTime(lift?1800:1400,t0+d);
+ const g=ac.createGain();g.gain.value=lift?.32:.62;src.connect(hp).connect(bp).connect(g).connect(ac.destination);src.start()}catch(e){}}
+function show(el,x,z){el.style.display='block';el.style.left=x+'px';el.style.zIndex=z;el.style.clipPath='none';el.style.transform='none'}
+function renderStatic(){
+ pages.forEach(p=>p.style.display='none');Object.values(fx).forEach(f=>f.style.display='none');
+ if(n>0)show(pages[2*n-1],0,2);
+ if(n<LEAVES)show(pages[2*n],W,2);
+ grabL.style.display=n>0?'block':'none';grabR.style.display=n<LEAVES?'block':'none';
+ $('stackL').style.opacity=n>0?1:0;$('stackR').style.opacity=n<LEAVES?1:0;stackEdge($('stackL'),n,-1);stackEdge($('stackR'),LEAVES-n,1);
+ $('bshadow').style.clipPath=n===0?'inset(0 0 0 50%)':n===LEAVES?'inset(0 50% 0 0)':'inset(0)';
+ const s=narrow?0:(n===0?-W/2:n===LEAVES?W/2:0);
+ shift.style.transform=`translateX(${s}px)`;
+ const names=['표지','2–3면','4–5면','뒤표지'];
+ $('pn').textContent=names[n]+` · ${n+1}/${LEAVES+1}`;
+ $('prev').disabled=n===0;$('next').disabled=n===LEAVES;
+}
+// ---- geometry ----
+const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),dot=(a,b)=>a.x*b.x+a.y*b.y;
+function clampP(P,C){
+ const Sc={x:W,y:C.y},So={x:W,y:H-C.y},D=Math.hypot(W,H);let p={...P};
+ for(let i=0;i<4;i++){
+  let v=sub(p,Sc),r=Math.hypot(v.x,v.y);if(r>W){p={x:Sc.x+v.x/r*W,y:Sc.y+v.y/r*W}}
+  v=sub(p,So);r=Math.hypot(v.x,v.y);if(r>D){p={x:So.x+v.x/r*D,y:So.y+v.y/r*D}}
+ }return p;}
+function clip(poly,M,nn,pos){const out=[],s=v=>dot(sub(v,M),nn)*(pos?1:-1);
+ for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],sa=s(a),sb=s(b);
+  if(sa>=0)out.push(a);if((sa>=0)!==(sb>=0)){const t=sa/(sa-sb);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}}return out;}
+const poly=(pts,ox=0)=>pts.length<3?'polygon(0 0,0 0,0 0)':'polygon('+pts.map(p=>`${(p.x-ox).toFixed(2)}px ${p.y.toFixed(2)}px`).join(',')+')';
+function placeStrip(el,M,nn,side,width,grad){
+ // side -1: strip on -n side (flap/remainder); +1: on +n side (under page)
+ const a=Math.atan2(nn.x,-nn.y),Lh=Math.hypot(W,H)*2;
+ el.style.width=2*Lh+'px';el.style.height=width+'px';
+ el.style.transform=`translate(${M.x}px,${M.y}px) rotate(${a}rad) translate(${-Lh}px,${side<0?0:-width}px)`;
+ el.style.background=`linear-gradient(${side<0?'to bottom':'to top'},${grad})`;
+}
+function renderDrag(d){
+ const {side,C}=d;const P=clampP(d.P,C);d.Pc=P;
+ const dist=Math.hypot(C.x-P.x,C.y-P.y);if(dist<.5){renderStatic();return}
+ const M={x:(C.x+P.x)/2,y:(C.y+P.y)/2},nn={x:(C.x-P.x)/dist,y:(C.y-P.y)/dist};
+ const ox=side==='R'?W:0,rect=[{x:ox,y:0},{x:ox+W,y:0},{x:ox+W,y:H},{x:ox,y:H}];
+ const rem=clip(rect,M,nn,false),bey=clip(rect,M,nn,true);
+ const refl=v=>{const k=2*dot(sub(v,M),nn);return{x:v.x-k*nn.x,y:v.y-k*nn.y}};
+ const G=side==='R'?q=>({x:2*W-q.x,y:q.y}):q=>({x:W-q.x,y:q.y});
+ const A=q=>refl(G(q)),A0=A({x:0,y:0}),A1=A({x:1,y:0}),A2=A({x:0,y:1});
+ const moving=side==='R'?pages[2*n]:pages[2*n-1],flap=side==='R'?pages[2*n+1]:pages[2*n-2];
+ const under=side==='R'?pages[2*n+2]:pages[2*n-3],other=side==='R'?pages[2*n-1]:pages[2*n];
+ pages.forEach(p=>p.style.display='none');
+ if(other)show(other,side==='R'?0:W,2);
+ if(under)show(under,ox,1);
+ show(moving,ox,3);moving.style.clipPath=poly(rem,ox);
+ show(flap,0,7);flap.style.transform=`matrix(${A1.x-A0.x},${A1.y-A0.y},${A2.x-A0.x},${A2.y-A0.y},${A0.x},${A0.y})`;
+ flap.style.clipPath=poly(bey.map(G));
+ const flapPts=bey.map(refl),prog=Math.min(1,dist/(2*W));
+ const fade=Math.min(1,dist/(W*.12));
+ // shadow on page underneath, near the fold
+ fx.under.style.display='block';fx.under.style.zIndex=4;fx.under.style.clipPath=poly(bey);
+ placeStrip(st.under,M,nn,1,W*(.12+.28*(1-prog)),`rgb(8 12 18/${.42*fade}),rgb(8 12 18/${.12*fade}) 35%,rgb(8 12 18/0)`);
+ // remainder shading near fold
+ fx.front.style.display='block';fx.front.style.zIndex=5;fx.front.style.clipPath=poly(rem);
+ placeStrip(st.front,M,nn,-1,W*.22,`rgb(8 12 18/${.16*fade}),rgb(8 12 18/0)`);
+ // flap drop shadow
+ fx.drop.style.display='block';fx.drop.style.zIndex=6;fx.drop.firstElementChild.style.clipPath=poly(flapPts.map(p=>({x:p.x+nn.x*-W*.012,y:p.y+W*.016})));
+ fx.drop.style.opacity=.55*fade;
+ // fold highlight on flap
+ fx.flap.style.display='block';fx.flap.style.zIndex=8;fx.flap.style.clipPath=poly(flapPts);
+ placeStrip(st.flap,M,nn,-1,Math.max(W*.1,dist*.5),`rgb(255 255 255/${.55*fade}) 0px,rgb(8 12 18/${.3*fade}) 2px,rgb(8 12 18/.07) 16%,rgb(255 255 255/.22) 38%,rgb(255 255 255/0) 72%,rgb(8 12 18/.1)`);
+ grabL.style.display=grabR.style.display='block';
+}
+// ---- animation ----
+function animate(d,to,dur,arc,done){
+ if(RM)dur=1;const from={...(d.Pc||d.P)},t0=performance.now();busy=true;
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ (function step(now){const t=Math.min(1,(now-t0)/dur),e=ease(t);
+  d.P={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e-(arc?Math.sin(Math.PI*e)*arc:0)};
+  renderDrag(d);if(t<1)requestAnimationFrame(step);else{busy=false;done()}})(t0);
+}
+function finish(d,complete){
+ const target=complete?{x:d.side==='R'?0:2*W,y:d.C.y}:{...d.C};if(complete)play('turn');
+ const dist=Math.hypot(target.x-(d.Pc||d.P).x,target.y-(d.Pc||d.P).y);
+ animate(d,target,Math.max(220,Math.min(720,dist*.9)),0,()=>{
+  if(complete)n+=d.side==='R'?1:-1;drag=null;renderStatic();if(complete)afterTurn(d.side);});
+}
+function afterTurn(side){
+ hideHint();
+ if(narrow){const sl=side==='R'?(n<LEAVES?0:0):(n>0?0:W);stage.scrollTo({left:n===0?W:sl,behavior:RM?'auto':'smooth'})}
+}
+function tapTurn(side){
+ if(busy||drag)return;if(side==='R'&&n>=LEAVES)return;if(side==='L'&&n<=0)return;
+ const C={x:side==='R'?2*W:0,y:H};const d={side,C,P:{...C}};
+ play('turn');animate(d,{x:side==='R'?0:2*W,y:H},RM?1:900,H*.16,()=>{n+=side==='R'?1:-1;renderStatic();afterTurn(side)});
+}
+// ---- pointer ----
+function bp(e){const r=book.getBoundingClientRect();return{x:(e.clientX-r.left)*(2*W/r.width),y:(e.clientY-r.top)*(H/r.height)}}
+let peek=null;
+function down(side,e){
+ if(busy)return;const p=bp(e);
+ const C={x:side==='R'?2*W:0,y:p.y<H/2?0:H};
+ drag={side,C,P:{...C},start:p,moved:false,id:e.pointerId,t:performance.now()};peek=null;
+ e.currentTarget.setPointerCapture(e.pointerId);
+ // start from the grabbed point projected toward the corner so the page lifts under the finger
+ drag.P={x:p.x+(C.x-p.x)*.0,y:C.y+(p.y-C.y)*.0};drag.off={x:C.x-p.x,y:C.y-p.y};
+}
+function move(e){
+ if(!drag||e.pointerId!==drag.id)return;const p=bp(e);
+ if(!drag.moved&&Math.hypot(p.x-drag.start.x,p.y-drag.start.y)>6){drag.moved=true;hideHint();play('lift')}
+ if(drag.moved){drag.P={x:p.x+drag.off.x*.25,y:p.y+drag.off.y*.25};const now=performance.now();(drag.hist=drag.hist||[]).push({x:p.x,t:now});drag.hist=drag.hist.filter(h=>now-h.t<120);renderDrag(drag)}
+}
+function up(e){
+ if(!drag||e.pointerId!==drag.id)return;const d=drag;
+ if(!d.moved){drag=null;tapTurn(d.side);return}
+ const P=d.Pc||d.P,h=d.hist||[];let vx=0;if(h.length>1){const a=h[0],b=h[h.length-1];vx=(b.x-a.x)/Math.max(1,b.t-a.t)*1000/W}
+ const fling=d.side==='R'?vx<-1.2:vx>1.2,back=d.side==='R'?vx>1.2:vx<-1.2;
+ finish(d,fling||(!back&&(d.side==='R'?P.x<W*1.25:P.x>W*.75)));
+}
+[grabR,grabL].forEach(g=>{const side=g===grabR?'R':'L';
+ g.addEventListener('pointerdown',e=>down(side,e));g.addEventListener('pointermove',e=>{
+  if(drag)return move(e);if(busy||e.pointerType!=='mouse')return;
+  const p=bp(e),C={x:side==='R'?2*W:0,y:p.y<H/2?0:H},r=Math.hypot(p.x-C.x,p.y-C.y);
+  if(r<W*.32){peek={side,C,P:{x:C.x+(p.x-C.x)*.45,y:C.y+(p.y-C.y)*.45}};renderDrag(peek)}else if(peek){peek=null;renderStatic()}});
+ g.addEventListener('pointerup',up);g.addEventListener('pointercancel',e=>{if(drag){const d=drag;finish(d,false)}});
+ g.addEventListener('pointerleave',()=>{if(peek&&!drag){const pk=peek;peek=null;animate(pk,{...pk.C},200,0,renderStatic)}});
+});
+$('next').onclick=()=>tapTurn('R');$('prev').onclick=()=>tapTurn('L');
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')tapTurn('R');if(e.key==='ArrowLeft')tapTurn('L')});
+const Z=[.6,.8,1,1.25,1.6,2];let zi=2;
+function setZ(i){zi=Math.max(0,Math.min(Z.length-1,i));zoom=Z[zi];$('zval').textContent=Math.round(zoom*100)+'%';layout()}
+function sndUI(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기');b.querySelector('.w').style.display=soundOn?'':'none'}sndUI();
+$('snd').onclick=()=>{soundOn=!soundOn;localStorage.setItem('oiyo:mag-sound',soundOn?'on':'off');sndUI()};$('zin').onclick=()=>setZ(zi+1);$('zout').onclick=()=>setZ(zi-1);$('zval').onclick=()=>setZ(2);
+let hintT=setTimeout(hideHint,7000);function hideHint(){$('hint').style.opacity=0}
+addEventListener('resize',layout);layout();
+if(innerWidth<760&&sessionStorage.getItem('oiyo:mag-small')!=='go'){const d=$('small');d.hidden=false;d.style.display='grid';$('smallGo').focus();$('smallGo').onclick=()=>{sessionStorage.setItem('oiyo:mag-small','go');d.hidden=true;d.style.display='none'}}
+if(narrow)requestAnimationFrame(()=>stage.scrollLeft=W);
+window.__mag={tapTurn,get n(){return n},renderDrag,get W(){return W},get H(){return H},setN(v){n=v;renderStatic()}};
+})();
+</script>
+</body>
+</html>
