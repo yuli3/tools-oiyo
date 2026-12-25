@@ -200,7 +200,7 @@ export default function PropertyContract() {
     const shareData = { title: r.title, text: `${r.title} 초안이에요. 링크를 열면 같은 내용을 보고 고칠 수 있어요(주민등록번호는 빠져 있어요).`, url };
     if (navigator.share) { try { await navigator.share(shareData); setMsg("보냈어요."); return; } catch { /* 취소 */ } }
     await navigator.clipboard?.writeText(url).catch(() => undefined);
-    setMsg("링크를 복사했어요. 카카오톡·문자에 붙여 넣으세요.");
+    setMsg("링크를 복사했어요. 링크 안에 이름·주소·연락처·금액이 들어 있으니 계약 상대에게만 보내세요.");
   }
   async function mail() {
     const url = `${location.origin}${location.pathname}#c=${await pack(x)}`;
