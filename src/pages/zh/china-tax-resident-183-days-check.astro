@@ -1,0 +1,46 @@
+---
+// Tax residency batch 2, bundle C (2026-12-25). Engine: lib/world-tax-residency-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/residency/WorldResidency2';
+const c = {
+  "introTitle": "我是居民个人还是非居民个人？",
+  "intro": "在中国境内有住所，或者无住所而一个纳税年度内在中国境内居住累计满183天的个人，是居民个人，从中国境内和境外取得的所得都要缴纳个人所得税。在中国境内无住所又不居住，或者无住所而居住累计不满183天的个人，是非居民个人，只就境内所得纳税。",
+  "formulaTitle": "使用的规定",
+  "formulas": [
+    {
+      "title": "居民个人",
+      "body": "有住所，或无住所而一个纳税年度内居住累计满183天。"
+    },
+    {
+      "title": "非居民个人",
+      "body": "无住所又不居住，或无住所而居住累计不满183天。"
+    },
+    {
+      "title": "纳税年度",
+      "body": "公历1月1日起至12月31日止。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "选择在中国境内有没有住所。",
+    "输入今年在境内居住的天数。",
+    "看判定结果，拖动图表看183天的分界。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "连续几年居住的外籍人士怎么算？",
+      "answer": "无住所个人连续多年居住时境外所得的规定这里没有计算，请向主管税务机关确认。"
+    },
+    {
+      "question": "输入会被保存吗？",
+      "answer": "不会，只留在浏览器里。"
+    }
+  ],
+  "disclaimer": "一般信息，不是税务意见。"
+};
+const sources: [string, string][] = [["中华人民共和国个人所得税法（国家税务总局）", "https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3970366/content.html"]];
+---
+<DebtReliefPage slug="china-tax-resident-183-days-check" c={c} sources={sources} sourcesTitle="来源" checked="2026-12-25 核对国家税务总局">
+  <T client:load country="cn" />
+</DebtReliefPage>
