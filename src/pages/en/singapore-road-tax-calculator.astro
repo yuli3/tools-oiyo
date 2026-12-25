@@ -1,0 +1,50 @@
+---
+// Vehicle tax batch 3, Singapore (2026-12-25). Engine: lib/world-car-tax-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/SgRoadTax';
+const c = {
+  "introTitle": "How much road tax will I pay for my car?",
+  "intro": "Singapore road tax for cars is worked out from engine capacity (petrol and CNG cars) or power rating (electric cars), multiplied by 0.782. Electric cars also pay an additional flat component of S$350 every 6 months, and cars more than 10 years old pay a surcharge.",
+  "formulaTitle": "LTA formulas (every 6 months)",
+  "formulas": [
+    {
+      "title": "Petrol / CNG, by engine capacity (EC, cc)",
+      "body": "Up to 600: $200; 600–1,000: $200 + $0.125(EC − 600); 1,000–1,600: $250 + $0.375(EC − 1,000); 1,600–3,000: $475 + $0.75(EC − 1,600); above 3,000: $1,525 + $1(EC − 3,000). Then × 0.782."
+    },
+    {
+      "title": "Electric, by power rating (PR, kW)",
+      "body": "Up to 7.5: $200; 7.5–30: $200 + $2(PR − 7.5); 30–230: $250 + $3.75(PR − 30); above 230: $1,525 + $10(PR − 230). Then × 0.782, plus $350 additional flat component."
+    },
+    {
+      "title": "Older cars",
+      "body": "Surcharge of 10 % for cars more than 10 years old, rising 10 points a year to 50 % for more than 14 years."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose petrol/CNG or electric.",
+    "Enter engine capacity or power rating.",
+    "In expert mode, enter the car's age for the surcharge."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What about diesel cars?",
+      "answer": "Diesel cars also pay a special tax that depends on the emission standard; it is not computed here."
+    },
+    {
+      "question": "Are rebates included?",
+      "answer": "No. Check OneMotoring for any rebate announced for the year."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not an official quote."
+};
+const sources: [string, string][] = [["LTA OneMotoring — Tax structure for cars", "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html"], ["LTA OneMotoring — Road tax", "https://onemotoring.lta.gov.sg/content/onemotoring/home/owning/ongoing-car-costs/road-tax.html"]];
+---
+<DebtReliefPage slug="singapore-road-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="LTA OneMotoring checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
