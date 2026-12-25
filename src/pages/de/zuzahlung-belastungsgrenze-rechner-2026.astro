@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "Ab wann bin ich von Zuzahlungen befreit?",
+  "intro": "Gesetzlich Versicherte zahlen im Jahr höchstens 2 % ihrer Bruttoeinnahmen zum Lebensunterhalt an Zuzahlungen, schwerwiegend chronisch Kranke 1 %. Gezählt wird der ganze Haushalt, abzüglich Freibeträgen für Ehepartner und Kinder. Wer die Grenze erreicht, beantragt bei der Krankenkasse die Befreiung für den Rest des Jahres.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Belastungsgrenze",
+      "body": "2 % der jährlichen Bruttoeinnahmen des Haushalts, 1 % bei schwerwiegender chronischer Krankheit."
+    },
+    {
+      "title": "Zuzahlungen",
+      "body": "10 % des Preises, mindestens 5 €, höchstens 10 €; Krankenhaus 10 € pro Tag für höchstens 28 Tage."
+    },
+    {
+      "title": "Freibeträge",
+      "body": "Für Angehörige; die Beträge nennt Ihre Krankenkasse. Hier geben Sie sie selbst ein."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Bruttoeinnahmen des Haushalts eingeben.",
+    "Schon gezahlte Zuzahlungen eingeben.",
+    "In der ausführlichen Ansicht die Freibeträge abziehen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was zählt als Zuzahlung?",
+      "answer": "Zum Beispiel für Arzneimittel, Heilmittel, Hilfsmittel und Krankenhaustage. Quittungen sammeln."
+    },
+    {
+      "question": "Kann ich vorab zahlen?",
+      "answer": "Viele Krankenkassen bieten an, den Betrag bis zur Grenze im Voraus zu zahlen und sofort eine Befreiung zu bekommen."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Rechtsberatung. Über die Befreiung entscheidet Ihre Krankenkasse."
+};
+const sources: [string, string][] = [["Bundesgesundheitsministerium — Belastungsgrenze", "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/b/belastungsgrenze"], ["Bundesgesundheitsministerium — Zuzahlungsregelungen der GKV", "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/A/Arzneimittelversorgung/Zuzahlungsregelungen_GKV.pdf"]];
+---
+<DeToolPage slug="zuzahlung-belastungsgrenze-rechner-2026" c={c} sources={sources} checked="Bundesgesundheitsministerium am 2026-12-25 geprüft">
+  <T client:load tool="de-bg" />
+</DeToolPage>

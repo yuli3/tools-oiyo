@@ -31,6 +31,8 @@ export const COUNTRY_TOPICS: Record<string, readonly string[]> = {
   corporateTax: ['corporate-tax-calculator-2026', 'canada-corporate-tax-small-business-calculator', 'australia-company-tax-rate-calculator', 'singapore-corporate-tax-ya2026-calculator', 'taiwan-profit-seeking-enterprise-income-tax'],
   parcelImport: ['japan-import-10000-yen-duty-free', 'uk-parcel-import-vat-duty-135', 'canada-mail-import-20-exemption', 'droits-de-douane-colis-150-euros', 'aduana-paquetes-150-euros-calculo', 'australia-overseas-purchase-gst-1000', 'singapore-low-value-goods-gst-400', 'de:zoll-pakete-150-euro-rechner'],
   childBenefit: ['parental-pay-calculator-2026', 'us-child-tax-credit-calculator-2026', 'canada-child-benefit-calculator-2026-27', 'australia-family-tax-benefit-a-calculator-2026-27', 'allocations-familiales-calcul-2026', 'de:kindergeld-rechner-2026'],
+  studentLoan: ['us-student-loan-rap-calculator-2026', 'jasso-shotoku-rendo-henkan-keisan', 'de:bafoeg-rueckzahlung-rechner'],
+  medicalCap: ['us-aca-out-of-pocket-maximum-2026-2027', 'kogaku-ryoyohi-keisan-2026-08', 'de:zuzahlung-belastungsgrenze-rechner-2026'],
   homeLoan: ['housing-loan-deduction-calculator', 'pmi-removal-date-calculator', 'canada-mortgage-stress-test-calculator', 'housing-provident-fund-combo-loan-calculator', 'cpf-housing-refund-calculator', 'uk-stamp-duty-calculator-2026', 'de:grunderwerbsteuer-rechner-bundeslaender', 'taiwan-house-land-income-tax-2-calculator', 'frais-de-notaire-calcul-2026'],
 };
 

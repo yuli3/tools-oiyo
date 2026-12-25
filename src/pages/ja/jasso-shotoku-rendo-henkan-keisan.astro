@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "所得連動返還方式の返還月額はいくら？",
+  "intro": "日本学生支援機構（JASSO）の第一種奨学金（2017年4月以降採用）では、所得連動返還方式を選べます。前年の課税対象所得から扶養している子ども1人につき33万円を引き、9%を掛けて12で割った額が返還月額です。1円未満は切り捨て、最低は2,000円です。",
+  "formulaTitle": "使っているルール",
+  "formulas": [
+    {
+      "title": "計算式",
+      "body": "（課税対象所得 − 33万円 × 子どもの数）× 9% ÷ 12。1円未満切り捨て。"
+    },
+    {
+      "title": "最低額",
+      "body": "計算結果が2,000円未満なら2,000円。"
+    },
+    {
+      "title": "見直し",
+      "body": "毎年の所得で返還月額が変わります。被扶養者の場合は扶養者の所得も合算します。"
+    }
+  ],
+  "howToTitle": "使い方",
+  "steps": [
+    "前年の課税対象所得を入れます。",
+    "扶養している子どもの人数を入れます。",
+    "返還月額と、所得ごとの違いを確かめます。"
+  ],
+  "faqTitle": "よくある質問",
+  "faqs": [
+    {
+      "question": "課税対象所得はどこでわかりますか？",
+      "answer": "住民税の課税証明書や通知書の課税標準額などをもとにJASSOが算出します。マイナンバーで所得情報を取得します。"
+    },
+    {
+      "question": "第二種奨学金は使えますか？",
+      "answer": "所得連動返還方式は第一種奨学金が対象です。第二種は定額返還方式です。"
+    }
+  ],
+  "disclaimer": "一般的な情報です。実際の返還月額はJASSOが決めます。"
+};
+const sources: [string, string][] = [["日本学生支援機構 — 所得連動返還方式 返還月額の算出", "https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/shotokurendo/santei.html"]];
+---
+<DebtReliefPage slug="jasso-shotoku-rendo-henkan-keisan" c={c} sources={sources} sourcesTitle="出典" checked="JASSO 2026-12-25確認">
+  <T client:load tool="jp-jasso" />
+</DebtReliefPage>

@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "令和8年8月からの高額療養費、ひと月の上限はいくら？",
+  "intro": "高額療養費制度は、ひと月の医療費の自己負担に上限を設けます。令和8年8月から70歳未満の限度額が変わり、たとえば区分ウ（年収約370万〜770万円）は85,800円＋（総医療費−286,000円）×1%になりました。さらに年間（8月〜翌年7月）の上限も新しく加わりました。",
+  "formulaTitle": "使っているルール（70歳未満）",
+  "formulas": [
+    {
+      "title": "区分ア・イ・ウ",
+      "body": "ア 270,300円＋（総医療費−901,000円）×1%、イ 179,100円＋（−597,000円）×1%、ウ 85,800円＋（−286,000円）×1%。"
+    },
+    {
+      "title": "区分エ・オ",
+      "body": "エ 61,500円、オ（住民税非課税）36,900円。"
+    },
+    {
+      "title": "多数回・年間上限",
+      "body": "4回目以降はア140,100円・イ93,000円・ウエ44,400円・オ24,600円。年間上限はア168万・イ110万・ウエ53万・オ29万円。"
+    }
+  ],
+  "howToTitle": "使い方",
+  "steps": [
+    "所得区分を選びます。",
+    "ひと月の総医療費（10割の額）を入れます。",
+    "上限額と、払い戻される額を確かめます。"
+  ],
+  "faqTitle": "よくある質問",
+  "faqs": [
+    {
+      "question": "窓口で上限だけ払うことはできますか？",
+      "answer": "マイナ保険証を使うか、限度額適用認定証を出せば、窓口での支払いが上限までになります。"
+    },
+    {
+      "question": "70歳以上は？",
+      "answer": "70〜74歳は外来の上限など別の区分があります。このページでは計算していません。"
+    }
+  ],
+  "disclaimer": "一般的な情報です。実際の支給額は加入している保険者が決めます。"
+};
+const sources: [string, string][] = [["港区 — 令和8年8月から高額療養費の自己負担限度額が変わります", "https://www.city.minato.tokyo.jp/kyufu/kurashi/hoken/kenkohoken/k-kyufu/kougakuhenkou.html"]];
+---
+<DebtReliefPage slug="kogaku-ryoyohi-keisan-2026-08" c={c} sources={sources} sourcesTitle="出典" checked="港区 2026-12-25確認">
+  <T client:load tool="jp-kogaku" />
+</DebtReliefPage>

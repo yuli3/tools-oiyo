@@ -1,0 +1,46 @@
+---
+// Student loans + medical cost caps, bundle A (2026-12-25). Engine: lib/world-loans-medical-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/LoansMedical';
+const c = {
+  "introTitle": "What would I pay under the Repayment Assistance Plan?",
+  "intro": "The Repayment Assistance Plan (RAP) for federal student loans opened on 1 July 2026. The payment is a percentage of your adjusted gross income divided by 12: 1% for $10,000 to $20,000, one point more for each $10,000, up to 10% above $100,000. Each dependent lowers it by $50 a month, and it is never below $10.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Base payment",
+      "body": "AGI × band % ÷ 12. $10,000 or less: $120 a year ($10 a month)."
+    },
+    {
+      "title": "Dependents",
+      "body": "Minus $50 a month for each dependent on your federal tax return. Minimum $10."
+    },
+    {
+      "title": "Help and forgiveness",
+      "body": "Unpaid interest is not charged, up to $50 of principal is matched, and what is left is forgiven after 360 qualifying payments."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your adjusted gross income from your last tax return.",
+    "Enter the number of dependents.",
+    "Read the monthly payment and compare it at other incomes."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Who can choose RAP?",
+      "answer": "Borrowers with federal Direct Loans. Parent PLUS loans have different rules; your servicer can tell you which plans your loans qualify for."
+    },
+    {
+      "question": "Is a married couple's income added?",
+      "answer": "If you file jointly, the joint AGI is used. Your servicer confirms the figure each year."
+    }
+  ],
+  "disclaimer": "General information only. Your loan servicer calculates the actual payment."
+};
+const sources: [string, string][] = [["Edfinancial (Federal Student Aid servicer) — Repayment Assistance Plan", "https://edfinancial.studentaid.gov/RAP"], ["Illinois Attorney General — Repayment Assistance Plan fact sheet", "https://illinoisattorneygeneral.gov/Page-Attachments/RepaymentAssistancePlanEnglish.pdf"]];
+---
+<DebtReliefPage slug="us-student-loan-rap-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="Federal Student Aid servicer checked 2026-12-25">
+  <T client:load tool="us-rap" />
+</DebtReliefPage>
