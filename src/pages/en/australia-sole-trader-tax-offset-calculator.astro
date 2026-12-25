@@ -1,0 +1,46 @@
+---
+// Self-employed tax, bundle C (2026-12-25). Engine: lib/world-self-employed-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldSelfEmployed';
+const c = {
+  "introTitle": "How much tax does a sole trader pay?",
+  "intro": "A sole trader's business profit is taxed with their other income at individual rates. If aggregated turnover is under $5 million, the small business income tax offset cuts 16% off the tax on net small business income, up to $1,000 a year. The 2% Medicare levy is added on top.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "2026–27 resident rates",
+      "body": "Nil to $18,200; 15% to $45,000; $4,020 + 30% to $135,000; $31,020 + 37% to $190,000; $51,370 + 45% above."
+    },
+    {
+      "title": "Small business income tax offset",
+      "body": "16% × (net small business income ÷ taxable income) × basic tax, capped at $1,000."
+    },
+    {
+      "title": "Medicare levy",
+      "body": "2% of taxable income."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your net small business income.",
+    "Pick the income year.",
+    "In expert mode, add wages or other income."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Do I have to pay super for myself?",
+      "answer": "Sole traders are not required to pay super for themselves; it is not included here."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice."
+};
+const sources: [string, string][] = [["ATO — Tax rates for Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"], ["ATO — Small business income tax offset", "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-income-tax-offset"]];
+---
+<DebtReliefPage slug="australia-sole-trader-tax-offset-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ATO checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>
