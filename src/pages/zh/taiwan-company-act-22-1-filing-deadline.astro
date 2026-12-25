@@ -1,0 +1,46 @@
+---
+// Company annual calendar batch 2, bundle C (2026-12-25). Engine: lib/world-company-calendar-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldCompanyCalendar2';
+const c = {
+  "introTitle": "公司每年3月要記得的申報",
+  "intro": "公司要在每年3月1日至3月31日，就截至前一年12月31日的董事、監察人、經理人和持股超過10%股東的資料向資訊平臺辦理年度申報。資料有變動時，要在變動後15日內辦理變動申報。",
+  "formulaTitle": "使用的規定",
+  "formulas": [
+    {
+      "title": "年度申報",
+      "body": "每年3月1日至3月31日，資料基準日為前一年12月31日。"
+    },
+    {
+      "title": "變動申報",
+      "body": "資料變動後15日內；同年1月1日至3月31日已辦變動申報的，當年度年度申報免辦。"
+    },
+    {
+      "title": "處罰",
+      "body": "未申報或申報不實，依公司法第22條之1第4項處罰並在平臺註記。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入今天的日期。",
+    "資料有變動的話，輸入變動日。",
+    "看下一個申報期限。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "停業的公司也要申報嗎？",
+      "answer": "辦法規定的是公司；停業中的公司請向主管機關確認。"
+    },
+    {
+      "question": "輸入會被保存嗎？",
+      "answer": "不會，只留在瀏覽器裡。"
+    }
+  ],
+  "disclaimer": "一般資訊，不是法律意見。"
+};
+const sources: [string, string][] = [["公司法第二十二條之一資料申報及管理辦法（全國法規資料庫）", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080057"]];
+---
+<DebtReliefPage slug="taiwan-company-act-22-1-filing-deadline" c={c} sources={sources} sourcesTitle="資料來源" checked="2026-12-25 查核全國法規資料庫">
+  <T client:load country="tw" />
+</DebtReliefPage>

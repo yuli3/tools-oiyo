@@ -1,0 +1,46 @@
+---
+// Company annual calendar batch 2, bundle C (2026-12-25). Engine: lib/world-company-calendar-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldCompanyCalendar2';
+const c = {
+  "introTitle": "When is your annual return due?",
+  "intro": "Singapore companies file an annual return with ACRA after each financial year. A non-listed company has 7 months after its financial year end (FYE), a listed company 5 months, and one more month if it has a share capital and keeps a branch register outside Singapore.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Non-listed",
+      "body": "7 months after FYE (8 with an overseas branch register)."
+    },
+    {
+      "title": "Listed",
+      "body": "5 months after FYE (6 with an overseas branch register)."
+    },
+    {
+      "title": "FYE",
+      "body": "Cannot be changed after the filing deadline has passed."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the financial year end.",
+    "Say whether the company is listed.",
+    "Read the annual return deadline."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this include IRAS tax filing?",
+      "answer": "No. Estimated Chargeable Income and Form C-S dates are not computed here."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not company-law advice."
+};
+const sources: [string, string][] = [["ACRA — Deadline & requirements for annual returns", "https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/deadline-requirements/"], ["ACRA — Penalties for late annual return filing", "https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/penalties-enforcement-late-annual-return-filing/"]];
+---
+<DebtReliefPage slug="singapore-acra-annual-return-deadline" c={c} sources={sources} sourcesTitle="Sources" checked="ACRA checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>

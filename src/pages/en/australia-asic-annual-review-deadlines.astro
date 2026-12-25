@@ -1,0 +1,46 @@
+---
+// Company annual calendar batch 2, bundle C (2026-12-25). Engine: lib/world-company-calendar-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldCompanyCalendar2';
+const c = {
+  "introTitle": "What to do after your annual review date",
+  "intro": "Each year around the anniversary of registration, ASIC sends an annual statement. Check it and update any wrong details within 28 days of the annual review date, and pay the annual review fee, usually due 2 months after that date. Changes during the year are due within 28 days.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Annual review date",
+      "body": "Usually the anniversary of registration."
+    },
+    {
+      "title": "Fix details",
+      "body": "Within 28 days of the review date, or a late fee can apply."
+    },
+    {
+      "title": "Fee",
+      "body": "Usually 2 months after the review date; the exact date is on the annual statement."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the date the company was registered.",
+    "Read the review date, the 28-day date and the fee date.",
+    "In expert mode, add a change date."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this include ATO tax returns?",
+      "answer": "No. ATO company return dates are not computed here."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not company-law advice."
+};
+const sources: [string, string][] = [["ASIC — Company annual review", "https://www.asic.gov.au/for-business-and-companies/companies/company-annual-review"]];
+---
+<DebtReliefPage slug="australia-asic-annual-review-deadlines" c={c} sources={sources} sourcesTitle="Sources" checked="ASIC checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>
