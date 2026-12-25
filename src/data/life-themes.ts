@@ -476,6 +476,14 @@ export const LIFE_THEMES: LifeTheme[] = [
       "내 월급, 근속기간, 퇴사 사유, 연장·야간근무 시간, 미사용 연차 일수를 바탕으로 OIYO tools(/data/ai-themes.json의 career-exit 테마 도구와 https://api.oiyo.net/mcp)를 순서대로 계산해 퇴사 시 수령액과 근로권 점검표를 만들어 줘.",
     tools: [
       {
+        slug: "quit-date-calendar",
+        href: "/ko/quit-date-calendar/",
+        title: "퇴사·이직 날짜 달력",
+        stepLabel: "퇴사 날짜 정하기 · 한 번에",
+        summary: "입사일·마지막 근무일을 한 번 넣으면 퇴직금 받는 날, 실업급여 신청 마감, 임의계속가입 마감과 하루 차이로 바뀌는 연차·퇴직금을 달력으로 보여 줘요.",
+        keywords: ["퇴사날짜", "퇴사일", "퇴직금지급기한", "실업급여신청기한", "임의계속가입", "연차하루차이"],
+      },
+      {
         slug: "quit-one-stop-calculator",
         href: "/ko/quit-one-stop-calculator/",
         title: "퇴사 원스톱 정산 계산기",
