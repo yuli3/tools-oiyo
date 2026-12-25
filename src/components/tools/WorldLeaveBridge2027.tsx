@@ -2,7 +2,7 @@
 // Engine: lib/leave-bridge.ts with opts.holidays; holiday tables: lib/world-holidays-2027.ts
 import { useMemo, useState } from "react";
 import { bestByLeave, isOff, topEfficient, type BridgeWindow } from "../../lib/leave-bridge";
-import { DE_STATES, ES_REGIONS, OPTIONAL_2027, holidayName, holidays2027, workdays2027, type Country, type DeState, type EsRegion } from "../../lib/world-holidays-2027";
+import { AU_STATES, DE_STATES, ES_REGIONS, OPTIONAL_2027, holidayName, holidays2027, workdays2027, type AuState, type Country, type DeState, type EsRegion } from "../../lib/world-holidays-2027";
 import { track } from "./viz/track";
 import CompareBars from "./viz/CompareBars";
 
@@ -18,6 +18,20 @@ const ES_NAMES: Record<EsRegion, string> = {
   VC: "Comunitat Valenciana", CE: "Ceuta", ML: "Melilla",
 };
 
+const AU_NAMES: Record<AuState, string> = {
+  ACT: "Australian Capital Territory", NSW: "New South Wales", NT: "Northern Territory", QLD: "Queensland",
+  SA: "South Australia", TAS: "Tasmania", VIC: "Victoria", WA: "Western Australia",
+};
+
+const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const enCopy = (leaveWord: string, holidayWord: string, options: Record<string, string>, extra: Partial<Copy> = {}): Copy => ({
+  wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], month: (m) => EN_MONTHS[m - 1], leaveLabel: `${leaveWord} days you can use`, unit: (n) => `${n} day${n > 1 ? "s" : ""}`,
+  summary: (l, d, r, n) => `Take ${l} day${l > 1 ? "s" : ""} of ${leaveWord.toLowerCase()} (${d}) and you are off ${r}: ${n} days in a row.`, none: "No break fits these settings.",
+  listTitle: (n) => `Best breaks with up to ${n} day${n > 1 ? "s" : ""} of ${leaveWord.toLowerCase()} (most efficient, in date order)`, row: (l, n) => `${l} leave → ${n} days off`, leaveDates: "Leave",
+  stripTitle: "2027 at a glance", legend: [holidayWord, "Weekend", "Leave", "Chosen break"], bestTitle: "Longest break for each number of leave days", bestRow: (n) => `${n} leave`,
+  options, satWork: "I work Saturdays", extra: "Add a company closure day", add: "Add", ...extra,
+});
+
 interface Copy {
   wd: string[]; month: (m: number) => string; leaveLabel: string; unit: (n: number) => string;
   summary: (leave: number, dates: string, range: string, days: number) => string; none: string;
@@ -26,7 +40,7 @@ interface Copy {
   state?: string; stateAll?: string; options: Record<string, string>; satWork: string; extra: string; add: string;
 }
 
-const C: Record<Country, Copy> = {
+const C = {
   jp: {
     wd: ["日", "月", "火", "水", "木", "金", "土"], month: (m) => `${m}月`, leaveLabel: "使える有給休暇", unit: (n) => `${n}日`,
     summary: (l, d, r, n) => `有給を${l}日（${d}）使うと、${r}の${n}連休になります。`, none: "条件に合う連休がありません。",
@@ -85,14 +99,18 @@ const C: Record<Country, Copy> = {
     state: "Comunidad autónoma", stateAll: "Solo festivos comunes a toda España",
     options: { nochebuena: "Libro el 24 y el 31 de diciembre (por convenio)" }, satWork: "Trabajo los sábados", extra: "Añadir un festivo local o de empresa", add: "Añadir",
   },
-};
+} as Record<Exclude<Country, "sg" | "ca" | "au">, Copy> as Record<Country, Copy>;
+
+C.sg = enCopy("Annual leave", "Public holiday", { "cny-eve": "Half or full day off on Chinese New Year's Eve (5 Feb)" });
+C.ca = enCopy("Vacation", "General holiday", { "easter-monday": "Easter Monday is a day off for me", civic: "I get the Civic Holiday (2 Aug) off" });
+C.au = enCopy("Annual leave", "Public holiday", {}, { state: "State or territory", stateAll: "Only days every state shares" });
 
 export default function WorldLeaveBridge2027({ country }: { country: Country }) {
   const t = C[country];
   const [budget, setBudget] = useState(3);
-  const [state, setState] = useState<string>(country === "de" ? "BY" : country === "es" ? "MD" : "");
+  const [state, setState] = useState<string>(country === "de" ? "BY" : country === "es" ? "MD" : country === "au" ? "NSW" : "");
   const work = useMemo(() => workdays2027(country), [country]);
-  const regions: [string, string][] = country === "de" ? DE_STATES.map((s) => [s, DE_NAMES[s]]) : country === "es" ? ES_REGIONS.map((r) => [r, ES_NAMES[r]]) : [];
+  const regions: [string, string][] = country === "de" ? DE_STATES.map((s) => [s, DE_NAMES[s]]) : country === "es" ? ES_REGIONS.map((r) => [r, ES_NAMES[r]]) : country === "au" ? AU_STATES.map((r) => [r, AU_NAMES[r]]) : [];
   const [options, setOptions] = useState<string[]>(OPTIONAL_2027[country].filter((o) => o.defaultOn).map((o) => o.id));
   const [saturdayWork, setSaturdayWork] = useState(false);
   const [extra, setExtra] = useState<string[]>([]);
@@ -109,7 +127,7 @@ export default function WorldLeaveBridge2027({ country }: { country: Country }) 
   const range = (w: BridgeWindow) => `${md(w.start)} – ${md(w.end)}`;
 
   const hol = useMemo(() => {
-    const s = holidays2027(country, { state: country === "de" ? (state || undefined) as DeState | undefined : undefined, region: country === "es" ? (state || undefined) as EsRegion | undefined : undefined, options });
+    const s = holidays2027(country, { state: country === "de" ? (state || undefined) as DeState | undefined : country === "au" ? (state || undefined) as AuState | undefined : undefined, region: country === "es" ? (state || undefined) as EsRegion | undefined : undefined, options });
     for (const d of extra) s.add(d);
     return s;
   }, [country, state, options.join(), extra.join()]);
@@ -181,7 +199,7 @@ export default function WorldLeaveBridge2027({ country }: { country: Country }) 
             const named = (() => {
               const out: string[] = [];
               for (let x = Date.parse(`${w.start}T00:00:00Z`); x <= Date.parse(`${w.end}T00:00:00Z`); x += 86_400_000) {
-                const n = holidayName(country, new Date(x).toISOString().slice(0, 10), country === "es" ? (state || undefined) as EsRegion | undefined : undefined);
+                const n = holidayName(country, new Date(x).toISOString().slice(0, 10), country === "es" || country === "au" ? state || undefined : undefined);
                 if (n && !out.includes(n)) out.push(n);
               }
               return out.join(" · ");

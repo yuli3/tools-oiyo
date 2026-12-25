@@ -1,0 +1,46 @@
+---
+// Child and family benefits, 5 countries (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "Combien d’allocations familiales en 2026 ?",
+  "intro": "Les allocations familiales sont versées à partir de 2 enfants à charge. Au 1er avril 2026, elles sont de 152,25 € par mois pour 2 enfants et de 347,32 € pour 3 enfants à taux plein. Le montant est divisé par 2 ou par 4 quand les ressources du foyer dépassent les plafonds : 79 980 € et 106 604 € pour 2 enfants, plus 6 664 € par enfant en plus.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Taux plein",
+      "body": "2 enfants 152,25 € ; 3 enfants 347,32 € ; 4 enfants 542,38 € ; 5 enfants 737,45 € ; +195,07 € par enfant en plus."
+    },
+    {
+      "title": "Plafonds (2 enfants)",
+      "body": "79 980 € puis 106 604 € ; +6 664 € par enfant à partir du troisième."
+    },
+    {
+      "title": "Au-delà",
+      "body": "Taux à 50 % entre les deux plafonds, taux à 25 % au-dessus."
+    }
+  ],
+  "howToTitle": "Mode d’emploi",
+  "steps": [
+    "Indiquez le nombre d’enfants à charge.",
+    "Indiquez les ressources du foyer de l’année N-2.",
+    "Lisez le montant mensuel et le taux appliqué."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Et avec un seul enfant ?",
+      "answer": "Pas d’allocations familiales, mais d’autres aides de la CAF peuvent exister (PAJE, complément familial selon la situation)."
+    },
+    {
+      "question": "La majoration pour âge est-elle comprise ?",
+      "answer": "Non. Elle s’ajoute pour certains enfants plus âgés et dépend du rang de l’enfant ; la CAF la calcule."
+    }
+  ],
+  "disclaimer": "Information générale, pas une décision de la CAF."
+};
+const sources: [string, string][] = [["CAF — Barème des allocations familiales", "https://www.caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-allocations-familiales"]];
+---
+<DebtReliefPage slug="allocations-familiales-calcul-2026" c={c} sources={sources} sourcesTitle="Sources" checked="CAF vérifiée le 2026-12-25">
+  <T client:load country="fr" />
+</DebtReliefPage>

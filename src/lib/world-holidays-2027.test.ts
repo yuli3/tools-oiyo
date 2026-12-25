@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DE_STATE_2027, ES_REGIONS, HOLIDAYS_2027, WORKDAYS_2027, holidays2027, workdays2027 } from "./world-holidays-2027.ts";
+import { AU_STATES, AU_STATE_2027, DE_STATE_2027, ES_REGIONS, HOLIDAYS_2027, WORKDAYS_2027, holidays2027, workdays2027 } from "./world-holidays-2027.ts";
 import { bestByLeave, bridgeWindows, topEfficient } from "./leave-bridge.ts";
 
 const wd = (d: string) => new Date(`${d}T00:00:00Z`).getUTCDay();
@@ -68,4 +68,36 @@ test("Taiwan 2027: 春節 2/4–2/10 with 補假, no 補行上班, 2 days of lea
   const best = bestByLeave(2027, 2, { holidays: set, fromDate: "2027-01-01", requireHoliday: true });
   assert.equal(best[1].best?.start, "2027-02-04");
   assert.equal(best[1].best?.days, 11);
+});
+
+test("Singapore 2027: 11 gazetted holidays, CNY day 2 (Sun) gives Mon 8 Feb (MOM 2026-06-18)", () => {
+  const sg = HOLIDAYS_2027.sg.filter((d) => d.date.startsWith("2027"));
+  assert.equal(sg.filter((d) => !d.name.includes("in lieu")).length, 11);
+  assert.equal(wd("2027-02-07"), 0);
+  assert.ok(sg.some((d) => d.date === "2027-02-08"));
+  const best = bestByLeave(2027, 3, { holidays: holidays2027("sg"), fromDate: "2027-01-01", requireHoliday: true });
+  assert.equal(best[2].best?.days, 9); // Hari Raya Haji + Vesak: 18, 19, 21 May
+});
+
+test("Canada federal 2027: 10 Labour Code holidays, weekend Christmas/Boxing move to weekdays", () => {
+  const ca = HOLIDAYS_2027.ca.filter((d) => d.date.startsWith("2027"));
+  assert.equal(ca.length, 10);
+  for (const d of HOLIDAYS_2027.ca) assert.ok(![0, 6].includes(wd(d.date)), d.date);
+  assert.equal(wd("2027-05-24"), 1); // Victoria Day = Monday before 25 May
+  assert.ok(!holidays2027("ca").has("2027-03-29"));
+  assert.ok(holidays2027("ca", { options: ["easter-monday"] }).has("2027-03-29"));
+});
+
+test("Australia 2027: shared days plus state days (Fair Work list)", () => {
+  for (const s of AU_STATES) {
+    const set = holidays2027("au", { state: s });
+    for (const d of ["2027-01-26", "2027-03-26", "2027-03-29", "2027-12-27", "2027-12-28"]) assert.ok(set.has(d), `${s} ${d}`);
+  }
+  assert.ok(holidays2027("au", { state: "VIC" }).has("2027-11-02"));
+  assert.ok(!holidays2027("au", { state: "VIC" }).has("2027-04-26"));
+  assert.ok(holidays2027("au", { state: "NSW" }).has("2027-04-26"));
+  assert.ok(holidays2027("au", { state: "QLD" }).has("2027-10-04") && !holidays2027("au", { state: "QLD" }).has("2027-06-14"));
+  for (const h of AU_STATE_2027) assert.ok(![0, 6].includes(wd(h.date)), h.date);
+  const best = bestByLeave(2027, 4, { holidays: holidays2027("au", { state: "NSW" }), fromDate: "2027-01-01", requireHoliday: true });
+  assert.equal(best[3].best?.days, 10); // Easter: 22–25 March
 });

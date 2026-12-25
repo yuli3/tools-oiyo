@@ -1,0 +1,46 @@
+---
+// Child and family benefits, 5 countries (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "Canada child benefit, July 2026 to June 2027",
+  "intro": "For payments from July 2026 to June 2027 the maximum Canada child benefit is $8,157 a year for each child under 6 and $6,883 for each child aged 6 to 17. It is reduced when your adjusted family net income for 2025 is over $38,237, and reduced faster over $82,847. The rate depends on how many children you have.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Maximum",
+      "body": "$8,157 per child under 6, $6,883 per child aged 6 to 17."
+    },
+    {
+      "title": "$38,237 to $82,847",
+      "body": "Minus 7% (1 child), 13.5% (2), 19% (3) or 23% (4 or more) of income over $38,237."
+    },
+    {
+      "title": "Over $82,847",
+      "body": "Minus $3,123 / $6,022 / $8,476 / $10,260 plus 3.2% / 5.7% / 8% / 9.5% of income over $82,847."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter how many children are under 6 and aged 6 to 17.",
+    "Enter your adjusted family net income for 2025.",
+    "Read the yearly and monthly estimate."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Which income counts?",
+      "answer": "Adjusted family net income: your net income plus your spouse's or common-law partner's, from the 2025 tax returns, with some adjustments."
+    },
+    {
+      "question": "Are provincial benefits included?",
+      "answer": "No. Provincial and territorial child benefits and the Child Disability Benefit are paid on top and are not calculated here."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice. The CRA calculates your actual payments."
+};
+const sources: [string, string][] = [["CRA — Canada child benefit: how much you can get", "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html"], ["ESDC — Canada Child Benefit payments increasing in 2026–2027", "https://www.canada.ca/en/employment-social-development/news/2026/07/canada-child-benefit-payments-increasing-in-2026-2027.html"]];
+---
+<DebtReliefPage slug="canada-child-benefit-calculator-2026-27" c={c} sources={sources} sourcesTitle="Sources" checked="CRA checked 2026-12-25">
+  <T client:load country="ca" />
+</DebtReliefPage>

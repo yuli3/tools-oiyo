@@ -1,0 +1,50 @@
+---
+// Small-parcel import check, batch 2 (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "¿Cuánto cuesta un paquete comprado fuera de la UE?",
+  "intro": "Desde el 1 de julio de 2026, las compras online de hasta 150 € que llegan de fuera de la UE ya no están libres de arancel. Hasta el 1 de julio de 2028 se aplica un arancel fijo de 3 € por tipo de artículo: cinco camisetas pagan 3 € y una camiseta y un reloj, 6 €. El IVA a la importación del 21 % se suma como antes.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Hasta 150 €",
+      "body": "3 € por tipo de artículo (según la clasificación arancelaria, no la cantidad), del 1 de julio de 2026 al 1 de julio de 2028."
+    },
+    {
+      "title": "Más de 150 €",
+      "body": "Arancel normal según la mercancía y el origen; no se calcula aquí."
+    },
+    {
+      "title": "IVA",
+      "body": "21 % sobre el valor, el envío y el arancel. Con un vendedor IOSS ya va en el precio."
+    }
+  ],
+  "howToTitle": "Cómo se usa",
+  "steps": [
+    "Escribe el valor y los gastos de envío.",
+    "Indica cuántos tipos de artículo distintos hay.",
+    "Lee el arancel y el IVA estimados."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Quién paga los 3 €?",
+      "answer": "El declarante, normalmente el vendedor o el transportista, que suele repercutirlo en el precio o en una tasa."
+    },
+    {
+      "question": "¿Afecta a los regalos?",
+      "answer": "El fijo se refiere a ventas a distancia. Los regalos entre particulares tienen otras reglas, no comprobadas aquí."
+    },
+    {
+      "question": "¿Hasta cuándo?",
+      "answer": "Hasta el 1 de julio de 2028; después se aplican los aranceles normales según la mercancía."
+    }
+  ],
+  "disclaimer": "Información general, no es una información arancelaria vinculante."
+};
+const sources: [string, string][] = [["European Commission — temporary €3 flat duty on low-value imports (2026-06-08)", "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"], ["Tu Europa — tipos de IVA", "https://www.europa.eu/youreurope/business/taxation/vat/vat-rules-rates"]];
+---
+<DebtReliefPage slug="aduana-paquetes-150-euros-calculo" c={c} sources={sources} sourcesTitle="Fuentes" checked="Comisión Europea comprobada el 2026-12-25">
+  <T client:load country="es" />
+</DebtReliefPage>

@@ -14,8 +14,20 @@
  * - CN (round 3): 国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号，2026-11-05）, incl. 调休 workdays.
  * - TW (round 4): 行政院人事行政總處 116年政府行政機關辦公日曆表 (2026-05-21; 121 days off, 0 補行上班 after the 2025-06-13 rule change), incl. 補假.
  * - ES (round 3): BOE-A-2026-21254, Resolución de 8 de octubre de 2026 (fiestas laborales 2027), per comunidad autónoma.
+ * - SG (2026-12-25): MOM press release 2026-06-18 "Public holidays for 2027" (11 days; CNY day 2 Sun 7 Feb → Mon 8 Feb).
+ *   https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
+ * - CA (2026-12-25): Canada Labour Code s.166 general holidays (federally regulated employers only; provinces set their own).
+ *   Weekend New Year/Canada Day/NDTR/Remembrance/Christmas/Boxing Day → scheduled work day immediately before or after;
+ *   modelled as the following Monday/Tuesday (27–28 Dec 2027). Easter Monday is not a Labour Code holiday.
+ *   https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html
+ * - AU (2026-12-25): Fair Work Ombudsman "2027 public holidays" by state; area-only days (Hobart Regatta/Show, Recreation Day,
+ *   Royal Queensland Show) and the AFL Grand Final eve (date TBC) are not modelled.
+ *   https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays
  */
-export type Country = "jp" | "us" | "uk" | "fr" | "de" | "cn" | "es" | "tw";
+export type Country = "jp" | "us" | "uk" | "fr" | "de" | "cn" | "es" | "tw" | "sg" | "ca" | "au";
+
+export const AU_STATES = ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"] as const;
+export type AuState = (typeof AU_STATES)[number];
 
 export const ES_REGIONS = ["AN", "AR", "AS", "IB", "CN", "CB", "CM", "CL", "CT", "EX", "GA", "MD", "MC", "NC", "PV", "RI", "VC", "CE", "ML"] as const;
 export type EsRegion = (typeof ES_REGIONS)[number];
@@ -88,7 +100,48 @@ export const HOLIDAYS_2027: Record<Country, Day[]> = {
     { date: "2027-11-01", name: "Todos los Santos" }, { date: "2027-12-06", name: "Día de la Constitución" }, { date: "2027-12-08", name: "Inmaculada Concepción" },
     { date: "2027-12-25", name: "Natividad del Señor" },
   ],
+  sg: [
+    { date: "2026-12-25", name: "Christmas Day" }, { date: "2027-01-01", name: "New Year's Day" },
+    { date: "2027-02-06", name: "Chinese New Year" }, { date: "2027-02-07", name: "Chinese New Year (day 2)" }, { date: "2027-02-08", name: "Chinese New Year (Monday in lieu)" },
+    { date: "2027-03-10", name: "Hari Raya Puasa" }, { date: "2027-03-26", name: "Good Friday" }, { date: "2027-05-01", name: "Labour Day" },
+    { date: "2027-05-17", name: "Hari Raya Haji" }, { date: "2027-05-20", name: "Vesak Day" }, { date: "2027-08-09", name: "National Day" },
+    { date: "2027-10-28", name: "Deepavali" }, { date: "2027-12-25", name: "Christmas Day" },
+  ],
+  ca: [
+    { date: "2026-12-25", name: "Christmas Day" }, { date: "2026-12-28", name: "Boxing Day (day off in lieu)" },
+    { date: "2027-01-01", name: "New Year's Day" }, { date: "2027-03-26", name: "Good Friday" }, { date: "2027-05-24", name: "Victoria Day" },
+    { date: "2027-07-01", name: "Canada Day" }, { date: "2027-09-06", name: "Labour Day" },
+    { date: "2027-09-30", name: "National Day for Truth and Reconciliation" }, { date: "2027-10-11", name: "Thanksgiving Day" },
+    { date: "2027-11-11", name: "Remembrance Day" }, { date: "2027-12-27", name: "Christmas Day (day off in lieu)" },
+    { date: "2027-12-28", name: "Boxing Day (day off in lieu)" },
+  ],
+  // Days every state and territory shares; the rest is in AU_STATE_2027.
+  au: [
+    { date: "2026-12-25", name: "Christmas Day" }, { date: "2027-01-01", name: "New Year's Day" }, { date: "2027-01-26", name: "Australia Day" },
+    { date: "2027-03-26", name: "Good Friday" }, { date: "2027-03-29", name: "Easter Monday" }, { date: "2027-12-25", name: "Christmas Day" },
+    { date: "2027-12-27", name: "Additional public holiday for Christmas Day" }, { date: "2027-12-28", name: "Boxing Day (additional day)" },
+  ],
 };
+
+/** State and territory public holidays 2027 on weekdays (Fair Work Ombudsman list). */
+export const AU_STATE_2027: { date: string; name: string; states: AuState[] }[] = [
+  { date: "2027-03-01", name: "Labour Day", states: ["WA"] },
+  { date: "2027-03-08", name: "Canberra Day", states: ["ACT"] },
+  { date: "2027-03-08", name: "Adelaide Cup Day", states: ["SA"] },
+  { date: "2027-03-08", name: "Eight Hours Day", states: ["TAS"] },
+  { date: "2027-03-08", name: "Labour Day", states: ["VIC"] },
+  { date: "2027-04-26", name: "Anzac Day (Monday)", states: ["ACT", "NSW", "NT", "QLD", "WA"] },
+  { date: "2027-05-03", name: "May Day", states: ["NT"] },
+  { date: "2027-05-03", name: "Labour Day", states: ["QLD"] },
+  { date: "2027-05-31", name: "Reconciliation Day", states: ["ACT"] },
+  { date: "2027-06-07", name: "Western Australia Day", states: ["WA"] },
+  { date: "2027-06-14", name: "King's Birthday", states: ["ACT", "NSW", "NT", "SA", "TAS", "VIC"] },
+  { date: "2027-08-02", name: "Picnic Day", states: ["NT"] },
+  { date: "2027-09-27", name: "King's Birthday", states: ["WA"] },
+  { date: "2027-10-04", name: "Labour Day", states: ["ACT", "NSW", "SA"] },
+  { date: "2027-10-04", name: "King's Birthday", states: ["QLD"] },
+  { date: "2027-11-02", name: "Melbourne Cup", states: ["VIC"] },
+];
 
 /** 调休: weekend days that are working days in 2027 (same notice). */
 export const WORKDAYS_2027: Partial<Record<Country, string[]>> = {
@@ -147,11 +200,15 @@ export const OPTIONAL_2027: Record<Country, { id: string; dates: string[]; defau
   cn: [],
   tw: [],
   es: [{ id: "nochebuena", dates: ["2027-12-24", "2027-12-31"], defaultOn: false }],
+  sg: [{ id: "cny-eve", dates: ["2027-02-05"], defaultOn: false }],
+  ca: [{ id: "easter-monday", dates: ["2027-03-29"], defaultOn: false }, { id: "civic", dates: ["2027-08-02"], defaultOn: false }],
+  au: [],
 };
 
-export function holidays2027(country: Country, opts: { state?: DeState; region?: EsRegion; options?: string[] } = {}): Set<string> {
+export function holidays2027(country: Country, opts: { state?: DeState | AuState; region?: EsRegion; options?: string[] } = {}): Set<string> {
   const set = new Set(HOLIDAYS_2027[country].map((d) => d.date));
-  if (country === "de" && opts.state) for (const h of DE_STATE_2027) if (h.states.includes(opts.state)) set.add(h.date);
+  if (country === "de" && opts.state) for (const h of DE_STATE_2027) if (h.states.includes(opts.state as DeState)) set.add(h.date);
+  if (country === "au" && opts.state) for (const h of AU_STATE_2027) if (h.states.includes(opts.state as AuState)) set.add(h.date);
   if (country === "es" && opts.region) for (const h of ES_REGION_2027) if (h.regions.includes(opts.region)) set.add(h.date);
   for (const o of OPTIONAL_2027[country]) {
     if (!(opts.options ?? OPTIONAL_2027[country].filter((x) => x.defaultOn).map((x) => x.id)).includes(o.id)) continue;
@@ -162,11 +219,12 @@ export function holidays2027(country: Country, opts: { state?: DeState; region?:
   return set;
 }
 
-export function holidayName(country: Country, date: string, region?: EsRegion): string | null {
+export function holidayName(country: Country, date: string, region?: string): string | null {
   const base = HOLIDAYS_2027[country].find((d) => d.date === date)?.name;
   if (base) return base;
   if (country === "de") return DE_STATE_2027.find((d) => d.date === date)?.name ?? null;
-  if (country === "es") return ES_REGION_2027.find((d) => d.date === date && (!region || d.regions.includes(region)))?.name ?? null;
+  if (country === "es") return ES_REGION_2027.find((d) => d.date === date && (!region || d.regions.includes(region as EsRegion)))?.name ?? null;
+  if (country === "au") return AU_STATE_2027.find((d) => d.date === date && (!region || d.states.includes(region as AuState)))?.name ?? null;
   return null;
 }
 

@@ -1,0 +1,46 @@
+---
+// Child and family benefits, 5 countries (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "How much Child Tax Credit for 2026?",
+  "intro": "For tax year 2026 the Child Tax Credit is up to $2,200 for each qualifying child under 17, and up to $1,700 of it per child can be paid as a refund (the Additional Child Tax Credit). It shrinks by $50 for each $1,000 of modified AGI over $400,000 for married couples filing jointly or $200,000 for everyone else.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Credit",
+      "body": "$2,200 per qualifying child under 17, plus $500 per other dependent (not refundable)."
+    },
+    {
+      "title": "Income limit",
+      "body": "Minus $50 for each $1,000 (or part of $1,000) of modified AGI over $400,000 joint / $200,000 other."
+    },
+    {
+      "title": "Refundable part",
+      "body": "Up to $1,700 per child, and no more than 15% of earned income over $2,500."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the number of qualifying children and your household income.",
+    "Tick the box if you file jointly.",
+    "Switch to Expert to enter earned income and other dependents separately."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Who is a qualifying child?",
+      "answer": "Under 17 at the end of 2026, your dependent, living with you for more than half the year, with a valid Social Security number. You need one too."
+    },
+    {
+      "question": "Why is my refund smaller than the credit?",
+      "answer": "The credit first lowers your tax. Only the refundable part, up to $1,700 per child and 15% of earned income over $2,500, can come back when there is no tax left."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice. Your Form 1040 and Schedule 8812 decide the final amount."
+};
+const sources: [string, string][] = [["IRS — Rev. Proc. 2025-32 (2026 inflation adjustments, §4.05 child tax credit)", "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"], ["26 U.S. Code § 24 — Child tax credit (Cornell LII)", "https://www.law.cornell.edu/uscode/text/26/24"]];
+---
+<DebtReliefPage slug="us-child-tax-credit-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="IRS checked 2026-12-25">
+  <T client:load country="us" />
+</DebtReliefPage>

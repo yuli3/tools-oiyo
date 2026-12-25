@@ -1,0 +1,49 @@
+---
+// 2027 leave-bridge planner, Singapore (2026-12-25). Engine: lib/leave-bridge.ts + lib/world-holidays-2027.ts (MOM 2026-06-18)
+import LeaveBridgePage from '../../components/LeaveBridgePage.astro';
+const c = {
+  "introTitle": "Booking leave around Singapore's 2027 public holidays",
+  "intro": "Singapore has 11 public holidays in 2027. Chinese New Year falls on Saturday 6 and Sunday 7 February, so Monday 8 February is a holiday in lieu. Labour Day (1 May) and Christmas Day (25 December) fall on Saturdays and do not get a weekday in lieu. This planner checks every workday and shows the longest break for each number of leave days.",
+  "formulaTitle": "Best 2027 breaks",
+  "formulas": [
+    {
+      "title": "Hari Raya Haji and Vesak Day: 3 days → 9",
+      "body": "Book Tue 18, Wed 19 and Fri 21 May: off Sat 15 to Sun 23 May (Hari Raya Haji Mon 17 May, Vesak Day Thu 20 May)."
+    },
+    {
+      "title": "Hari Raya Puasa: 2 days → 5",
+      "body": "Book Mon 8 and Tue 9 March: off Sat 6 to Wed 10 March."
+    },
+    {
+      "title": "One day → 4",
+      "body": "Mon 4 January, Fri 5 February (Chinese New Year's Eve), Thu 25 March (Good Friday), Fri 6 August (National Day) or Fri 29 October (Deepavali)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose how many days of annual leave you can use; the longest break appears.",
+    "Tap a break in the list to see it on the year strip.",
+    "Tick Saturday work or add company closure days if they apply to you."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What are Singapore's public holidays in 2027?",
+      "answer": "1 Jan (New Year's Day), 6–7 Feb (Chinese New Year, with Mon 8 Feb in lieu), 10 Mar (Hari Raya Puasa), 26 Mar (Good Friday), 1 May (Labour Day), 17 May (Hari Raya Haji), 20 May (Vesak Day), 9 Aug (National Day), 28 Oct (Deepavali) and 25 Dec (Christmas Day)."
+    },
+    {
+      "question": "What if a public holiday falls on a Saturday?",
+      "answer": "Under the Employment Act your employer must give you another day off, an extra day's pay or a time-off day for a holiday on your non-working day. The planner does not add those days; add the date your employer gives you as a company day off."
+    },
+    {
+      "question": "How many days of annual leave do I get?",
+      "answer": "Under the Employment Act it starts at 7 days after 3 months' service and rises by one day a year up to 14 days. Many contracts give more."
+    }
+  ],
+  "disclaimer": "Singapore public holidays 2027 as gazetted by the Ministry of Manpower (press release of 18 June 2026). Your contract decides your days off and how a Saturday holiday is compensated."
+};
+---
+<LeaveBridgePage country="sg" path="/en/singapore-annual-leave-planner-2027/" locale="en" languageTag="en-SG" ogLocale="en_SG"
+  title={"2027 Annual Leave Planner (Singapore) — Long Weekends from Public Holidays"} description={"Plan 2027 annual leave around Singapore public holidays. Hari Raya Haji and Vesak Day: 3 days of leave for 9 days off. See the best break for 1 to 10 days of leave."} c={c}
+  sources={[["Ministry of Manpower — Public holidays for 2027 (18 June 2026)", "https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027"], ["data.gov.sg — Public holidays dataset", "https://data.gov.sg/datasets/d_0ba69fc6d56717ff0bf8083c6af3bb84/view"]]} sourcesTitle="Sources"
+  related={[["/en/singapore-overtime-calculator/", "Singapore overtime calculator"], ["/en/singapore-rest-day-pay-calculator/", "Singapore rest day pay calculator"], ["/en/australia-annual-leave-planner-2027/", "2027 leave planner (Australia)"], ["/en/canada-vacation-planner-2027/", "2027 vacation planner (Canada)"], ["/en/uk-annual-leave-planner-2027/", "2027 annual leave planner (UK)"], ["/en/us-pto-planner-2027/", "2027 PTO planner (US)"], ["/zh/pinjia-2027/", "2027年拼假攻略（中国）"], ["/ko/annual-leave-combo-2027/", "2027 연차 꿀조합 (한국)"]]} relatedTitle={"2027 leave planners for other countries"} />

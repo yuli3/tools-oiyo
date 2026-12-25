@@ -1,0 +1,46 @@
+---
+// Small-parcel import check, batch 2 (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "Overseas purchases and the S$400 rule",
+  "intro": "Goods worth S$400 or less that come by air or post are low-value goods. If the seller or marketplace is GST-registered in Singapore, 9% GST is in the checkout price and is not charged again. If not, there is no GST at import as long as the CIF value is S$400 or less and it is not liquor or tobacco. Above that, GST is collected at import.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "GST-registered seller",
+      "body": "9% GST at checkout on each item of S$400 or less."
+    },
+    {
+      "title": "Import GST relief",
+      "body": "By air or post, CIF S$400 or less, not liquor or tobacco: no GST at import."
+    },
+    {
+      "title": "Otherwise",
+      "body": "9% GST at import on the CIF value (plus duty for dutiable goods, not calculated here)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the sales value and the CIF value (goods, freight and insurance).",
+    "Tick the boxes that apply: GST-registered seller, by sea, liquor or tobacco.",
+    "Read where GST is paid and roughly how much."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "My order is over S$400 but each item is cheaper. What happens?",
+      "answer": "With a GST-registered seller, each item of S$400 or less is looked at on its own, so GST is charged at checkout per item."
+    },
+    {
+      "question": "What is the GST rate?",
+      "answer": "9% since 1 January 2024."
+    }
+  ],
+  "disclaimer": "General information only, not a customs ruling."
+};
+const sources: [string, string][] = [["Singapore Customs — GST on Low-Value Goods", "https://www.customs.gov.sg/personal-shipment/buying-from-overseas/gst-on-low-value-goods/"], ["IRAS — GST rate change for consumers", "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-rate-change/gst-rate-change-for-consumers1"]];
+---
+<DebtReliefPage slug="singapore-low-value-goods-gst-400" c={c} sources={sources} sourcesTitle="Sources" checked="Singapore Customs checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>
