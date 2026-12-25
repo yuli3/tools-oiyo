@@ -1,0 +1,49 @@
+---
+// 2027 leave-bridge planner, Canada federal (2026-12-25). Engine: lib/leave-bridge.ts + lib/world-holidays-2027.ts (Canada Labour Code general holidays)
+import LeaveBridgePage from '../../components/LeaveBridgePage.astro';
+const c = {
+  "introTitle": "Booking vacation around Canada's 2027 general holidays",
+  "intro": "This planner uses the 10 general holidays in the Canada Labour Code, which apply to federally regulated workplaces such as banks, airlines, telecoms and the federal public sector. Christmas Day and Boxing Day 2027 fall on a weekend, so the paid days off move to a nearby workday; the planner uses Monday 27 and Tuesday 28 December. Provinces set their own holidays for everyone else, so add any provincial day as a company day off.",
+  "formulaTitle": "Best 2027 breaks",
+  "formulas": [
+    {
+      "title": "Christmas: 3 days → 9",
+      "body": "Book Wed 29 to Fri 31 December: off Sat 25 December to Sun 2 January 2028."
+    },
+    {
+      "title": "Christmas Eve: 1 day → 5",
+      "body": "Book Fri 24 December: off Fri 24 to Tue 28 December."
+    },
+    {
+      "title": "Long weekends: 1 day → 4",
+      "body": "Mon 4 January, Thu 25 March (before Good Friday), Fri 21 May (Victoria Day), Fri 2 July, Fri 3 September, Fri 1 October, Fri 8 October or Fri 12 November."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose how many vacation days you can use; the longest break appears.",
+    "Tick Easter Monday or the August Civic Holiday if your employer gives them.",
+    "Add provincial or company days off with the date box."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What are the federal general holidays in 2027?",
+      "answer": "New Year's Day (1 Jan), Good Friday (26 Mar), Victoria Day (24 May), Canada Day (1 Jul), Labour Day (6 Sep), National Day for Truth and Reconciliation (30 Sep), Thanksgiving (11 Oct), Remembrance Day (11 Nov), Christmas Day and Boxing Day (25 and 26 Dec, on a weekend)."
+    },
+    {
+      "question": "What happens when Christmas falls on a Saturday?",
+      "answer": "Under the Canada Labour Code you get a paid holiday on the scheduled work day immediately before or after it. Many employers use Monday 27 and Tuesday 28 December; some give Friday 24 December instead. Add the date your employer picks if it differs."
+    },
+    {
+      "question": "I don't work for a federal employer. Does this apply?",
+      "answer": "Partly. Most workers are covered by provincial law, which has its own list (for example Family Day in February in several provinces, or Saint-Jean-Baptiste Day in Quebec). Add those dates yourself."
+    }
+  ],
+  "disclaimer": "Federal general holidays under the Canada Labour Code (Employment and Social Development Canada). Provincial holidays and your contract decide your days off if you are not federally regulated."
+};
+---
+<LeaveBridgePage country="ca" path="/en/canada-vacation-planner-2027/" locale="en" languageTag="en-CA" ogLocale="en_CA"
+  title={"2027 Vacation Planner (Canada) — Long Weekends from Statutory Holidays"} description={"Plan 2027 vacation days around Canada's federal statutory holidays. Christmas: 3 days for 9 days off. See the best break for 1 to 10 vacation days."} c={c}
+  sources={[["Government of Canada — Annual vacations and general holidays (federally regulated employers)", "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html"], ["Canada Labour Code, Division V (general holidays)", "https://laws-lois.justice.gc.ca/eng/ACTS/L-2/page-27.html"]]} sourcesTitle="Sources"
+  related={[["/en/canada-federal-vacation-calculator/", "Canada federal vacation pay calculator"], ["/en/canada-federal-holiday-pay-calculator/", "Canada federal holiday pay calculator"], ["/en/australia-annual-leave-planner-2027/", "2027 leave planner (Australia)"], ["/en/singapore-annual-leave-planner-2027/", "2027 leave planner (Singapore)"], ["/en/us-pto-planner-2027/", "2027 PTO planner (US)"], ["/en/uk-annual-leave-planner-2027/", "2027 annual leave planner (UK)"], ["/fr/ponts-2027/", "Ponts 2027 (France)"], ["/ko/annual-leave-combo-2027/", "2027 연차 꿀조합 (한국)"]]} relatedTitle={"2027 leave planners for other countries"} />

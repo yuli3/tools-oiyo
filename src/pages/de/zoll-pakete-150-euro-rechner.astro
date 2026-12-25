@@ -1,0 +1,50 @@
+---
+// Small-parcel import check, batch 2 (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "Was kostet ein Paket aus China, den USA oder Großbritannien?",
+  "intro": "Seit dem 1. Juli 2026 gibt es in der EU keine Zollfreiheit mehr für Online-Bestellungen bis 150 €. Stattdessen gilt bis zum 1. Juli 2028 ein pauschaler Zoll von 3 € je Warenart: fünf T-Shirts kosten 3 €, ein T-Shirt und eine Uhr 6 €. Dazu kommt wie bisher die Einfuhrumsatzsteuer von 19 %. Geben Sie Warenwert, Versand und Zahl der Warenarten ein.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Bis 150 €",
+      "body": "3 € Zoll je Warenart (nach Zolltarif, nicht nach Stückzahl), vom 1. Juli 2026 bis 1. Juli 2028."
+    },
+    {
+      "title": "Über 150 €",
+      "body": "Normaler Zoll je nach Ware und Herkunft; hier nicht berechnet."
+    },
+    {
+      "title": "Einfuhrumsatzsteuer",
+      "body": "19 % auf Warenwert, Versand und Zoll. Bei IOSS-Händlern ist sie schon im Preis."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Warenwert und Versandkosten eingeben.",
+    "Zahl der verschiedenen Warenarten im Paket eingeben.",
+    "Zoll und Steuer ablesen; über 150 € zeigt die Seite nur, was dazukommt."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Wer zahlt die 3 €?",
+      "answer": "Der Anmelder, also meist der Händler oder Paketdienst. Er gibt sie in der Regel über den Preis oder eine Gebühr weiter."
+    },
+    {
+      "question": "Gilt das auch für Geschenke?",
+      "answer": "Die Pauschale betrifft Fernkäufe. Geschenke von Privat an Privat haben eigene Regeln, die hier nicht geprüft sind."
+    },
+    {
+      "question": "Wie lange gilt die Pauschale?",
+      "answer": "Bis 1. Juli 2028. Danach gelten normale Zölle je nach Ware."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine verbindliche Zollauskunft."
+};
+const sources: [string, string][] = [["European Commission — temporary €3 flat duty on low-value imports (2026-06-08)", "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"], ["Your Europe — Mehrwertsteuersätze", "https://www.europa.eu/youreurope/business/taxation/vat/vat-rules-rates"]];
+---
+<DeToolPage slug="zoll-pakete-150-euro-rechner" c={c} sources={sources} checked="EU-Kommission und Your Europe am 2026-12-25 geprüft">
+  <T client:load country="de" />
+</DeToolPage>

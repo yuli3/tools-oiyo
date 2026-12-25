@@ -1,0 +1,50 @@
+---
+// Small-parcel import check, batch 2 (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "Combien coûte un colis commandé hors de l’UE ?",
+  "intro": "Depuis le 1er juillet 2026, les achats en ligne de 150 € ou moins venant de l’extérieur de l’UE ne sont plus exonérés de droits de douane. Jusqu’au 1er juillet 2028, un droit forfaitaire de 3 € s’applique par type d’article : cinq t-shirts coûtent 3 €, un t-shirt et une montre 6 €. La TVA à l’importation de 20 % s’ajoute comme avant.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Jusqu’à 150 €",
+      "body": "3 € par type d’article (selon le classement tarifaire, pas la quantité), du 1er juillet 2026 au 1er juillet 2028."
+    },
+    {
+      "title": "Au-delà de 150 €",
+      "body": "Droits de douane normaux selon la marchandise et l’origine ; non calculés ici."
+    },
+    {
+      "title": "TVA",
+      "body": "20 % sur la valeur, le port et les droits. Avec un vendeur IOSS, elle est déjà dans le prix."
+    }
+  ],
+  "howToTitle": "Mode d’emploi",
+  "steps": [
+    "Saisissez la valeur et les frais de port.",
+    "Indiquez le nombre de types d’articles différents.",
+    "Lisez les droits et la TVA estimés."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Qui paie les 3 € ?",
+      "answer": "Le déclarant, en général le vendeur ou le transporteur, qui les répercute le plus souvent dans le prix ou des frais."
+    },
+    {
+      "question": "Les cadeaux sont-ils concernés ?",
+      "answer": "Le forfait vise les ventes à distance. Les cadeaux entre particuliers suivent d’autres règles, non vérifiées ici."
+    },
+    {
+      "question": "Jusqu’à quand ?",
+      "answer": "Jusqu’au 1er juillet 2028 ; ensuite, les droits normaux s’appliquent selon la marchandise."
+    }
+  ],
+  "disclaimer": "Information générale, pas un renseignement tarifaire contraignant."
+};
+const sources: [string, string][] = [["European Commission — temporary €3 flat duty on low-value imports (2026-06-08)", "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"], ["L’Europe est à vous — taux de TVA", "https://www.europa.eu/youreurope/business/taxation/vat/vat-rules-rates"]];
+---
+<DebtReliefPage slug="droits-de-douane-colis-150-euros" c={c} sources={sources} sourcesTitle="Sources" checked="Commission européenne vérifiée le 2026-12-25">
+  <T client:load country="fr" />
+</DebtReliefPage>

@@ -1,0 +1,46 @@
+---
+// Child and family benefits, 5 countries (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "Family Tax Benefit Part A from 1 July 2026",
+  "intro": "From 1 July 2026 the maximum rate of Family Tax Benefit Part A is $235.48 a fortnight for each child under 13 and $306.46 for each child aged 13 to 19 (16 to 19 in secondary study). The base rate is $75.60 per child. After you lodge your tax return you can also get up to $970.90 per child as the end-of-year supplement. Family income over $69,131 reduces the payment.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Maximum rate",
+      "body": "$235.48 a fortnight under 13; $306.46 aged 13 to 19."
+    },
+    {
+      "title": "Base rate",
+      "body": "$75.60 a fortnight per child. Not the minimum: it can be reduced further at high incomes."
+    },
+    {
+      "title": "Income free areas",
+      "body": "$69,131 for the maximum rate; $123,078 for the base rate with one child (higher with more children)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the number of children by age.",
+    "Enter your family's adjusted taxable income.",
+    "Read the fortnightly range and the yearly amount with the supplement."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Why is there a range?",
+      "answer": "Between the two income free areas the maximum rate is tapered down towards the base rate. The official pages we read did not give the taper rates, so we show the range instead of guessing."
+    },
+    {
+      "question": "Is Part B included?",
+      "answer": "No. Family Tax Benefit Part B for single parents and single-income families is separate."
+    }
+  ],
+  "disclaimer": "General information only. Services Australia works out your actual payment."
+};
+const sources: [string, string][] = [["Department of Social Services — Rates list 1 July 2026", "https://www.dss.gov.au/system/files/documents/2026-05/rates-list-1-july-2026.pdf"], ["Services Australia — Family Tax Benefit Part A payment rates", "https://www.servicesaustralia.gov.au/family-tax-benefit-part-payment-rates"]];
+---
+<DebtReliefPage slug="australia-family-tax-benefit-a-calculator-2026-27" c={c} sources={sources} sourcesTitle="Sources" checked="DSS rates list checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>

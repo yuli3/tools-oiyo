@@ -1,0 +1,46 @@
+---
+// Child and family benefits, 5 countries (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "Wie viel Kindergeld gibt es 2026?",
+  "intro": "Seit dem 1. Januar 2026 beträgt das Kindergeld 259 € pro Kind und Monat, für jedes Kind gleich viel. Es gibt Kindergeld für alle Kinder bis 18 Jahre, für Kinder in Ausbildung oder Studium bis 25 und für arbeitslose Kinder bis 21. Geben Sie die Zahl der Kinder ein.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Betrag",
+      "body": "259 € je Kind und Monat seit 1. Januar 2026."
+    },
+    {
+      "title": "Alter",
+      "body": "Bis 18 immer; in Ausbildung oder Studium bis 25; arbeitslos bis 21."
+    },
+    {
+      "title": "Kinderfreibetrag",
+      "body": "Das Finanzamt prüft bei der Steuererklärung, ob der Freibetrag günstiger ist. Nicht berechnet."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Zahl der Kinder mit Anspruch eingeben.",
+    "Monats- und Jahresbetrag ablesen.",
+    "In der ausführlichen Ansicht die Rechtsgrundlagen sehen."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Wo beantrage ich Kindergeld?",
+      "answer": "Bei der Familienkasse der Bundesagentur für Arbeit, schriftlich oder online."
+    },
+    {
+      "question": "Gibt es für das dritte Kind mehr?",
+      "answer": "Nein. Seit 2023 ist der Betrag für jedes Kind gleich."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung. Über den Anspruch entscheidet die Familienkasse."
+};
+const sources: [string, string][] = [["BMBFSFJ — Kindergeld", "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/kindergeld/kindergeld-73892"], ["Bundesagentur für Arbeit — Kindergeld steigt ab Januar 2026", "https://www.arbeitsagentur.de/en/press/2025-53-child-benefit-to-increase-from-january-2026"]];
+---
+<DeToolPage slug="kindergeld-rechner-2026" c={c} sources={sources} checked="BMBFSFJ am 2026-12-25 geprüft">
+  <T client:load country="de" />
+</DeToolPage>

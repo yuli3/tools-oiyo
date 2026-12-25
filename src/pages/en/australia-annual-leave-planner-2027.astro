@@ -1,0 +1,49 @@
+---
+// 2027 leave-bridge planner, Australia by state (2026-12-25). Engine: lib/leave-bridge.ts + lib/world-holidays-2027.ts (Fair Work Ombudsman 2027 list)
+import LeaveBridgePage from '../../components/LeaveBridgePage.astro';
+const c = {
+  "introTitle": "Booking annual leave around Australia's 2027 public holidays",
+  "intro": "Pick your state or territory and the planner adds its own days (Labour Day, King's Birthday, Melbourne Cup and so on) to the days every state shares. Easter 2027 is early: Good Friday is 26 March and Easter Monday 29 March. Anzac Day falls on a Sunday, so ACT, NSW, NT, QLD and WA also get Monday 26 April. Christmas and Boxing Day fall on a weekend, so every state has Monday 27 and Tuesday 28 December off.",
+  "formulaTitle": "Best 2027 breaks",
+  "formulas": [
+    {
+      "title": "Easter: 4 days → 10",
+      "body": "Book Mon 22 to Thu 25 March: off Sat 20 to Mon 29 March."
+    },
+    {
+      "title": "Christmas: 3 days → 9",
+      "body": "Book Wed 29 to Fri 31 December: off Sat 25 December to Sun 2 January 2028."
+    },
+    {
+      "title": "Long weekends: 1 day → 4",
+      "body": "Mon 4 January, Mon 25 January (Australia Day), Fri 23 April (Anzac Monday states), Fri 11 June (King's Birthday) and Fri 1 October (October long weekend in NSW, ACT, SA and QLD)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Choose your state or territory.",
+    "Choose how many days of annual leave you can use; the longest break appears.",
+    "Add regional show days or company closure days with the date box."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Which 2027 public holidays does every state share?",
+      "answer": "New Year's Day (1 Jan), Australia Day (26 Jan), Good Friday (26 Mar), Easter Monday (29 Mar), Christmas Day (25 Dec) and the additional days on Monday 27 and Tuesday 28 December."
+    },
+    {
+      "question": "Are regional holidays included?",
+      "answer": "No. Area-only days such as the Royal Queensland Show (Brisbane), the Royal Hobart Regatta and Show, Tasmania's Recreation Day and Victoria's AFL Grand Final eve (date not yet set) are left out. Add them with the date box if they apply to you."
+    },
+    {
+      "question": "How much annual leave do I get?",
+      "answer": "Full-time employees get 4 weeks of paid annual leave a year under the National Employment Standards (5 weeks for some shift workers). Part-time employees get it pro rata."
+    }
+  ],
+  "disclaimer": "2027 public holidays from the Fair Work Ombudsman list, which is a guide; state governments declare the days. Your award or agreement decides your days off."
+};
+---
+<LeaveBridgePage country="au" path="/en/australia-annual-leave-planner-2027/" locale="en" languageTag="en-AU" ogLocale="en_AU"
+  title={"2027 Annual Leave Planner (Australia) — Long Weekends by State"} description={"Plan 2027 annual leave around public holidays in your state. Easter: 4 days of leave for 10 days off. Christmas: 3 days for 9. See the best break for 1 to 10 days."} c={c}
+  sources={[["Fair Work Ombudsman — 2027 public holidays", "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"], ["WA Government — Public holidays in Western Australia", "https://www.commerce.wa.gov.au/labour-relations/public-holidays"]]} sourcesTitle="Sources"
+  related={[["/en/australia-annual-leave-accrual-calculator/", "Australia annual leave accrual calculator"], ["/en/australia-take-home-pay-calculator-2026-27/", "Australia take-home pay calculator"], ["/en/canada-vacation-planner-2027/", "2027 vacation planner (Canada)"], ["/en/singapore-annual-leave-planner-2027/", "2027 leave planner (Singapore)"], ["/en/uk-annual-leave-planner-2027/", "2027 annual leave planner (UK)"], ["/en/us-pto-planner-2027/", "2027 PTO planner (US)"], ["/ja/yukyu-renkyu-2027/", "2027年 有給で連休カレンダー（日本）"], ["/ko/annual-leave-combo-2027/", "2027 연차 꿀조합 (한국)"]]} relatedTitle={"2027 leave planners for other countries"} />

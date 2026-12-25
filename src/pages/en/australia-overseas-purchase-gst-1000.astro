@@ -1,0 +1,46 @@
+---
+// Small-parcel import check, batch 2 (2026-12-25). Engine: lib/world-parcel-import-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/trade/ParcelImport2';
+const c = {
+  "introTitle": "Overseas purchases: GST at checkout or at the border",
+  "intro": "For goods worth A$1,000 or less, an overseas seller or marketplace registered for Australian GST charges 10% GST at checkout, the same as an Australian shop. Over A$1,000 for the parcel, GST is paid to the Australian Border Force before delivery, and customs duty and clearance charges may apply.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "A$1,000 or less",
+      "body": "10% GST at the point of sale if the supplier is registered (turnover A$75,000+)."
+    },
+    {
+      "title": "Over A$1,000",
+      "body": "GST at the border, plus any duty and clearance charges (duty not calculated here)."
+    },
+    {
+      "title": "Charged twice?",
+      "body": "Ask the seller to refund the checkout GST; border GST is not refunded by the Border Force."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the customs value of the whole parcel in AUD.",
+    "Untick the box if the seller does not charge Australian GST.",
+    "Read where GST is paid and roughly how much."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is food taxed?",
+      "answer": "GST-free goods such as most food have no GST either way."
+    },
+    {
+      "question": "What value counts?",
+      "answer": "The customs value of the parcel. For several items in one parcel over A$1,000, the supplier may charge GST at checkout or leave it to the border."
+    }
+  ],
+  "disclaimer": "General information only, not a customs ruling."
+};
+const sources: [string, string][] = [["ATO — Australian consumers importing goods and services", "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/rules-for-specific-transactions/international-transactions/australian-consumers-importing-goods-and-services"], ["ATO — GST on low value imported goods", "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-on-imported-goods-and-services/gst-on-low-value-imported-goods"]];
+---
+<DebtReliefPage slug="australia-overseas-purchase-gst-1000" c={c} sources={sources} sourcesTitle="Sources" checked="ATO checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>

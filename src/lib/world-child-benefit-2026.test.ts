@@ -1,0 +1,46 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { auFtbA, caChildBenefit, deKindergeld, frAllocationsFamiliales, usChildTaxCredit } from "./world-child-benefit-2026.ts";
+
+test("US 2026: $2,200 per child, $50 per $1,000 over the threshold, refundable up to $1,700 and 15% over $2,500", () => {
+  const a = usChildTaxCredit({ children: 2, magi: 120_000, earnedIncome: 120_000, joint: true });
+  assert.equal(a.credit, 4400);
+  assert.equal(a.refundableMax, 3400);
+  const b = usChildTaxCredit({ children: 1, magi: 210_500, earnedIncome: 210_500, joint: false });
+  assert.equal(b.reduction, 550); // 10,500 over → 11 steps
+  assert.equal(b.credit, 1650);
+  const c = usChildTaxCredit({ children: 2, magi: 12_500, earnedIncome: 12_500, joint: false, taxBeforeCredits: 0 });
+  assert.equal(c.refundable, 1500); // 15% × 10,000
+  assert.equal(usChildTaxCredit({ children: 0, otherDependents: 1, magi: 50_000, earnedIncome: 50_000, joint: true }).refundableMax, 0);
+});
+
+test("Germany 2026: 259 € per child and month", () => {
+  assert.equal(deKindergeld({ children: 3 }).month, 777);
+  assert.equal(deKindergeld({ children: 1 }).year, 3108);
+});
+
+test("Canada July 2026–June 2027: maximum and the two reduction bands", () => {
+  assert.equal(caChildBenefit({ under6: 1, age6to17: 1, afni: 30_000 }).year, 15040);
+  assert.equal(caChildBenefit({ under6: 1, age6to17: 0, afni: 48_237 }).year, 8157 - 700);
+  assert.equal(caChildBenefit({ under6: 0, age6to17: 2, afni: 92_847 }).reduction, 6022 + 570);
+  assert.equal(caChildBenefit({ under6: 0, age6to17: 1, afni: 400_000 }).year, 0);
+});
+
+test("Australia from 1 July 2026: maximum and base rates, income zone only", () => {
+  const r = auFtbA({ under13: 1, age13to19: 1, familyIncome: 60_000 });
+  assert.equal(r.maxFortnight, 541.94);
+  assert.equal(r.baseFortnight, 151.2);
+  assert.equal(r.zone, "max");
+  assert.equal(auFtbA({ under13: 1, age13to19: 0, familyIncome: 90_000 }).zone, "taper");
+  assert.equal(auFtbA({ under13: 1, age13to19: 0, familyIncome: 130_000 }).zone, "base-or-less");
+});
+
+test("France au 1er avril 2026 : barème et plafonds", () => {
+  assert.equal(frAllocationsFamiliales({ children: 1, resources: 30_000 }).month, 0);
+  assert.equal(frAllocationsFamiliales({ children: 2, resources: 79_980 }).month, 152.25);
+  assert.equal(frAllocationsFamiliales({ children: 2, resources: 90_000 }).month, 76.13);
+  const four = frAllocationsFamiliales({ children: 4, resources: 100_000 });
+  assert.deepEqual(four.ceilings, [93_308, 119_932]);
+  assert.equal(four.month, 271.19);
+  assert.equal(frAllocationsFamiliales({ children: 5, resources: 0 }).month, 737.45);
+});

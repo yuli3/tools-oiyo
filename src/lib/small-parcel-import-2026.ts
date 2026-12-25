@@ -4,7 +4,7 @@
 // - Japan 税関 カスタムスアンサー 1006 (課税価格の合計額が1万円以下の物品の免税).
 // - GOV.UK "Goods sent from abroad: tax and duty" (£39 gifts, £135 VAT and Customs Duty rules, Great Britain).
 // - CBSA "Importing by mail" (Date modified 2025-11-25): duties and taxes on mail items over the $20 exemption.
-// Not verified (so not covered): US de minimis, EU €150, Singapore low-value GST, Taiwan, Australia, China, Canada courier/CUSMA.
+// Not verified (so not covered): US de minimis, Taiwan, China, Canada courier/CUSMA. EU, Australia and Singapore: world-parcel-import-2-2026.ts.
 
 export const PARCEL_AS_OF = "2026-11-23";
 export type Tone = "warn" | "info" | "good";
