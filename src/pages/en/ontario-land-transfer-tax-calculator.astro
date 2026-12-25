@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Ontario land transfer tax on a home",
+  "intro": "Ontario's land transfer tax on a single-family home is 0.5% up to $55,000, 1% to $250,000, 1.5% to $400,000, 2% above that and 2.5% above $2,000,000 for land with one or two single-family homes. First-time homebuyers can get up to $4,000 back.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Rates",
+      "body": "0.5% / 1% / 1.5% / 2% / 2.5% at $55,000, $250,000, $400,000 and $2,000,000."
+    },
+    {
+      "title": "First-time buyer",
+      "body": "Refund up to $4,000; apply within 18 months of registration."
+    },
+    {
+      "title": "Toronto",
+      "body": "Municipal land transfer tax is extra and not calculated."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the purchase price.",
+    "Tick first-time homebuyer if it applies.",
+    "Read the tax and the refund."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Who pays it?",
+      "answer": "The buyer, on registration of the transfer."
+    },
+    {
+      "question": "Is the non-resident speculation tax included?",
+      "answer": "No. It is a separate tax on purchases by foreign buyers."
+    }
+  ],
+  "disclaimer": "General information only, not tax advice."
+};
+const sources: [string, string][] = [["Ontario.ca — Calculating land transfer tax", "https://ontario.ca/document/land-transfer-tax/calculating-land-transfer-tax"], ["Ontario.ca — Land transfer tax refunds for first-time homebuyers", "https://ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers"]];
+---
+<DebtReliefPage slug="ontario-land-transfer-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Ontario.ca checked 2026-12-25">
+  <T client:load tool="on-ltt" />
+</DebtReliefPage>

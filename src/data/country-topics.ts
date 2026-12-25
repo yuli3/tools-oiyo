@@ -33,7 +33,7 @@ export const COUNTRY_TOPICS: Record<string, readonly string[]> = {
   childBenefit: ['parental-pay-calculator-2026', 'us-child-tax-credit-calculator-2026', 'canada-child-benefit-calculator-2026-27', 'australia-family-tax-benefit-a-calculator-2026-27', 'allocations-familiales-calcul-2026', 'de:kindergeld-rechner-2026'],
   studentLoan: ['us-student-loan-rap-calculator-2026', 'jasso-shotoku-rendo-henkan-keisan', 'de:bafoeg-rueckzahlung-rechner'],
   medicalCap: ['us-aca-out-of-pocket-maximum-2026-2027', 'kogaku-ryoyohi-keisan-2026-08', 'de:zuzahlung-belastungsgrenze-rechner-2026'],
-  homeLoan: ['housing-loan-deduction-calculator', 'pmi-removal-date-calculator', 'canada-mortgage-stress-test-calculator', 'housing-provident-fund-combo-loan-calculator', 'cpf-housing-refund-calculator', 'uk-stamp-duty-calculator-2026', 'de:grunderwerbsteuer-rechner-bundeslaender', 'taiwan-house-land-income-tax-2-calculator', 'frais-de-notaire-calcul-2026'],
+  homeLoan: ['uk-mortgage-loan-to-income-calculator', 'simulateur-pret-immobilier-taux-endettement-35', 'hipoteca-cuota-comision-amortizacion-anticipada', 'taiwan-youth-home-loan-calculator', 'australia-mortgage-serviceability-buffer-calculator', 'us-home-sale-capital-gains-exclusion', 'ontario-land-transfer-tax-calculator', 'de:baufinanzierung-rechner-kuendigung-489-bgb', 'housing-loan-deduction-calculator', 'pmi-removal-date-calculator', 'canada-mortgage-stress-test-calculator', 'housing-provident-fund-combo-loan-calculator', 'cpf-housing-refund-calculator', 'uk-stamp-duty-calculator-2026', 'de:grunderwerbsteuer-rechner-bundeslaender', 'taiwan-house-land-income-tax-2-calculator', 'frais-de-notaire-calcul-2026'],
 };
 
 export type CountryLink = { key: string; href: string; flag: string; title: string; lang: string };

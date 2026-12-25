@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Prêt immobilier : mensualité et taux d'effort de 35 %",
+  "intro": "Calculez la mensualité de votre prêt et votre taux d'effort. Selon la norme du HCSF, les mensualités de crédit et l'assurance ne doivent pas dépasser 35 % des revenus nets, et la durée est limitée à 25 ans, plus 2 ans de différé quand l'entrée dans le logement est décalée.",
+  "formulaTitle": "Règles utilisées",
+  "formulas": [
+    {
+      "title": "Taux d'effort",
+      "body": "(Mensualité + assurance + autres crédits) ÷ revenus nets ≤ 35 %."
+    },
+    {
+      "title": "Durée",
+      "body": "25 ans au plus, 27 ans avec différé (VEFA, travaux)."
+    },
+    {
+      "title": "Flexibilité",
+      "body": "Jusqu'à 20 % des nouveaux prêts de chaque trimestre peuvent déroger."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Indiquez le montant, le taux et la durée.",
+    "Indiquez vos revenus nets mensuels.",
+    "Lisez la mensualité et le taux d'effort."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Mon dossier est-il refusé au-delà de 35 % ?",
+      "answer": "Pas forcément : la banque peut utiliser sa marge de 20 %, surtout pour une résidence principale ou un primo-accédant."
+    },
+    {
+      "question": "L'assurance est-elle comprise ?",
+      "answer": "Ajoutez-la en mode expert avec vos autres crédits."
+    }
+  ],
+  "disclaimer": "Information générale, pas un conseil en crédit."
+};
+const sources: [string, string][] = [["HCSF — Mesure relative à l'octroi de crédits immobiliers", "https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers"]];
+---
+<DebtReliefPage slug="simulateur-pret-immobilier-taux-endettement-35" c={c} sources={sources} sourcesTitle="Sources" checked="HCSF vérifié le 2026-12-25">
+  <T client:load tool="fr" />
+</DebtReliefPage>

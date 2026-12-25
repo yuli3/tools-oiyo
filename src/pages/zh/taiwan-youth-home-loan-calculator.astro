@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "新青安3.0：能貸多少、每月繳多少",
+  "intro": "青年安心成家購屋優惠貸款自115年8月1日起至118年7月31日：一般最高貸1,000萬元，結婚2年內1,200萬元，有未成年子女1,500萬元，成數最高8成，年限40年，寬限期5年，前3年優惠利率1.775%。",
+  "formulaTitle": "使用的規則",
+  "formulas": [
+    {
+      "title": "額度",
+      "body": "房價8成與家庭狀況上限取低。"
+    },
+    {
+      "title": "利率",
+      "body": "前3年1.775%（銀行減0.125%、政府補貼0.375%），之後補貼遞減，第6年後回原利率。"
+    },
+    {
+      "title": "資格",
+      "body": "申請時未滿50歲、年齡加貸款年限不超過80、本人年所得不超過200萬元。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入房價與家庭狀況。",
+    "輸入年齡與年所得。",
+    "查看可貸金額與每月還款。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "青安2.0的人可以改申請嗎？",
+      "answer": "符合婚育資格且尚未撥款者，可撤案後向公股銀行重新申請3.0，選擇後不可更改。"
+    },
+    {
+      "question": "房價有上限嗎？",
+      "answer": "各地區有購屋總價上限，請向承辦銀行確認。"
+    }
+  ],
+  "disclaimer": "一般資訊，實際以承辦銀行核貸為準。"
+};
+const sources: [string, string][] = [["行政院 — 青年安心成家購屋優惠貸款（115年8月起）", "https://www.ey.gov.tw/Page/448DE008087A1971/1cb37b62-d127-4876-9cce-95016f49bcbe"], ["內政部 — 青年安心成家房貸精進方案", "https://www.moi.gov.tw/News_Content.aspx?n=4&s=281889"]];
+---
+<DebtReliefPage slug="taiwan-youth-home-loan-calculator" c={c} sources={sources} sourcesTitle="資料來源" checked="行政院 2026-12-25確認">
+  <T client:load tool="tw" />
+</DebtReliefPage>

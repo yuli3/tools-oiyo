@@ -1,0 +1,46 @@
+---
+// Home loans and home tax, bundle B (2026-12-25). Engine: lib/world-home-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/HomeMoney';
+const c = {
+  "introTitle": "Cuota de la hipoteca y comisión por amortizar antes",
+  "intro": "Calcule la cuota mensual y lo máximo que el banco puede cobrarle por amortizar capital antes de tiempo según la Ley 5/2019: en tipo fijo, el 2 % en los 10 primeros años y el 1,5 % después; en tipo variable, el 0,15 % en los 5 primeros años o el 0,25 % en los 3 primeros.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Cuota",
+      "body": "Cuota fija mensual con el tipo y el plazo indicados."
+    },
+    {
+      "title": "Tipo fijo",
+      "body": "Hasta el 2 % del capital amortizado en los 10 primeros años; 1,5 % después."
+    },
+    {
+      "title": "Tipo variable",
+      "body": "Hasta el 0,15 % en los 5 primeros años o el 0,25 % en los 3 primeros, según el contrato; después, nada."
+    }
+  ],
+  "howToTitle": "Cómo usarlo",
+  "steps": [
+    "Indique importe, tipo y plazo.",
+    "Marque si es tipo fijo.",
+    "Indique cuánto quiere amortizar y en qué año."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Siempre se paga el máximo?",
+      "answer": "No. La compensación no puede superar la pérdida financiera real del banco."
+    },
+    {
+      "question": "¿Y si cambio a tipo fijo con otro banco?",
+      "answer": "En subrogación o novación a tipo fijo el límite es el 0,15 % y solo en los 3 primeros años."
+    }
+  ],
+  "disclaimer": "Información general, no es asesoramiento financiero."
+};
+const sources: [string, string][] = [["BOE — Ley 5/2019 reguladora de los contratos de crédito inmobiliario (art. 23)", "https://boe.es/buscar/act.php?id=BOE-A-2019-3814"]];
+---
+<DebtReliefPage slug="hipoteca-cuota-comision-amortizacion-anticipada" c={c} sources={sources} sourcesTitle="Fuentes" checked="BOE revisado el 2026-12-25">
+  <T client:load tool="es" />
+</DebtReliefPage>
