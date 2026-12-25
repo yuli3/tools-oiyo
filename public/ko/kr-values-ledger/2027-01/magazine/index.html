@@ -362,7 +362,7 @@ function layout(){
  renderStatic();
 }
 function stackEdge(el,k,dir){const sh=[];for(let i=1;i<=k*2;i++)sh.push(`${dir*i}px 0 0 ${i%2?'#d6d3c9':'#f4f2ec'}`);sh.push(`${dir*(k*2+1)}px 0 7px rgb(0 0 0/.4)`);el.style.boxShadow=sh.join(',');el.style.transform=`translateX(${dir}px)`}
-// ---- sound (Mixkit, recorded) ----
+// ---- sound (Web Audio 합성, 파일 없음) ----
 // 넘김 소리는 파일 없이 Web Audio로 합성해요(걸러 낸 잡음 + 바스락 알갱이, 주파수를 내리며 사라짐).
 let soundOn=localStorage.getItem('oiyo:mag-sound')!=='off',ac=null;
 function play(k){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
