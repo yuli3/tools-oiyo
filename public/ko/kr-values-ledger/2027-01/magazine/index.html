@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap">
 <style>
-:root{
+:root{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --desk:#141a20; --spot:#26313b;
   --paper:#fbfaf5; --ink:#1d221e; --teal:#17675F; --teal-d:#0f4a44; --red:#b8322a; --navy:#1f3450;
   --amber:#f6d9a8; --mint:#d9ece7; --lav:#dcdcec; --rose:#f0d2c8; --ice:#e3f1f5;
@@ -91,6 +91,67 @@ html,body{height:100%;background:var(--desk);color:#e6ebef;font-family:"Noto San
 .bar .pn{min-width:84px;font-size:13px;color:#cfd8de}
 .bar .sep{width:1px;height:20px;background:rgb(255 255 255/.18);margin:0 4px}
 .hint{position:fixed;left:50%;bottom:72px;translate:-50% 0;z-index:69;font:500 13px/1 "Noto Sans KR";color:#aebbc4;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+
+/* ===== 휴대폰 한 단 지면 (760px 미만) ===== */
+#phone{display:none}
+html.one,html.one body{overflow:auto;height:auto}
+html.one .studio{display:none}
+html.one #phone{display:block;overflow-x:clip;background:radial-gradient(ellipse 120% 60% at 50% 0%,var(--spot),var(--desk) 70%);min-height:100vh;padding:0 0 40px}
+.ptop{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px;background:rgb(17 22 27/.94);font:500 14px/1.3 "Noto Sans KR";color:#cfd8de}
+.ptop b{color:#fff}
+.ptop a{color:#9fe0d6;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.phc{container-type:inline-size;width:680px}
+.sheet{position:relative;width:calc(100vw - 20px);margin:14px 10px 0;background:var(--paper);color:var(--ink);padding:26px 18px 20px;box-shadow:0 10px 26px rgb(0 0 0/.45);overflow:hidden;font-size:16px;line-height:1.7}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:multiply;background-image:var(--noise)}
+.sheet>*{position:relative;margin:0 0 16px}
+.sheet>*:last-child{margin-bottom:0}
+.sheet .rh{font-size:13px}
+.sheet .body{columns:1!important;font-size:16px;line-height:1.75;text-align:left;word-break:keep-all}
+.sheet .body p{margin-bottom:.4em}
+.sheet .body h4{font-size:21px}
+.sheet .dc::first-letter{font-size:58px;margin:4px 10px 0 0}
+.sheet .deck{font-size:19px}
+.sheet .cap,.sheet .bio{font-size:14px}
+.sheet .hand{font-size:26px!important;line-height:1.15!important}
+.sheet .pq{font-size:22px}
+.sheet .pq::before{font-size:56px}
+.sheet .tbl{font-size:15px}.sheet .tbl th{font-size:14px}
+.sheet .polaroid{width:58%;aspect-ratio:4/4.6;margin-left:auto;margin-right:auto;padding:8px 8px 26px}
+.sheet .polaroid .tape{height:20px;top:-10px}
+.sheet img.pimg{display:block;width:calc(100% + 36px);max-width:none;margin-left:-18px;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sheet .chart{display:block;width:100%;height:auto}
+.sheet .chart text{font-size:11.6px}.sheet .chart text[font-size="7"]{font-size:10.6px}
+.sheet ul{columns:1!important}
+.pblock p[style*="space-between"]{flex-wrap:wrap;gap:6px}
+.steps{list-style:none;margin:0}
+.steps li{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #0002;font-size:15px}
+.steps i{display:block;height:22px;background:var(--red)}
+.steps em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.sheet .kicker{display:table;font-size:17px;padding:4px 10px}
+.sheet .folio{display:flex;gap:12px;align-items:baseline;font-size:13px;border-top:2px solid var(--ink);padding-top:8px}
+.sheet .folio b{font-size:20px}.sheet .folio span{font-size:13px}
+.pblock{margin-left:-18px!important;margin-right:-18px!important;padding:20px 18px}
+.pblock>*{margin:0 0 14px}.pblock>*:last-child{margin-bottom:0}
+.pcov{padding:0;background:#f4f1e8}
+.pcov .art{position:relative;margin:0;aspect-ratio:4/5;background:#0f2622 url(cover.jpg) 50% 40%/cover;color:#fff;padding:18px}
+.pcov .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(10 20 18/.6),rgb(10 20 18/0) 34%,rgb(10 20 18/0) 46%,rgb(10 20 18/.85))}
+.pcov .art>*{position:relative;z-index:1}
+.pcov .meta{display:flex;justify-content:space-between;font:700 13px/1 "Noto Sans KR";letter-spacing:.18em}
+.pcov h1{font:400 min(25vw,104px)/1 "Black Han Sans";letter-spacing:-.03em;margin:8px 0 0;text-shadow:0 4px 14px rgb(0 0 0/.35)}
+.pcov .pill{display:inline-block;font:500 15px/1 "Noto Sans KR";background:rgb(15 74 68/.92);padding:8px 12px}
+.pcov .low{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pcov .low .title{font-size:38px;color:#fff;margin-top:8px;text-shadow:0 3px 10px rgb(0 0 0/.45)}
+.pcov .won{text-align:right;font:700 14px/1.45 "Noto Sans KR";text-shadow:0 2px 6px rgb(0 0 0/.6)}
+.pcov .won b{display:block;font:400 30px/1 "Black Han Sans";color:#ffd77a;margin-bottom:4px}
+.pcov .rule{height:6px;background:var(--teal);margin:0}
+.pcov .teas{padding:18px 18px 4px;margin:0}
+.pcov .teas div{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #0002}
+.pcov .teas b{flex:none;width:92px;font:400 34px/1 "Black Han Sans"}
+.pcov .teas span{font:700 15px/1.5 "Noto Sans KR"}
+.pcov .end{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 18px;margin:0}
+.pcov .end .hand{font-size:26px}
+.pcov .bc{width:92px;height:44px;background:#fff;padding:5px 6px}
+.pcov .bc div{height:100%;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 0 4px,#111 0 5px,#fff 0 8px,#111 0 12px,#fff 0 14px)}
 @media (prefers-reduced-motion:reduce){.shift,.book-shadow{transition:none}}
 </style>
 </head>
@@ -176,7 +237,7 @@ html,body{height:100%;background:var(--desk);color:#e6ebef;font-family:"Noto San
   <div class="x panel" style="left:60%;top:3%;right:-4%;height:52%;background:var(--mint)"></div>
   <p class="x rh" style="right:auto;left:7.5%;text-align:left">값 장부<i>|</i>최저시급</p>
   <div class="x body cols2" style="left:7.5%;top:7.5%;width:47%;height:33%;column-count:1">
-   <p class="ni">시간제로 일해도 계산법은 같습니다. 주 15시간 이상이면 주휴수당이 붙고, 그 시간을 더한 값이 한 달 기준시간입니다. 주 30시간이면 156.4시간, 주 20시간이면 104.3시간. 새 시급을 곱한 값은 오른쪽 표에 있습니다.</p>
+   <p class="ni">시간제로 일해도 계산법은 같습니다. 주 15시간 이상이면 주휴수당이 붙고, 그 시간을 더한 값이 한 달 기준시간입니다. 주 30시간이면 156.4시간, 주 20시간이면 104.3시간. 새 시급을 곱한 값은 표에 있습니다.</p>
    <h4>수습이면 90%까지만</h4>
    <p class="ni">수습기간에는 시급을 10%까지 낮출 수 있습니다. 올해 기준 <b>9,630원</b>. 다만 계약 기간이 1년 이상이어야 하고, 수습 시작 후 3개월까지만입니다. 단순노무 직종은 깎을 수 없습니다.</p>
   </div>
@@ -224,7 +285,7 @@ html,body{height:100%;background:var(--desk);color:#e6ebef;font-family:"Noto San
   <span class="x kicker" style="left:41%;top:7.2%">세금</span>
   <h2 class="x title" style="left:41%;top:11.2%;width:52%;font-size:7.4cqw">늦어도 1주일,<br>가산세는<br><span style="color:var(--red)">4분의 1만</span></h2>
   <p class="x deck" style="left:41%;top:30.4%;width:52%">국세기본법이 바뀌어 1월 1일부터 기한후신고 감면에 ‘1주일 안’ 칸이 새로 생겼습니다.</p>
-  <svg class="x chart" style="left:7.5%;top:46.2%;width:85%;height:18%" viewBox="0 0 400 126" role="img" aria-label="기한후신고 시점별 무신고가산세 감면율: 1주일 안 75%, 1개월 안 50%, 3개월 안 30%, 6개월 안 20%, 그 뒤 0%">
+  <svg data-phone="ph4" class="x chart" style="left:7.5%;top:46.2%;width:85%;height:18%" viewBox="0 0 400 126" role="img" aria-label="기한후신고 시점별 무신고가산세 감면율: 1주일 안 75%, 1개월 안 50%, 3개월 안 30%, 6개월 안 20%, 그 뒤 0%">
    <text x="0" y="11" font-size="10" font-weight="700" fill="#1d221e">언제 신고하느냐에 따라 깎이는 비율</text><text x="400" y="11" font-size="7.6" text-anchor="end" fill="#5b615c">아래 금액: 세금 100만 원, 일반 무신고가산세 20%일 때 낼 가산세</text>
    <line x1="0" y1="96" x2="400" y2="96" stroke="#1d221e"/>
    <g font-size="9" font-weight="700" text-anchor="middle">
@@ -310,13 +371,33 @@ html,body{height:100%;background:var(--desk);color:#e6ebef;font-family:"Noto San
 <div class="grab" id="grabR" aria-hidden="true"></div>
 </div>
 </div></div></div>
-<div id="small" hidden style="position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgb(10 14 18/.72);padding:20px">
- <div role="dialog" aria-modal="true" aria-labelledby="smallT" style="max-width:340px;background:#fbfaf5;color:#1d221e;border-radius:12px;padding:22px 20px;font:400 16px/1.6 'Noto Sans KR'">
-  <p id="smallT" style="font:700 19px/1.4 'Gowun Batang',serif">휴대폰에서는 글로 읽기가 편해요</p>
-  <p style="margin-top:8px">잡지는 큰 화면에 맞춘 지면이라, 휴대폰에서는 크게 키워 옆으로 밀며 봐야 해요.</p>
-  <a href="/ko/kr-values-ledger/2027-01/" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:8px;background:#17675F;color:#fff;font-weight:700;text-decoration:none">글로 읽기</a>
-  <button id="smallGo" style="all:unset;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border-radius:8px;border:1px solid #17675F;color:#0f4a44;font-weight:700;cursor:pointer;box-sizing:border-box">그래도 잡지로 보기</button>
+<template id="ph4"><div><p style="font:700 16px/1.4 'Noto Sans KR'">언제 신고하느냐에 따라 깎이는 비율</p>
+<ol class="steps" aria-label="기한후신고 시점별 감면율과 가산세">
+<li><b>1주일 안<br><small style="color:var(--red)">새로</small></b><span><i style="width:100%"></i></span><em>75% · 5만 원</em></li>
+<li><b>1개월 안</b><span><i style="width:66.7%;background:#d9776b"></i></span><em>50% · 10만 원</em></li>
+<li><b>3개월 안</b><span><i style="width:40%;background:#e6a59b"></i></span><em>30% · 14만 원</em></li>
+<li><b>6개월 안</b><span><i style="width:26.7%;background:#f0c9c1"></i></span><em>20% · 16만 원</em></li>
+<li><b>그 뒤</b><span></span><em>0% · 20만 원</em></li></ol>
+<p class="cap" style="font-weight:400;margin-top:8px">금액: 세금 100만 원, 일반 무신고가산세 20%일 때 낼 가산세</p></div></template>
+<div id="phone">
+<p class="ptop"><span><b>OIYO 값 장부</b> · 2027년 1월호</span><a href="/ko/kr-values-ledger/2027-01/">글로 읽기</a></p>
+<div class="phc" id="phc">
+<section class="sheet pcov" aria-label="표지">
+ <div class="art">
+  <p class="meta"><span>OIYO VALUE LEDGER</span><span style="letter-spacing:0">2027. 1 · 통권 1호</span></p>
+  <h1>값 장부</h1>
+  <p class="pill">출처와 날짜가 붙은 생활의 숫자</p>
+  <div class="low"><div><span class="kicker" style="display:table;font-size:16px;padding:4px 10px">신년 특집</span><p class="title">2027,<br>바뀌는 값</p></div><p class="won"><b>10,700원</b>새 최저시급,<br>한 달 223만 6,300원</p></div>
  </div>
+ <div class="rule"></div>
+ <div class="teas">
+  <div><b style="color:var(--teal)">+380</b><span>시급이 오르면 내 월급은 얼마? 주 20·30·40시간 표</span></div>
+  <div><b style="color:var(--red)">75%</b><span>신고를 놓쳤다면 1주일 안에. 가산세가 이렇게 깎인다</span></div>
+  <div style="border:0"><b style="color:var(--navy)">1·25</b><span>부가세 신고 마감. 1월에 챙길 날 한눈에</span></div>
+ </div>
+ <div class="end"><p class="hand" style="transform:rotate(-2deg)">부록 · 집사 가계부 점검표</p><div class="bc" aria-hidden="true"><div></div></div></div>
+</section>
+</div>
 </div>
 <p class="hint" id="hint">페이지 모서리를 잡고 끌어 보세요</p>
 <nav class="bar" aria-label="잡지 넘기기">
@@ -500,8 +581,37 @@ function sndUI(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.setAt
 $('snd').onclick=()=>{soundOn=!soundOn;localStorage.setItem('oiyo:mag-sound',soundOn?'on':'off');sndUI()};$('zin').onclick=()=>setZ(zi+1);$('zout').onclick=()=>setZ(zi-1);$('zval').onclick=()=>setZ(2);
 let hintT=setTimeout(hideHint,7000);function hideHint(){$('hint').style.opacity=0}
 addEventListener('resize',layout);layout();
-if(innerWidth<760&&sessionStorage.getItem('oiyo:mag-small')!=='go'){const d=$('small');d.hidden=false;d.style.display='grid';$('smallGo').focus();$('smallGo').onclick=()=>{sessionStorage.setItem('oiyo:mag-small','go');d.hidden=true;d.style.display='none'}}
 if(narrow)requestAnimationFrame(()=>stage.scrollLeft=W);
+// ---- 휴대폰 한 단 지면: 넓은 지면의 블록을 읽는 순서대로 한 단에 다시 놓아요 ----
+let phoneBuilt=false;
+function pct(st,k){const v=st.getPropertyValue(k);return v.endsWith('%')?parseFloat(v):null}
+function boxOf(el){const st=el.style;let l=pct(st,'left'),t=pct(st,'top'),w=pct(st,'width'),h=pct(st,'height');const r=pct(st,'right');
+ if(l==null&&r!=null)l=w!=null?100-r-w:60; if(w==null)w=r!=null&&l!=null?100-r-l:30; if(t==null)return null; if(h==null)h=2;return{l,t,w,h}}
+function clean(el){const keepT=el.classList.contains('hand')||el.classList.contains('polaroid');
+ for(const k of['position','left','top','right','bottom','width','height','column-count'])el.style.removeProperty(k);
+ if(!keepT)el.style.removeProperty('transform');el.classList.remove('x','cols2');el.removeAttribute('id')}
+function buildPhone(){if(phoneBuilt)return;phoneBuilt=true;const phc=$('phc');
+ [...document.querySelectorAll('#book .pg')].slice(1).forEach(pg=>{
+  const pi=pg.querySelector('.pi'),sh=document.createElement('section');sh.className='sheet';sh.setAttribute('aria-label',pg.getAttribute('aria-label'));
+  if(pi.style.background){sh.style.background=pi.style.background;sh.style.color=pi.style.color}
+  const kids=[...pi.children].filter(e=>e.classList.contains('x'));
+  const panels=kids.filter(e=>e.classList.contains('panel')).map(p=>({el:p,b:boxOf(p),items:[],done:false}));
+  const items=kids.filter(e=>!e.classList.contains('panel')&&!e.classList.contains('foot-rule')&&(e.textContent.trim()||e.querySelector('img,svg')||e.matches('img,svg')));
+  for(const it of items){const b=boxOf(it);it._p=!b?null:panels.find(p=>b.t>=p.b.t-.5&&b.t<=p.b.t+p.b.h&&b.l+1>=p.b.l&&b.l<=p.b.l+p.b.w)||null;if(it._p)it._p.items.push(it)}
+  const put=(it,into)=>{if(it.classList.contains('chart')&&it.dataset.phone){into.insertAdjacentHTML('beforeend',$(it.dataset.phone).innerHTML);return}const small=it.classList.contains('polaroid')&&parseFloat(it.style.width)<=25;const c=it.cloneNode(true);clean(c);if(small)c.style.width='42%';if(c.tagName==='IMG')c.classList.add('pimg');into.appendChild(c)};
+  for(const it of items){if(it.classList.contains('folio'))continue;
+   if(it._p){if(it._p.done)continue;it._p.done=true;const bl=document.createElement('div');bl.className='pblock';bl.style.background=it._p.el.style.background;it._p.items.forEach(x=>put(x,bl));sh.appendChild(bl)}
+   else put(it,sh)}
+  const fo=pi.querySelector('.folio');if(fo)put(fo,sh);
+  phc.appendChild(sh)});
+ // 큰 글자는 휴대폰 폭에 맞게 줄여요(16px 이하 본문은 그대로)
+ const vw=innerWidth;phc.querySelectorAll('.sheet:not(.pcov) *').forEach(e=>{const px=parseFloat(getComputedStyle(e).fontSize);if(px>24)e.style.fontSize=Math.round(Math.max(24,Math.min(px*.55,vw*.24)))+'px'});
+ phc.querySelectorAll('a').forEach(a=>{a.style.display='inline-flex';a.style.minHeight='44px';a.style.alignItems='center'});
+}
+document.body.appendChild($('phone'));
+function phoneMode(){const on=innerWidth<760;document.documentElement.classList.toggle('one',on);if(on)buildPhone()}
+addEventListener('resize',phoneMode);phoneMode();
+
 window.__mag={tapTurn,get n(){return n},renderDrag,get W(){return W},get H(){return H},setN(v){n=v;renderStatic()}};
 })();
 </script>
