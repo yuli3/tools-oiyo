@@ -72,6 +72,8 @@ const familyHref = (item: (typeof FAMILY)[number]) => {
     <script is:inline>
       // 2026-12-12 UX-06: 저장된 큰 글씨 설정을 첫 페인트 전에 복원해 깜빡임(CLS)을 막는다. SimpleShell 키(oiyo-simple-size)를 우선한다.
       try{var s=localStorage.getItem('oiyo-simple-size');if(s==='xl'||(!s&&localStorage.getItem('oiyo:text-scale')==='large'))document.documentElement.classList.add('simple-xl');}catch(e){}
+      // 2026-12-25 애플 차용 ①: iOS Safari는 touchstart 듣기가 없으면 :active(누르는 순간 눌림)를 켜지 않는다.
+      document.addEventListener('touchstart',function(){},{passive:true});
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/20">

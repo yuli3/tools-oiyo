@@ -538,7 +538,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
         const typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
         if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && search) {
           e.preventDefault();
-          search.scrollIntoView({ behavior: "smooth", block: "center" });
+          search.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
           search.focus({ preventScroll: true });
         }
       });
@@ -595,7 +595,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
       if (pill && search && "IntersectionObserver" in window) {
         new IntersectionObserver(([entry]) => { pill.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }).observe(search);
         pill.addEventListener("click", () => {
-          search.scrollIntoView({ behavior: "smooth", block: "center" });
+          search.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
           search.focus({ preventScroll: true });
         });
       }
@@ -633,7 +633,7 @@ for (const t of tools) { const g = groupOf(t); groupCounts[g] = (groupCounts[g] 
           });
           search.value = query;
           apply();
-          grid?.scrollIntoView({ behavior: "smooth", block: "start" });
+          grid?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         });
       });
 

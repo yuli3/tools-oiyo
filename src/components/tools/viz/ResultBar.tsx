@@ -57,7 +57,7 @@ export default function ResultBar({ label, value, extra, resultRef, rootRef }: {
       <button
         type="button"
         tabIndex={show ? 0 : -1}
-        onClick={() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        onClick={() => resultRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}
         className="flex min-h-11 shrink-0 items-center gap-1 text-right text-sm font-bold"
         aria-label={`${label} ${value}${extra ? ` · ${extra}` : ""} — ${t.seeResult}`}
       >
