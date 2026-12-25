@@ -1,18 +1,18 @@
 // Student loans batch 2: China 国家助学贷款, Taiwan 就學貸款, Canada Student Loans. Logic: lib/world-student-loan-2-2026.ts
 import { useState } from "react";
-import { STUDENT_LOAN2_AS_OF, caStudentLoan, cnStudentAidLoan, twStudentLoan } from "../../../lib/world-student-loan-2-2026";
+import { STUDENT_LOAN2_AS_OF, caStudentLoan, cnStudentAidLoan, frStudentLoan, twStudentLoan, type FrDeferral } from "../../../lib/world-student-loan-2-2026";
 import LaborResult from "../labor/LaborResult";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
 import CurveShell, { TW_VIZ_TEXT } from "../viz/CurveShell";
 import { track } from "../viz/track";
 
-type Country = "cn" | "tw" | "ca";
+type Country = "cn" | "tw" | "ca" | "fr";
 type YN = "y" | "n";
-const TOOL: Record<Country, string> = { cn: "china-national-student-loan-repayment-calculator", tw: "taiwan-student-loan-repayment-calculator", ca: "canada-student-loan-repayment-calculator" };
+const TOOL: Record<Country, string> = { cn: "china-national-student-loan-repayment-calculator", tw: "taiwan-student-loan-repayment-calculator", ca: "canada-student-loan-repayment-calculator", fr: "pret-etudiant-garanti-etat-calcul" };
 
 export default function StudentLoan2({ country }: { country: Country }) {
-  const [x, setX] = useState({ perYear: 20_000, study: 4, lpr: 3.5, grad: "n" as YN, total: 400_000, semesters: 8, income: 45_000, children: 0, bal: 24_000, hh: 55_000, years: 10 });
+  const [x, setX] = useState({ perYear: 20_000, study: 4, lpr: 3.5, grad: "n" as YN, total: 400_000, semesters: 8, income: 45_000, children: 0, bal: 24_000, hh: 55_000, years: 10, frAmount: 15_000, frRate: 3, frYears: 5, frDef: "total" as FrDeferral, frDefMonths: 36 });
   const upd = (p: Partial<typeof x>) => { setX({ ...x, ...p }); track("tool_calculate", { tool_id: TOOL[country] }, true); };
 
   if (country === "cn") {
@@ -29,6 +29,32 @@ export default function StudentLoan2({ country }: { country: Country }) {
             <NumberField label="5年期LPR（%，签合同时公布值）" value={x.lpr} onChange={(v) => upd({ lpr: v })} step={0.05} />
             {mode === "expert" && <ChoiceChips<YN> legend="学历" value={x.grad} options={[{ value: "n", label: "本专科" }, { value: "y", label: "研究生" }]} onChange={(v) => upd({ grad: v })} />}
             <LaborResult mode={mode} headline={`共借 ${r.principal.toLocaleString("zh-CN")} 元 · 宽限期后月供约 ${r.monthly.toLocaleString("zh-CN")} 元`} items={r.items} dates={[]} datesTitle="" note={`依教育部等通知和生源地信用助学贷款政策整理的一般信息，不是金融建议。更新 ${STUDENT_LOAN2_AS_OF}。输入内容不会离开您的浏览器。`} />
+          </>
+        )}
+      </CurveShell>
+    );
+  }
+
+  if (country === "fr") {
+    const base = { ratePct: x.frRate, years: x.frYears, deferral: x.frDef, deferralMonths: x.frDefMonths };
+    const r = frStudentLoan({ ...base, amount: x.frAmount });
+    const eur = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`;
+    return (
+      <CurveShell toolId={TOOL.fr} lang="fr" currency="EUR"
+        curve={{ title: "Montant emprunté et mensualité", caption: "Après la période de différé, au taux saisi.", xLabel: "Montant", yLabel: "Mensualité", min: 1_000, max: 20_000, step: 500, current: x.frAmount, f: (v) => frStudentLoan({ ...base, amount: v }).monthly, formatX: eur, formatY: eur, onPick: (v) => upd({ frAmount: v }) }}
+      >
+        {(mode) => (
+          <>
+            <NumberField label="Montant du prêt (€, 20 000 max.)" value={x.frAmount} onChange={(v) => upd({ frAmount: v })} step={500} />
+            <NumberField label="Taux proposé par la banque (%)" value={x.frRate} onChange={(v) => upd({ frRate: v })} step={0.1} />
+            <ChoiceChips<FrDeferral> legend="Différé" value={x.frDef} options={[{ value: "total", label: "Total" }, { value: "interest", label: "Partiel (intérêts)" }, { value: "none", label: "Aucun" }]} onChange={(v) => upd({ frDef: v })} />
+            {mode === "expert" && (
+              <>
+                <NumberField label="Durée du différé (mois)" value={x.frDefMonths} onChange={(v) => upd({ frDefMonths: v })} step={1} />
+                <NumberField label="Durée de remboursement (années)" value={x.frYears} onChange={(v) => upd({ frYears: v })} step={1} />
+              </>
+            )}
+            <LaborResult mode={mode} headline={`Environ ${eur(r.monthly)} par mois pendant ${r.months} mois`} items={r.items} dates={[]} datesTitle="" note={`Information générale d'après service-public.gouv.fr, pas un conseil financier. Mis à jour le ${STUDENT_LOAN2_AS_OF}. Vos données restent dans votre navigateur.`} />
           </>
         )}
       </CurveShell>
