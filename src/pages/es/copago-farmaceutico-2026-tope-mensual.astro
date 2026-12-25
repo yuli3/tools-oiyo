@@ -1,0 +1,46 @@
+---
+// Medical cost caps batch 3, Spain (2026-12-25). Engine: lib/world-medical-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/EsCopago';
+const c = {
+  "introTitle": "¿Cuánto paga en la farmacia y cuál es su tope?",
+  "intro": "Desde el 14 de mayo de 2026 rige el nuevo copago farmacéutico (Real Decreto-ley 11/2026, convalidado por el Congreso). En activo se paga el 40 %, 45 %, 50 % o 60 % del precio según la renta, con topes mensuales de 8,23 €, 18,52 € o 61,75 € hasta 35.000 €. Los pensionistas pagan el 10 % (60 % desde 100.000 €) con topes de 8,23 €, 13,37 €, 18,52 € o 61,75 €.",
+  "formulaTitle": "Tramos desde el 14 de mayo de 2026",
+  "formulas": [
+    {
+      "title": "En activo",
+      "body": "Menos de 9.000 €: 40 %, tope 8,23 €. 9.000–17.999 €: 40 %, tope 18,52 €. 18.000–34.999 €: 45 %, tope 61,75 €. 35.000–59.999 €: 45 %, sin tope. 60.000–99.999 €: 50 %, sin tope. 100.000 € o más: 60 %, sin tope."
+    },
+    {
+      "title": "Pensionistas",
+      "body": "Menos de 18.000 €: 10 %, tope 8,23 €. 18.000–59.999 €: 10 %, tope 13,37 €. 60.000–99.999 €: 10 %, tope 18,52 €. 100.000 € o más: 60 %, tope 61,75 €."
+    }
+  ],
+  "howToTitle": "Cómo usarlo",
+  "steps": [
+    "Indique si es pensionista y su renta anual (base liquidable del IRPF).",
+    "Escriba el precio de las recetas que retira en el mes.",
+    "Vea cuánto paga, su tope y lo que le devolverá su comunidad autónoma."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Quién no paga nada?",
+      "answer": "Entre otros, quienes cobran el ingreso mínimo vital, una pensión no contributiva o el complemento por mínimos, los parados que han agotado la prestación y los menores con discapacidad del 33 % o más."
+    },
+    {
+      "question": "¿Cómo se devuelve lo que pasa del tope?",
+      "answer": "Lo reintegra su comunidad autónoma; en muchas se descuenta ya en la farmacia."
+    },
+    {
+      "question": "¿Se guardan mis datos?",
+      "answer": "No, se quedan en su navegador."
+    }
+  ],
+  "disclaimer": "Información general, no es consejo médico. Las mutualidades (MUFACE, ISFAS, MUGEJU) no se calculan."
+};
+const sources: [string, string][] = [["BOE — Real Decreto-ley 11/2026, de 12 de mayo (texto consolidado)", "https://boe.es/buscar/pdf/2026/BOE-A-2026-10324-consolidado.pdf"], ["BOE — Resolución de 28 de mayo de 2026 del Congreso: convalidación del Real Decreto-ley 11/2026", "https://www.boe.es/boe/dias/2026/05/30/pdfs/BOE-A-2026-11625.pdf"], ["Ministerio de Sanidad — nota de prensa del 12 de mayo de 2026", "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=6905"]];
+---
+<DebtReliefPage slug="copago-farmaceutico-2026-tope-mensual" c={c} sources={sources} sourcesTitle="Fuentes" checked="BOE comprobado el 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
