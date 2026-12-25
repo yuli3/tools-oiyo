@@ -1,0 +1,32 @@
+---
+// Household energy batch 2, Ontario (2026-12-25). Engine: lib/world-energy-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/OntarioRpp';
+const c = {
+  "introTitle": "Which Ontario electricity price plan is cheapest for me?",
+  "intro": "Most Ontario homes on the Regulated Price Plan can choose Time-of-Use, Ultra-Low Overnight or Tiered pricing. The Ontario Energy Board set new prices for 1 November 2026. Enter your monthly use and roughly when you use it to compare the electricity charge on each plan.",
+  "formulaTitle": "OEB prices from 1 November 2026 (¢ per kWh)",
+  "formulas": [
+    { "title": "Time-of-Use", "body": "Off-peak 9.1, mid-peak 14.6, on-peak 18.9. Off-peak is weekdays 7 p.m. to 7 a.m. and all day on weekends and holidays." },
+    { "title": "Ultra-Low Overnight", "body": "11 p.m. to 7 a.m. every day 3.7; weekend off-peak 9.1; mid-peak 14.6; on-peak 37.7 on weekdays 4 to 9 p.m." },
+    { "title": "Tiered", "body": "11.2 up to the threshold, then 13.2. Homes: 1,000 kWh a month in winter (1 Nov to 30 Apr), 600 in summer. Small business: 750 all year." }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your monthly electricity use from your bill.",
+    "Estimate the share you use off-peak and mid-peak; your bill often shows it.",
+    "Compare the three plans, then ask your utility to switch if another is cheaper."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    { "question": "Is this my whole bill?", "answer": "No. It is the electricity line only. Delivery, regulatory charges, HST and the Ontario Electricity Rebate are separate." },
+    { "question": "I signed with a retailer. Does this apply?", "answer": "No, retailer contracts have their own prices." },
+    { "question": "Is my input stored?", "answer": "No, it stays in your browser." }
+  ],
+  "disclaimer": "General information only. Prices are those set by the Ontario Energy Board for 1 November 2026."
+};
+const sources: [string, string][] = [["Ontario Energy Board — Electricity prices (set for November 1, 2026)", "https://oeb.ca/node/118"]];
+---
+<DebtReliefPage slug="ontario-electricity-price-plan-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="oeb.ca checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
