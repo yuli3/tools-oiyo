@@ -1,0 +1,54 @@
+---
+// Child support batch 2, Australia (2026-12-25). Engine: lib/world-child-support-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/AuChildSupport';
+const c = {
+  "introTitle": "How much child support under the basic formula?",
+  "intro": "Services Australia works out child support with an 8-step formula: each parent's share of the combined income, minus their share of the costs from the nights of care, applied to the costs of the children for the parents' combined income. This uses the 2026 Costs of the Children Table.",
+  "formulaTitle": "The basic formula",
+  "formulas": [
+    {
+      "title": "Income share",
+      "body": "Each parent's child support income divided by the combined income."
+    },
+    {
+      "title": "Cost share from care",
+      "body": "Under 52 nights 0 %; 52–127 nights 24 %; 128–175 nights 25 % plus 2 % per point of care over 35 %; 176–189 nights 50 %; 190–237 nights 51 % plus 2 % per point over 53 %; 238–313 nights 76 %; 314+ nights 100 %."
+    },
+    {
+      "title": "Costs of the children (2026)",
+      "body": "From the combined income, number and ages of children, e.g. one child aged 0–12: 17c per $1 up to $46,569, capped at $28,407 above $232,843."
+    },
+    {
+      "title": "Who pays",
+      "body": "The parent whose income share is larger than their cost share pays that difference times the costs, if the other parent has at least 35 % care."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter each parent's child support income (adjusted taxable income minus the self-support amount).",
+    "Enter the nights a year the children stay with parent A.",
+    "Read who pays and roughly how much a year."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What is child support income?",
+      "answer": "Adjusted taxable income minus the self-support amount. Services Australia shows it on the assessment."
+    },
+    {
+      "question": "Does this cover every case?",
+      "answer": "No. Minimum and fixed rates, several cases, non-parent carers and changes of assessment are not covered."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only. Services Australia makes the assessment."
+};
+const sources: [string, string][] = [["Services Australia — Basic child support formula", "https://www.servicesaustralia.gov.au/basic-child-support-formula"], ["DSS Child Support Guide 2.3.1.20 — Costs of the Children Table", "https://guides.dss.gov.au/child-support-guide/2/3/1/20"], ["Federal Register of Legislation — MTAWE and Costs of the Children Table Notice 2025", "https://www.legislation.gov.au/C2025G00638/asmade/2025-12-01/text/original/pdf"]];
+---
+<DebtReliefPage slug="australia-child-support-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Services Australia and DSS checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
