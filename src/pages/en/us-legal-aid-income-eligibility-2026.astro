@@ -1,0 +1,46 @@
+---
+// Legal aid eligibility, bundle D (2026-12-25). Engine: lib/world-legal-aid-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/legal/WorldLegalAid';
+const c = {
+  "introTitle": "Is your income low enough for free legal aid?",
+  "intro": "Legal aid programs funded by the Legal Services Corporation usually help households with income at or below 125% of the federal poverty guidelines: in 2026 that is $19,950 for one person and $41,250 for four in the 48 contiguous states. Between 125% and 200% some programs can still help under exceptions.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "125% limit",
+      "body": "$19,950 for 1 person, +$7,100 per extra person (48 states and DC); Alaska $24,938 +$8,875; Hawaii $22,950 +$8,163."
+    },
+    {
+      "title": "Up to 200%",
+      "body": "Programs may help under exceptions, such as high medical costs or other expenses."
+    },
+    {
+      "title": "Other tests",
+      "body": "Assets and the type of case also count."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter how many people live in your household.",
+    "Enter household income for the year.",
+    "Read where you stand against the limits."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Where do I find a legal aid office?",
+      "answer": "LSC funds programs in every state; the LSC website has a finder by address."
+    },
+    {
+      "question": "Do state programs use the same limit?",
+      "answer": "Not always; many use their own limits, often up to 200%."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["Federal Register — LSC Income Level for Individuals Eligible for Assistance (26 Jan 2026)", "https://www.govinfo.gov/content/pkg/FR-2026-01-26/html/2026-01431.htm"], ["45 CFR Appendix A to Part 1611 (Cornell LII)", "https://www.law.cornell.edu/cfr/text/45/appendix-A_to_part_1611"]];
+---
+<DebtReliefPage slug="us-legal-aid-income-eligibility-2026" c={c} sources={sources} sourcesTitle="Sources" checked="Federal Register checked 2026-12-25">
+  <T client:load country="us" />
+</DebtReliefPage>
