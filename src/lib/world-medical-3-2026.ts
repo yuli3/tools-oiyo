@@ -31,3 +31,26 @@ export function frFranchises(x: { boxes: number; paramedicalActs: number; transp
       ];
   return { asOf: MEDICAL3_AS_OF, rates: P, franchiseRaw, participationRaw, franchise, participation, total, items };
 }
+
+// ── Spain: aportación farmacéutica (Real Decreto-ley 11/2026, de 12 de mayo; in force 14 May 2026; convalidated, BOE 30 May 2026) ──
+const ES_CITE = "Real Decreto-ley 11/2026 (BOE-A-2026-10324), art. 102 texto refundido Ley de garantías; convalidación BOE-A-2026-11625";
+const euro = (v: number) => `${v.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+/** income = base liquidable general + ahorro (IRPF) for the year; monthlyPvp = pharmacy price of the month's prescriptions. */
+export function esCopagoFarmaceutico(x: { pensioner: boolean; income: number; monthlyPvp: number; exempt?: boolean }) {
+  const inc = z(x.income);
+  const pct = x.pensioner ? (inc >= 100_000 ? 60 : 10) : inc >= 100_000 ? 60 : inc >= 60_000 ? 50 : inc >= 18_000 ? 45 : 40;
+  const cap: number | null = x.pensioner
+    ? inc < 18_000 ? 8.23 : inc < 60_000 ? 13.37 : inc < 100_000 ? 18.52 : 61.75
+    : inc < 9_000 ? 8.23 : inc < 18_000 ? 18.52 : inc < 35_000 ? 61.75 : null;
+  const raw = r2(z(x.monthlyPvp) * pct / 100);
+  const monthly = x.exempt ? 0 : cap === null ? raw : Math.min(raw, cap);
+  const refund = x.exempt ? 0 : r2(raw - monthly);
+  const items: M3Item[] = x.exempt
+    ? [{ tone: "good", text: "Exento de aportación (ingreso mínimo vital, pensión no contributiva, parado sin prestación, complemento por mínimos, accidente de trabajo…): 0 € en farmacia.", cite: ES_CITE }]
+    : [
+        { tone: "info", text: `Usted paga el ${pct} % del precio: ${euro(raw)} este mes sin tope.`, cite: ES_CITE },
+        { tone: cap !== null && raw > cap ? "good" : "info", text: cap === null ? "Su tramo no tiene tope mensual." : `Tope mensual de su tramo: ${euro(cap)}. ${raw > cap ? `Lo que pase del tope (${euro(refund)}) lo devuelve su comunidad autónoma.` : "Este mes no llega al tope."}`, cite: ES_CITE },
+        { tone: "warn", text: "La renta es la base liquidable general y del ahorro del IRPF. Las mutualidades (MUFACE, ISFAS, MUGEJU) pagan el 30 % y no se calculan aquí.", cite: ES_CITE },
+      ];
+  return { asOf: MEDICAL3_AS_OF, pct, cap, raw, monthly, refund, items };
+}
