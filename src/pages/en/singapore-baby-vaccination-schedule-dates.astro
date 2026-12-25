@@ -1,0 +1,58 @@
+---
+// Vaccination schedules batch 2, SG (2026-12-25). Engine: lib/world-vaccines-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/CountryVaccines';
+const c = {
+  "introTitle": "When is each of my child's vaccinations due?",
+  "intro": "Singapore's National Childhood Immunisation Schedule gives vaccines at birth, 2, 4, 6, 12, 15 and 18 months, then in Primary 5 and, for girls, Secondary 1 and 2 through the school programme. Enter a date of birth to see the date each appointment is due from.",
+  "formulaTitle": "NCIS updated 12 October 2026",
+  "formulas": [
+    {
+      "title": "Birth",
+      "body": "BCG and hepatitis B dose 1."
+    },
+    {
+      "title": "2, 4 and 6 months",
+      "body": "6-in-1 at 2 and 6 months, 5-in-1 at 4 months (diphtheria, tetanus, pertussis, polio, Hib, plus hepatitis B in the 6-in-1); PCV13 at 2 and 4 months."
+    },
+    {
+      "title": "12 months",
+      "body": "MMR and varicella (separately) and the PCV13 booster."
+    },
+    {
+      "title": "15 and 18 months",
+      "body": "MMRV at 15 months; 5-in-1 booster at 18 months."
+    },
+    {
+      "title": "School",
+      "body": "Tdap-IPV in Primary 5; HPV for girls in Secondary 1 and 2."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your child's date of birth.",
+    "Read the next appointment and the date it is due from.",
+    "Book at a polyclinic or a GP clinic."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is the flu vaccine included?",
+      "answer": "Yearly flu vaccination is recommended from 6 months to under 5 years, but it is not listed as a dated appointment here."
+    },
+    {
+      "question": "Who gives the school doses?",
+      "answer": "The Health Promotion Board school programme."
+    },
+    {
+      "question": "Is the date stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not medical advice. Doses for medical conditions and subsidy rules are not listed."
+};
+const sources: [string, string][] = [["Communicable Diseases Agency — Vaccinations", "https://www.cda.gov.sg/public/vaccinations/"], ["CDA — National Childhood Immunisation Schedule (updated 12 October 2026)", "https://isomer-user-content.by.gov.sg/18/34009f97-7100-4624-8eba-89fd5a2b4e3d/NCIS_October%202026.pdf"]];
+---
+<DebtReliefPage slug="singapore-baby-vaccination-schedule-dates" c={c} sources={sources} sourcesTitle="Sources" checked="cda.gov.sg checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>

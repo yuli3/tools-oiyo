@@ -1,0 +1,62 @@
+---
+// Vaccination schedules batch 2, AU (2026-12-25). Engine: lib/world-vaccines-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/CountryVaccines';
+const c = {
+  "introTitle": "When is each of my child's vaccinations due?",
+  "intro": "Under the National Immunisation Program, Australian children get free vaccines at birth, 2 months (from 6 weeks), 4, 6, 12 and 18 months and 4 years, then in Year 7 and Year 10 at school. Enter a date of birth to see the date each appointment is due from.",
+  "formulaTitle": "NIP schedule current from June 2026",
+  "formulas": [
+    {
+      "title": "Birth",
+      "body": "Hepatitis B."
+    },
+    {
+      "title": "2 and 4 months",
+      "body": "6-in-1 (diphtheria, tetanus, whooping cough, hepatitis B, polio, Hib), rotavirus and pneumococcal. The 2-month dose can be given from 6 weeks."
+    },
+    {
+      "title": "6 months",
+      "body": "6-in-1."
+    },
+    {
+      "title": "12 months",
+      "body": "Meningococcal ACWY, measles-mumps-rubella and pneumococcal."
+    },
+    {
+      "title": "18 months",
+      "body": "Hib, MMRV (adds chickenpox) and DTPa."
+    },
+    {
+      "title": "4 years and school",
+      "body": "DTPa-IPV at 4 years; HPV and dTpa in Year 7; meningococcal ACWY in Year 10."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your child's date of birth.",
+    "Read the next appointment and the date it is due from.",
+    "Book with your GP, council clinic or Aboriginal medical service."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is the flu vaccine included?",
+      "answer": "It is free every year from 6 months to under 5 years, but it is not listed as a dated appointment here."
+    },
+    {
+      "question": "Are there extra vaccines for Aboriginal and Torres Strait Islander children?",
+      "answer": "Yes: meningococcal B at 2, 4 and 12 months, and hepatitis A in WA, NT, SA and Qld. Ask your provider."
+    },
+    {
+      "question": "Is the date stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not medical advice. Extra doses for medical risk conditions and state programs are not listed."
+};
+const sources: [string, string][] = [["Australian Government — National Immunisation Program Schedule (current from June 2026)", "https://www.health.gov.au/sites/default/files/2026-06/national-immunisation-program-schedule.pdf"]];
+---
+<DebtReliefPage slug="australia-baby-vaccination-schedule-dates" c={c} sources={sources} sourcesTitle="Sources" checked="health.gov.au checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>
