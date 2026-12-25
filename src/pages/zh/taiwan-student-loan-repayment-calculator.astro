@@ -1,0 +1,46 @@
+---
+// Student loans batch 2 (2026-12-25). Engine: lib/world-student-loan-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/StudentLoan2';
+const c = {
+  "introTitle": "就學貸款畢業後每月要還多少？",
+  "intro": "就學貸款依年金法按月平均攤還本息，每一學期的貸款可分1年攤還，例如貸了8個學期就分96期。115年8月1日起在學期間免息，畢業後寬限期延長為2年，還款利率調降為0.775%。收入不高時可申請緩繳本金或只繳息。",
+  "formulaTitle": "使用的規定",
+  "formulas": [
+    {
+      "title": "期數",
+      "body": "每學期貸款分1年（12期）攤還。"
+    },
+    {
+      "title": "利率與寬限期",
+      "body": "115年8月1日起：在學免息，畢業後寬限2年，還款利率0.775%。"
+    },
+    {
+      "title": "緩繳本金",
+      "body": "前一年度每月收入未達5萬元（每名子女加1萬元）或低收入、中低收入戶，每次1年、最多12次。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入就學貸款總額。",
+    "輸入貸款學期數。",
+    "在專業模式輸入收入，看能否緩繳。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "什麼時候開始還？",
+      "answer": "畢業（或服完義務役、教育實習期滿）後寬限期結束的次日起。"
+    },
+    {
+      "question": "輸入會被保存嗎？",
+      "answer": "不會，只留在瀏覽器裡。"
+    }
+  ],
+  "disclaimer": "一般資訊，非金融建議。"
+};
+const sources: [string, string][] = [["教育部圓夢助學網 就學貸款寬緩協助措施", "https://www.edu.tw/helpdreams/cp.aspx?n=D862A99E08414877"], ["臺灣銀行就學貸款問答 Q24（中國醫藥大學轉載）", "https://graduate.cmu.edu.tw/sites/default/files/%E6%8F%90%E4%BE%9B%E7%95%A2%E6%A5%AD%E7%94%9F%E5%B0%B1%E5%AD%B8%E8%B2%B8%E6%AC%BE%E9%82%84%E6%AC%BE%E5%AE%A3%E5%B0%8E%E8%B3%87%E6%96%99.pdf"]];
+---
+<DebtReliefPage slug="taiwan-student-loan-repayment-calculator" c={c} sources={sources} sourcesTitle="資料來源" checked="2026-12-25 查核教育部圓夢助學網">
+  <T client:load country="tw" />
+</DebtReliefPage>

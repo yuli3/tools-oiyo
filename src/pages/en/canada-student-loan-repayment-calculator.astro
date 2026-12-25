@@ -1,0 +1,46 @@
+---
+// Student loans batch 2 (2026-12-25). Engine: lib/world-student-loan-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/StudentLoan2';
+const c = {
+  "introTitle": "How much will you repay on your Canada Student Loan?",
+  "intro": "Since 1 April 2023 the federal Canada Student Loan portion charges no interest. Payments start after a 6-month non-repayment period. If money is tight, the Repayment Assistance Plan means no payments until you earn at least $40,000 a year (more for bigger families) and caps the payment at 10% of household income.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Interest",
+      "body": "Permanently eliminated on Canada Student Loans from 1 April 2023."
+    },
+    {
+      "title": "Non-repayment period",
+      "body": "No payments for 6 months after your studies end."
+    },
+    {
+      "title": "Repayment Assistance Plan",
+      "body": "No payments below $40,000 of income (adjusted for family size); payment capped at 10% of household income; apply every 6 months."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your federal loan balance.",
+    "Enter your household income.",
+    "In expert mode, change the number of years."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What about my provincial loan?",
+      "answer": "Provincial portions have their own rules and are not included."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not financial advice."
+};
+const sources: [string, string][] = [["canada.ca — Interest-free loans for students, effective April 1", "https://www.canada.ca/en/employment-social-development/news/2023/03/government-of-canada-provides-interest-free-loans-for-students-effective-april1.html"], ["canada.ca — The Repayment Assistance Plan", "https://www.canada.ca/en/employment-social-development/news/2022/11/the-repayment-assistance-plan.html"], ["NSLSC — First steps in repayment", "https://www.csnpe-nslsc.canada.ca/en/first-steps-in-repayment"]];
+---
+<DebtReliefPage slug="canada-student-loan-repayment-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca checked 2026-12-25">
+  <T client:load country="ca" />
+</DebtReliefPage>
