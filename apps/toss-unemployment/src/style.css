@@ -14,3 +14,6 @@ body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "App
 .note { color: #6b7684; font-size: 13px; line-height: 1.6; margin: 12px 0 0; }
 .note.warn { color: #e42939; }
 .foot { margin-top: 28px; color: #8b95a1; font-size: 12px; line-height: 1.6; }
+.pick { margin: 16px 4px 6px; font-size: 14px; color: #4e5968; }
+.narrow * { white-space: nowrap; }
+.narrow button, .narrow label { font-size: 14px; padding-left: 0; padding-right: 0; }
