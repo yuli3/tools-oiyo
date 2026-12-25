@@ -1,0 +1,46 @@
+---
+// Self-employed tax, bundle C (2026-12-25). Engine: lib/world-self-employed-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/company/WorldSelfEmployed';
+const c = {
+  "introTitle": "Wie viel Gewerbesteuer zahle ich als Einzelunternehmer?",
+  "intro": "Gewerbetreibende zahlen Gewerbesteuer an die Gemeinde. Der Gewerbeertrag wird auf volle 100 € abgerundet, Einzelunternehmen und Personengesellschaften ziehen einen Freibetrag von 24.500 € ab. Davon 3,5 % ergeben den Steuermessbetrag, den die Gemeinde mit ihrem Hebesatz multipliziert. Bei Einzelunternehmern sinkt die Einkommensteuer um das 4,0-fache des Messbetrags, höchstens um die gezahlte Gewerbesteuer.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Freibetrag und Messzahl (§ 11 GewStG)",
+      "body": "Abrunden auf volle 100 €, Freibetrag 24.500 € für natürliche Personen und Personengesellschaften, Steuermesszahl 3,5 %."
+    },
+    {
+      "title": "Hebesatz (§ 16 GewStG)",
+      "body": "Von der Gemeinde festgesetzt; ohne eigenen Beschluss 280 %."
+    },
+    {
+      "title": "Anrechnung (§ 35 EStG)",
+      "body": "4,0-facher Messbetrag, begrenzt auf die tatsächlich zu zahlende Gewerbesteuer."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Tragen Sie den Gewinn aus Ihrem Gewerbebetrieb ein.",
+    "Geben Sie den Hebesatz Ihrer Gemeinde ein (steht auf der Website der Gemeinde).",
+    "Lesen Sie Gewerbesteuer und Belastung nach Anrechnung ab."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Zahlen Freiberufler Gewerbesteuer?",
+      "answer": "Nein, Einkünfte aus selbständiger Arbeit (§ 18 EStG) sind nicht gewerbesteuerpflichtig."
+    },
+    {
+      "question": "Werden meine Eingaben gespeichert?",
+      "answer": "Nein, sie bleiben in Ihrem Browser."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Steuerberatung."
+};
+const sources: [string, string][] = [["§ 11 GewStG Steuermesszahl und Steuermessbetrag", "https://www.gesetze-im-internet.de/gewstg/__11.html"], ["§ 16 GewStG Hebesatz", "https://www.gesetze-im-internet.de/gewstg/__16.html"], ["§ 35 EStG Steuerermäßigung bei Einkünften aus Gewerbebetrieb", "https://www.gesetze-im-internet.de/estg/__35.html"]];
+---
+<DeToolPage slug="gewerbesteuer-rechner-einzelunternehmer-2026" c={c} sources={sources} checked="gesetze-im-internet.de am 2026-12-25 geprüft">
+  <T client:load country="de" />
+</DeToolPage>

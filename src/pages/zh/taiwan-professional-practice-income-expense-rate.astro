@@ -1,0 +1,54 @@
+---
+// Self-employed tax, bundle C (2026-12-25). Engine: lib/world-self-employed-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/company/WorldSelfEmployed';
+const c = {
+  "introTitle": "執行業務收入要怎麼算所得？",
+  "intro": "律師、會計師、建築師等執行業務者，若沒有依法設帳記載或無法提出憑證，國稅局會按財政部每年訂定的執行業務者費用標準，用收入乘上費用率減除費用，剩下的是執行業務所得，再併入綜合所得總額申報。",
+  "formulaTitle": "使用的規定",
+  "formulas": [
+    {
+      "title": "律師",
+      "body": "30%；法律扶助與法院指定義務辯護收入 50%。"
+    },
+    {
+      "title": "會計師、建築師、技師、記帳士",
+      "body": "35%。"
+    },
+    {
+      "title": "地政士、書畫家",
+      "body": "30%。"
+    },
+    {
+      "title": "演藝人員",
+      "body": "45%。"
+    },
+    {
+      "title": "經紀人",
+      "body": "保險經紀人 26%，一般經紀人 20%。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "選擇執行業務類別。",
+    "輸入全年執行業務收入。",
+    "看費用和執行業務所得。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "115年度的標準出來了嗎？",
+      "answer": "這裡用的是114年度（2025年所得、2026年申報）的標準；新標準公布後會更新。"
+    },
+    {
+      "question": "輸入會被保存嗎？",
+      "answer": "不會，只留在瀏覽器裡。"
+    }
+  ],
+  "disclaimer": "一般資訊，非稅務建議。"
+};
+const sources: [string, string][] = [["一百十四年度執行業務者費用標準（財政部主管法規共用系統）", "https://law-out.mof.gov.tw/LawContent.aspx?id=GL011721"]];
+---
+<DebtReliefPage slug="taiwan-professional-practice-income-expense-rate" c={c} sources={sources} sourcesTitle="資料來源" checked="2026-12-25 查核財政部主管法規">
+  <T client:load country="tw" />
+</DebtReliefPage>
