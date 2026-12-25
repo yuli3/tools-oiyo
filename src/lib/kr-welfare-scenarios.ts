@@ -1,7 +1,7 @@
 // 생활 지원금·노동권 도구의 가정 목록과 쉬운 결과 문장 (2026-11-16).
 // 계산은 kr-welfare-2026.ts, 여기는 "무엇을 바꿔 볼 수 있고 어떻게 설명할지"만 정해요.
 import {
-  ASSET_CAP, ASSET_HALF, CTC_TABLE, EITC_TABLE, INJURY_2026, RENT_CREDIT,
+  ASSET_CAP, ASSET_HALF, CTC_TABLE, INJURY_2026, RENT_CREDIT, RENT_CREDIT_2027, eitcTableFor,
   youthRentSupport, housingLoanBest, specialSupplyCheck, URBAN_WORKER_INCOME, type SpecialSupplyInput, YOUTH_RENT_2026, type YouthRentInput, type HousingLoanInput,
   dbVsDc, fixedOvertimeCheck, dismissalNoticePay, shutdownAllowance, reducedHoursPay, probationMinWage, REDUCED_HOURS_2026, directPaymentCheck, type DirectPayInput,
   type DismissalNoticeInput, type ShutdownPayInput, type ReducedHoursInput, type ProbationInput, premiumPay, longTermCareCopay, LTC_2026, injuryLeavePay, maternityLeavePay, monthlyRentCredit, ordinaryWage, wageGuarantee, workChildCredit,
@@ -17,7 +17,7 @@ const money = <I>(key: string, label: string, plain: string, get: (i: I) => numb
 export const eitcTotal = (i: EitcInput) => workChildCredit(i).total;
 export function eitcMarks(i: EitcInput) {
   const h = i.household === "single" && i.children > 0 ? "oneEarner" : i.household;
-  const t = EITC_TABLE[h];
+  const t = eitcTableFor(i.incomeYear)[h];
   const m: { at: number; label: string }[] = [
     { at: t.rampEnd, label: "최대액 시작" },
     { at: t.flatEnd, label: "줄기 시작" },
@@ -27,7 +27,7 @@ export function eitcMarks(i: EitcInput) {
   return m;
 }
 export const EITC_ASSUMPTIONS = (i: EitcInput): Assumption<EitcInput>[] => [
-  money("income", "부부 합산 총소득", "작년에 번 돈(부부 합쳐서)", (x) => x.income, (x, v) => ({ ...x, income: Math.max(0, v) }), () => [0, i.children > 0 ? 75_000_000 : 48_000_000], eitcMarks(i)),
+  money("income", "부부 합산 총소득", "작년에 번 돈(부부 합쳐서)", (x) => x.income, (x, v) => ({ ...x, income: Math.max(0, v) }), () => [0, i.children > 0 ? 75_000_000 : (i.incomeYear ?? 2026) >= 2027 ? 56_000_000 : 48_000_000], eitcMarks(i)),
   money("assets", "가구 재산 합계", "집·전세금·예금·차 등 재산", (x) => x.assets, (x, v) => ({ ...x, assets: Math.max(0, v) }), () => [0, 300_000_000], [
     { at: ASSET_HALF, label: "1.7억: 절반" },
     { at: ASSET_CAP, label: "2.4억: 못 받음" },
@@ -36,7 +36,7 @@ export const EITC_ASSUMPTIONS = (i: EitcInput): Assumption<EitcInput>[] => [
 export function eitcPlain(i: EitcInput) {
   const r = workChildCredit(i);
   if (!r.assetOk) return { headline: "재산이 2억 4천만 원 이상이라 근로·자녀장려금을 받을 수 없어요.", reasons: ["재산은 집·전세금·예금·차를 모두 더하고, 빚은 빼지 않아요."] };
-  if (r.total === 0) return { headline: "이 소득이면 근로·자녀장려금 대상이 아니에요(추정).", reasons: [`${HOUSEHOLD_LABEL[r.household]} 근로장려금은 총소득 ${roughWon(EITC_TABLE[r.household].cap)} 미만, 자녀장려금은 ${roughWon(CTC_TABLE.cap)} 미만이어야 해요.`] };
+  if (r.total === 0) return { headline: "이 소득이면 근로·자녀장려금 대상이 아니에요(추정).", reasons: [`${HOUSEHOLD_LABEL[r.household]} 근로장려금은 총소득 ${roughWon(eitcTableFor(i.incomeYear)[r.household].cap)} 미만, 자녀장려금은 ${roughWon(CTC_TABLE.cap)} 미만이어야 해요.`] };
   const parts = [r.eitc > 0 ? `근로장려금 약 ${roughWon(r.eitc)}` : null, r.ctc > 0 ? `자녀장려금 약 ${roughWon(r.ctc)}` : null].filter(Boolean);
   const reasons: string[] = [];
   if (r.upgraded) reasons.push("18세 미만 자녀가 있어서 혼자 사는 가구가 아니라 홑벌이 가구로 계산했어요.");
@@ -45,6 +45,7 @@ export function eitcPlain(i: EitcInput) {
   if (r.phase === "fade") reasons.push("소득이 늘수록 근로장려금이 조금씩 줄어드는 구간이에요.");
   if (r.assetFactor === 0.5) reasons.push("재산이 1억 7천만 원 이상이라 절반만 받아요.");
   if (i.late) reasons.push("기한 뒤에 신청하면 95%만 받아요.");
+  if ((i.incomeYear ?? 2026) >= 2027) reasons.push("2027년 소득부터 근로장려금 최대액이 단독 180만·홑벌이 310만·맞벌이 360만 원으로 오르고 소득 기준도 넓어져요(조세특례제한법 제100조의5, 2026-12-22 공포). 2026년 소득(2027년 5월 신청)은 예전 표 그대로예요.");
   return { headline: `모두 약 ${roughWon(r.total)}을 받을 수 있어요(${parts.join(" + ")}, 추정).`, reasons };
 }
 export const HOUSEHOLD_LABEL = { single: "단독 가구", oneEarner: "홑벌이 가구", twoEarner: "맞벌이 가구" } as const;
@@ -84,7 +85,7 @@ export const rentMarks = (i: RentInput) => {
   ];
 };
 export const RENT_ASSUMPTIONS = (i: RentInput): Assumption<RentInput>[] => [
-  money("monthlyRent", "월세", "한 달 월세", (x) => x.monthlyRent, (x, v) => ({ ...x, monthlyRent: Math.max(0, v) }), () => [0, 1_500_000], [{ at: RENT_CREDIT.limit / 12, label: "연 1,000만 한도" }]),
+  money("monthlyRent", "월세", "한 달 월세", (x) => x.monthlyRent, (x, v) => ({ ...x, monthlyRent: Math.max(0, v) }), () => [0, 1_500_000], [(i.year ?? 2026) >= 2027 ? { at: RENT_CREDIT_2027.limit / 12, label: "연 1,400만 한도" } : { at: RENT_CREDIT.limit / 12, label: "연 1,000만 한도" }]),
   money("income", i.incomeType === "wage" ? "총급여" : "종합소득금액", "1년 소득", (x) => x.income, (x, v) => ({ ...x, income: Math.max(0, v) }), () => [0, 100_000_000], rentMarks(i), "fact"),
 ];
 

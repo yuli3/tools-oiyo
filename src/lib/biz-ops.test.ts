@@ -20,7 +20,7 @@ test("campaign supply: stockout week and uniform extra production", () => {
 
 test("influencer: ROAS, withholding by payee type, breakeven", () => {
   const base = { fee: 3_000_000, views: 200_000, clickRate: 0.02, conversionRate: 0.05, aov: 30_000, grossMargin: 0.7 };
-  const r = influencerDeal({ ...base, payee: "freelancer" });
+  const r = influencerDeal({ ...base, payee: "freelancer", payDate: "2026-12-31" });
   assert.equal(r.orders, 200);
   assert.equal(r.revenue, 6_000_000);
   assert.equal(r.roas, 2);
@@ -28,6 +28,8 @@ test("influencer: ROAS, withholding by payee type, breakeven", () => {
   assert.equal(r.contribution, 1_200_000);
   assert.equal(r.breakEvenOrders, Math.round((3_000_000 / 21_000) * 10) / 10);
   assert.equal(influencerDeal({ ...base, payee: "oneOff" }).withholding, 264_000);
+  // 2027-01-01 이후 지급분 사업소득 2.2%(소득세법 제129조①3호, 법률 제22151호)
+  assert.equal(influencerDeal({ ...base, payee: "freelancer", payDate: "2027-01-01" }).withholding, 66_000);
   assert.equal(influencerDeal({ ...base, payee: "business" }).vat, 300_000);
 });
 

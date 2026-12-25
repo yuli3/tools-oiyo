@@ -82,7 +82,7 @@ export function campaignSupply(i                     ) {
 
                                                              
 export const PAYEE_LABEL                                                                   = {
-  freelancer: { name: "개인(계속 활동, 사업소득 3.3%)", rate: 0.033, basis: "소득세법 제129조 제1항 제3호(3%) + 지방소득세 10%" },
+  freelancer: { name: "개인(계속 활동, 사업소득 3.3%·2027년 지급분 2.2%)", rate: 0.033, basis: "소득세법 제129조 제1항 제3호(3%, 2027-01-01 이후 지급분 2%: 법률 제22151호 부칙 제16조) + 지방소득세 10%" },
   oneOff: { name: "개인(일시 활동, 기타소득 8.8%)", rate: 0.088, basis: "소득세법 제21조·시행령 제87조(필요경비 60%), 제129조(20%) + 지방소득세 10%" },
   business: { name: "사업자(세금계산서, 부가세 10% 별도)", rate: 0, basis: "부가가치세법 제32조(세금계산서), 원천징수 없음" },
 };
@@ -103,6 +103,8 @@ export const PAYEE_LABEL                                                        
                           
                            
                    
+                                                               
+                   
  
 
 export function influencerDeal(i                 ) {
@@ -114,7 +116,10 @@ export function influencerDeal(i                 ) {
   const fee = Math.max(0, fin(i.fee));
   const totalCost = fee + perf;
   const contribution = revenue * clamp(fin(i.grossMargin), 0, 1) - totalCost;
-  const p = PAYEE_LABEL[i.payee];
+  const p0 = PAYEE_LABEL[i.payee];
+  // 사업소득 원천징수: 2027-01-01 이후 지급분은 2%+지방소득세 = 2.2%(소득세법 제129조①3호, 법률 제22151호). payDate를 비우면 오늘(한국 시각).
+  const payDate = i.payDate ?? new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+  const p = i.payee === "freelancer" && payDate >= "2027-01-01" ? { ...p0, rate: 0.022 } : p0;
   const withholding = i.payee === "business" ? 0 : Math.floor((totalCost * p.rate) / 10) * 10;
   const unitMargin = Math.max(0, fin(i.aov)) * clamp(fin(i.grossMargin), 0, 1) * (1 - clamp(fin(i.performanceRate ?? 0), 0, 1));
   const breakEvenOrders = unitMargin > 0 ? fee / unitMargin : Infinity;

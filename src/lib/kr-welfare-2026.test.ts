@@ -304,3 +304,33 @@ test("청약 특별공급: 민영 신혼 100/120·140/160·3.31억 추첨, 공�
   assert.equal(nl(pub).tier, "general");
   assert.equal(specialSupplyCheck({ ...b, minorChildren: 2 }).results.find((o) => o.type === "multiChild")!.reason, "소득 기준 없음");
 });
+
+test("2027년 소득 근로장려금 표(조특법 제100조의5, 법률 제22152호)와 2026년 소득 기본값 유지", () => {
+  // 2026년 소득(기본값)은 예전 표 그대로
+  assert.equal(eitcAmount("single", 9_000_000), eitcAmount("single", 9_000_000, 2026));
+  // 2027년 소득: 최대액·평탄 구간·상한
+  assert.equal(eitcAmount("single", 9_000_000, 2027), 1_800_000);
+  assert.equal(eitcAmount("single", 2_000_000, 2027), 900_000);
+  assert.equal(eitcAmount("single", 26_000_000, 2027), 0);
+  assert.equal(eitcAmount("oneEarner", 14_000_000, 2027), 3_100_000);
+  assert.equal(eitcAmount("oneEarner", 37_000_000, 2027), 0);
+  assert.equal(eitcAmount("twoEarner", 8_000_000, 2027), 3_600_000);
+  assert.equal(eitcAmount("twoEarner", 18_000_000, 2027), 3_600_000);
+  assert.equal(eitcAmount("twoEarner", 35_000_000, 2027), 1_800_000);
+  assert.equal(eitcAmount("twoEarner", 52_000_000, 2027), 0);
+  assert.ok(eitcAmount("twoEarner", 18_000_000, 2027) > eitcAmount("twoEarner", 18_000_000));
+});
+
+test("월세 세액공제: 2026년 지급분 1,000만, 2027년부터 1,400만·청년 17%(조특법 제95조의2)", () => {
+  const base = { incomeType: "wage" as const, income: 60_000_000, monthlyRent: 1_500_000, months: 12 };
+  const r26 = monthlyRentCredit(base);
+  assert.equal(r26.limit, 10_000_000);
+  assert.equal(r26.credit, 1_500_000);
+  const r27 = monthlyRentCredit({ ...base, year: 2027 });
+  assert.equal(r27.limit, 14_000_000);
+  assert.equal(r27.credit, 2_100_000);
+  assert.equal(monthlyRentCredit({ ...base, year: 2027, youth: true }).rate, 0.17);
+  assert.equal(monthlyRentCredit({ ...base, youth: true }).rate, 0.15);
+  assert.equal(monthlyRentCredit({ ...base, year: 2030, youth: true }).rate, 0.15);
+  assert.equal(monthlyRentCredit({ ...base, income: 90_000_000, year: 2027, youth: true }).rate, 0);
+});

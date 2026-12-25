@@ -17,17 +17,31 @@ const clamp0 = (n        ) => (Number.isFinite(n) && n > 0 ? n : 0);
 const won = (n        ) => Math.floor(n);
 
 // ───────────────────────── 근로장려금·자녀장려금 ─────────────────────────
-// 조세특례제한법 제100조의3·제100조의5(근로), 제100조의28·제100조의29(자녀). 2025년 소득 → 2026년 신청분.
+// 조세특례제한법 제100조의3·제100조의5(근로), 제100조의28·제100조의29(자녀). 2026년까지 소득은 EITC_TABLE, 2027년 소득부터 EITC_TABLE_2027.
+// 자녀장려금 표(제100조의29)는 2027 개정에도 그대로예요.
 // 재산 2.4억 미만, 1.7억 이상이면 50%. 기한 후 신청은 95%.
 
                                                              
 
 export const EITC_TABLE = {
-  // [점증 끝, 평탄 끝, 소득 상한, 최대액]
+  // [점증 끝, 평탄 끝, 소득 상한, 최대액] — 2026년까지 소득(2027년 5월 신청까지)
   single: { rampEnd: 4_000_000, flatEnd: 9_000_000, cap: 22_000_000, max: 1_650_000 },
   oneEarner: { rampEnd: 7_000_000, flatEnd: 14_000_000, cap: 32_000_000, max: 2_850_000 },
   twoEarner: { rampEnd: 8_000_000, flatEnd: 17_000_000, cap: 44_000_000, max: 3_300_000 },
 }         ;
+
+/**
+ * 2027년 소득부터(2027년 9월 상반기분 반기 신청, 2028년 5월 정기 신청) — 조특법 제100조의3①2호 총소득기준금액·제100조의5①,
+ * 법률 제22152호(2026-12-22 공포, 2027-01-01 시행) 부칙 제61조: 시행 전 개시 과세기간 소득은 종전 규정. 2026-12-25 law.go.kr 원문 대조.
+ */
+export const EITC_TABLE_2027 = {
+  single: { rampEnd: 4_000_000, flatEnd: 9_000_000, cap: 26_000_000, max: 1_800_000 },
+  oneEarner: { rampEnd: 7_000_000, flatEnd: 14_000_000, cap: 37_000_000, max: 3_100_000 },
+  twoEarner: { rampEnd: 8_000_000, flatEnd: 18_000_000, cap: 52_000_000, max: 3_600_000 },
+}         ;
+
+/** 소득이 생긴 해에 맞는 근로장려금 표(2027년 소득부터 새 표). */
+export const eitcTableFor = (incomeYear = 2026) => (incomeYear >= 2027 ? EITC_TABLE_2027 : EITC_TABLE);
 
 export const CTC_TABLE = {
   // 자녀 1명당: 평탄 끝까지 100만 원, 소득 상한(7천만 원)에서 50만 원까지 줄어요.
@@ -51,10 +65,12 @@ export const ASSET_HALF = 170_000_000;
                    
                              
                  
+                                                                        
+                      
  
 
-export function eitcAmount(household           , income        )         {
-  const t = EITC_TABLE[household];
+export function eitcAmount(household           , income        , incomeYear = 2026)         {
+  const t = eitcTableFor(incomeYear)[household];
   const x = clamp0(income);
   if (x >= t.cap) return 0;
   if (x < t.rampEnd) return won((t.max * x) / t.rampEnd);
@@ -78,12 +94,12 @@ export function workChildCredit(input           ) {
   const assetOk = assets < ASSET_CAP;
   const assetFactor = !assetOk ? 0 : assets >= ASSET_HALF ? 0.5 : 1;
   const lateFactor = input.late ? 0.95 : 1;
-  const eitcRaw = eitcAmount(household, input.income);
+  const eitcRaw = eitcAmount(household, input.income, input.incomeYear);
   const perChild = household === "single" ? 0 : ctcPerChild(household, input.income);
   const ctcRaw = perChild * children;
   const eitc = won(eitcRaw * assetFactor * lateFactor);
   const ctc = won(ctcRaw * assetFactor * lateFactor);
-  const t = EITC_TABLE[household];
+  const t = eitcTableFor(input.incomeYear)[household];
   const x = clamp0(input.income);
   const phase                                    = x >= t.cap ? "over" : x < t.rampEnd ? "ramp" : x < t.flatEnd ? "flat" : "fade";
   return { household, eitcRaw, ctcRaw, perChild, eitc, ctc, total: eitc + ctc, assetOk, assetFactor, phase, upgraded: household !== input.household };
@@ -250,8 +266,13 @@ export function injuryLeavePay(input             ) {
 // 조세특례제한법 제95조의2(2024-01-01 이후 지급분): 무주택 세대주(요건 갖춘 세대원), 국민주택규모(85㎡) 이하
 // 또는 기준시가 4억 원 이하. 총급여 5,500만 원(종합소득 4,500만 원) 이하 17%, 8,000만 원(7,000만 원) 이하 15%.
 // 월세 연 1,000만 원 한도. 지방소득세는 결정세액의 10%라 같이 줄어요.
+// 2027-01-01 이후 지급분(법률 제22152호, 부칙 제55조: 시행 전 지급분은 종전 한도): 한도 1,400만 원, 시행령이 정하는 청년 근로자는
+// 2027~2029년에 낸 월세를 소득과 관계없이(총급여 8,000만 원 이하) 17%로 공제(제95조의2①2호). 2026-12-25 law.go.kr 원문 대조.
 
 export const RENT_CREDIT = { limit: 10_000_000, high: { wage: 55_000_000, comp: 45_000_000, rate: 0.17 }, low: { wage: 80_000_000, comp: 70_000_000, rate: 0.15 } }         ;
+export const RENT_CREDIT_2027 = { limit: 14_000_000, youthRate: 0.17, youthUntil: 2029 }         ;
+/** 월세를 낸 해의 공제 대상 한도. */
+export const rentLimitFor = (year = 2026) => (year >= 2027 ? RENT_CREDIT_2027.limit : RENT_CREDIT.limit);
 
                             
                              
@@ -261,24 +282,30 @@ export const RENT_CREDIT = { limit: 10_000_000, high: { wage: 55_000_000, comp: 
                  
                                    
                            
+                                                              
+                
+                                            
+                  
  
 
-export function rentCreditRate(income        , incomeType                         ) {
+export function rentCreditRate(income        , incomeType                         , year = 2026, youth = false) {
   const k = incomeType === "wage" ? "wage" : "comp";
   if (income <= RENT_CREDIT.high[k]) return RENT_CREDIT.high.rate;
+  if (youth && incomeType === "wage" && year >= 2027 && year <= RENT_CREDIT_2027.youthUntil && income <= RENT_CREDIT.low.wage) return RENT_CREDIT_2027.youthRate;
   if (income <= RENT_CREDIT.low[k]) return RENT_CREDIT.low.rate;
   return 0;
 }
 
 export function monthlyRentCredit(input           ) {
   const paid = clamp0(input.monthlyRent) * Math.max(0, Math.min(12, Math.floor(input.months)));
-  const base = Math.min(paid, RENT_CREDIT.limit);
-  const rate = rentCreditRate(clamp0(input.income), input.incomeType);
+  const limit = rentLimitFor(input.year);
+  const base = Math.min(paid, limit);
+  const rate = rentCreditRate(clamp0(input.income), input.incomeType, input.year, input.youth);
   const raw = won(base * rate);
   const limitedByTax = input.taxBeforeCredit !== undefined && input.taxBeforeCredit >= 0 && raw > input.taxBeforeCredit;
   const credit = limitedByTax ? won(input.taxBeforeCredit ?? 0) : raw;
   const local = won(credit * 0.1);
-  return { paid, base, rate, credit, local, total: credit + local, limitedByTax, overLimit: paid > RENT_CREDIT.limit };
+  return { paid, base, rate, credit, local, total: credit + local, limitedByTax, overLimit: paid > limit, limit };
 }
 
 // ───────────────────────── 퇴직연금 DB형 vs DC형 ─────────────────────────

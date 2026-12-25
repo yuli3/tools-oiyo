@@ -19,3 +19,11 @@ test("a high-enough salary gets the full formula amount", () => {
 test("no rent, no saving", () => {
   assert.equal(rentCreditActualWage(30_000_000, 0).actual, 0);
 });
+
+test("2027년 지급분은 한도 1,400만, 2026년 기본값은 그대로", () => {
+  const a26 = rentCreditActualWage(60_000_000, 1_500_000, 12);
+  const a26b = rentCreditActualWage(60_000_000, 1_500_000, 12, 2026);
+  assert.deepEqual(a26, a26b);
+  const a27 = rentCreditActualWage(60_000_000, 1_500_000, 12, 2027);
+  assert.ok(a27.actual > a26.actual, `${a27.actual} > ${a26.actual}`);
+});
