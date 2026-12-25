@@ -1,0 +1,62 @@
+---
+// Vaccination schedules batch 1, UK (2026-12-25). Engine: lib/world-vaccines-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/UkVaccines';
+const c = {
+  "introTitle": "When is each of my child's vaccinations due?",
+  "intro": "The UK routine schedule gives NHS vaccinations at 8, 12 and 16 weeks, at one year, at 18 months (children born on or after 1 July 2024), at 3 years 4 months, at 12 to 13 years and at 14 years. Since 1 January 2026 the MMRV vaccine also protects against chickenpox. Enter a date of birth to see the date each appointment is due from.",
+  "formulaTitle": "Routine schedule from 1 September 2026",
+  "formulas": [
+    {
+      "title": "8 and 12 weeks",
+      "body": "6-in-1, MenB and rotavirus."
+    },
+    {
+      "title": "16 weeks",
+      "body": "6-in-1 and pneumococcal (PCV)."
+    },
+    {
+      "title": "1 year",
+      "body": "PCV, MenB and MMRV."
+    },
+    {
+      "title": "18 months",
+      "body": "6-in-1 and MMRV, for children born on or after 1 July 2024."
+    },
+    {
+      "title": "3 years 4 months",
+      "body": "4-in-1 pre-school booster and MMRV."
+    },
+    {
+      "title": "12 to 14 years",
+      "body": "HPV in year 8; Td/IPV teenage booster and MenACWY in year 9."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your child's date of birth.",
+    "Read the next appointment and the date it is due from.",
+    "Book with your GP practice if you have not been invited."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "What if we missed one?",
+      "answer": "Most vaccines can still be given later. Ask your GP practice about catch-up doses."
+    },
+    {
+      "question": "Is the flu vaccine included?",
+      "answer": "No. The children's flu vaccine is offered every autumn and is not listed here."
+    },
+    {
+      "question": "Is the date stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not medical advice. Selective vaccines (BCG, hepatitis B at birth, risk groups) are not listed."
+};
+const sources: [string, string][] = [["UKHSA — Complete routine immunisation schedule from 1 September 2026", "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule/complete-routine-immunisation-schedule-from-1-july-2026"], ["UKHSA — Changes to the childhood vaccination schedule from January 2026", "https://ukhsa.blog.gov.uk/2025/12/30/changes-to-the-childhood-vaccination-schedule-from-january-2026/"]];
+---
+<DebtReliefPage slug="uk-baby-vaccination-schedule-dates" c={c} sources={sources} sourcesTitle="Sources" checked="GOV.UK checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
