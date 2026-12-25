@@ -77,7 +77,7 @@ const WORLD_ROOM_SKILLS: Record<Exclude<BaseRoomId, "plan" | "trade">, [string, 
 };
 const EXTRA: Record<"CA" | "AU", OfficeTool[]> = {
   CA: [
-    { href: "/en/ontario-land-transfer-tax-calculator/", title: "Ontario land transfer tax", who: "public", mcp: "calculate_world_home_tax" },
+    { href: "/en/ontario-land-transfer-tax-calculator/", title: "Ontario land transfer tax", who: "public", mcp: "calculate_world_home_purchase_or_sale_tax" },
     { href: "/en/canada-take-home-pay-calculator-2026/", title: "Take-home pay 2026 (federal, Ontario, BC, Alberta)", who: "public", mcp: "calculate_ca_take_home" },
     { href: "/en/canada-mortgage-stress-test-calculator/", title: "Mortgage stress test", who: "public" },
     { href: "/en/canada-federal-vacation-calculator/", title: "Federal vacation pay", who: "public" },
@@ -179,7 +179,7 @@ const WORLD_EXTRA: Partial<Record<FloorId, Partial<Record<Exclude<BaseRoomId, "p
     tax: [{ href: "/en/us-foreign-earned-income-exclusion-calculator/", title: "Foreign earned income exclusion (2025 and 2026)", who: "public", mcp: "calculate_us_foreign_earned_income_exclusion" }, { href: "/en/us-sales-tax-economic-nexus-by-state/", title: "Sales tax economic nexus by state", who: "public", mcp: "check_us_sales_tax_nexus" }, { href: "/en/us-tax-return-client-document-request/", title: "Client document request for a 1040", who: "pro" }, { href: "/en/us-client-intake-checklist/", title: "US client intake checklist for a first consultation", who: "pro" }, { href: "/en/us-child-tax-credit-calculator-2026/", title: "Child Tax Credit 2026", who: "public" }],
     labor: [{ href: "/en/us-pto-planner-2027/", title: "Where to put PTO in 2027", who: "public" }, { href: "/en/us-federal-jobs-by-state/", title: "Federal jobs by state (open USAJOBS postings)", who: "public" }],
     legal: [{ href: "/en/us-wage-garnishment-limit-calculator/", title: "US wage garnishment limit", who: "public", mcp: "calculate_us_garnishment" }, { href: "/en/us-bankruptcy-income-worksheet/", title: "US bankruptcy income worksheet — six-month average", who: "public" }],
-    admin: [{ href: "/en/us-home-sale-capital-gains-exclusion/", title: "Home sale gain exclusion ($250,000 / $500,000)", who: "public", mcp: "calculate_world_home_tax" }, { href: "/en/us-student-loan-rap-calculator-2026/", title: "Student loan payment under RAP", who: "public", mcp: "calculate_world_student_loan_repayment" }, { href: "/en/us-aca-out-of-pocket-maximum-2026-2027/", title: "ACA out-of-pocket maximum 2026 and 2027", who: "public", mcp: "calculate_world_medical_cost_cap" }],
+    admin: [{ href: "/en/us-home-sale-capital-gains-exclusion/", title: "Home sale gain exclusion ($250,000 / $500,000)", who: "public", mcp: "calculate_world_home_purchase_or_sale_tax" }, { href: "/en/us-student-loan-rap-calculator-2026/", title: "Student loan payment under RAP", who: "public", mcp: "calculate_world_student_loan_repayment" }, { href: "/en/us-aca-out-of-pocket-maximum-2026-2027/", title: "ACA out-of-pocket maximum 2026 and 2027", who: "public", mcp: "calculate_world_medical_cost_cap" }],
   },
 };
 export const WORLD_EXTRA_TOOLS = WORLD_EXTRA;
