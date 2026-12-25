@@ -1,0 +1,46 @@
+---
+// Legal aid eligibility, bundle D (2026-12-25). Engine: lib/world-legal-aid-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/legal/WorldLegalAid';
+const c = {
+  "introTitle": "Can you get civil legal aid?",
+  "intro": "Civil legal aid in England and Wales has a means test. Your gross income must be £2,657 a month or less (more with over 4 children), your disposable income £733 or less and your disposable capital £8,000 or less. Some benefits pass you through the income test.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Gross income",
+      "body": "£2,657 a month or less; +£222 for the 5th and each further child dependant."
+    },
+    {
+      "title": "Disposable income",
+      "body": "£733 a month or less after tax, NI, housing, childcare and dependants allowances."
+    },
+    {
+      "title": "Capital",
+      "body": "£8,000 or less (£3,000 for immigration matters); Universal Credit and some other benefits pass the income test only."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your gross and disposable income a month.",
+    "Enter savings and other capital.",
+    "Tick a passporting benefit if you get one."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is every case covered?",
+      "answer": "No. Legal aid covers set areas such as housing loss, domestic abuse and some family and debt cases, and there is a merits test."
+    },
+    {
+      "question": "How do I apply?",
+      "answer": "Through a legal aid adviser; GOV.UK has a finder for legal aid advisers and a tool to check eligibility."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice."
+};
+const sources: [string, string][] = [["GOV.UK — Civil legal aid: means testing", "https://www.gov.uk/civil-legal-aid-means-testing"]];
+---
+<DebtReliefPage slug="uk-civil-legal-aid-means-test-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="GOV.UK checked 2026-12-25">
+  <T client:load country="uk" />
+</DebtReliefPage>

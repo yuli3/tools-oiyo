@@ -1,0 +1,46 @@
+---
+// Legal aid eligibility, bundle D (2026-12-25). Engine: lib/world-legal-aid-2026.ts
+import DeToolPage from '../../components/DeToolPage.astro';
+import T from '../../components/tools/legal/WorldLegalAid';
+const c = {
+  "introTitle": "Bekomme ich Prozesskostenhilfe, und mit welcher Rate?",
+  "intro": "Vom Nettoeinkommen werden Freibeträge abgezogen: 619 € für Sie, 282 € wenn Sie erwerbstätig sind, 619 € für den Ehegatten und Beträge für Kinder, dazu Miete und Heizung. Ist das einzusetzende Einkommen sehr gering, gibt es Prozesskostenhilfe ohne Raten; sonst zahlen Sie die Hälfte davon als Monatsrate, höchstens 48 Raten.",
+  "formulaTitle": "Die verwendeten Regeln",
+  "formulas": [
+    {
+      "title": "Freibeträge 2026",
+      "body": "Partei 619 €, Erwerbstätige 282 €, Ehegatte 619 €, Erwachsene 496 €, 15-17 Jahre 518 €, 7-14 Jahre 429 €, bis 6 Jahre 393 €."
+    },
+    {
+      "title": "Rate",
+      "body": "Hälfte des einzusetzenden Einkommens, abgerundet; unter 10 € keine Rate; über 600 € = 300 € plus der Teil über 600 €."
+    },
+    {
+      "title": "Dauer",
+      "body": "Höchstens 48 Monatsraten."
+    }
+  ],
+  "howToTitle": "So funktioniert es",
+  "steps": [
+    "Nettoeinkommen eingeben.",
+    "Miete und Heizung eingeben.",
+    "Kinder und Erwerbstätigkeit angeben."
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    {
+      "question": "Was ist mit Ersparnissen?",
+      "answer": "Vermögen muss eingesetzt werden, soweit zumutbar (§ 90 SGB XII); das prüft dieser Rechner nicht."
+    },
+    {
+      "question": "Wer entscheidet?",
+      "answer": "Das Gericht, bei dem der Prozess geführt wird, nach Ihrem Antrag mit der Erklärung über die persönlichen und wirtschaftlichen Verhältnisse."
+    }
+  ],
+  "disclaimer": "Allgemeine Information, keine Rechtsberatung."
+};
+const sources: [string, string][] = [["PKHB 2026 — Prozesskostenhilfebekanntmachung 2026 (Freibeträge ab 1. Januar 2026)", "https://www.gesetze-im-internet.de/pkhb_2026/BJNR1680A0025.html"], ["§ 115 ZPO — Einsatz von Einkommen und Vermögen", "https://www.gesetze-im-internet.de/zpo/__115.html"]];
+---
+<DeToolPage slug="prozesskostenhilfe-rechner-raten-2026" c={c} sources={sources} checked="gesetze-im-internet.de am 2026-12-25 geprüft">
+  <T client:load country="de" />
+</DeToolPage>
