@@ -147,7 +147,7 @@ export default function TaxBriefSetup() {
         <section aria-labelledby="tb-next">
           <h2 id="tb-next" className="text-2xl font-bold leading-9 text-foreground">다음 마감은 <span className="text-primary">{next.daysLeft === 0 ? "오늘" : `${next.daysLeft}일 뒤`}</span>예요</h2>
           <p className="mb-4 mt-1 text-sm text-muted-foreground">{md(next.due)} · {guideFor(next.title)?.plain ?? next.title}{cur ? " (지금 고른 것까지로 본 달력이에요)" : ""}</p>
-          <TaxBriefCalendar key={encodeProfile(p)} months={cal.months} due={cal.due} alertDays={cal.alertDays} today={today} selected={day} onSelect={(d) => { setPicked(d); taskRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
+          <TaxBriefCalendar key={encodeProfile(p)} months={cal.months} due={cal.due} alertDays={cal.alertDays} today={today} selected={day} onSelect={(d) => { setPicked(d); taskRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }} />
         </section>
       )}
 

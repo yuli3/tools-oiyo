@@ -46,7 +46,7 @@ export default function QuestionStepper<K extends string>({ questions, onUnknown
         </button>
         <button
           type="button"
-          onClick={() => (last ? resultRef?.current?.scrollIntoView({ behavior: "smooth", block: "start" }) : setQ(i + 1))}
+          onClick={() => (last ? resultRef?.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }) : setQ(i + 1))}
           className="motion-press ml-auto min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
         >
           {last ? t.seeResult : t.next} <span aria-hidden="true" className="motion-nudge inline-block">→</span>

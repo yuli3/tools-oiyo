@@ -33,7 +33,7 @@ export default function ProOffice({ locale, floors, copy: t, asOf }: Props) {
     setFloorId(f); setRoomId(r); setChecked({}); setUsed({}); setBoard(!f);
     try { history.replaceState(null, "", f ? `#${f}${r ? `/${r}` : ""}` : location.pathname); } catch { /* ignore */ }
     if (r) track("office_room_open", { floor: String(f), room: r, locale }, true);
-    if (typeof window !== "undefined") document.getElementById(f ? "office-path" : "office-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof window !== "undefined") document.getElementById(f ? "office-path" : "office-top")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
   const togglePin = (href: string) => setPins((p) => { const n = p.includes(href) ? p.filter((x) => x !== href) : [...p, href]; try { localStorage.setItem(PIN_KEY, JSON.stringify(n)); } catch { /* ignore */ } return n; });
 
