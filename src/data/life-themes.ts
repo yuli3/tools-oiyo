@@ -174,6 +174,14 @@ export const LIFE_THEMES: LifeTheme[] = [
       "내 나이, 연소득, 거주 형태(월세/전세/무주택), 중소기업 재직 여부를 바탕으로 OIYO tools(/data/ai-themes.json의 youth-benefits 테마 도구와 https://api.oiyo.net/mcp)를 확인해 내가 받을 수 있는 청년 혜택과 예상 지원금을 정리해 줘.",
     tools: [
       {
+        slug: "youth-benefits-flow",
+        href: "/ko/youth-benefits-flow/",
+        title: "청년 혜택 한 장",
+        stepLabel: "내 청년 혜택 · 한 번에",
+        summary: "나이·연봉·월세를 한 번 넣으면 중소기업 소득세 감면, 월세 세액공제, 청년월세 지원, 청년미래적금 기여금을 서로 겹치지 않게 이어서 계산해요.",
+        keywords: ["청년혜택", "중소기업감면", "월세세액공제", "청년월세", "청년미래적금", "청년지원금"],
+      },
+      {
         slug: "benefit-finder",
         href: "/ko/benefit-finder/",
         title: "정부 지원금·복지 혜택 통합 찾기",
