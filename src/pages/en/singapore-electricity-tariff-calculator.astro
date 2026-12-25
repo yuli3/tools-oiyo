@@ -1,0 +1,46 @@
+---
+// Household energy batch 3, Singapore (2026-12-25). Engine: lib/world-energy-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/SgAuEnergy';
+const c = {
+  "introTitle": "What will my electricity cost at the SP tariff?",
+  "intro": "Households that have not switched to a retailer pay SP Group's regulated tariff, revised every quarter. From 1 October to 31 December 2026 it is 31.16 cents per kWh including GST. Enter your monthly use to see the energy charge.",
+  "formulaTitle": "Tariff from 1 October to 31 December 2026",
+  "formulas": [
+    {
+      "title": "Electricity",
+      "body": "31.16 ¢/kWh with GST (28.59 ¢ without)."
+    },
+    {
+      "title": "Town gas",
+      "body": "23.38 ¢/kWh with GST (21.45 ¢ without)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Find your monthly kWh on the SP bill.",
+    "Enter it; add town gas in expert mode.",
+    "Compare with retailer plans if you want a fixed or discounted price."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is this my whole SP bill?",
+      "answer": "No. Water, refuse removal and U-Save rebates are separate."
+    },
+    {
+      "question": "When does the tariff change?",
+      "answer": "Every quarter; SP Group announces the next rate before each quarter starts."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, based on SP Group's published tariff."
+};
+const sources: [string, string][] = [["SP Group — Tariff information", "https://www.spgroup.com.sg/our-services/utilities/tariff-information"]];
+---
+<DebtReliefPage slug="singapore-electricity-tariff-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="SP Group checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>

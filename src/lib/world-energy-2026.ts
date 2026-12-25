@@ -1,4 +1,4 @@
-// Household energy prices (2026-12-25): Great Britain Ofgem energy price cap; Ontario OEB Regulated Price Plan (batch 2, below).
+// Household energy prices (2026-12-25): Great Britain Ofgem cap; Ontario OEB RPP (batch 2); Singapore SP tariff and Australia AER DMO (batch 3, below).
 // Values: Ofgem news "Changes to energy price cap between 1 October and 31 December 2026" (26 Aug 2026)
 // and "... between 1 January and 31 March 2027" (25 Nov 2026). Direct Debit, average across England, Scotland and Wales.
 export const ENERGY_AS_OF = "2026-12-25";
@@ -72,4 +72,50 @@ export function ontarioRpp(x: { monthlyKwh: number; season?: "winter" | "summer"
     { tone: "warn", text: "These are the electricity (commodity) charges only. Delivery, regulatory charges, HST and the Ontario Electricity Rebate on your bill are not included, and retailer contracts are not covered.", cite: ON_CITE },
   ];
   return { asOf: ENERGY_AS_OF, season, threshold, split: { tou: { off, mid, on }, ulo: { overnight: uo, weekendOff: uw, mid: um, on: un } }, plans, best: best.id, items };
+}
+
+// Batch 3 (2026-12-25): Singapore SP Group regulated tariff (1 Oct - 31 Dec 2026) and Australia AER Default Market Offer 2026-27.
+// Values: SP Group "Tariff information" (electricity 31.16 ¢/kWh incl. GST, 28.59 w/o GST; gas 23.38 / 21.45); AER "Information Kit - Default Market Offer 2026-27" (flat rate residential, from 1 July 2026).
+const SG_CITE = "SP Group, Tariff information (1 Oct - 31 Dec 2026)";
+export const SG_TARIFF = { label: "1 Oct – 31 Dec 2026", elec: 31.16, elecNoGst: 28.59, gas: 23.38, gasNoGst: 21.45 } as const;
+const sgd2 = (v: number) => `S$${v.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** Monthly kWh from the SP bill. Energy charges at the regulated tariff, including GST. */
+export function sgElectricityTariff(x: { elecKwh: number; gasKwh?: number }) {
+  const e = z(x.elecKwh), g = z(x.gasKwh);
+  const elec = r2(e * SG_TARIFF.elec / 100), gas = r2(g * SG_TARIFF.gas / 100);
+  const items: EItem[] = [
+    { tone: "info", text: `Regulated electricity tariff ${SG_TARIFF.label}: ${SG_TARIFF.elec} ¢/kWh with GST (${SG_TARIFF.elecNoGst} ¢ without): ${e.toLocaleString("en-SG")} kWh costs ${sgd2(elec)} a month.`, cite: SG_CITE },
+    ...(g > 0 ? [{ tone: "info" as const, text: `Town gas ${SG_TARIFF.gas} ¢/kWh with GST: ${g.toLocaleString("en-SG")} kWh costs ${sgd2(gas)}.`, cite: SG_CITE }] : []),
+    { tone: "warn", text: "Water, refuse removal and any U-Save rebate on the SP bill are not included. The tariff is revised every quarter; retailer plans in the Open Electricity Market have their own prices.", cite: SG_CITE },
+  ];
+  return { asOf: ENERGY_AS_OF, period: SG_TARIFF.label, elec, gas, total: r2(elec + gas), items };
+}
+
+const AU_CITE = "AER, Default Market Offer 2026-27 information kit (flat rate residential, from 1 July 2026)";
+export const AU_DMO_2026 = {
+  ausgrid: { label: "Ausgrid (NSW)", price: 1899, usage: 3900, prev: 1965 },
+  endeavour: { label: "Endeavour (NSW)", price: 2328, usage: 4900, prev: 2411 },
+  essential: { label: "Essential Energy (NSW)", price: 2604, usage: 4600, prev: 2741 },
+  energex: { label: "Energex (south-east Queensland)", price: 1988, usage: 4600, prev: 2143 },
+  sapn: { label: "SA Power Networks (SA)", price: 2334, usage: 4000, prev: 2301 },
+} as const;
+export type AuDmoZone = keyof typeof AU_DMO_2026;
+const aud = (v: number) => `$${Math.round(v).toLocaleString("en-AU")}`;
+
+/** Compare a plan with the DMO reference price: give the plan's yearly cost at the reference usage, or its % above/below the reference price as shown in the offer. */
+export function auDefaultMarketOffer(x: { zone: AuDmoZone; planYearly?: number; planVsRefPct?: number }) {
+  const zone: AuDmoZone = x.zone in AU_DMO_2026 ? x.zone : "ausgrid";
+  const d = AU_DMO_2026[zone];
+  const hasPct = x.planVsRefPct !== undefined && x.planVsRefPct !== null && Number.isFinite(Number(x.planVsRefPct));
+  const plan = hasPct ? r2(d.price * (1 + Number(x.planVsRefPct) / 100)) : z(x.planYearly) || null;
+  const diff = plan === null ? null : r2(plan - d.price);
+  const items: EItem[] = [
+    { tone: "info", text: `${d.label}: the 2026-27 reference price is ${aud(d.price)} a year at ${d.usage.toLocaleString("en-AU")} kWh (${aud(d.prev)} in 2025-26). Standing offers cannot cost more than this at that usage.`, cite: AU_CITE },
+    plan === null
+      ? { tone: "info", text: "Enter your plan's yearly cost at the reference usage, or the % above or below the reference price shown in the offer, to compare.", cite: AU_CITE }
+      : { tone: diff! > 0 ? "warn" : "good", text: diff! > 0 ? `Your plan costs about ${aud(diff!)} a year more than the reference price at the same usage; compare offers on Energy Made Easy.` : `Your plan is about ${aud(-diff!)} a year below the reference price at the same usage.`, cite: AU_CITE },
+    { tone: "warn", text: "Flat-rate residential prices without controlled load. Victoria (Victorian Default Offer), WA, Tasmania, the NT and the ACT are not covered by the DMO.", cite: AU_CITE },
+  ];
+  return { asOf: ENERGY_AS_OF, zone, reference: d.price, usage: d.usage, plan, diff, items };
 }

@@ -1,0 +1,58 @@
+---
+// Household energy batch 3, Australia (2026-12-25). Engine: lib/world-energy-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/SgAuEnergy';
+const c = {
+  "introTitle": "Is my electricity plan above the reference price?",
+  "intro": "In New South Wales, south-east Queensland and South Australia, the Australian Energy Regulator sets the Default Market Offer (DMO). It caps standing offers and is the reference price every offer must compare itself with. From 1 July 2026 it fell in most zones. Pick your distribution zone and enter how far your plan is above or below the reference price.",
+  "formulaTitle": "DMO 2026-27 (flat rate, residential)",
+  "formulas": [
+    {
+      "title": "Ausgrid (NSW)",
+      "body": "$1,899 a year at 3,900 kWh (was $1,965)."
+    },
+    {
+      "title": "Endeavour (NSW)",
+      "body": "$2,328 at 4,900 kWh (was $2,411)."
+    },
+    {
+      "title": "Essential Energy (NSW)",
+      "body": "$2,604 at 4,600 kWh (was $2,741)."
+    },
+    {
+      "title": "Energex (SE Qld)",
+      "body": "$1,988 at 4,600 kWh (was $2,143)."
+    },
+    {
+      "title": "SA Power Networks (SA)",
+      "body": "$2,334 at 4,000 kWh (was $2,301)."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Find your distribution zone on your bill.",
+    "Find the % above or below the reference price in your plan's offer details.",
+    "Read how much more or less than the reference price your plan costs a year."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "I live in Victoria. Does this apply?",
+      "answer": "No. Victoria has the Victorian Default Offer set by the Essential Services Commission."
+    },
+    {
+      "question": "Does my real bill match?",
+      "answer": "Only if you use the reference amount. The comparison is at that usage."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, from the AER's Default Market Offer 2026-27 information kit."
+};
+const sources: [string, string][] = [["AER — Default Market Offer 2026-27 information kit", "https://www.aer.gov.au/system/files/2026-05/Information%20Kit%20-%20Default%20Market%20Offer%20-%202026-27_0.pdf"], ["AER — What is the Default Market Offer", "https://www.aer.gov.au/industry/retail/default-market-offer"]];
+---
+<DebtReliefPage slug="australia-default-market-offer-check" c={c} sources={sources} sourcesTitle="Sources" checked="AER checked 2026-12-25">
+  <T client:load country="au" />
+</DebtReliefPage>
