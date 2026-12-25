@@ -143,3 +143,89 @@ export function frAllocationsFamiliales(x: { children: number; resources: number
     ];
   return { asOf: CHILD_BENEFIT_AS_OF, tier, month, year: r2(month * 12), ceilings: [c1, c2] as const, items };
 }
+
+// ── Bundle D (2026-12-25, 세운 「전부 진행」): Spain, mainland China, Taiwan, Singapore ──
+// - ES: Ministerio de Inclusión, «Qué es el CAPI»: complemento de ayuda para la infancia 2026, 115,00 € al mes por hijo
+//   menor de 3 años, 80,50 € de 3 a 6, 57,50 € de 6 a 18; límite de ingresos mensuales «solo CAPI» por tipo de hogar.
+// - CN: 国务院《育儿补贴制度实施方案》(gov.cn 2025-07): 从2025年1月1日起，3周岁以下婴幼儿每孩每年3600元，直至年满3周岁；
+//   2025年1月1日前出生、不满3周岁的按月数折算.
+// - TW: 行政院 少子女化對策 (115-03-31): 0-6歲（未滿）育兒津貼 第1胎每月5,000元，第2胎6,000元，第3胎（含）以上7,000元.
+// - SG: LifeSG «SG Child Support Package»: from April 2027, Child Credits $2,000 a year at ages 1-16 and a $10,000 PSEA
+//   top-up at 17; children born on or after 1 Apr 2027 get a $10,000 Baby Gift, $5,000 CDA First Step Grant and
+//   dollar-for-dollar CDA co-matching up to $5,000. Baby Bonus children move over automatically in April 2027.
+
+export const ES_CAPI_2026 = { under3: 115, age3to6: 80.5, age6to18: 57.5 } as const;
+// «Solo CAPI» monthly household income ceilings (Ministerio de Inclusión), by adults and minors.
+const ES_CAPI_LIMIT: Record<string, number> = { "1-1": 2861.04, "1-2": 3521.28, "1-3": 4181.52, "2-1": 3521.28, "2-2": 4181.52, "3-1": 4181.52 };
+const ES_CITE = "Ministerio de Inclusión, Seguridad Social y Migraciones: qué es el CAPI (importes 2026)";
+export function esCapi(x: { under3: number; age3to6: number; age6to18: number; adults: number; monthlyIncome: number }) {
+  const k = [x.under3, x.age3to6, x.age6to18].map((v) => Math.max(0, Math.round(v || 0)));
+  const minors = k[0] + k[1] + k[2];
+  const adults = Math.max(1, Math.round(x.adults || 1));
+  const limit = minors === 0 ? 0 : ES_CAPI_LIMIT[`${adults}-${Math.min(minors, 3)}`] ?? 4841.76;
+  const month = k[0] * ES_CAPI_2026.under3 + k[1] * ES_CAPI_2026.age3to6 + k[2] * ES_CAPI_2026.age6to18;
+  const ok = minors > 0 && Math.max(0, x.monthlyIncome || 0) <= limit;
+  const items: CItem[] = [
+    { tone: ok ? "good" : "warn", text: ok ? `Con estos datos, unos ${month.toLocaleString("es-ES", { minimumFractionDigits: 2 })} € al mes (${(month * 12).toLocaleString("es-ES", { maximumFractionDigits: 0 })} € al año).` : minors === 0 ? "El complemento es por hijos menores de 18 años." : `Los ingresos del hogar superan el límite de ${limit.toLocaleString("es-ES")} € al mes para este tipo de hogar.`, cite: ES_CITE },
+    { tone: "info", text: "Importes 2026 por hijo: 115 € (menor de 3 años), 80,50 € (de 3 a 6) y 57,50 € (de 6 a 18).", cite: ES_CITE },
+    { tone: "warn", text: "También cuenta el patrimonio neto del hogar (sin la vivienda habitual), que aquí no se comprueba.", cite: ES_CITE },
+  ];
+  return { asOf: CHILD_BENEFIT_AS_OF, month: ok ? month : 0, year: ok ? month * 12 : 0, limit, items };
+}
+
+export const CN_CHILDCARE_SUBSIDY = 3600;
+const CN_CITE = "国务院《育儿补贴制度实施方案》（中国政府网，2025年7月）";
+/** Mainland China national childcare subsidy. `birth` = child's birth date (YYYY-MM-DD). Returns the yearly amounts. */
+export function cnChildcareSubsidy(x: { birth: string }) {
+  const [y, m] = x.birth.split("-").map(Number);
+  const start = Math.max(y * 12 + m - 1, 2025 * 12); // months counted from Jan 2025
+  const end = (y + 3) * 12 + m - 1; // until the 3rd birthday month
+  const months = Math.max(0, end - start);
+  const total = Math.round((months / 12) * CN_CHILDCARE_SUBSIDY);
+  const items: CItem[] = [
+    { tone: months > 0 ? "good" : "warn", text: months > 0 ? `可领 ${months} 个月，合计约 ${total.toLocaleString("zh-CN")} 元（每年 3,600 元，按月折算）。` : "孩子在2025年1月1日已满3周岁，或出生日期有误，不在补贴范围内。", cite: CN_CITE },
+    { tone: "info", text: "一孩、二孩、三孩都一样，每孩每年3,600元，直至年满3周岁；2025年1月1日前出生、不满3周岁的按月数折算。", cite: CN_CITE },
+    { tone: "info", text: "具体申领时间和渠道以当地公布为准。", cite: CN_CITE },
+  ];
+  return { asOf: CHILD_BENEFIT_AS_OF, months, total, items };
+}
+
+export const TW_CHILD_ALLOWANCE = [5000, 6000, 7000] as const;
+const TW_CITE = "行政院 少子女化對策（115年3月31日）";
+/** Taiwan 0-6 childcare allowance. `order` = birth order of each child under 6 (1, 2, 3+). */
+export function twChildAllowance(x: { orders: number[] }) {
+  const per = x.orders.map((o) => TW_CHILD_ALLOWANCE[Math.min(3, Math.max(1, Math.round(o))) - 1]);
+  const month = per.reduce((s, v) => s + v, 0);
+  const items: CItem[] = [
+    { tone: month > 0 ? "good" : "info", text: month > 0 ? `每月約 ${month.toLocaleString("zh-TW")} 元，一年 ${(month * 12).toLocaleString("zh-TW")} 元。` : "請輸入未滿6歲的孩子。", cite: TW_CITE },
+    { tone: "info", text: "未滿6歲：第1胎每月5,000元，第2胎6,000元，第3胎（含）以上7,000元；5-6歲就讀私立幼兒園或在家照顧，就學補助比照育兒津貼。", cite: TW_CITE },
+    { tone: "warn", text: "申請條件（未領其他托育補助等）請向戶籍地公所確認，這裡不檢查資格。", cite: TW_CITE },
+  ];
+  return { asOf: CHILD_BENEFIT_AS_OF, month, year: month * 12, items };
+}
+
+const SG_CITE = "LifeSG, SG Child Support Package";
+/** Singapore SG Child Support Package (from April 2027). `birth` = child's birth date. Returns cash a parent receives. */
+export function sgChildSupport(x: { birth: string }) {
+  const b = x.birth;
+  const [y] = b.split("-").map(Number);
+  const items: CItem[] = [];
+  const newBorn = b >= "2027-04-01";
+  // Child Credits are paid for ages 1 to 16, first payout April 2027: count birthdays from max(age 1, 2027) to age 16.
+  const firstYear = Math.max(y + 1, 2027), lastYear = y + 16;
+  const credits = b >= "2010-01-01" ? Math.max(0, lastYear - firstYear + 1) * 2000 : 0;
+  const psea = b >= "2009-01-01" ? 10_000 : 0;
+  const babyGift = newBorn ? 10_000 : 0;
+  const topUp = !newBorn && b >= "2023-02-14";
+  const fsg = newBorn ? 5000 : 0;
+  const coMatch = b >= "2015-01-01" ? 5000 : 0;
+  if (babyGift) items.push({ tone: "good", text: "Baby Gift: $10,000 cash in 2 parts within 12 months of birth.", cite: SG_CITE });
+  if (topUp) items.push({ tone: "info", text: "Born from 14 Feb 2023 to 31 Mar 2027: the Baby Gift is topped up to $10,000 if eligible; how much depends on the Baby Bonus Cash Gift already received, so it is not added here.", cite: SG_CITE });
+  if (credits) items.push({ tone: "good", text: `Child Credits: $2,000 a year from ${firstYear} to ${lastYear} (ages 1 to 16), about $${credits.toLocaleString("en-SG")} in all.`, cite: SG_CITE });
+  if (psea) items.push({ tone: "info", text: "PSEA top-up: $10,000 in June of the year the child turns 17, for education.", cite: SG_CITE });
+  if (fsg) items.push({ tone: "info", text: "CDA First Step Grant: $5,000 once the Child Development Account is opened.", cite: SG_CITE });
+  if (coMatch) items.push({ tone: "info", text: "CDA co-matching: the government matches your savings dollar for dollar up to $5,000 (existing caps usable until 30 September 2027).", cite: SG_CITE });
+  if (!psea) items.push({ tone: "warn", text: "Children born before 2009 are not covered.", cite: SG_CITE });
+  items.push({ tone: "warn", text: "Singapore citizen children only. Payouts go to the bank account linked to the child's PayNow ID.", cite: SG_CITE });
+  return { asOf: CHILD_BENEFIT_AS_OF, babyGift, credits, psea, fsg, coMatch, cash: babyGift + credits, items };
+}

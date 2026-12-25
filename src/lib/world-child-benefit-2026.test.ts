@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { auFtbA, caChildBenefit, deKindergeld, frAllocationsFamiliales, usChildTaxCredit } from "./world-child-benefit-2026.ts";
+import { auFtbA, caChildBenefit, deKindergeld, frAllocationsFamiliales, usChildTaxCredit, esCapi, cnChildcareSubsidy, twChildAllowance, sgChildSupport } from "./world-child-benefit-2026.ts";
 
 test("US 2026: $2,200 per child, $50 per $1,000 over the threshold, refundable up to $1,700 and 15% over $2,500", () => {
   const a = usChildTaxCredit({ children: 2, magi: 120_000, earnedIncome: 120_000, joint: true });
@@ -43,4 +43,19 @@ test("France au 1er avril 2026 : barème et plafonds", () => {
   assert.deepEqual(four.ceilings, [93_308, 119_932]);
   assert.equal(four.month, 271.19);
   assert.equal(frAllocationsFamiliales({ children: 5, resources: 0 }).month, 737.45);
+});
+
+test("Bundle D: ES CAPI, CN 育儿补贴, TW 育兒津貼, SG Child Support Package", () => {
+  const es = esCapi({ under3: 1, age3to6: 1, age6to18: 0, adults: 2, monthlyIncome: 2500 });
+  assert.equal(es.month, 195.5);
+  assert.equal(es.limit, 4181.52);
+  assert.equal(esCapi({ under3: 1, age3to6: 0, age6to18: 0, adults: 2, monthlyIncome: 4000 }).month, 0);
+  assert.equal(cnChildcareSubsidy({ birth: "2025-03-15" }).months, 36);
+  assert.equal(cnChildcareSubsidy({ birth: "2023-07-01" }).months, 18);
+  assert.equal(cnChildcareSubsidy({ birth: "2023-07-01" }).total, 5400);
+  assert.equal(twChildAllowance({ orders: [1, 2, 3] }).month, 18000);
+  const sg = sgChildSupport({ birth: "2027-05-01" });
+  assert.equal(sg.babyGift, 10000);
+  assert.equal(sg.credits, 32000);
+  assert.equal(sgChildSupport({ birth: "2020-06-01" }).credits, 2000 * (2036 - 2027 + 1));
 });
