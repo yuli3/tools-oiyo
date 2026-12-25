@@ -95,3 +95,10 @@ test("임대차 기간: 끝나는 날 하루 전 관례를 2년·1년으로 셈 
   const move = buildPropertyContract({ ...base, kind: "house-lease", leaseMode: "jeonse", lease: { handoverDate: "2027-03-01", endDate: "2029-02-28" } } as ContractInput);
   assert.ok(move.deadlines.some((d) => d.label === "전입신고" && d.basis.startsWith("주민등록법 제16조 제1항")));
 });
+
+test("상가: leaseMode 없이도 월세를 환산보증금에 넣고, 체크리스트 링크는 전체 주소 (A/B 중 발견)", () => {
+  const r = buildPropertyContract({ kind: "shop-lease", money: { total: 50_000_000, monthlyRent: 3_000_000 }, lease: { handoverDate: "2027-04-01", endDate: "2028-03-31", region: "overcrowded" } } as ContractInput);
+  assert.equal(r.numbers.converted, 350_000_000);
+  const links = r.checklist.flatMap((g) => g.items).map((c) => c.link).filter(Boolean) as string[];
+  assert.ok(links.length > 0 && links.every((l) => l.startsWith("https://")));
+});

@@ -211,7 +211,7 @@ export function buildPropertyContract(x: ContractInput) {
   const kind = x.kind;
   const [rA, rB] = roles(kind);
   const type: PropertyType = x.propertyType ?? (kind === "shop-lease" ? "shop" : kind === "house-lease" ? "apartment" : "apartment");
-  const mode: LeaseMode = x.leaseMode ?? "jeonse";
+  const mode: LeaseMode = x.leaseMode ?? (x.kind === "shop-lease" || (x.money?.monthlyRent ?? 0) > 0 ? "deposit-monthly" : "jeonse");
   const p = x.property ?? {};
   const m = x.money ?? {};
   const L = x.lease ?? {};
@@ -459,17 +459,17 @@ function buildChecklist(kind: ContractKind, type: PropertyType, hasBroker: boole
   const before: CheckItem[] = [
     { text: "등기사항증명서를 계약 당일 다시 떼어 소유자 이름, 근저당·압류·가처분을 확인해요.", link: "https://www.iros.go.kr/", linkLabel: "인터넷등기소" },
   ];
-  if (type !== "land") before.push({ text: "건축물대장에서 위반건축물 표시와 실제 용도(주택인지 근린생활시설인지)를 확인해요.", link: "https://www.gov.kr/", linkLabel: "정부24" });
+  if (type !== "land") before.push({ text: kind === "shop-lease" ? "건축물대장에서 위반건축물 표시와 용도(하려는 업종을 할 수 있는 용도인지)를 확인해요." : "건축물대장에서 위반건축물 표시와 실제 용도(주택인지 근린생활시설인지)를 확인해요.", link: "https://www.gov.kr/", linkLabel: "정부24" });
   before.push({ text: "토지이용계획(용도지역·토지거래허가구역)을 확인해요.", link: "https://www.eum.go.kr/", linkLabel: "토지이음" });
   if (kind === "sale") {
     before.push({ text: "주변 실거래가와 비교해요.", link: "https://rt.molit.go.kr/", linkLabel: "국토교통부 실거래가" });
-    before.push({ text: "취득세와 중개보수를 미리 계산해요.", link: "/ko/first-home-tax-calculator/", linkLabel: "취득세 계산" });
+    before.push({ text: "취득세와 중개보수를 미리 계산해요.", link: "https://tools.oiyo.net/ko/first-home-tax-calculator/", linkLabel: "취득세 계산" });
   } else {
     before.push({ text: "임대인 동의를 받아 미납 국세·지방세와 확정일자 부여 현황(먼저 들어온 세입자 보증금)을 확인해요.", link: "https://www.hometax.go.kr/", linkLabel: "홈택스" });
-    if (kind === "house-lease") before.push({ text: "보증금이 집값에 견줘 안전한지, 전세보증보험에 들 수 있는지 봐요.", link: "/ko/jeonse-guarantee-calculator/", linkLabel: "전세보증금 안전성" });
-    if (kind === "shop-lease") before.push({ text: "임대료 인상 한도(5%)와 권리금 보호 기간을 확인해요.", link: "/ko/commercial-rent-increase-checker/", linkLabel: "상가 임대료 인상률 점검" });
+    if (kind === "house-lease") before.push({ text: "보증금이 집값에 견줘 안전한지, 전세보증보험에 들 수 있는지 봐요.", link: "https://tools.oiyo.net/ko/jeonse-guarantee-calculator/", linkLabel: "전세보증금 안전성" });
+    if (kind === "shop-lease") before.push({ text: "임대료 인상 한도(5%)와 권리금 보호 기간을 확인해요.", link: "https://tools.oiyo.net/ko/commercial-rent-increase-checker/", linkLabel: "상가 임대료 인상률 점검" });
   }
-  if (hasBroker) before.push({ text: "중개사무소 등록과 공제(보증보험) 가입 여부를 확인하고, 중개보수 상한을 넘지 않는지 봐요.", link: "/ko/brokerage-calculator/", linkLabel: "중개보수 계산" });
+  if (hasBroker) before.push({ text: "중개사무소 등록과 공제(보증보험) 가입 여부를 확인하고, 중개보수 상한을 넘지 않는지 봐요.", link: "https://tools.oiyo.net/ko/brokerage-calculator/", linkLabel: "중개보수 계산" });
   const signing: CheckItem[] = [
     { text: "상대방 신분증을 보고 진위를 확인해요(정부24 주민등록증 진위확인, ARS 1382).", link: "https://www.gov.kr/", linkLabel: "정부24" },
     { text: "계약금·잔금은 등기부상 소유자 본인 명의 계좌로만 보내요." },
@@ -477,11 +477,11 @@ function buildChecklist(kind: ContractKind, type: PropertyType, hasBroker: boole
     { text: "모든 장에 간인(겹쳐 찍는 도장)하고 당사자 수만큼 출력해 한 통씩 나눠 가져요." },
   ];
   const after: CheckItem[] = kind === "sale"
-    ? [{ text: "계약일부터 30일 안에 부동산 거래신고를 해요.", link: "https://rtms.molit.go.kr/", linkLabel: "부동산거래관리시스템" }, { text: "잔금 날 등기부를 다시 떼어 새 권리가 없는지 본 뒤 잔금을 보내요." }, { text: "직접 등기하려면 비용과 서류를 미리 봐요.", link: "/ko/self-registration-cost-calculator/", linkLabel: "셀프 등기 비용" }]
+    ? [{ text: "계약일부터 30일 안에 부동산 거래신고를 해요.", link: "https://rtms.molit.go.kr/", linkLabel: "부동산거래관리시스템" }, { text: "잔금 날 등기부를 다시 떼어 새 권리가 없는지 본 뒤 잔금을 보내요." }, { text: "직접 등기하려면 비용과 서류를 미리 봐요.", link: "https://tools.oiyo.net/ko/self-registration-cost-calculator/", linkLabel: "셀프 등기 비용" }]
     : kind === "house-lease"
-      ? [{ text: "계약일부터 30일 안에 임대차 신고를 해요(신고하면 확정일자도 같이 받아요).", link: "/ko/housing-lease-report-checker/", linkLabel: "임대차 신고 대상 확인" }, { text: "이사한 날 전입신고를 하고 이사 기간 내내 주민등록을 유지해요." }, { text: "보증금을 못 돌려받으면 내용증명부터 보내요.", link: "/ko/demand-letter-builder/", linkLabel: "내용증명 작성 도우미" }]
+      ? [{ text: "계약일부터 30일 안에 임대차 신고를 해요(신고하면 확정일자도 같이 받아요).", link: "https://tools.oiyo.net/ko/housing-lease-report-checker/", linkLabel: "임대차 신고 대상 확인" }, { text: "이사한 날 전입신고를 하고 이사 기간 내내 주민등록을 유지해요." }, { text: "보증금을 못 돌려받으면 내용증명부터 보내요.", link: "https://tools.oiyo.net/ko/demand-letter-builder/", linkLabel: "내용증명 작성 도우미" }]
       : [{ text: "인도받은 날 바로 사업자등록과 확정일자를 받아요.", link: "https://www.hometax.go.kr/", linkLabel: "홈택스" }, { text: "만료 6개월 전부터 1개월 전 사이에 갱신을 요구할 수 있어요(전체 10년까지)." }];
-  after.push({ text: "서면 대신 전자계약을 쓰면 신고·확정일자가 자동으로 처리돼요.", link: "https://irts.molit.go.kr/", linkLabel: "부동산거래 전자계약시스템" });
+  after.push({ text: kind === "shop-lease" ? "서면 대신 부동산거래 전자계약을 쓸 수도 있어요. 상가 확정일자는 세무서에서 사업자등록과 함께 받아요." : "서면 대신 전자계약을 쓰면 신고·확정일자가 자동으로 처리돼요.", link: "https://irts.molit.go.kr/", linkLabel: "부동산거래 전자계약시스템" });
   return [{ when: "계약 전", items: before }, { when: "계약하는 날", items: signing }, { when: "계약 뒤", items: after }];
 }
 
