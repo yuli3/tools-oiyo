@@ -1,0 +1,46 @@
+---
+// Medical cost caps batch 3, France (2026-12-25). Engine: lib/world-medical-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/FrFranchises';
+const c = {
+  "introTitle": "Combien vous restent à payer les franchises et participations ?",
+  "intro": "L'Assurance maladie retient une franchise de 1 € par boîte de médicaments et par acte paramédical, 4 € par transport sanitaire, et une participation forfaitaire de 2 € par consultation, acte de médecin ou de biologie. Depuis le 1er octobre 2026, chacun de ces deux montants est plafonné à 70 € par personne et par an (50 € avant), soit 140 € au plus.",
+  "formulaTitle": "Montants au 1er octobre 2026",
+  "formulas": [
+    {
+      "title": "Franchise médicale",
+      "body": "1 € par boîte, 1 € par acte paramédical (4 € par jour au plus), 4 € par transport (8 € par jour au plus). Plafond 70 € par an."
+    },
+    {
+      "title": "Participation forfaitaire",
+      "body": "2 € par consultation, acte de médecin ou de biologie, 8 € par jour au plus chez un même professionnel. Plafond 70 € par an."
+    }
+  ],
+  "howToTitle": "Mode d'emploi",
+  "steps": [
+    "Indiquez combien de boîtes de médicaments et de consultations vous comptez sur l'année.",
+    "En mode expert, ajoutez actes paramédicaux, transports et une éventuelle exonération.",
+    "Lisez le reste à charge au titre de ces deux montants, plafonds appliqués."
+  ],
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    {
+      "question": "Qui est exonéré ?",
+      "answer": "Les moins de 18 ans, les bénéficiaires de la complémentaire santé solidaire, les femmes enceintes à partir du 6e mois, les victimes d'acte de terrorisme pour les soins liés, entre autres."
+    },
+    {
+      "question": "La mutuelle rembourse-t-elle ces montants ?",
+      "answer": "Non, les contrats responsables ne les remboursent pas."
+    },
+    {
+      "question": "Mes données sont-elles enregistrées ?",
+      "answer": "Non, elles restent dans votre navigateur."
+    }
+  ],
+  "disclaimer": "Information générale, pas un avis médical. Les plafonds journaliers ne sont pas calculés."
+};
+const sources: [string, string][] = [["Service-Public — Frais médicaux : hausse des plafonds des franchises et participations forfaitaires (16 septembre 2026)", "https://www.service-public.gouv.fr/particuliers/actualites/A17166"]];
+---
+<DebtReliefPage slug="franchise-medicale-participation-forfaitaire-plafond-2026" c={c} sources={sources} sourcesTitle="Sources" checked="Service-Public vérifié le 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
