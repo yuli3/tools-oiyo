@@ -1,0 +1,46 @@
+---
+// Child benefits, bundle D (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "育兒津貼每月可以領多少？",
+  "intro": "未滿6歲的孩子，第1胎每月5,000元，第2胎6,000元，第3胎（含）以上7,000元。5-6歲就讀私立幼兒園或在家照顧，就學補助比照育兒津貼發放。",
+  "formulaTitle": "使用的規則",
+  "formulas": [
+    {
+      "title": "第1胎",
+      "body": "每月5,000元。"
+    },
+    {
+      "title": "第2胎",
+      "body": "每月6,000元。"
+    },
+    {
+      "title": "第3胎以上",
+      "body": "每月7,000元。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入未滿6歲的孩子人數。",
+    "輸入已滿6歲的哥哥姊姊人數，用來算胎次。",
+    "查看每月與一年的金額。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "送托公共化幼兒園也能領嗎？",
+      "answer": "使用公共化或準公共托育時改領托育補助，請向公所確認。"
+    },
+    {
+      "question": "要去哪裡申請？",
+      "answer": "向戶籍地鄉鎮市區公所申請。"
+    }
+  ],
+  "disclaimer": "一般資訊，實際以公所核定為準。"
+};
+const sources: [string, string][] = [["行政院 — 少子女化對策計畫（115年3月31日更新）", "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/1edab400-96b1-479d-919d-8ee14340fd26"]];
+---
+<DebtReliefPage slug="taiwan-childcare-allowance-calculator" c={c} sources={sources} sourcesTitle="資料來源" checked="行政院 2026-12-25確認">
+  <T client:load country="tw" />
+</DebtReliefPage>
