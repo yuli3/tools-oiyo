@@ -1,0 +1,54 @@
+---
+// Medical cost caps batch 2, England (2026-12-25). Engine: lib/world-medical-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/UkPrescription';
+const c = {
+  "introTitle": "Pay per item or buy a prepayment certificate?",
+  "intro": "In England an NHS prescription costs £9.90 per item, frozen for 2026/27. A Prescription Prepayment Certificate (PPC) covers every item for a fixed price: £32.05 for 3 months or £114.50 for 12 months. The HRT PPC costs £19.80 for 12 months and covers certain HRT medicines.",
+  "formulaTitle": "Prices for 2026/27",
+  "formulas": [
+    {
+      "title": "Per item",
+      "body": "£9.90 for each prescribed item."
+    },
+    {
+      "title": "3-month PPC",
+      "body": "£32.05: saves money with more than 3 items in 3 months."
+    },
+    {
+      "title": "12-month PPC",
+      "body": "£114.50: saves money with more than 11 items in 12 months."
+    },
+    {
+      "title": "HRT PPC",
+      "body": "£19.80 for 12 months, the price of 2 items, for listed HRT medicines only."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter how many prescribed items you pay for in a typical month.",
+    "In expert mode, say whether you already get free prescriptions.",
+    "See the yearly cost per item against a 12-month PPC and what you would save."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Who gets free prescriptions?",
+      "answer": "Among others, people under 16 or 60 and over, pregnant women and new mothers with an exemption certificate, and people on certain benefits. NHSBSA lists all exemptions."
+    },
+    {
+      "question": "What about Scotland, Wales and Northern Ireland?",
+      "answer": "Prescriptions are free there; this calculator is for England."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not medical advice. Exemptions are not checked."
+};
+const sources: [string, string][] = [["NHSBSA — Prescription prepayment certificates (PPCs)", "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/prescription-prepayment-certificates"], ["GOV.UK — Chancellor freezes charges to keep prescriptions under a tenner (21 Nov 2025)", "https://www.gov.uk/government/news/chancellor-freezes-charges-to-keep-prescriptions-under-a-tenner"]];
+---
+<DebtReliefPage slug="england-prescription-prepayment-certificate-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="NHSBSA checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>

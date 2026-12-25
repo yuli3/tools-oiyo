@@ -10,3 +10,11 @@ test('AU Medicare Safety Nets 2026', () => {
   const c = auMedicareSafetyNet({ gapSoFar: 0, outOfPocketSoFar: 3000, nextOutOfPocket: 100 });
   assert.equal(c.extraBack, 80);
 });
+
+import { ukPrescriptionCost } from './world-medical-2-2026.ts';
+test('England prescription charges 2026/27', () => {
+  const a = ukPrescriptionCost({ itemsPerMonth: 2 });
+  assert.equal(a.payYear, 237.6); assert.equal(a.best, 'ppc12'); assert.equal(a.saving, 123.1);
+  assert.equal(ukPrescriptionCost({ itemsPerMonth: 0.5 }).best, 'pay');
+  assert.equal(ukPrescriptionCost({ itemsPerMonth: 3, exempt: true }).best, 'exempt');
+});
