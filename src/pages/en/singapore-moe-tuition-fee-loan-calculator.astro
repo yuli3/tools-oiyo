@@ -1,0 +1,46 @@
+---
+// Student loans batch 2, Singapore (2026-12-25). Engine: lib/world-student-loan-2-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/StudentLoan2';
+const c = {
+  "introTitle": "How much will you repay on an MOE Tuition Fee Loan?",
+  "intro": "The MOE Tuition Fee Loan covers up to 90% of subsidised tuition fees, depending on citizenship. There is no interest while you study. From graduation, interest is charged at the 3-month compounded SORA plus 1.5 percentage points, revised every six months, and the loan must be repaid within 10 years.",
+  "formulaTitle": "Rules used",
+  "formulas": [
+    {
+      "title": "Loan amount",
+      "body": "Base provision up to 90% of subsidised tuition fees, by citizenship."
+    },
+    {
+      "title": "Interest",
+      "body": "Interest-free while studying; from graduation 3M SORA + 1.5 percentage points, revised half-yearly."
+    },
+    {
+      "title": "Repayment",
+      "body": "Within 10 years, by lump sum, partial payments or monthly instalments."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter your subsidised tuition fee a year and years of study.",
+    "In expert mode, enter the current 3-month SORA and the years to repay.",
+    "Read the monthly repayment and total interest."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this include the MOE Study Loan?",
+      "answer": "No. The Study Loan and CPF Education Scheme have their own rules."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not financial advice."
+};
+const sources: [string, string][] = [["MOE — Tuition Fee Loan", "https://www.moe.gov.sg/financial-matters/government-loan-schemes/tuition-fee-loan"]];
+---
+<DebtReliefPage slug="singapore-moe-tuition-fee-loan-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="MOE checked 2026-12-25">
+  <T client:load country="sg" />
+</DebtReliefPage>
