@@ -1,0 +1,54 @@
+---
+// Vehicle tax batch 3, Japan (2026-12-25). Engine: lib/world-car-tax-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/JpCarTax';
+const c = {
+  "introTitle": "自動車税はいくら？",
+  "intro": "自家用乗用車の自動車税（種別割）は、毎年4月1日の所有者に総排気量に応じて課税されます。2019年10月1日以後に初回新規登録した車は税率が引き下げられています。年度の途中で新規登録した場合は翌月から3月までの月割です。",
+  "formulaTitle": "税率（自家用乗用車、年額）",
+  "formulas": [
+    {
+      "title": "2019年10月1日以後の初回新規登録",
+      "body": "1,000cc以下25,000円、1,500cc以下30,500円、2,000cc以下36,000円、2,500cc以下43,500円、3,000cc以下50,000円、3,500cc以下57,000円、4,000cc以下65,500円、4,500cc以下75,500円、6,000cc以下87,000円、6,000cc超110,000円。"
+    },
+    {
+      "title": "2019年9月30日以前の登録",
+      "body": "29,500円から111,000円まで（各区分で上の表より1,000〜4,500円高い）。"
+    },
+    {
+      "title": "電気自動車",
+      "body": "1,000cc以下と同じ25,000円。"
+    },
+    {
+      "title": "重課",
+      "body": "初回新規登録からガソリン車13年・ディーゼル車11年を超えると、おおむね15％重くなります。電気・ハイブリッド車などは対象外。"
+    }
+  ],
+  "howToTitle": "使い方",
+  "steps": [
+    "燃料を選びます。",
+    "車検証の総排気量と初度登録年月を入れます。",
+    "年税額と、重課・月割の有無を確認します。"
+  ],
+  "faqTitle": "よくある質問",
+  "faqs": [
+    {
+      "question": "軽自動車も計算できますか？",
+      "answer": "いいえ。軽自動車税（種別割）は市区町村の税で、この計算には含まれません。"
+    },
+    {
+      "question": "グリーン化特例は？",
+      "answer": "新車登録の翌年度に軽減される特例は計算しません。都道府県の案内で確認してください。"
+    },
+    {
+      "question": "入力内容は保存されますか？",
+      "answer": "いいえ、ブラウザの中だけで計算します。"
+    }
+  ],
+  "disclaimer": "一般的な情報で、税務相談ではありません。正確な税額は納税通知書で確認してください。"
+};
+const sources: [string, string][] = [["総務省 — 2019年10月1日、自動車の税が大きく変わります", "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/131410.html"], ["群馬県 — 自動車税種別割（重課・月割）", "https://www.pref.gunma.jp/site/tax/5380.html"]];
+---
+<DebtReliefPage slug="jidoshazei-keisan-2026" c={c} sources={sources} sourcesTitle="出典" checked="総務省・群馬県 2026-12-25確認">
+  <T client:load />
+</DebtReliefPage>

@@ -1,4 +1,4 @@
-// Vehicle tax (2026-12-25): batch 1 UK Vehicle Excise Duty for cars first registered on or after 1 April 2017; batch 2 Germany Kfz-Steuer (below).
+// Vehicle tax (2026-12-25): batch 1 UK VED (cars from 1 April 2017); batch 2 Germany Kfz-Steuer; batch 3 Japan 自動車税種別割 and Singapore road tax (below).
 // Values: GOV.UK "Vehicle tax rates: cars registered on or after 1 April 2017" and DVLA V149 (rates from 1 April 2026).
 export const CAR_TAX_AS_OF = "2026-12-25";
 type Tone = "good" | "warn" | "info";
@@ -75,4 +75,71 @@ export function deKfzSteuer(x: { ccm: number; co2: number; fuel: DeFuel; registe
   ];
   if (!covered) items.push({ tone: "warn", text: "Für Erstzulassungen bis 30.06.2009 gelten Sätze nach Schadstoffklasse; das wird hier nicht berechnet.", cite: DE_CITE });
   return { asOf: CAR_TAX_AS_OF, base: Math.round(base * 100) / 100, co2Part: Math.round(co2Part * 100) / 100, yearly: covered ? yearly : null, exemptUntil: null, covered, items };
+}
+
+// Batch 3 (2026-12-25): Japan 自動車税(種別割) for private passenger cars, and Singapore road tax for cars.
+// Japan values: 総務省「2019年10月1日、自動車の税が大きく変わります」(rates before and after the cut); 群馬県「自動車税種別割」(重課 and 月割, updated 2026-04-01).
+// Singapore values: LTA OneMotoring "Tax structure for cars" (6-monthly road tax formulas, 0.782 multiplier, EV additional flat component) and "Road tax" (surcharge after 10 years).
+const JP_CITE = "総務省 自動車税の税率（2019年10月1日改正）; 群馬県 自動車税種別割";
+// [upper cc, rate for first registration from 2019-10-01, rate for earlier registration]
+const JP_RATES: readonly [number, number, number][] = [
+  [1000, 25000, 29500], [1500, 30500, 34500], [2000, 36000, 39500], [2500, 43500, 45000], [3000, 50000, 51000],
+  [3500, 57000, 58000], [4000, 65500, 66500], [4500, 75500, 76500], [6000, 87000, 88000], [Infinity, 110000, 111000],
+];
+export type JpFuel = "gasoline" | "diesel" | "hybrid" | "electric";
+const yen = (v: number) => `${v.toLocaleString("ja-JP")}円`;
+
+/** 自家用乗用車の年税額。cc = 総排気量、registered = 初回新規登録日 (YYYY-MM-DD)、fiscalYear = 年度 (4月始まり)。 */
+export function jpAutomobileTax(x: { cc: number; fuel: JpFuel; registered: string; fiscalYear?: number }) {
+  const reg = /^\d{4}-\d{2}-\d{2}$/.test(x.registered) ? x.registered : "2026-04-01";
+  const fy = Number(x.fiscalYear) || 2026;
+  const electric = x.fuel === "electric";
+  const band = electric ? JP_RATES[0] : JP_RATES.find((b) => z(x.cc) <= b[0])!;
+  const newRates = reg >= "2019-10-01";
+  const yearly = newRates ? band[1] : band[2];
+  const regY = Number(reg.slice(0, 4)), regM = Number(reg.slice(5, 7));
+  const regFy = regM >= 4 ? regY : regY - 1;
+  const firstYearMonths = regFy === fy ? (regM >= 4 ? 15 - regM : 3 - regM) : null; // months from the month after registration to March
+  const heavyYears = x.fuel === "diesel" ? 11 : 13;
+  const elapsed = fy - regY - (reg.slice(5) > "04-01" ? 1 : 0); // full years passed on 1 April of the fiscal year
+  const heavy = (x.fuel === "gasoline" || x.fuel === "diesel") && elapsed >= heavyYears;
+  const items: CItem[] = [
+    { tone: "info", text: `${electric ? "電気自動車" : `総排気量${z(x.cc).toLocaleString("ja-JP")}cc`}・${newRates ? "2019年10月1日以後" : "2019年9月30日以前"}の初回新規登録：年税額${yen(yearly)}。`, cite: JP_CITE },
+    { tone: "info", text: firstYearMonths !== null && firstYearMonths > 0 ? `${fy}年度の途中で新規登録した場合は、登録の翌月から3月までの${firstYearMonths}か月分を月割で納めます（年税額の約${firstYearMonths}/12）。` : "毎年4月1日の所有者に1年分が課税され、5月ごろ納税通知書が届きます（都道府県により異なります）。", cite: JP_CITE },
+    { tone: heavy ? "warn" : "good", text: heavy ? `初回新規登録から${heavyYears}年を超えているため、税率がおおむね15％重くなります（重課）。正確な額は都道府県の税率表で確認してください。` : "重課の対象外です（ガソリン車13年・ディーゼル車11年超が対象。電気・ハイブリッド車などは対象外）。", cite: JP_CITE },
+    { tone: "warn", text: "グリーン化特例（新車登録の翌年度の軽減）、軽自動車税、営業用の税率はここでは計算しません。", cite: JP_CITE },
+  ];
+  return { asOf: CAR_TAX_AS_OF, yearly, newRates, heavy, firstYearMonths, items };
+}
+
+const SG_CITE = "LTA OneMotoring, Tax structure for cars; Road tax (surcharge for vehicles over 10 years)";
+const MULT = 0.782;
+const r2c = (v: number) => Math.round(v * 100) / 100;
+export type SgFuel = "petrol" | "electric";
+const sgd = (v: number) => `S$${v.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** engineCc for petrol/CNG cars, powerKw for electric cars, ageYears = full years since registration. */
+export function sgRoadTax(x: { fuel: SgFuel; engineCc?: number; powerKw?: number; ageYears?: number }) {
+  let base: number;
+  let afc = 0;
+  if (x.fuel === "electric") {
+    const pr = z(x.powerKw);
+    base = pr <= 7.5 ? 200 : pr <= 30 ? 200 + 2 * (pr - 7.5) : pr <= 230 ? 250 + 3.75 * (pr - 30) : 1525 + 10 * (pr - 230);
+    afc = 350;
+  } else {
+    const ec = z(x.engineCc);
+    base = ec <= 600 ? 200 : ec <= 1000 ? 200 + 0.125 * (ec - 600) : ec <= 1600 ? 250 + 0.375 * (ec - 1000) : ec <= 3000 ? 475 + 0.75 * (ec - 1600) : 1525 + (ec - 3000);
+  }
+  const roadTax6 = r2c(base * MULT);
+  const age = Math.floor(z(x.ageYears));
+  const surchargePct = age >= 10 ? Math.min(50, (age - 9) * 10) : 0;
+  const surcharge6 = r2c(roadTax6 * surchargePct / 100);
+  const sixMonthly = r2c(roadTax6 + surcharge6 + afc);
+  const items: CItem[] = [
+    { tone: "info", text: x.fuel === "electric" ? `Electric car, power rating ${z(x.powerKw)} kW: road tax ${sgd(roadTax6)} plus the additional flat component ${sgd(afc)} every 6 months.` : `Engine ${z(x.engineCc).toLocaleString("en-SG")} cc: road tax ${sgd(roadTax6)} every 6 months (formula × 0.782).`, cite: SG_CITE },
+    { tone: surchargePct ? "warn" : "good", text: surchargePct ? `Car more than ${Math.min(age, 14)} years old: surcharge ${surchargePct} % of road tax (${sgd(surcharge6)} per 6 months).` : "No age surcharge (it starts once a car is more than 10 years old).", cite: SG_CITE },
+    { tone: "info", text: `About ${sgd(sixMonthly)} every 6 months, ${sgd(r2c(sixMonthly * 2))} a year. Renew for 6 or 12 months; GIRO defaults to 6-monthly.`, cite: SG_CITE },
+    { tone: "warn", text: "Diesel cars also pay a special tax, and rebates announced for a year are not included. Check the amount on OneMotoring before paying.", cite: SG_CITE },
+  ];
+  return { asOf: CAR_TAX_AS_OF, roadTax6, surchargePct, surcharge6, afc, sixMonthly, yearly: r2c(sixMonthly * 2), items };
 }

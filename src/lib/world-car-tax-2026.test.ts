@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ukVehicleTax, deKfzSteuer } from './world-car-tax-2026.ts';
+import { ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax } from './world-car-tax-2026.ts';
 
 test('UK VED from April 2026', () => {
   const a = ukVehicleTax({ co2: 120, fuel: 'petrol', listPrice: 30000, registered: '2026-05-01' });
@@ -28,4 +28,30 @@ test('Germany Kfz-Steuer (KraftStG § 9)', () => {
   assert.equal(e.yearly, 0); assert.equal(e.exemptUntil, '2035-12-31');
   assert.equal(deKfzSteuer({ ccm: 0, co2: 0, fuel: 'electric', registered: '2020-03-15' }).exemptUntil, '2030-03-15');
   assert.equal(deKfzSteuer({ ccm: 1600, co2: 150, fuel: 'petrol', registered: '2008-01-01' }).yearly, null);
+});
+
+test('Japan 自動車税種別割', () => {
+  assert.equal(jpAutomobileTax({ cc: 1496, fuel: 'gasoline', registered: '2022-05-10' }).yearly, 30500);
+  assert.equal(jpAutomobileTax({ cc: 1998, fuel: 'gasoline', registered: '2015-05-10' }).yearly, 39500);
+  assert.equal(jpAutomobileTax({ cc: 0, fuel: 'electric', registered: '2024-01-10' }).yearly, 25000);
+  assert.equal(jpAutomobileTax({ cc: 6600, fuel: 'gasoline', registered: '2020-01-10' }).yearly, 110000);
+  // May registration in FY2026: June..March = 10 months
+  assert.equal(jpAutomobileTax({ cc: 1200, fuel: 'gasoline', registered: '2026-05-20', fiscalYear: 2026 }).firstYearMonths, 10);
+  assert.equal(jpAutomobileTax({ cc: 1200, fuel: 'gasoline', registered: '2027-01-20', fiscalYear: 2026 }).firstYearMonths, 2);
+  assert.equal(jpAutomobileTax({ cc: 1800, fuel: 'gasoline', registered: '2013-03-01', fiscalYear: 2026 }).heavy, true);
+  assert.equal(jpAutomobileTax({ cc: 1800, fuel: 'hybrid', registered: '2010-03-01', fiscalYear: 2026 }).heavy, false);
+});
+
+test('Singapore road tax (LTA formulas)', () => {
+  // 1,598 cc: [250 + 0.375*598] * 0.782 = 474.25 * 0.782 = 370.86
+  const a = sgRoadTax({ fuel: 'petrol', engineCc: 1598 });
+  assert.equal(a.roadTax6, 370.86); assert.equal(a.yearly, 741.72);
+  // 1,998 cc: [475 + 0.75*398] * 0.782 = 773.5 * 0.782 = 604.88
+  assert.equal(sgRoadTax({ fuel: 'petrol', engineCc: 1998 }).roadTax6, 604.88);
+  // EV 150 kW: [250 + 3.75*120] * 0.782 = 700 * 0.782 = 547.4, + 350 AFC
+  const e = sgRoadTax({ fuel: 'electric', powerKw: 150 });
+  assert.equal(e.roadTax6, 547.4); assert.equal(e.sixMonthly, 897.4);
+  // 12 full years: 30 % surcharge
+  assert.equal(sgRoadTax({ fuel: 'petrol', engineCc: 1598, ageYears: 12 }).surchargePct, 30);
+  assert.equal(sgRoadTax({ fuel: 'petrol', engineCc: 1598, ageYears: 20 }).surchargePct, 50);
 });
