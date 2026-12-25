@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ToolPanel as GameContainer } from './ToolPanel';
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 
 type AngleUnit = "deg" | "rad" | "grad";
 
@@ -15,7 +15,7 @@ interface Labels {
   outputTitle: string;
 }
 
-const LABELS: Record<Locale, Labels> = {
+const LABELS: Record<ToolLocale, Labels> = {
   en: {
     title: "Angle Converter",
     subtitle: "Convert degrees, radians, and gradians instantly.",
@@ -25,6 +25,16 @@ const LABELS: Record<Locale, Labels> = {
     invalid: "Enter a valid angle",
     units: { deg: "Degrees (deg)", rad: "Radians (rad)", grad: "Gradians (grad)" },
     outputTitle: "Converted values",
+  },
+  de: {
+    title: "Winkel umrechnen",
+    subtitle: "Grad, Bogenmaß und Gon sofort umrechnen.",
+    valueLabel: "Winkelwert",
+    unitLabel: "Eingabeeinheit",
+    placeholder: "Zahl eingeben",
+    invalid: "Gültigen Winkel eingeben",
+    units: { deg: "Grad (deg)", rad: "Bogenmaß (rad)", grad: "Gon (grad)" },
+    outputTitle: "Umgerechnete Werte",
   },
   ko: {
     title: "각도 변환기",
@@ -96,7 +106,7 @@ function fmt(n: number): string {
   return Number(n.toFixed(8)).toLocaleString(undefined, { maximumFractionDigits: 8 });
 }
 
-export default function AngleConverter({ locale }: { locale: Locale }) {
+export default function AngleConverter({ locale }: { locale: ToolLocale }) {
   const t = LABELS[locale] ?? LABELS.en;
   const [value, setValue] = useState("");
   const [unit, setUnit] = useState<AngleUnit>("deg");

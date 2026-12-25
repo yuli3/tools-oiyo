@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import type { Locale } from "../../lib/i18n";
+import type { ToolLocale } from "../../lib/i18n";
 import { UNIT_CATEGORIES, convertUnit, roundReadable } from "../../lib/units";
 
 interface UiLabels {
@@ -16,14 +16,15 @@ const LABELS: Record<string, UiLabels> = {
   zh: { value: "数值", from: "原单位", results: "换算结果", invalid: "请输入数字" },
   fr: { value: "Valeur", from: "Unité de départ", results: "Converti en", invalid: "Saisissez un nombre" },
   es: { value: "Valor", from: "Unidad de origen", results: "Convertido a", invalid: "Introduce un número" },
+  de: { value: "Wert", from: "Ausgangseinheit", results: "Umgerechnet in", invalid: "Zahl eingeben" },
 };
 
 // 평 is a Korean unit; other locales read it by its own name.
-const PYEONG: Record<string, string> = { ko: "평", ja: "坪", zh: "坪", en: "pyeong", fr: "pyeong", es: "pyeong" };
+const PYEONG: Record<string, string> = { ko: "평", ja: "坪", zh: "坪", en: "pyeong", fr: "pyeong", es: "pyeong", de: "Pyeong" };
 const symbolOf = (key: string, symbol: string, locale: string) => (key === "pyeong" ? PYEONG[locale] ?? symbol : symbol);
 
 interface Props {
-  locale: Locale;
+  locale: ToolLocale;
   category: string;
 }
 
