@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ukVaccinationSchedule, auVaccinationSchedule, sgVaccinationSchedule } from './world-vaccines-2026.ts';
+import { ukVaccinationSchedule, auVaccinationSchedule, sgVaccinationSchedule, frVaccinationSchedule } from './world-vaccines-2026.ts';
 
 test('UK routine schedule dates from birth', () => {
   const a = ukVaccinationSchedule({ birthDate: '2026-01-31', today: '2026-12-25' });
@@ -35,4 +35,13 @@ test('Singapore NCIS dates from birth', () => {
   assert.equal(s.rows[7].dueFrom, '2036-02-28');
   assert.equal(s.next?.id, '12m');
   assert.equal(s.rows[4].vaccines.includes('Pneumococcal (PCV13) booster'), true);
+});
+
+test('France calendrier vaccinal dates', () => {
+  const f = frVaccinationSchedule({ birthDate: '2026-03-31', today: '2026-12-25' });
+  assert.equal(f.rows.length, 9);
+  assert.equal(f.rows[1].dueFrom, '2026-06-30');
+  assert.equal(f.rows[5].dueFrom, '2027-02-28');
+  assert.equal(f.rows[8].dueFrom, '2032-03-31');
+  assert.equal(f.next?.id, '11m');
 });
