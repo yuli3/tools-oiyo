@@ -1,0 +1,46 @@
+---
+// Parcel import batch 3 (2026-12-25). Engine: lib/world-parcel-import-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/TwParcel';
+const c = {
+  "introTitle": "境外網購要繳多少稅？",
+  "intro": "從國外網站買東西寄到臺灣，快遞貨物完稅價格在新臺幣 2,000 元以下免徵關稅、貨物稅及營業稅；超過 2,000 元就全額課稅。半年內第 7 次起進口不再適用免稅。營業稅一般稅率為 5%。",
+  "formulaTitle": "使用的規定",
+  "formulas": [
+    {
+      "title": "免稅門檻",
+      "body": "完稅價格 2,000 元以下免稅；菸、酒及關稅配額農產品除外。"
+    },
+    {
+      "title": "次數限制",
+      "body": "半年（1–6 月、7–12 月）內第 7 次起不適用免稅；郵包以收件人、快遞以納稅義務人計算。"
+    },
+    {
+      "title": "營業稅",
+      "body": "(完稅價格 + 關稅 + 貨物稅等) × 5%。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "輸入完稅價格（含運費）。",
+    "輸入本半年第幾次進口。",
+    "在專業模式輸入關稅稅率。"
+  ],
+  "faqTitle": "常見問題",
+  "faqs": [
+    {
+      "question": "關稅稅率是多少？",
+      "answer": "依貨品稅則號列而定，請查關務署稅則。"
+    },
+    {
+      "question": "輸入會被保存嗎？",
+      "answer": "不會，只留在瀏覽器裡。"
+    }
+  ],
+  "disclaimer": "一般資訊，非報關或稅務建議。"
+};
+const sources: [string, string][] = [["財政部電子申報繳稅服務網 境外網購注意事項", "https://www.etax.nat.gov.tw/etwmain/tax-info/network-transaction-taxtation-area/consumer/oversea-online-shopping-notice"], ["財政部 營業稅稅額計算表（一般稅率 5%）", "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/business-tax/6opmkDW"]];
+---
+<DebtReliefPage slug="taiwan-overseas-shopping-2000-duty-calculator" c={c} sources={sources} sourcesTitle="資料來源" checked="2026-12-25 查核財政部境外網購注意事項">
+  <T client:load />
+</DebtReliefPage>
