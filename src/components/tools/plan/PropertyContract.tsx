@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   KIND_LABEL, MODE_LABEL, REGION_LIMIT, TYPE_LABEL, buildPropertyContract, clausesFor, koreanAmount, roles, stripForShare,
   type ContractInput, type ContractKind, type DocSection, type LeaseMode, type Party, type PropertyType, type ShopRegion,
@@ -112,6 +112,22 @@ function Doc({ title, sections, source }: { title: string; sections: DocSection[
   );
 }
 
+const BAR_TONE = ["bg-primary", "bg-primary/60", "bg-primary/30"];
+function PayBar({ total, parts }: { total: number; parts: [string, number, string | undefined][] }) {
+  const shown = parts.map((p, i) => ({ label: p[0], amount: p[1], date: p[2], tone: BAR_TONE[i] })).filter((p) => p.amount > 0);
+  return (
+    <figure className="space-y-2" aria-label="돈 내는 순서">
+      <figcaption className="text-sm font-semibold">돈 내는 순서</figcaption>
+      <div className="flex h-4 w-full overflow-hidden rounded-full bg-muted">
+        {shown.map((p) => <span key={p.label} className={`${p.tone} block h-full w-(--w)`} style={{ "--w": `${(p.amount / total) * 100}%` } as CSSProperties} />)}
+      </div>
+      <ol className="grid gap-1 text-sm sm:grid-cols-3">
+        {shown.map((p) => <li key={p.label} className="flex items-center gap-2"><span className={`${p.tone} inline-block size-3 shrink-0 rounded-full`} aria-hidden="true" />{p.label} ₩{p.amount.toLocaleString("ko-KR")} ({Math.round((p.amount / total) * 100)}%){p.date ? ` · ${p.date}` : ""}</li>)}
+      </ol>
+    </figure>
+  );
+}
+
 function SignerRows({ role, p }: { role: string; p: Party }) {
   const cell = "break-words border border-border px-2 py-1";
   return (
@@ -130,6 +146,7 @@ export default function PropertyContract() {
   const [saved, setSaved] = useState(false);
   const [msg, setMsg] = useState("");
   const [fromLink, setFromLink] = useState(false);
+  const [expert, setExpert] = useState(false);
   const box = useRef<HTMLElement>(null);
   const first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } const el = box.current; if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); }, [step]);
@@ -200,13 +217,19 @@ export default function PropertyContract() {
   }
 
   const cur = STEPS[step].id;
+  const show = (id: string) => expert || cur === id;
   const missingHere = (id: string) => r.missing.filter((m) => m.step === id).length;
 
   return (
     <div className="space-y-4">
       {fromLink && <p className="rounded-lg border border-border bg-muted p-3 text-sm">받은 링크로 연 초안이에요. 고친 뒤 다시 보낼 수 있어요. 주민등록번호는 링크에 들어 있지 않아 직접 적어야 해요.</p>}
 
-      <nav aria-label="작성 단계" className="flex gap-1 overflow-x-auto pb-1">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="보기 방식">
+        <button type="button" className={chip(!expert)} aria-pressed={!expert} onClick={() => setExpert(false)}>차근차근 (쉬운 보기)</button>
+        <button type="button" className={chip(expert)} aria-pressed={expert} onClick={() => setExpert(true)}>한 화면에 다 (전문가 보기)</button>
+      </div>
+
+      {!expert && <nav aria-label="작성 단계" className="flex gap-1 overflow-x-auto pb-1">
         {STEPS.map((s, i) => {
           const n = s.id === "done" ? 0 : missingHere(s.id);
           return (
@@ -216,10 +239,10 @@ export default function PropertyContract() {
             </button>
           );
         })}
-      </nav>
+      </nav>}
 
       <section ref={box} className="scroll-mt-20 space-y-4 rounded-xl border border-border bg-card p-4" aria-live="polite">
-        {cur === "what" && (
+        {show("what") && (
           <>
             <h2 className="text-lg font-bold">어떤 계약서를 쓸까요?</h2>
             <div className="flex flex-wrap gap-2">
@@ -245,7 +268,7 @@ export default function PropertyContract() {
           </>
         )}
 
-        {cur === "property" && (
+        {show("property") && (
           <>
             <h2 className="text-lg font-bold">부동산 표시</h2>
             <p className="text-sm text-muted-foreground">등기사항증명서(인터넷등기소)와 건축물대장(정부24)을 옆에 펴 두고 그대로 옮겨 적으면 가장 정확해요.</p>
@@ -282,7 +305,7 @@ export default function PropertyContract() {
           </>
         )}
 
-        {cur === "money" && (
+        {show("money") && (
           <>
             <h2 className="text-lg font-bold">돈과 날짜</h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -323,10 +346,11 @@ export default function PropertyContract() {
               )}
               {isSale && yesNo("어기면 계약금만큼 물어 주기(위약금)", x.sale?.penaltyIsDown !== false, (v) => up({ sale: { ...x.sale, penaltyIsDown: v } }), "예", "아니요")}
             </div>
+            {r.numbers.total > 0 && <PayBar total={r.numbers.total} parts={[["계약금", r.numbers.down, x.contractDate], ["중도금", r.numbers.middle, x.money.middleDate], ["잔금", r.numbers.balance, x.money.balanceDate]]} />}
           </>
         )}
 
-        {cur === "people" && (
+        {show("people") && (
           <>
             <h2 className="text-lg font-bold">계약하는 사람</h2>
             <p className="text-sm text-muted-foreground">주민등록번호는 비워 두고 서명할 때 손으로 적어도 돼요. 넣어도 이 기기 화면과 인쇄물에만 쓰이고, 보내기 링크에는 들어가지 않아요.</p>
@@ -357,7 +381,7 @@ export default function PropertyContract() {
           </>
         )}
 
-        {cur === "clauses" && (
+        {show("clauses") && (
           <>
             <h2 className="text-lg font-bold">특약 고르기</h2>
             <p className="text-sm text-muted-foreground">고른 문장이 그대로 들어가요. ★는 대부분 넣는 것, 「상대 동의 필요」는 서로 합의해야 하는 것이에요.</p>
@@ -395,7 +419,7 @@ export default function PropertyContract() {
           </>
         )}
 
-        {cur === "done" && (
+        {show("done") && (
           <>
             <h2 className="text-lg font-bold">완성: {r.title}</h2>
             {r.missing.length > 0 ? (
@@ -419,10 +443,10 @@ export default function PropertyContract() {
           </>
         )}
 
-        <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-3">
+        {!expert && <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-3">
           <button type="button" className={btn} disabled={step === 0} onClick={() => setStep(step - 1)}>이전</button>
           {step < STEPS.length - 1 && <button type="button" className={btnPrimary} onClick={() => setStep(step + 1)}>다음: {STEPS[step + 1].label}</button>}
-        </div>
+        </div>}
       </section>
 
       <Doc title={r.title} sections={r.sections} source={r.source} />
