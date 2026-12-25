@@ -39,7 +39,7 @@ export default function WorkChildCredit() {
 
   const memo = () =>
     [
-      `[근로·자녀장려금 추정] 기준일 ${WELFARE_AS_OF} (2025년 소득 → 2026년 신청)`,
+      `[근로·자녀장려금 추정] 기준일 ${WELFARE_AS_OF} (${(input.incomeYear ?? 2026) >= 2027 ? "2027년 소득 → 2028년 5월 정기 신청(2027년 9월 반기 신청 가능), 조세특례제한법 제100조의5 2027년 표(법률 제22152호)" : "2026년 소득 → 2027년 5월 신청, 2026년까지의 표"})`,
       `${HOUSEHOLD_LABEL[r.household]}, 총소득 ${exactWon(input.income)}, 재산 ${exactWon(input.assets)}, 18세 미만 자녀 ${input.children}명${input.late ? ", 기한 후 신청" : ""}`,
       `근로장려금 ${exactWon(r.eitc)}(산정액 ${exactWon(r.eitcRaw)}), 자녀장려금 ${exactWon(r.ctc)}(1명당 ${exactWon(r.perChild)}), 합계 ${exactWon(r.total)}`,
       "근거: 조세특례제한법 제100조의3·제100조의5·제100조의28·제100조의29. 자녀세액공제와 겹치면 그만큼 빼고, 체납액은 먼저 충당돼요.",
@@ -50,6 +50,7 @@ export default function WorkChildCredit() {
     <div className="space-y-5">
       <ModeToggle mode={mode} onChange={setMode} />
       <section aria-label="입력" className="space-y-4">
+        <ChoiceChips<"2026" | "2027"> legend={easy ? "언제 번 돈으로 계산할까요?" : "소득 연도"} value={(input.incomeYear ?? 2026) >= 2027 ? "2027" : "2026"} options={[{ value: "2026", label: "2026년 소득(2027년 5월 신청)" }, { value: "2027", label: "2027년 소득(최대 360만)" }]} onChange={(v) => edit({ incomeYear: Number(v) })} />
         <ChoiceChips<Household> legend={easy ? "누구와 사나요?" : "가구 유형(신청연도 6월 1일 기준)"} value={input.household} options={HOUSEHOLDS} onChange={(v) => edit({ household: v })} />
         <div className="grid gap-3 sm:grid-cols-2">
           <MoneyField label={easy ? "작년에 번 돈(부부 합쳐서, 세금 떼기 전)" : "부부 합산 총소득(근로 총급여·사업 총수입×조정률 등)"} value={input.income} onChange={(v) => edit({ income: v })} hint="예: 2400만" />
@@ -91,7 +92,7 @@ export default function WorkChildCredit() {
         <CompareBars
           title="가구 유형이 다르면 근로장려금은"
           caption="같은 소득일 때 가구 유형별 근로장려금(재산·기한 감액 전)이에요."
-          items={otherTypes.map((h) => ({ label: HOUSEHOLD_LABEL[h], value: eitcAmount(h, input.income), current: h === r.household }))}
+          items={otherTypes.map((h) => ({ label: HOUSEHOLD_LABEL[h], value: eitcAmount(h, input.income, input.incomeYear), current: h === r.household }))}
           format={money}
         />
         {easy ? (

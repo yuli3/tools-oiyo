@@ -9,11 +9,11 @@ export function minimumPayComparison(paidHours: number) {
   const after = Math.round(minimumWageForYear(2027).hourly * paidHours);
   return { before, after, difference: after - before };
 }
-export function proposedWithholdingComparison(monthlyGross: number) {
+export function withholdingComparison2027(monthlyGross: number) {
   bounded(monthlyGross, 1_000_000_000, '월 지급액');
-  // 2026-10-29: cash-flow scenarios only; the proposal never changes enacted
-  // 2026 tax calculations or promises a reduction in the final income-tax bill.
-  const before = Math.round(monthlyGross * 0.033);
-  const after = Math.round(monthlyGross * KR_RATES_2027.freelancerProposal.value);
+  // 소득세법 제129조①3호(법률 제22151호 부칙 제16조): 2027-01-01 이후 지급분 2% + 지방소득세 = 2.2%.
+  // 먼저 떼는 돈(현금흐름)만 비교해요. 다음 해 5월 종합소득세 최종 세액은 바뀌지 않아요.
+  const before = Math.round(monthlyGross * KR_RATES_2027.freelancerWithholding.previous);
+  const after = Math.round(monthlyGross * KR_RATES_2027.freelancerWithholding.value);
   return { before, after, currentCash: monthlyGross - before, proposedCash: monthlyGross - after, difference: before - after };
 }

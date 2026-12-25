@@ -9,11 +9,11 @@ import { employeeInsurance2026 } from "./kr-rates-2026.mjs";
 const clamp = (n: number) => (Number.isFinite(n) && n > 0 ? n : 0);
 
 /** 근로소득만 있는 1인 가구가 월세 세액공제로 실제 덜 내는 세금(국세 + 지방세)과 공제 전 1년 세금. */
-export function rentCreditActualWage(salary: number, monthlyRent: number, months = 12) {
+export function rentCreditActualWage(salary: number, monthlyRent: number, months = 12, year = 2026, youth = false) {
   const s = clamp(salary);
   const m = employeeInsurance2026(s / 12, {});
   const ye = { salary: s, persons: 1, nationalPension: m.nationalPension * 12, healthEmployment: (m.healthInsurance + m.longTermCare + m.employmentInsurance) * 12 };
   const without = settleYearEnd(ye);
-  const withRent = settleYearEnd({ ...ye, rent: clamp(monthlyRent) * Math.max(0, Math.min(12, Math.floor(months))), rentEligible: true });
+  const withRent = settleYearEnd({ ...ye, rent: clamp(monthlyRent) * Math.max(0, Math.min(12, Math.floor(months))), rentEligible: true, rentYear: year, rentYouth: youth });
   return { actual: Math.max(0, without.totalTax - withRent.totalTax), taxBefore: without.totalTax };
 }

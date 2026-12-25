@@ -57,7 +57,7 @@ export default function FreelanceContractCheck() {
           </div>
         </fieldset>
         <label className="block">
-          <span className="text-sm font-medium text-muted-foreground">계약 금액(부가세·3.3% 빼기 전)</span>
+          <span className="text-sm font-medium text-muted-foreground">계약 금액(부가세·원천징수 빼기 전)</span>
           <input type="number" inputMode="numeric" min={0} step={10000} value={Number.isFinite(amount) ? amount : ""} onChange={(e) => setAmount(e.target.value === "" ? NaN : Number(e.target.value))} className="mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base" />
         </label>
         <label className="block">
@@ -77,7 +77,7 @@ export default function FreelanceContractCheck() {
         </p>
         {r.pay && (
           <p className="text-sm text-foreground">
-            {r.pay.mode === "vat" ? `계약 ${won(r.pay.amount)} + 부가세 ${won(r.pay.vat)}.` : `계약 ${won(r.pay.amount)} − 소득세 3% ${won(r.pay.incomeTax)} − 지방소득세 ${won(r.pay.localTax)}.`} {!easy && r.pay.note}
+            {r.pay.mode === "vat" ? `계약 ${won(r.pay.amount)} + 부가세 ${won(r.pay.vat)}.` : `계약 ${won(r.pay.amount)} − 소득세 ${Math.round(r.pay.incomeTaxRate * 100)}% ${won(r.pay.incomeTax)} − 지방소득세 ${won(r.pay.localTax)}.`} {!easy && r.pay.note}
           </p>
         )}
         <div role="img" aria-label={`필수 항목 ${r.found}/${r.required}`}>

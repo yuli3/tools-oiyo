@@ -30,10 +30,10 @@ function amounts(values                                    )       {
   for (const [key,value] of Object.entries(values)) if (value !== undefined) amount(key,value);
 }
 function validateInput(input              )       {
-  for(const key of ['marriage','youthSme','rentEligible']         ) if(input[key]!==undefined&&typeof input[key]!=='boolean') throw new RangeError(key);
+  for(const key of ['marriage','youthSme','rentEligible','rentYouth']         ) if(input[key]!==undefined&&typeof input[key]!=='boolean') throw new RangeError(key);
   if(input.additional)for(const key of ['womanHead','singleParent']         )if(input.additional[key]!==undefined&&typeof input.additional[key]!=='boolean')throw new RangeError(key);
   amount('salary',input.salary); amount('persons',input.persons,true,1);
-  for (const [key,value] of Object.entries(input)) if (value !== undefined && !['additional','housing','card','rentEligible','marriage','youthSme'].includes(key)) amount(key,value          ,['persons','creditChildren','cardChildren','birthOrder'].includes(key));
+  for (const [key,value] of Object.entries(input)) if (value !== undefined && !['additional','housing','card','rentEligible','rentYouth','marriage','youthSme'].includes(key)) amount(key,value          ,['persons','creditChildren','cardChildren','birthOrder'].includes(key));
   if ((input.creditChildren ?? 0) > input.persons - 1) throw new RangeError('creditChildren exceeds dependents');
   if(input.additional){
     for(const key of ['seniors','disabled']         ){const n=input.additional[key];if(n!==undefined){amount(key,n,true);if(n>input.persons)throw new RangeError(key+' exceeds persons');}}
@@ -69,6 +69,7 @@ export const PENSION = { savingsCap: 6_000_000, totalCap: 9_000_000, rateLe55m: 
 /** 월세액 세액공제(조특법 제95조의2): 연 1,000만 원 한도, 총급여 8,000만 이하(종합소득금액 7,000만 초과 제외). */
 export const RENT = {
   cap: 10_000_000,
+  cap2027: 14_000_000, // 2027-01-01 이후 지급분(법률 제22152호 부칙 제55조)
   salaryMax: 80_000_000,
   incomeMax: 70_000_000,
   rateHigh: 0.17, // 총급여 5,500만 이하(종합소득금액 4,500만 이하)
@@ -211,11 +212,12 @@ export function pensionCredit(salary        , savings        , irp        , isaT
 }
 
 /** 월세액 세액공제(국세). earnedIncome은 근로소득금액(근로소득만 있으면 종합소득금액과 같다). */
-export function rentCredit(salary        , earnedIncome        , rentPaid        )         {
+export function rentCredit(salary        , earnedIncome        , rentPaid        , year = 2026, youth = false)         {
   amounts({salary,earnedIncome,rentPaid});
   if (salary > RENT.salaryMax || earnedIncome > RENT.incomeMax) return 0;
-  const high = salary <= RENT.highRateSalaryMax && earnedIncome <= RENT.highRateIncomeMax;
-  return floor(Math.min(Math.max(0, rentPaid), RENT.cap) * (high ? RENT.rateHigh : RENT.rateLow));
+  // 2027~2029년 지급분: 시행령이 정하는 청년 근로자는 소득과 관계없이 17% (제95조의2①2호, 법률 제22152호)
+  const high = (salary <= RENT.highRateSalaryMax && earnedIncome <= RENT.highRateIncomeMax) || (youth && year >= 2027 && year <= 2029);
+  return floor(Math.min(Math.max(0, rentPaid), year >= 2027 ? RENT.cap2027 : RENT.cap) * (high ? RENT.rateHigh : RENT.rateLow));
 }
 
 /**
@@ -387,6 +389,10 @@ export function birthCredit(order        )         {
                 
                                                                                                    
                          
+                                                                                                    
+                    
+                                            
+                      
                                             
                      
                          
@@ -479,7 +485,7 @@ export function settleYearEnd(input              )                {
     const edu = special ? educationCredit(input.education ?? 0, input.educationSelf ?? 0) : 0;
     const don = special ? donationCredit(allowedDonation(totalIncome, input.donation ?? 0, input.religiousDonation ?? 0)) : 0;
     // WHY 2026-10-24: paid rent alone does not establish Korean statutory eligibility.
-    const rent = special && input.rentEligible === true ? rentCredit(salary, totalIncome, input.rent ?? 0) : 0;
+    const rent = special && input.rentEligible === true ? rentCredit(salary, totalIncome, input.rent ?? 0, input.rentYear, input.rentYouth === true) : 0;
     const standardCredit = special ? 0 : STANDARD_TAX_CREDIT;
     const totalCredits =
       earnedTaxCredit + childCredit + birth + pension + ins + med + edu + don + political + hometown + marriage + rent + standardCredit;

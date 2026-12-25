@@ -314,3 +314,11 @@ test('prototype mortgage keys and boolean-looking strings are not accepted',()=>
  for(const key of ['marriage','youthSme','rentEligible'])assert.throws(()=>settleYearEnd({salary:48000000,persons:1,[key]:'false'} as never),RangeError);
  assert.throws(()=>settleYearEnd({salary:48000000,persons:1,additional:{singleParent:'false' as never}}),RangeError);
 });
+
+test("월세 세액공제: 2026년 귀속은 1,000만 한도 그대로, 2027년 지급분만 1,400만·청년 17%", async () => {
+  const { rentCredit: rc } = await import("./kr-year-end-2026.ts");
+  assert.equal(rc(60_000_000, 45_000_000, 18_000_000), 1_500_000);
+  assert.equal(rc(60_000_000, 45_000_000, 18_000_000, 2027), 2_100_000);
+  assert.equal(rc(60_000_000, 45_000_000, 18_000_000, 2027, true), 2_380_000);
+  assert.equal(rc(60_000_000, 45_000_000, 18_000_000, 2026, true), 1_500_000);
+});

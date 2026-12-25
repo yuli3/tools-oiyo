@@ -17,7 +17,7 @@ test("저작권 결과물이 아니면 권리 항목은 세지 않고 안내만"
 });
 
 test("받을 돈: 3.3%와 부가세", () => {
-  const w = contractPay(3_000_000);
+  const w = contractPay(3_000_000, false, "2026-12-31");
   assert.equal(w?.incomeTax, 90_000);
   assert.equal(w?.localTax, 9_000);
   assert.equal(w?.receive, 2_901_000);
@@ -25,6 +25,12 @@ test("받을 돈: 3.3%와 부가세", () => {
   assert.equal(v?.vat, 300_000);
   assert.equal(v?.receive, 3_300_000);
   assert.equal(contractPay(0), null);
+  // 소득세법 제129조①3호(법률 제22151호 부칙 제16조): 2027-01-01 이후 지급분 2% + 지방소득세 → 2.2%
+  const n = contractPay(3_000_000, false, "2027-01-01");
+  assert.equal(n?.incomeTax, 60_000);
+  assert.equal(n?.localTax, 6_000);
+  assert.equal(n?.receive, 2_934_000);
+  assert.ok(n?.note.includes("2.2%"));
 });
 
 test("지급 기한 60일 넘으면 알려요", () => {

@@ -80,8 +80,10 @@ export const RED_FLAGS                = [
 
                             
                  
-                                                           
+                                                                                   
                               
+                                             
+                        
                     
                    
               
@@ -105,20 +107,27 @@ const sentences = (text        ) => text.split(/(?<=[.。!?])\s+|\n+/).map((x) =
 const clip = (s        ) => (s.length > 80 ? `${s.slice(0, 80)}…` : s);
 const floor10 = (n        ) => Math.floor(n / 10) * 10;
 
-/** 계약 금액으로 받을 돈을 셈해요. 사업자가 아니면 3%+지방소득세 0.3%를 떼고, 일반과세자면 부가세 10%를 더해요. */
-export function contractPay(amount        , registered = false)                   {
+/** 사업소득 원천징수 세율: 2027-01-01 이후 지급분 2%, 그 전 3%(소득세법 제129조①3호, 법률 제22151호 부칙 제16조). 지방소득세 10%를 더하면 2.2%·3.3%. */
+export const BIZ_WITHHOLDING_2PCT_FROM = "2027-01-01";
+const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+export const bizWithholdingRate = (payDate         = kstToday()) => (payDate >= BIZ_WITHHOLDING_2PCT_FROM ? 0.02 : 0.03);
+
+/** 계약 금액으로 받을 돈을 셈해요. 사업자가 아니면 소득세 3%(2027-01-01 이후 지급분 2%)+지방소득세 10%를 떼고, 일반과세자면 부가세 10%를 더해요. payDate(YYYY-MM-DD)를 비우면 오늘(한국 시각) 지급으로 봐요. */
+export function contractPay(amount        , registered = false, payDate         )                   {
   const a = Math.floor(Number(amount));
   if (!Number.isFinite(a) || a <= 0) return null;
   if (registered) {
     const vat = floor10(a * 0.1);
-    return { amount: a, mode: "vat", incomeTax: 0, localTax: 0, vat, receive: a + vat, note: "일반과세자는 세금계산서를 발행하고 부가세 10%를 더해 받아요. 간이과세자는 다를 수 있어요." };
+    return { amount: a, mode: "vat", incomeTaxRate: 0, incomeTax: 0, localTax: 0, vat, receive: a + vat, note: "일반과세자는 세금계산서를 발행하고 부가세 10%를 더해 받아요. 간이과세자는 다를 수 있어요." };
   }
-  const incomeTax = floor10(a * 0.03);
+  const rate = bizWithholdingRate(payDate);
+  const incomeTax = floor10(a * rate);
   const localTax = floor10(incomeTax * 0.1);
-  return { amount: a, mode: "withholding", incomeTax, localTax, vat: 0, receive: a - incomeTax - localTax, note: "떼인 3.3%는 다음 해 5월 종합소득세 신고 때 정산돼요. 경비가 많으면 일부를 돌려받을 수 있어요." };
+  const label = rate === 0.02 ? "2.2%" : "3.3%";
+  return { amount: a, mode: "withholding", incomeTaxRate: rate, incomeTax, localTax, vat: 0, receive: a - incomeTax - localTax, note: `떼인 ${label}는 다음 해 5월 종합소득세 신고 때 정산돼요. 경비가 많으면 일부를 돌려받을 수 있어요.${rate === 0.02 ? " 2027년 1월 1일 이후 지급분부터 3.3%가 2.2%로 줄었어요(의료보건 용역·보험모집·방문판매 등은 3.3% 그대로)." : " 2027년 1월 1일 이후 지급분은 2.2%예요."}` };
 }
 
-export function checkContract(text        , ctx                  = {}, amount         )                      {
+export function checkContract(text        , ctx                  = {}, amount         , payDate         )                      {
   const body = (text ?? "").slice(0, 200_000);
   const lines = sentences(body);
   const items                      = CONTRACT_ITEMS.filter((it) => !it.when || ctx[it.when]).map((it) => {
@@ -141,7 +150,7 @@ export function checkContract(text        , ctx                  = {}, amount   
   if (!ctx.creative && /저작권|디자인|영상|원고|소스\s*코드|사진/.test(body)) notes.push("결과물에 저작권이 생기는 일로 보여요. '저작권이 생기는 결과물'을 눌러 권리·포트폴리오 항목도 점검해요.");
   notes.push("낱말이 있는지만 확인해요. 실제 조건이 나에게 맞는지는 직접 읽고, 고칠 부분은 상대와 합의해요.");
   const found = items.filter((i) => i.found).length;
-  return { required: items.length, found, missing: items.filter((i) => !i.found), items, flags, payWithinDays, pay: amount === undefined ? null : contractPay(amount, ctx.registered), notes };
+  return { required: items.length, found, missing: items.filter((i) => !i.found), items, flags, payWithinDays, pay: amount === undefined ? null : contractPay(amount, ctx.registered, payDate), notes };
 }
 
 export const SAMPLE_CONTRACT = `디자인 용역 계약서

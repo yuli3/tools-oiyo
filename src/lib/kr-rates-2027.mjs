@@ -44,10 +44,13 @@ export const KR_RATES_2027 = Object.freeze({
     }),
     unresolved: Object.freeze(["healthImplementingRule", "longTermCareImplementingRule", "employmentInsuranceImplementingRule", "healthBounds", "pensionBoundsFromJuly2027"]),
   }),
-  freelancerProposal: Object.freeze({
-    value: 0.022, unit: "ratio", legalStatus: "proposal", absenceState: null,
-    sourceUrl: "https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawSeq=87942&lawType=TYPE5",
-    checkedAt: "2026-11-01", effectiveFromIfEnacted: "2027-01-01",
-    scope: "qualifying personal-service business income; excludes year-end-settled business income and contracted foreign professional athletes",
+  // 소득세법 제129조①3호(법률 제22151호, 2026-12-22 공포, 2027-01-01 시행) 원문 확인 2026-12-25(law.go.kr lsiSeq 292829).
+  // 부칙 제16조: 2027-01-01 이후 지급분부터. 소득세 2% + 지방소득세 10% = 2.2%.
+  freelancerWithholding: Object.freeze({
+    value: 0.022, incomeTax: 0.02, previous: 0.033, unit: "ratio", legalStatus: "enacted", absenceState: null,
+    sourceUrl: "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292829&efYd=20270101",
+    basis: "소득세법 제129조 제1항 제3호, 법률 제22151호 부칙 제16조",
+    checkedAt: "2026-12-25", effectiveFrom: "2027-01-01", appliesTo: "payments on or after 2027-01-01",
+    scope: "business income subject to withholding (인적용역 등); exceptions keep 3%: medical/health services (가목), insurance solicitation, door-to-door sales and beverage contract delivery (나목); foreign professional athletes 20% (다목)",
   }),
 });

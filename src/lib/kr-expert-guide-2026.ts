@@ -826,9 +826,10 @@ const CORE_TOPICS: Topic[] = [
       if (Number.isFinite(n) && n > 0) {
         if (yes(a.registered)) f.push({ tone: "info", text: `세금계산서를 발행하고 부가세 10%를 더해 ${Math.floor(n * 1.1).toLocaleString("ko-KR")}원을 받아요(일반과세자).`, cite: "부가가치세법 제32조" });
         else {
-          const it = Math.floor((n * 0.03) / 10) * 10;
-          const lt = Math.floor((it * 0.1) / 10) * 10;
-          f.push({ tone: "info", text: `3.3%(${(it + lt).toLocaleString("ko-KR")}원)를 떼고 ${(n - it - lt).toLocaleString("ko-KR")}원을 받아요. 다음 해 5월 종합소득세 신고 때 정산해요.`, cite: "소득세법 제127조·제129조" });
+          // 2027-01-01 이후 지급분은 2%(소득세법 제129조①3호, 법률 제22151호 부칙 제16조). 지급일에 따라 둘 다 보여 줘요.
+          const cut = (rate: number) => { const it = Math.floor((n * rate) / 10) * 10; return it + Math.floor((it * 0.1) / 10) * 10; };
+          const w33 = cut(0.03), w22 = cut(0.02);
+          f.push({ tone: "info", text: `3.3%(${w33.toLocaleString("ko-KR")}원)를 떼고 ${(n - w33).toLocaleString("ko-KR")}원을 받아요. 2027년 1월 1일 이후 지급분은 2.2%(${w22.toLocaleString("ko-KR")}원)를 떼고 ${(n - w22).toLocaleString("ko-KR")}원이에요. 다음 해 5월 종합소득세 신고 때 정산해요.`, cite: "소득세법 제127조·제129조(법률 제22151호)" });
         }
       }
       if (yes(a.creative)) f.push({ tone: "warn", text: "'일체의 권리 양도'가 있으면 대가·넘어가는 시점(잔금 뒤)·포트폴리오 사용을 함께 적자고 해요. 2차적저작물 작성권은 따로 적어야 넘어가요.", cite: "저작권법 제45조②" });
