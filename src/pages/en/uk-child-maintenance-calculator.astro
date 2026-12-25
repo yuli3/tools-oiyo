@@ -1,0 +1,50 @@
+---
+// Child support batch 1, UK (2026-12-25). Engine: lib/world-child-support-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/UkChildMaintenance';
+const c = {
+  "introTitle": "How much child maintenance would be paid?",
+  "intro": "The Child Maintenance Service works from the paying parent's gross weekly income. Below £7 a week nothing is due; up to £100 (or on certain benefits) the flat rate is £7; from £100 to £200 a reduced rate applies; from £200 the basic rate is 12 %, 16 % or 19 % of income up to £800 for 1, 2 or 3+ children, and 9 %, 12 % or 15 % of income from £800 to £3,000. Other children living with the paying parent and shared overnight care lower the amount.",
+  "formulaTitle": "How the amount is worked out",
+  "formulas": [
+    {
+      "title": "Rates by gross weekly income",
+      "body": "Nil below £7; flat £7 from £7 to £100; reduced £7 + 17 % / 25 % / 31 % of income above £100 (less with other children); basic from £200."
+    },
+    {
+      "title": "Basic rate",
+      "body": "12 / 16 / 19 % up to £800, then 9 / 12 / 15 % up to £3,000; income is first cut by 11 / 14 / 16 % for 1 / 2 / 3+ other children living with the paying parent."
+    },
+    {
+      "title": "Shared care",
+      "body": "52–103 nights a year: one seventh off; 104–155: two sevenths; 156–174: three sevenths; 175 or more: half, then £7 a week less per child. Never below £7."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the paying parent's gross weekly income and the number of children.",
+    "In expert mode, add other children living with the paying parent and the nights a year the children stay over.",
+    "Read the weekly amount and what it comes to a month and a year."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Is this what the CMS will decide?",
+      "answer": "It follows the same rules, but the CMS uses HMRC figures for income and can apply variations."
+    },
+    {
+      "question": "Do we have to use the CMS?",
+      "answer": "No. Parents can make a family-based arrangement and use this as a guide."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only, not legal advice. Northern Ireland has its own service. Several receiving parents and variations are not computed."
+};
+const sources: [string, string][] = [["GOV.UK — How child maintenance is worked out", "https://www.gov.uk/how-child-maintenance-is-worked-out/how-maintenance-is-calculated"], ["legislation.gov.uk — Child Support Act 1991, Schedule 1", "https://www.legislation.gov.uk/ukpga/1991/48/schedule/1"], ["legislation.gov.uk — Child Support Maintenance Calculation Regulations 2012, regulation 43", "https://www.legislation.gov.uk/uksi/2012/2677/regulation/43"]];
+---
+<DebtReliefPage slug="uk-child-maintenance-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="legislation.gov.uk checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
