@@ -1,0 +1,50 @@
+---
+// Child support batch 3, Canada (Ontario) (2026-12-25). Engine: lib/world-child-support-ca-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/OnChildSupport';
+const c = {
+  "introTitle": "How much child support does the Ontario table give?",
+  "intro": "In Ontario, child support usually starts from the Federal Child Support Tables: a monthly amount set by the paying parent's yearly income and the number of children. The 2025 tables apply from 1 October 2025. Enter the income and the number of children to see the table amount.",
+  "formulaTitle": "How the table works",
+  "formulas": [
+    {
+      "title": "Up to $150,000",
+      "body": "Read the monthly amount on the line for the paying parent's income (simplified tables use $100 steps)."
+    },
+    {
+      "title": "Over $150,000",
+      "body": "1 child $1,327 plus 0.76 % of income over $150,000; 2 children $2,135 plus 1.22 %; 3 children $2,781 plus 1.54 %; 4 children $3,310 plus 1.86 %; 5 children $3,751 plus 2.14 %; 6 or more $4,123 plus 2.26 %."
+    },
+    {
+      "title": "Which table",
+      "body": "Use the table of the province or territory where the paying parent lives."
+    }
+  ],
+  "howToTitle": "How to use it",
+  "steps": [
+    "Enter the paying parent's yearly income.",
+    "Enter the number of children.",
+    "Read the monthly table amount."
+  ],
+  "faqTitle": "Common questions",
+  "faqs": [
+    {
+      "question": "Does this include daycare or other expenses?",
+      "answer": "No. Special or extraordinary expenses are shared separately in proportion to income."
+    },
+    {
+      "question": "What about shared parenting time?",
+      "answer": "When each parent has the children at least 40 % of the time, the amount is worked out differently. This page shows the basic table amount only."
+    },
+    {
+      "question": "Is my input stored?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information only. Only the official Federal Child Support Tables are legal; the simplified tables can differ slightly."
+};
+const sources: [string, string][] = [["Justice Canada — 2025 Simplified Tables: Ontario (1 to 4 children)", "https://justice.gc.ca/eng/fl-df/child-enfant/fcsg-lfpae/2025/pdf/ona.pdf"], ["Justice Canada — 2025 Simplified Tables: Ontario (5 or more children)", "https://justice.gc.ca/eng/fl-df/child-enfant/fcsg-lfpae/2025/pdf/onb.pdf"], ["Justice Canada — 2025 update to the Federal Child Support Tables", "https://canada.justice.gc.ca/eng/fl-df/child-enfant/ft-tf.html"]];
+---
+<DebtReliefPage slug="ontario-child-support-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="Justice Canada checked 2026-12-25">
+  <T client:load />
+</DebtReliefPage>
