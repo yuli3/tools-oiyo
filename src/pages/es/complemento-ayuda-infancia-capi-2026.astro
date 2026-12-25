@@ -1,0 +1,46 @@
+---
+// Child benefits, bundle D (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "¿Cuánto da el complemento de ayuda para la infancia?",
+  "intro": "El CAPI es una ayuda mensual por cada hijo menor de 18 años para hogares con ingresos bajos o medios, aunque no cobren el ingreso mínimo vital. En 2026 son 115 € al mes por hijo menor de 3 años, 80,50 € de 3 a 6 y 57,50 € de 6 a 18.",
+  "formulaTitle": "Reglas usadas",
+  "formulas": [
+    {
+      "title": "Importe",
+      "body": "115 € / 80,50 € / 57,50 € al mes por hijo según la edad (2026)."
+    },
+    {
+      "title": "Ingresos",
+      "body": "Por debajo del límite mensual «solo CAPI» de su tipo de hogar, por ejemplo 3.521,28 € con dos adultos y un hijo."
+    },
+    {
+      "title": "Patrimonio",
+      "body": "Patrimonio neto sin la vivienda habitual por debajo del límite del hogar (no se comprueba aquí)."
+    }
+  ],
+  "howToTitle": "Cómo usarlo",
+  "steps": [
+    "Indique cuántos hijos tiene en cada tramo de edad.",
+    "Marque si hay dos adultos.",
+    "Indique los ingresos mensuales del hogar."
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Hace falta cobrar el ingreso mínimo vital?",
+      "answer": "No. Hogares con ingresos por encima del IMV pero por debajo del límite del CAPI pueden pedir solo el complemento."
+    },
+    {
+      "question": "¿Dónde se pide?",
+      "answer": "En la sede electrónica de la Seguridad Social, como el ingreso mínimo vital."
+    }
+  ],
+  "disclaimer": "Información general, no es una resolución de la Seguridad Social."
+};
+const sources: [string, string][] = [["Ministerio de Inclusión — Qué es el Complemento de Ayuda para la Infancia (CAPI)", "https://www.inclusion.gob.es/en/web/inclusion/que-es-el-capi"], ["BOE — Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital", "https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007"]];
+---
+<DebtReliefPage slug="complemento-ayuda-infancia-capi-2026" c={c} sources={sources} sourcesTitle="Fuentes" checked="Ministerio de Inclusión revisado el 2026-12-25">
+  <T client:load country="es" />
+</DebtReliefPage>

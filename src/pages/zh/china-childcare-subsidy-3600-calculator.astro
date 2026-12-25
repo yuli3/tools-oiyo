@@ -1,0 +1,45 @@
+---
+// Child benefits, bundle D (2026-12-25). Engine: lib/world-child-benefit-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import T from '../../components/tools/family/ChildBenefit';
+const c = {
+  "introTitle": "国家育儿补贴能领多少？",
+  "intro": "从2025年1月1日起，3周岁以下婴幼儿每孩每年可领3,600元，一孩、二孩、三孩都一样，直至年满3周岁。2025年1月1日前出生、不满3周岁的孩子也能领，按月数折算。",
+  "formulaTitle": "使用的规则",
+  "formulas": [
+    {
+      "title": "金额",
+      "body": "每孩每年3,600元，一孩、二孩、三孩相同。"
+    },
+    {
+      "title": "年龄",
+      "body": "从出生到年满3周岁。"
+    },
+    {
+      "title": "2025年前出生",
+      "body": "2025年1月1日前出生、不满3周岁的，按剩余月数折算。"
+    }
+  ],
+  "howToTitle": "使用方法",
+  "steps": [
+    "输入孩子的出生日期。",
+    "查看可领月数和合计金额。"
+  ],
+  "faqTitle": "常见问题",
+  "faqs": [
+    {
+      "question": "什么时候能领？",
+      "answer": "申领时间和渠道以当地公布为准。"
+    },
+    {
+      "question": "和个税专项附加扣除冲突吗？",
+      "answer": "这是另外的政策，此处不计算个税扣除。"
+    }
+  ],
+  "disclaimer": "一般信息，以当地申领规定为准。"
+};
+const sources: [string, string][] = [["中国政府网 — 育儿补贴制度实施方案解读（2025年7月）", "https://www.gov.cn/zhengce/202507/content_7034139.htm"]];
+---
+<DebtReliefPage slug="china-childcare-subsidy-3600-calculator" c={c} sources={sources} sourcesTitle="资料来源" checked="中国政府网 2026-12-25 核对">
+  <T client:load country="cn" />
+</DebtReliefPage>
