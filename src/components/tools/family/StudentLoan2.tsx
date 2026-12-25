@@ -1,18 +1,18 @@
 // Student loans batch 2: China 国家助学贷款, Taiwan 就學貸款, Canada Student Loans. Logic: lib/world-student-loan-2-2026.ts
 import { useState } from "react";
-import { STUDENT_LOAN2_AS_OF, caStudentLoan, cnStudentAidLoan, frStudentLoan, twStudentLoan, type FrDeferral } from "../../../lib/world-student-loan-2-2026";
+import { STUDENT_LOAN2_AS_OF, caStudentLoan, cnStudentAidLoan, frStudentLoan, sgTuitionFeeLoan, twStudentLoan, type FrDeferral } from "../../../lib/world-student-loan-2-2026";
 import LaborResult from "../labor/LaborResult";
 import ChoiceChips from "../payroll/ChoiceChips";
 import NumberField from "../payroll/NumberField";
 import CurveShell, { TW_VIZ_TEXT } from "../viz/CurveShell";
 import { track } from "../viz/track";
 
-type Country = "cn" | "tw" | "ca" | "fr";
+type Country = "cn" | "tw" | "ca" | "fr" | "sg";
 type YN = "y" | "n";
-const TOOL: Record<Country, string> = { cn: "china-national-student-loan-repayment-calculator", tw: "taiwan-student-loan-repayment-calculator", ca: "canada-student-loan-repayment-calculator", fr: "pret-etudiant-garanti-etat-calcul" };
+const TOOL: Record<Country, string> = { cn: "china-national-student-loan-repayment-calculator", tw: "taiwan-student-loan-repayment-calculator", ca: "canada-student-loan-repayment-calculator", fr: "pret-etudiant-garanti-etat-calcul", sg: "singapore-moe-tuition-fee-loan-calculator" };
 
 export default function StudentLoan2({ country }: { country: Country }) {
-  const [x, setX] = useState({ perYear: 20_000, study: 4, lpr: 3.5, grad: "n" as YN, total: 400_000, semesters: 8, income: 45_000, children: 0, bal: 24_000, hh: 55_000, years: 10, frAmount: 15_000, frRate: 3, frYears: 5, frDef: "total" as FrDeferral, frDefMonths: 36 });
+  const [x, setX] = useState({ perYear: 20_000, study: 4, lpr: 3.5, grad: "n" as YN, total: 400_000, semesters: 8, income: 45_000, children: 0, bal: 24_000, hh: 55_000, years: 10, frAmount: 15_000, frRate: 3, frYears: 5, frDef: "total" as FrDeferral, frDefMonths: 36, sgFee: 8_250, sgStudy: 4, sgSora: 2.0, sgYears: 10 });
   const upd = (p: Partial<typeof x>) => { setX({ ...x, ...p }); track("tool_calculate", { tool_id: TOOL[country] }, true); };
 
   if (country === "cn") {
@@ -29,6 +29,31 @@ export default function StudentLoan2({ country }: { country: Country }) {
             <NumberField label="5年期LPR（%，签合同时公布值）" value={x.lpr} onChange={(v) => upd({ lpr: v })} step={0.05} />
             {mode === "expert" && <ChoiceChips<YN> legend="学历" value={x.grad} options={[{ value: "n", label: "本专科" }, { value: "y", label: "研究生" }]} onChange={(v) => upd({ grad: v })} />}
             <LaborResult mode={mode} headline={`共借 ${r.principal.toLocaleString("zh-CN")} 元 · 宽限期后月供约 ${r.monthly.toLocaleString("zh-CN")} 元`} items={r.items} dates={[]} datesTitle="" note={`依教育部等通知和生源地信用助学贷款政策整理的一般信息，不是金融建议。更新 ${STUDENT_LOAN2_AS_OF}。输入内容不会离开您的浏览器。`} />
+          </>
+        )}
+      </CurveShell>
+    );
+  }
+
+  if (country === "sg") {
+    const base = { studyYears: x.sgStudy, sora3mPct: x.sgSora, years: x.sgYears };
+    const r = sgTuitionFeeLoan({ ...base, yearlySubsidisedFee: x.sgFee });
+    const sgd = (n: number) => `S$${Math.round(n).toLocaleString("en-SG")}`;
+    return (
+      <CurveShell toolId={TOOL.sg} lang="en" currency="SGD"
+        curve={{ title: "Yearly subsidised fee and monthly repayment", caption: "Base loan 90% of fees, repaid after graduation.", xLabel: "Subsidised fee a year", yLabel: "Monthly repayment", min: 2_000, max: 40_000, step: 250, current: x.sgFee, f: (v) => sgTuitionFeeLoan({ ...base, yearlySubsidisedFee: v }).monthly, formatX: sgd, formatY: sgd, onPick: (v) => upd({ sgFee: v }) }}
+      >
+        {(mode) => (
+          <>
+            <NumberField label="Subsidised tuition fee a year (S$)" value={x.sgFee} onChange={(v) => upd({ sgFee: v })} step={250} />
+            <NumberField label="Years of study" value={x.sgStudy} onChange={(v) => upd({ sgStudy: v })} step={1} />
+            {mode === "expert" && (
+              <>
+                <NumberField label="3-month compounded SORA (%)" value={x.sgSora} onChange={(v) => upd({ sgSora: v })} step={0.05} />
+                <NumberField label="Years to repay (max 10)" value={x.sgYears} onChange={(v) => upd({ sgYears: v })} step={1} />
+              </>
+            )}
+            <LaborResult mode={mode} headline={`About ${sgd(r.monthly)} a month for ${r.years} years`} items={r.items} dates={[]} datesTitle="" note={`General information from MOE, not financial advice. Updated ${STUDENT_LOAN2_AS_OF}. Your input stays in your browser.`} />
           </>
         )}
       </CurveShell>

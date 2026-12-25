@@ -123,7 +123,31 @@ export function frStudentLoan(x: { amount: number; ratePct: number; years: numbe
   return { asOf: STUDENT_LOAN2_AS_OF, amount, interestDuringStudies, principalAtStart: r0(principalAtStart), months, monthly, totalCost: Math.max(0, totalCost), items };
 }
 
+
+// ── Singapore: MOE Tuition Fee Loan ───────────────────────────────
+// moe.gov.sg "Tuition Fee Loan" (last updated 29 Jul 2026): up to 90 % of subsidised tuition fees (base provision, by citizenship);
+// interest-free while studying, interest from graduation at 3-month compounded SORA + 1.5 percentage points, revised half-yearly;
+// repay within 10 years by lump sum, partial payment or monthly instalments.
+export const SG_TFL = { share: 0.9, spreadPct: 1.5, maxYears: 10 } as const;
+export function sgTuitionFeeLoan(x: { yearlySubsidisedFee: number; studyYears: number; sora3mPct: number; years?: number }) {
+  const fee = money(x.yearlySubsidisedFee);
+  const study = Math.max(1, Math.min(6, Math.round(Number(x.studyYears) || 4)));
+  const principal = r0(fee * SG_TFL.share * study);
+  const ratePct = money(x.sora3mPct) + SG_TFL.spreadPct;
+  const years = Math.max(1, Math.min(SG_TFL.maxYears, Math.round(Number(x.years) || SG_TFL.maxYears)));
+  const monthly = r0(annuity(principal, ratePct / 100, years * 12));
+  const totalInterest = Math.max(0, r0(monthly * years * 12 - principal));
+  const items: LItem[] = [
+    { tone: "info", text: `Base loan up to 90% of subsidised fees: about S$${principal.toLocaleString("en-SG")} over ${study} years.`, cite: "MOE — Tuition Fee Loan" },
+    { tone: "good", text: "No interest while you study. Interest starts when you graduate or leave.", cite: "MOE — Tuition Fee Loan" },
+    { tone: "info", text: `Rate after graduation = 3-month SORA + 1.5 points = ${ratePct.toFixed(2)}% (revised every six months). Over ${years} years that is about S$${monthly.toLocaleString("en-SG")} a month, S$${totalInterest.toLocaleString("en-SG")} interest in total.`, cite: "MOE — Tuition Fee Loan" },
+    { tone: "warn", text: "Repay within 10 years. The means-tested provision for the rest of the fees, the MOE Study Loan and CPF Education Scheme are not included.", cite: "MOE — Tuition Fee Loan" },
+  ];
+  return { asOf: STUDENT_LOAN2_AS_OF, principal, ratePct, years, monthly, totalInterest, items };
+}
+
 export const STUDENT_LOAN2_SOURCES = {
+  sg: ["https://www.moe.gov.sg/financial-matters/government-loan-schemes/tuition-fee-loan"],
   fr: ["https://www.service-public.gouv.fr/particuliers/vosdroits/F986"],
   cn: ["https://www.news.cn/politics/20260721/7e9c46cfccc040eda2da39e3c73df08c/c.html", "https://osa.sustech.edu.cn/uploads/files/2026/07/08155930_59750.pdf", "https://szeb.sz.gov.cn/attachment/1/1719/1719615/12821913.docx"],
   tw: ["https://www.edu.tw/helpdreams/cp.aspx?n=D862A99E08414877"],

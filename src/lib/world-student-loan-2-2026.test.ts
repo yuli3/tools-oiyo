@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { annuity, caStudentLoan, cnStudentAidLoan, frStudentLoan, twStudentLoan } from "./world-student-loan-2-2026.ts";
+import { annuity, caStudentLoan, cnStudentAidLoan, frStudentLoan, sgTuitionFeeLoan, twStudentLoan } from "./world-student-loan-2-2026.ts";
 
 test("annuity basics", () => {
   assert.equal(Math.round(annuity(1200, 0, 12)), 100);
@@ -38,4 +38,11 @@ test("FR: cap 20,000, deferral options", () => {
   assert.equal(p.interestDuringStudies, 30);
   const t = frStudentLoan({ amount: 12_000, ratePct: 3, years: 5, deferral: "total", deferralMonths: 24 });
   assert.ok(t.principalAtStart > 12_700 && t.principalAtStart < 12_800);
+});
+test("SG: 90% of fees, SORA + 1.5, max 10 years", () => {
+  const r = sgTuitionFeeLoan({ yearlySubsidisedFee: 10_000, studyYears: 4, sora3mPct: 0, years: 20 });
+  assert.equal(r.principal, 36_000);
+  assert.equal(r.ratePct, 1.5);
+  assert.equal(r.years, 10);
+  assert.ok(r.monthly >= 320 && r.monthly <= 326);
 });
