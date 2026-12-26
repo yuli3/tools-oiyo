@@ -13,6 +13,7 @@ import { krQuitPlan } from "./new-calc-5-2026.ts";
 import { KR_RATES_2026, regionalHealthPremium2026, employeeInsurance2026 } from "./kr-rates-2026.mjs";
 import { autoTax } from "./kr-auto-tax.ts";
 import { carBond2026 } from "./car-bond-2026.mjs";
+import { krMinWage } from "./kr-min-wage.ts";
 
 export const LIFE_ROI_AS_OF = "2026-12-26";
 
@@ -252,7 +253,7 @@ export function sideHustleRoi(x: SideHustleInput) {
   const hourly = hours > 0 ? net / hours : 0;
   return {
     revenue, expense, businessIncome, extraTax, withheld, mayBalance, healthYear, net: won(net), hours, hourly: won(hourly),
-    minimumWage: KR_RATES_2026.minimumWage,
+    minimumWage: krMinWage().hourly, // 2026-12-26: 올해(기기 날짜) 최저임금과 비교
     marginalRate: businessIncome > 0 ? extraTax / businessIncome : 0,
     rows: [
       { label: "경비", value: expense },
