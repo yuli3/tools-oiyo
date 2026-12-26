@@ -1,0 +1,33 @@
+---
+// 월세 이사 한 장 (2026-12-25, 「잘 되는 도구 엮기」 첫 흐름 견본). 계산: lib/kr-rent-move-flow-2026.ts
+// 한 번 넣은 보증금·월세·연봉이 중개보수 → 월세 세액공제 → 청년월세 지원으로 이어지고, 할 일 기한까지 한 장에 보여 줘요.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import RentMoveFlow from "../../components/tools/home/RentMoveFlow";
+import { RENT_MOVE_AS_OF } from "../../lib/kr-rent-move-flow-2026";
+
+const title = "월세 이사 한 장 — 중개보수·월세 세액공제·청년월세 지원을 한 번에";
+const description = "보증금·월세·연봉을 한 번만 넣으면 중개보수 상한, 월세 세액공제(17%·15%), 청년월세 지원(월 20만 원, 최대 24개월)을 이어서 계산하고, 첫 1년 실제 부담과 임대차 신고·전입신고 기한을 한 장에 보여 줘요.";
+const ko = {
+  introTitle: "같은 숫자를 세 번 넣지 않아요",
+  intro: "월세 집을 구하면 중개보수, 연말정산 월세 세액공제, 청년월세 지원을 따로 찾아봐야 했어요. 셋 다 보증금·월세·연봉으로 정해지니, 여기서는 한 번 넣은 값을 세 계산에 그대로 넘겨요. 결과는 이사할 때 한 번 드는 돈, 매달 실제로 나가는 돈, 첫 1년 합계로 묶어요.",
+  howToTitle: "사용 방법",
+  steps: ["보증금·월세·연봉·나이를 넣어요.", "월세 세액공제 요건(무주택 세대주, 85㎡ 이하 등)을 직접 확인해 표시해요.", "만 34세 이하면 청년월세 칸도 채워요. 할 일과 기한을 확인해요."],
+  highlightsTitle: "이어지는 계산",
+  highlights: [
+    { title: "중개보수", body: "보증금 + 월세 × 100(5천만 원 미만이면 × 70)으로 거래금액을 정하고 법정 상한 요율을 곱해요." },
+    { title: "월세 세액공제", body: "총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 월세 연 1,000만 원 한도." },
+    { title: "청년월세 지원", body: "만 19~34세, 보증금 5천만·월세 60만 원 이하 등. 월 최대 20만 원, 최대 24개월." },
+    { title: "기한", body: "임대차 신고 30일, 전입신고 14일, 다음 해 1월 연말정산." },
+  ],
+  disclaimer: `일반 정보예요. 중개보수는 법정 상한이고, 세액공제는 낸 세금을 넘지 못하고, 청년월세는 지자체 심사로 정해져요. 기준일 ${RENT_MOVE_AS_OF}.`,
+};
+const faqs = [
+  { q: "월세 세액공제와 청년월세 지원을 같이 받을 수 있나요?", a: "청년월세 지원은 지자체의 다른 월세 지원과 겹쳐 받을 수 없어요. 세액공제와 함께 받을 수 있는지는 신청할 때 주민센터나 복지로에서 확인하세요." },
+  { q: "중개보수는 꼭 이만큼 내야 하나요?", a: "아니요. 계산값은 법정 상한이고 실제 금액은 중개사와 협의해요(공인중개사법 시행규칙 제20조)." },
+  { q: "임대차 신고는 누가 하나요?", a: "임대인과 임차인 모두의 의무이고, 한쪽이 계약서를 내면 같이 한 것으로 봐요. 신고하면 확정일자도 같이 받아져요." },
+];
+---
+<KrFinancePage slug="monthly-rent-move-flow" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <RentMoveFlow client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 공인중개사법 시행규칙 제20조 별표1, 조세특례제한법 제95조의2, 국토교통부 청년월세 지원 2026, 부동산 거래신고 등에 관한 법률 제6조의2·시행령 제4조의3, 주민등록법 제16조. <a class="underline" href="/ko/brokerage-calculator/">중개보수 계산기</a> · <a class="underline" href="/ko/monthly-rent-tax-credit-calculator/">월세 세액공제</a> · <a class="underline" href="/ko/youth-monthly-rent-support-checker/">청년월세 지원</a> · <a class="underline" href="/ko/jeonse-monthly-converter/">전월세 전환</a></p>
+</KrFinancePage>
