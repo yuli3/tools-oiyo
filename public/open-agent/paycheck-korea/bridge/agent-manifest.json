@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "paycheck_korea"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

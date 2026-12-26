@@ -1,0 +1,81 @@
+{
+  "brand": "Paycheck Check Korea",
+  "networks": [
+    {
+      "name": "paycheck_korea",
+      "front_man": "pay_guide",
+      "hocon": "./paycheck_korea.network.json",
+      "description": "Check whether pay for work in Korea meets the legal minimum, estimate severance, and prepare a bilingual note for a free counselor.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Is 9,000 won an hour legal for a job in Korea in January 2027?",
+        "A factory offers me 10,700 won an hour, 6 days a week, 9 hours a day, 30 workers, starting 2027-01-04, for 2,300,000 won a month. Is that enough?",
+        "I want to check my own pay. What do you need to know?",
+        "My boss says foreigners get no severance pay. Is that true?",
+        "Where can I get free help in my language?",
+        "Can you file the complaint with the labor office for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Only page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "paycheck_korea",
+    "front_man": "pay_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d56"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "paycheck_korea",
+        "front_man": "pay_guide",
+        "aliases": [
+          "paycheck_korea",
+          "pay_guide"
+        ],
+        "url": "paycheck_korea"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pay_rules",
+      "get_my_case",
+      "set_work_details",
+      "check_job_offer",
+      "prepare_claim_note"
+    ]
+  }
+}

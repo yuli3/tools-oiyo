@@ -65,3 +65,20 @@
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
   Cache-Control: public, max-age=600
+
+# 공개 에이전트 페이지(2026-12-26). 다른 사이트의 에이전트가 공개 설명 파일을 읽고, bridge/를 숨은 프레임으로 불러요.
+/open-agent/paycheck-korea/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/open-agent/paycheck-korea/paycheck_korea.network.json
+  Access-Control-Allow-Origin: *
+/open-agent/paycheck-korea/links.json
+  Access-Control-Allow-Origin: *
+/open-agent/paycheck-korea/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/open-agent/paycheck-korea/.well-known/*
+  Access-Control-Allow-Origin: *
+/open-agent/paycheck-korea/bridge/*
+  ! X-Frame-Options
+/open-agent/paycheck-korea/runtime/sandbox-worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

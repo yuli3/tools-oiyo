@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "paycheck_korea",
+      "front_man": "pay_guide",
+      "aliases": [
+        "paycheck_korea",
+        "pay_guide"
+      ],
+      "url": "paycheck_korea"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
