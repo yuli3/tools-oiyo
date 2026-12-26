@@ -1,6 +1,7 @@
 // AI 회사 설계도 그림 3종 (2026-12-22). 세운: "설명은 비주얼라이즈 된 자료를 적극 활용. 텍스트보다 도표·차트가 이해하기 쉬우니까."
-// 표 연결 지도, 대시보드 시안(예시 숫자·주별 막대), AI 직원 조직도와 승인선. 공용 틀 viz/ChartFrame(제목·표로 보기)을 써요.
-import type { Kpi, Role, Table } from "../../../lib/company-blueprint";
+// 표 연결 지도, 대시보드 시안(질문 순서 배치·그래프 이름·이번 주 할 일, 예시 값), AI 직원 조직도와 승인선. 공용 틀 viz/ChartFrame(제목·표로 보기)을 써요.
+import { useState, type ReactNode } from "react";
+import { CHART_KINDS, ZONES, ZONE_ORDER, type Chart, type Kpi, type Role, type Table, type Zone } from "../../../lib/company-blueprint";
 import ChartFrame from "../viz/ChartFrame";
 import { useWidth } from "../viz/useWidth";
 
@@ -69,14 +70,177 @@ const EXAMPLE: Record<string, string> = {
   approvals: "3건",
 };
 const WEEKS = [92, 101, 88, 110, 97, 105, 118, 99, 112, 121, 108, 128];
+const LAST_YEAR = [88, 95, 93, 99, 101, 98, 104, 103, 100, 109, 112, 115];
+const RANK = [{ name: "매장", a: 520, b: 480 }, { name: "배달앱", a: 410, b: 530 }, { name: "온라인", a: 180, b: 160 }];
+const STEPS = [{ label: "지난달 남은 돈", v: 210, total: true }, { label: "매출 늘어남", v: 64 }, { label: "재료비 늘어남", v: -28 }, { label: "광고비 줄어듦", v: 12 }, { label: "이번 달 남은 돈", v: 258, total: true }];
+const MARGINS = [{ name: "칼국수", v: 42 }, { name: "만두", v: 35 }, { name: "비빔국수", v: 24 }, { name: "콩국수", v: 18 }];
+const HEAT_DAYS = "월화수목금토일";
+const HEAT_TIMES = ["11시", "13시", "18시", "20시"];
+const HEAT = [[1, 2, 1, 0], [1, 2, 1, 1], [1, 2, 2, 1], [1, 3, 2, 1], [2, 3, 4, 3], [3, 4, 4, 3], [3, 3, 2, 1]];
+const HEAT_CLASS = ["bg-muted", "bg-primary/15", "bg-primary/35", "bg-primary/60", "bg-primary"];
 
-/** 대시보드 시안: 오늘 볼 숫자 칸과 주별 매출 막대(예시 값). */
-export function DashboardMock({ kpis, hasSales }: { kpis: Kpi[]; hasSales: boolean }) {
-  const max = Math.max(...WEEKS);
-  const table = [["칸", "예시 값", "계산"], ...kpis.map((k) => [k.label, EXAMPLE[k.id] ?? "", k.plain])];
+function ZoneHead({ zone, first }: { zone: Zone; first?: boolean }) {
+  return <p className={"text-xs font-semibold text-muted-foreground " + (first ? "" : "mt-5 border-t border-border pt-3")}>{ZONES[zone].place} · {ZONES[zone].question}</p>;
+}
+
+function ChartTitle({ c }: { c: Chart }) {
   return (
-    <ChartFrame title="매일 볼 숫자" caption="예시 숫자예요." table={table}>
-      <ul className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">
+    <div className="mt-3">
+      <p className="text-sm font-semibold text-foreground">{c.label} <span className="font-normal text-muted-foreground">· {CHART_KINDS[c.kind].name}</span></p>
+    </div>
+  );
+}
+
+function ChartAct({ c }: { c: Chart }) {
+  return <p className="mt-1 text-xs text-muted-foreground">그래서 할 일: {c.act}</p>;
+}
+
+// 작은 그래프: 글자는 HTML 줄로, 막대·선만 SVG(가로 0~100, 늘려 그리기)로 그려요. 화면 폭이 바뀌어도 글자 크기가 그대로예요.
+// 인라인 스타일·임의 값 클래스 없이 길이를 SVG 숫자로 줘요(shadcn lint).
+function Track({ children, h = "h-3" }: { children: ReactNode; h?: string }) {
+  return <svg viewBox="0 0 100 10" preserveAspectRatio="none" className={"block min-w-0 flex-1 " + h} focusable="false">{children}</svg>;
+}
+
+function Rows({ rows }: { rows: { label: string; strong?: boolean; bar: ReactNode; value: string }[] }) {
+  return (
+    <ul className="mt-2 space-y-1.5">
+      {rows.map((r) => (
+        <li key={r.label} className="flex items-center gap-2 text-xs">
+          <span className={"w-24 shrink-0 " + (r.strong ? "font-semibold text-foreground" : "text-muted-foreground")}>{r.label}</span>
+          <Track>{r.bar}</Track>
+          <span className="w-12 shrink-0 text-right tabular-nums text-foreground">{r.value}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const FLOW_IN = [{ name: "매장", v: 480 }, { name: "배달앱", v: 530 }, { name: "온라인", v: 160 }];
+const FLOW_OUT = [{ name: "재료비", v: 420, top: true }, { name: "임차료", v: 220 }, { name: "인건비", v: 270 }, { name: "남은 돈", v: 260 }];
+
+function MiniChart({ c }: { c: Chart }) {
+  if (c.kind === "target-bar") {
+    const now = 1840, goal = 2200, max = 2400;
+    const x = (v: number) => (v / max) * 100;
+    return (
+      <div className="mt-2">
+        <div className="flex"><Track h="h-6"><rect x="0" y="0" width="100" height="10" className="fill-muted" /><rect x="0" y="0" width={x(now)} height="10" className="fill-primary motion-svg-bar" /><rect x={x(goal) - 0.4} y="0" width="0.8" height="10" className="fill-foreground" /></Track></div>
+        <div className="mt-1 flex flex-wrap justify-between gap-x-3 text-xs tabular-nums text-muted-foreground"><span>지금 {now.toLocaleString("ko-KR")}만 원</span><span>세로선 = 목표 {goal.toLocaleString("ko-KR")}만 원 · 남은 9일, 하루 40만 원 더</span></div>
+      </div>
+    );
+  }
+  if (c.kind === "overlap-bar") {
+    const max = Math.max(...WEEKS, ...LAST_YEAR);
+    return (
+      <div className="mt-2">
+        <svg viewBox="0 0 120 40" preserveAspectRatio="none" className="block h-24 w-full" focusable="false">
+          {WEEKS.map((v, i) => (
+            <g key={i}>
+              <rect x={i * 10 + 1} y={40 - (LAST_YEAR[i] / max) * 38} width="8" height={(LAST_YEAR[i] / max) * 38} rx="0.8" className="fill-muted" />
+              <rect x={i * 10 + 2.5} y={40 - (v / max) * 38} width="5" height={(v / max) * 38} rx="0.8" className={i === WEEKS.length - 1 ? "fill-primary" : "fill-muted-foreground/50"} />
+            </g>
+          ))}
+        </svg>
+        <div className="flex justify-between text-xs text-muted-foreground"><span>12주 전</span><span>옅은 막대 = 작년 같은 주</span><span>이번 주</span></div>
+      </div>
+    );
+  }
+  if (c.kind === "slope") {
+    const a = [...RANK].sort((p, q) => q.a - p.a);
+    const b = [...RANK].sort((p, q) => q.b - p.b);
+    const y = (i: number) => 1 + i * 4;
+    const moved = (n: string) => a.findIndex((r) => r.name === n) !== b.findIndex((r) => r.name === n);
+    const col = (list: typeof RANK, side: "a" | "b") => (
+      <ol className="flex w-20 shrink-0 flex-col justify-between text-xs">
+        {list.map((r, i) => <li key={r.name} className={(side === "a" ? "text-right " : "") + (moved(r.name) && side === "b" ? "font-semibold text-primary" : "text-muted-foreground")}>{side === "b" ? `${i + 1}위 ${r.name}` : `${r.name} ${i + 1}위`}</li>)}
+      </ol>
+    );
+    return (
+      <div className="mt-2">
+        <div className="flex justify-between text-xs text-muted-foreground"><span>지난달</span><span>이번 달</span></div>
+        <div className="mt-1 flex h-16 gap-2">
+          {col(a, "a")}
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-16 min-w-0 flex-1" focusable="false">
+            {RANK.map((r) => <line key={r.name} x1="0" y1={y(a.indexOf(r))} x2="100" y2={y(b.indexOf(r))} vectorEffect="non-scaling-stroke" strokeWidth={moved(r.name) ? 2.5 : 1.2} className={moved(r.name) ? "stroke-primary" : "stroke-muted-foreground/50"} />)}
+          </svg>
+          {col(b, "b")}
+        </div>
+      </div>
+    );
+  }
+  if (c.kind === "sankey") {
+    const total = FLOW_IN.reduce((t, r) => t + r.v, 0);
+    const gap = 0.6;
+    const stack = (list: { v: number }[]) => { let at = 0; return list.map((r) => { const h = (r.v / total) * (10 - gap * (list.length - 1)); const y0 = at; at += h + gap; return { y0, h }; }); };
+    const L = stack(FLOW_IN), R = stack(FLOW_OUT);
+    // 들어온 돈 전체를 한 줄기로 모았다가 나가는 곳으로 나눠요(시안). 가장 굵은 지출만 강조 색.
+    return (
+      <div className="mt-2 flex h-28 gap-2 text-xs">
+        <ul className="flex w-16 shrink-0 flex-col justify-around text-right text-muted-foreground">{FLOW_IN.map((r) => <li key={r.name}>{r.name}</li>)}</ul>
+        <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-28 min-w-0 flex-1" focusable="false">
+          {L.map((l, i) => <rect key={"l" + i} x="0" y={l.y0} width="2" height={l.h} className="fill-muted-foreground/60" />)}
+          {R.map((r, i) => {
+            const src = (FLOW_OUT[i].v / total) * 10;
+            let acc = 0; for (let k = 0; k < i; k++) acc += (FLOW_OUT[k].v / total) * 10;
+            return <path key={"p" + i} d={`M2 ${acc} C50 ${acc} 50 ${r.y0} 98 ${r.y0} L98 ${r.y0 + r.h} C50 ${r.y0 + r.h} 50 ${acc + src} 2 ${acc + src} Z`} className={FLOW_OUT[i].top ? "fill-primary/70" : "fill-muted-foreground/25"} />;
+          })}
+          {R.map((r, i) => <rect key={"r" + i} x="98" y={r.y0} width="2" height={r.h} className={FLOW_OUT[i].top ? "fill-primary" : "fill-muted-foreground/60"} />)}
+        </svg>
+        <ul className="flex w-16 shrink-0 flex-col justify-around">{FLOW_OUT.map((r) => <li key={r.name} className={r.top ? "font-semibold text-primary" : "text-muted-foreground"}>{r.name}</li>)}</ul>
+      </div>
+    );
+  }
+  if (c.kind === "waterfall") {
+    const max = 300;
+    let run = 0;
+    return (
+      <Rows rows={STEPS.map((st) => {
+        const from = st.total ? 0 : Math.min(run, run + st.v);
+        if (st.total) run = st.v; else run += st.v;
+        return { label: st.label, strong: st.total, value: `${st.total ? "" : st.v > 0 ? "+" : "−"}${Math.abs(st.v)}만`, bar: <rect x={(from / max) * 100} y="0" width={(Math.abs(st.v) / max) * 100} height="10" rx="1" className={st.total ? "fill-primary" : st.v > 0 ? "fill-muted-foreground/60" : "fill-muted-foreground/25"} /> };
+      })} />
+    );
+  }
+  if (c.kind === "heatmap") {
+    return (
+      <div className="mt-2 grid grid-cols-8 gap-1 text-xs">
+        <span />
+        {[...HEAT_DAYS].map((d) => <span key={d} className="text-center text-muted-foreground">{d}</span>)}
+        {HEAT_TIMES.map((t, ti) => (
+          <div key={t} className="contents">
+            <span className="text-muted-foreground">{t}</span>
+            {HEAT.map((col, di) => <span key={di} className={"h-6 rounded-sm " + HEAT_CLASS[col[ti]]} />)}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (c.kind === "diverging-bar") {
+    const base = 30, span = 15;
+    return (
+      <Rows rows={MARGINS.map((m) => {
+        const d = m.v - base;
+        const len = (Math.min(Math.abs(d), span) / span) * 50;
+        return { label: m.name, value: `${m.v}%`, bar: <><rect x={d < 0 ? 50 - len : 50} y="1" width={len} height="8" rx="1" className={d < 0 ? "fill-primary" : "fill-muted-foreground/40"} /><rect x="49.7" y="0" width="0.6" height="10" className="fill-foreground" /></> };
+      })} />
+    );
+  }
+  return null;
+}
+
+/** 대시보드 시안: 질문 순서(목표 → 언제 바뀌었나 → 돈 흐름 → 몰리는 곳)로 놓은 숫자 칸·그래프와 이번 주 할 일(예시 값). */
+export function DashboardMock({ kpis, charts }: { kpis: Kpi[]; charts: Chart[] }) {
+  const [done, setDone] = useState<string[]>([]);
+  const todo = kpis.filter((k) => k.act).slice(0, 3);
+  const table = [
+    ["자리", "칸·그래프", "예시 값·그래프 종류", "그래서 할 일"],
+    ...kpis.map((k) => ["맨 위", k.label, EXAMPLE[k.id] ?? "", k.act ?? ""]),
+    ...charts.map((c) => [`${ZONES[c.zone].place}`, c.label, CHART_KINDS[c.kind].name, c.act]),
+  ];
+  return (
+    <ChartFrame title="한 장 대시보드" caption="위에서 아래로 질문 순서대로 놓았어요. 강조 색은 꼭 볼 곳에만 썼어요. 숫자는 예시예요." table={table}>
+      <ZoneHead zone="goal" first />
+      <ul className="mt-2 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">
         {kpis.slice(0, 6).map((k) => (
           <li key={k.id} className="border-b border-r border-border p-3">
             <p className="text-xs text-muted-foreground">{k.label}</p>
@@ -84,16 +248,36 @@ export function DashboardMock({ kpis, hasSales }: { kpis: Kpi[]; hasSales: boole
           </li>
         ))}
       </ul>
-      {hasSales && (
-        <div className="mt-4">
-          <p className="text-xs text-muted-foreground">주별 매출 (최근 12주, 만 원, 예시)</p>
-          <svg viewBox="0 0 120 40" preserveAspectRatio="none" className="mt-1 block h-24 w-full" focusable="false">
-            {WEEKS.map((v, i) => (
-              <rect key={i} x={i * 10 + 1.5} y={40 - (v / max) * 38} width="7" height={(v / max) * 38} rx="0.8" className={(i === WEEKS.length - 1 ? "fill-primary" : "fill-muted-foreground/40") + " motion-svg-bar"} />
+      {ZONE_ORDER.map((z) => {
+        const cs = charts.filter((c) => c.zone === z);
+        if (!cs.length) return null;
+        return (
+          <div key={z}>
+            {z !== "goal" && <ZoneHead zone={z} />}
+            {cs.map((c) => (
+              <div key={c.id}>
+                <ChartTitle c={c} />
+                <MiniChart c={c} />
+                <ChartAct c={c} />
+              </div>
             ))}
-          </svg>
-          <div className="flex justify-between text-xs text-muted-foreground"><span>12주 전</span><span>이번 주</span></div>
-        </div>
+          </div>
+        );
+      })}
+      {todo.length > 0 && (
+        <>
+          <p className="mt-5 border-t border-border pt-3 text-xs font-semibold text-muted-foreground">맨 아래 · 이번 주 할 일</p>
+          <ul className="mt-2 space-y-1">
+            {todo.map((k) => (
+              <li key={k.id}>
+                <label className="flex min-h-11 items-center gap-3 text-sm text-foreground">
+                  <input type="checkbox" className="h-5 w-5 accent-primary" checked={done.includes(k.id)} onChange={() => setDone(done.includes(k.id) ? done.filter((d) => d !== k.id) : [...done, k.id])} />
+                  <span className={done.includes(k.id) ? "text-muted-foreground line-through" : ""}>{k.label}: {k.act}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </ChartFrame>
   );
