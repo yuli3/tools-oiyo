@@ -188,7 +188,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <EtfRecommender client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <EtfRecommender client:load locale={locale} />
     <UtilityArticle c={c} />
     <TradingGameLink locale={locale} />
     <RelatedUtilities locale={locale} current="etf-recommender" group="money" />

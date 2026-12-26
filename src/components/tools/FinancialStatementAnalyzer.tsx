@@ -1,5 +1,7 @@
 import React, { type CSSProperties, useState, useMemo } from 'react';
 import { Card } from './size-ui';
+import type { Locale } from '../../lib/i18n';
+import { pick } from '../../lib/pick-locale';
 import { calcRatios, type YearData } from '../../lib/finance/ratio-trend';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -698,6 +700,19 @@ const DEFAULT_YEARS: YearData[] = [
   { label: '2024', currentAssets: 620, currentLiabilities: 260, totalAssets: 1450, totalLiabilities: 550, equity: 900, operatingIncome: 130, netIncome: 95, revenue: 1100 },
 ];
 
+const RATIO_NAMES: Record<string, Record<'ja' | 'zh' | 'fr' | 'es', string>> = {
+  "Current Ratio": { ja: "流動比率", zh: "流动比率", fr: "Ratio de liquidité générale", es: "Ratio de liquidez" },
+  "Debt Ratio": { ja: "負債比率", zh: "负债比率", fr: "Ratio d’endettement", es: "Ratio de endeudamiento" },
+  "Equity Ratio": { ja: "自己資本比率", zh: "权益比率", fr: "Ratio d’autonomie financière", es: "Ratio de solvencia" },
+  "ROA": { ja: "総資産利益率（ROA）", zh: "总资产收益率（ROA）", fr: "Rentabilité des actifs (ROA)", es: "Rentabilidad del activo (ROA)" },
+  "ROE": { ja: "自己資本利益率（ROE）", zh: "净资产收益率（ROE）", fr: "Rentabilité des capitaux propres (ROE)", es: "Rentabilidad financiera (ROE)" },
+  "Operating Margin": { ja: "営業利益率", zh: "营业利润率", fr: "Marge d’exploitation", es: "Margen operativo" },
+  "Net Margin": { ja: "純利益率", zh: "净利率", fr: "Marge nette", es: "Margen neto" },
+  "Asset Turnover": { ja: "総資産回転率", zh: "总资产周转率", fr: "Rotation des actifs", es: "Rotación de activos" },
+};
+const ratioName = (r: { name: string; nameEn: string }, locale: Locale): string =>
+  locale === 'ko' ? r.name : locale === 'en' ? r.nameEn : RATIO_NAMES[r.nameEn]?.[locale] ?? r.nameEn;
+
 function getRatioColor(value: number, benchmark: number, higherIsBetter: boolean): string {
   const ratio = value / benchmark;
   if (higherIsBetter) {
@@ -728,45 +743,45 @@ interface TrendYearInputProps {
   year: YearData;
   idx: number;
   onChange: (idx: number, field: keyof YearData, value: string) => void;
-  locale: 'ko' | 'en';
+  locale: Locale;
 }
 
 const TrendYearInput: React.FC<TrendYearInputProps> = ({ year, idx, onChange, locale }) => {
-  const fields: Array<{ key: keyof YearData; ko: string; en: string }> = [
-    { key: 'currentAssets', ko: '유동자산', en: 'Current Assets' },
-    { key: 'currentLiabilities', ko: '유동부채', en: 'Current Liab.' },
-    { key: 'totalAssets', ko: '총자산', en: 'Total Assets' },
-    { key: 'totalLiabilities', ko: '총부채', en: 'Total Liab.' },
-    { key: 'equity', ko: '자본', en: 'Equity' },
-    { key: 'operatingIncome', ko: '영업이익', en: 'Oper. Income' },
-    { key: 'netIncome', ko: '순이익', en: 'Net Income' },
-    { key: 'revenue', ko: '매출액', en: 'Revenue' },
+  const fields: Array<{ key: keyof YearData } & Record<Locale, string>> = [
+    { key: 'currentAssets', ko: '유동자산', en: 'Current Assets', ja: "流動資産", zh: "流动资产", fr: "Actif circulant", es: "Activo corriente" },
+    { key: 'currentLiabilities', ko: '유동부채', en: 'Current Liab.', ja: "流動負債", zh: "流动负债", fr: "Passif circulant", es: "Pasivo corriente" },
+    { key: 'totalAssets', ko: '총자산', en: 'Total Assets', ja: "総資産", zh: "总资产", fr: "Total de l’actif", es: "Activo total" },
+    { key: 'totalLiabilities', ko: '총부채', en: 'Total Liab.', ja: "負債合計", zh: "总负债", fr: "Total des dettes", es: "Pasivo total" },
+    { key: 'equity', ko: '자본', en: 'Equity', ja: "純資産", zh: "所有者权益", fr: "Capitaux propres", es: "Patrimonio neto" },
+    { key: 'operatingIncome', ko: '영업이익', en: 'Oper. Income', ja: "営業利益", zh: "营业利润", fr: "Résultat d’exploitation", es: "Resultado de explotación" },
+    { key: 'netIncome', ko: '순이익', en: 'Net Income', ja: "当期純利益", zh: "净利润", fr: "Résultat net", es: "Resultado neto" },
+    { key: 'revenue', ko: '매출액', en: 'Revenue', ja: "売上高", zh: "营业收入", fr: "Chiffre d’affaires", es: "Ventas" },
   ];
 
   return (
     <div className="bg-card border border-primary/30 rounded-2xl p-4">
       <div className="mb-3">
-        <label className="text-xs text-muted-foreground block mb-1">{locale === 'ko' ? '연도' : 'Year'}</label>
+        <label className="text-xs text-muted-foreground block mb-1">{pick(locale, { ko: '연도', en: 'Year', ja: "年度", zh: "年度", fr: "Année", es: "Año" })}</label>
         <input
           type="text"
           value={year.label}
           onChange={(e) => onChange(idx, 'label', e.target.value)}
           className="w-full border border-primary/30 rounded-xl px-3 py-1.5 text-sm font-bold text-primary focus:outline-none focus:ring-2 focus:ring-ring"
-          aria-label={locale === 'ko' ? '연도' : 'Year label'}
+          aria-label={pick(locale, { ko: '연도', en: 'Year label', ja: "年度", zh: "年度", fr: "Année", es: "Año" })}
         />
       </div>
       <div className="space-y-2">
         {fields.map((f) => (
           <div key={f.key} className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground w-24 shrink-0">{locale === 'ko' ? f.ko : f.en}</span>
+            <span className="text-xs text-muted-foreground w-24 shrink-0">{f[locale] ?? f.en}</span>
             <input
               type="number"
               value={year[f.key]}
               onChange={(e) => onChange(idx, f.key, e.target.value)}
               className="flex-1 border border-primary/30 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-              aria-label={`${locale === 'ko' ? f.ko : f.en} ${year.label}`}
+              aria-label={`${f[locale] ?? f.en} ${year.label}`}
             />
-            <span className="text-xs text-muted-foreground w-8">{locale === 'ko' ? '억원' : 'B'}</span>
+            <span className="text-xs text-muted-foreground w-8">{pick(locale, { ko: '억원', en: '100M ₩', ja: "億ウォン", zh: "亿韩元", fr: "100 M ₩", es: "100 M ₩" })}</span>
           </div>
         ))}
       </div>
@@ -774,7 +789,7 @@ const TrendYearInput: React.FC<TrendYearInputProps> = ({ year, idx, onChange, lo
   );
 };
 
-export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
+export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
   const [years, setYears] = React.useState<YearData[]>(DEFAULT_YEARS);
   const [activeView, setActiveView] = React.useState<'input' | 'ratios'>('ratios');
 
@@ -794,17 +809,15 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
   return (
     <div className="my-6">
       <h2 className="sr-only">
-        {locale === 'ko' ? '재무비율 추세 분석기' : 'Financial Ratio Trend Analyzer'}
+        {pick(locale, { ko: '재무비율 추세 분석기', en: 'Financial Ratio Trend Analyzer', ja: "財務比率トレンド分析", zh: "财务比率趋势分析", fr: "Analyse de l’évolution des ratios financiers", es: "Análisis de la evolución de ratios financieros" })}
       </h2>
       <p className="text-sm text-primary mb-6">
-        {locale === 'ko'
-          ? '3개년 재무 데이터를 입력하면 8대 재무비율의 추세와 벤치마크 비교를 자동으로 표시합니다.'
-          : 'Enter 3 years of financial data to auto-display 8 key ratio trends vs benchmarks.'}
+        {pick(locale, { ko: '3년치 재무 숫자를 넣으면 주요 재무비율 8개가 어떻게 바뀌었는지, 기준값과 비교해 보여 줍니다.', en: 'Enter 3 years of financial data to auto-display 8 key ratio trends vs benchmarks.', ja: "3年分の財務データを入力すると、主要な財務比率8つの推移を目安と比べて表示します。", zh: "输入3年的财务数据，即可查看8项主要财务比率的变化趋势及与参考值的对比。", fr: "Saisissez trois années de données financières pour voir l’évolution de 8 ratios clés par rapport aux repères.", es: "Introduzca tres años de datos financieros para ver la evolución de 8 ratios clave frente a valores de referencia." })}
       </p>
 
       {/* View toggle */}
-      <div className="flex gap-2 mb-6" role="group" aria-label={locale === 'ko' ? '뷰 선택' : 'View selection'}>
-        {([['input', '데이터 입력', 'Input Data'], ['ratios', '비율 분석', 'Ratio Analysis']] as const).map(([key, ko, en]) => (
+      <div className="flex gap-2 mb-6" role="group" aria-label={pick(locale, { ko: '보기 선택', en: 'View selection', ja: "表示の切り替え", zh: "切换视图", fr: "Choix de la vue", es: "Elegir vista" })}>
+        {([['input', { ko: '데이터 입력', en: 'Input Data', ja: 'データ入力', zh: '输入数据', fr: 'Saisie des données', es: 'Introducir datos' }], ['ratios', { ko: '비율 분석', en: 'Ratio Analysis', ja: '比率分析', zh: '比率分析', fr: 'Analyse des ratios', es: 'Análisis de ratios' }]] as const).map(([key, label]) => (
           <button
             key={key}
             onClick={() => setActiveView(key as 'input' | 'ratios')}
@@ -815,7 +828,7 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
                 : 'bg-card text-primary border-primary/30 hover:bg-primary/10'
             }`}
           >
-            {locale === 'ko' ? ko : en}
+            {pick(locale, label)}
           </button>
         ))}
       </div>
@@ -835,7 +848,7 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
           {/* Year headers */}
           <div className="grid grid-cols-4 gap-2 px-2">
             <span className="text-xs font-bold text-muted-foreground">
-              {locale === 'ko' ? '지표' : 'Metric'}
+              {pick(locale, { ko: '지표', en: 'Metric', ja: "指標", zh: "指标", fr: "Indicateur", es: "Indicador" })}
             </span>
             {years.map((y, i) => (
               <span key={i} className="text-xs font-bold text-primary text-center">{y.label}</span>
@@ -852,14 +865,14 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
               <div key={ratio.name} className="bg-card border border-primary/30 rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-sm font-bold text-foreground">
-                    {locale === 'ko' ? ratio.name : ratio.nameEn}
+                    {ratioName(ratio, locale)}
                   </span>
                   <span className={`text-xs font-bold ${trendPositive ? 'text-primary' : 'text-destructive'}`}
                     aria-label={trendPositive ? 'improving trend' : 'declining trend'}>
                     {lastIdx > 0 ? (trendPositive ? '▲' : '▼') : ''}
                   </span>
                   <span className="text-xs text-muted-foreground ml-auto">
-                    {locale === 'ko' ? '벤치마크' : 'Benchmark'}: {ratio.benchmark}{locale === 'ko' || ratio.unit !== '회' ? ratio.unit : '×'}
+                    {pick(locale, { ko: '기준값', en: 'Benchmark', ja: "目安", zh: "参考值", fr: "Repère", es: "Referencia" })}: {ratio.benchmark}{locale === 'ko' || ratio.unit !== '회' ? ratio.unit : '×'}
                   </span>
                 </div>
 
@@ -872,7 +885,7 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
 
                     return (
                       <div key={i} className="flex flex-col gap-1">
-                        <div className="w-full bg-muted rounded-full h-3 overflow-hidden" role="meter" aria-valuenow={val} aria-label={`${years[i].label} ${locale === 'ko' ? ratio.name : ratio.nameEn}`}>
+                        <div className="w-full bg-muted rounded-full h-3 overflow-hidden" role="meter" aria-valuenow={val} aria-label={`${years[i].label} ${ratioName(ratio, locale)}`}>
                           <div
                             className={`w-(--w) h-3 rounded-full transition-all ${color}`}
                             style={{ '--w': `${barWidth}%` } as CSSProperties}
@@ -892,9 +905,9 @@ export const FinancialRatioTrendAnalyzer: React.FC<{ locale?: 'ko' | 'en' }> = (
           {/* Legend */}
           <div className="flex gap-4 text-xs flex-wrap justify-center mt-2">
             {[
-              { color: 'bg-primary', label: locale === 'ko' ? '양호 (벤치마크 이상)' : 'Good (above benchmark)' },
-              { color: 'bg-muted', label: locale === 'ko' ? '보통 (±20%)' : 'Fair (±20%)' },
-              { color: 'bg-destructive/10', label: locale === 'ko' ? '주의 (벤치마크 이하)' : 'Caution (below benchmark)' },
+              { color: 'bg-primary', label: pick(locale, { ko: '좋음 (기준값 이상)', en: 'Good (above benchmark)', ja: "良好（目安以上）", zh: "良好（高于参考值）", fr: "Bon (au-dessus du repère)", es: "Bueno (por encima de la referencia)" }) },
+              { color: 'bg-muted', label: pick(locale, { ko: '보통 (±20%)', en: 'Fair (±20%)', ja: "普通（±20%）", zh: "一般（±20%）", fr: "Moyen (±20 %)", es: "Normal (±20 %)" }) },
+              { color: 'bg-destructive/10', label: pick(locale, { ko: '주의 (기준값 미만)', en: 'Caution (below benchmark)', ja: "注意（目安未満）", zh: "注意（低于参考值）", fr: "Attention (sous le repère)", es: "Atención (por debajo de la referencia)" }) },
             ].map((l) => (
               <div key={l.label} className="flex items-center gap-1.5">
                 <span className={`w-3 h-3 rounded-full ${l.color}`} aria-hidden="true" />

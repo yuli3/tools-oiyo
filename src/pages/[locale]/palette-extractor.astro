@@ -203,7 +203,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <PaletteExtractorComp client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <PaletteExtractorComp client:load locale={locale} />
     <LocalOnlyNote locale={locale} />
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="palette-extractor" group="color" />

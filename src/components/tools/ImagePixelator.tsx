@@ -18,7 +18,7 @@ interface Labels {
 
 const LABELS: Record<Locale, Labels> = {
   en: {
-    title: "Image Pixelator",
+    title: "Image pixelator",
     subtitle: "Average color blocks for privacy or pixel-art style.",
     upload: "Select image",
     replace: "Choose another image",
@@ -54,7 +54,7 @@ const LABELS: Record<Locale, Labels> = {
     privacy: "ローカル処理: FileReaderで読み込み、キャンバスに再描画します。",
   },
   fr: {
-    title: "Pixeliseur d'Image",
+    title: "Pixelliser une image",
     subtitle: "Créez des blocs de couleur moyenne pour anonymiser ou styliser.",
     upload: "Choisir une image",
     replace: "Choisir une autre image",
@@ -66,7 +66,7 @@ const LABELS: Record<Locale, Labels> = {
     privacy: "Traitement local : l'image est lue avec FileReader puis redessinée sur canvas.",
   },
   es: {
-    title: "Pixelador de Imágenes",
+    title: "Pixelar una imagen",
     subtitle: "Bloques de color promedio para privacidad o estilo pixel art.",
     upload: "Seleccionar imagen",
     replace: "Elegir otra imagen",

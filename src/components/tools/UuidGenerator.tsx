@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import type { Locale } from '../../lib/i18n';
 
 function generateUuidV4(): string {
   const arr = new Uint8Array(16);
@@ -11,32 +12,16 @@ function generateUuidV4(): string {
 
 const BULK_OPTIONS = [1, 5, 10, 50] as const;
 
-const UuidGenerator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-  const t = locale === 'ko'
-    ? {
-        title: 'UUID 생성기',
-        version: 'UUID v4 (랜덤)',
-        count: '생성 개수',
-        uppercase: '대문자',
-        hyphens: '하이픈 포함',
-        generate: '생성하기',
-        copyAll: '전체 복사',
-        copy: '복사',
-        copied: '복사됨',
-        allCopied: '전체 복사됨',
-      }
-    : {
-        title: 'UUID Generator',
-        version: 'UUID v4 (Random)',
-        count: 'Count',
-        uppercase: 'Uppercase',
-        hyphens: 'Include Hyphens',
-        generate: 'Generate',
-        copyAll: 'Copy All',
-        copy: 'Copy',
-        copied: 'Copied',
-        allCopied: 'All Copied',
-      };
+const UuidGenerator: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+  const T = {
+    ko: { title: "UUID 생성기", version: "UUID v4 (랜덤)", count: "생성 개수", uppercase: "대문자", hyphens: "하이픈 포함", generate: "생성하기", copyAll: "전체 복사", copy: "복사", copied: "복사됨", allCopied: "전체 복사됨" },
+    en: { title: "UUID generator", version: "UUID v4 (random)", count: "How many", uppercase: "Uppercase", hyphens: "Include hyphens", generate: "Generate", copyAll: "Copy all", copy: "Copy", copied: "Copied", allCopied: "All copied" },
+    ja: { title: "UUID生成ツール", version: "UUID v4（ランダム）", count: "生成する数", uppercase: "大文字", hyphens: "ハイフンを含める", generate: "生成する", copyAll: "すべてコピー", copy: "コピー", copied: "コピーしました", allCopied: "すべてコピーしました" },
+    zh: { title: "UUID 生成器", version: "UUID v4（随机）", count: "生成数量", uppercase: "大写", hyphens: "包含连字符", generate: "生成", copyAll: "全部复制", copy: "复制", copied: "已复制", allCopied: "已全部复制" },
+    fr: { title: "Générateur d’UUID", version: "UUID v4 (aléatoire)", count: "Nombre", uppercase: "Majuscules", hyphens: "Avec tirets", generate: "Générer", copyAll: "Tout copier", copy: "Copier", copied: "Copié", allCopied: "Tout est copié" },
+    es: { title: "Generador de UUID", version: "UUID v4 (aleatorio)", count: "Cantidad", uppercase: "Mayúsculas", hyphens: "Con guiones", generate: "Generar", copyAll: "Copiar todo", copy: "Copiar", copied: "Copiado", allCopied: "Todo copiado" },
+  };
+  const t = T[locale] ?? T.en;
 
   const [count, setCount] = useState<typeof BULK_OPTIONS[number]>(1);
   const [uppercase, setUppercase] = useState(false);

@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import type { Locale } from '../../lib/i18n';
 
 type Algorithm = 'SHA-256' | 'SHA-384' | 'SHA-512';
 const ALGORITHMS: Algorithm[] = ['SHA-256', 'SHA-384', 'SHA-512'];
@@ -11,28 +12,16 @@ async function hashText(algorithm: Algorithm, text: string): Promise<string> {
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const HashGenerator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-  const t = locale === 'ko'
-    ? {
-        title: '해시 생성기',
-        placeholder: '해시로 변환할 텍스트를 입력하세요...',
-        generate: '해시 생성',
-        clear: '지우기',
-        copy: '복사',
-        copied: '복사됨',
-        loading: '생성 중...',
-        empty: '텍스트를 입력하고 해시 생성 버튼을 누르세요.',
-      }
-    : {
-        title: 'Hash Generator',
-        placeholder: 'Enter text to hash...',
-        generate: 'Generate Hashes',
-        clear: 'Clear',
-        copy: 'Copy',
-        copied: 'Copied',
-        loading: 'Generating...',
-        empty: 'Enter text and click Generate Hashes.',
-      };
+const HashGenerator: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+  const T = {
+    ko: { title: "해시 생성기", placeholder: "해시로 바꿀 텍스트를 입력하세요...", generate: "해시 생성", clear: "지우기", copy: "복사", copied: "복사됨", loading: "생성 중...", empty: "텍스트를 입력하고 해시 생성 버튼을 누르세요." },
+    en: { title: "Hash generator", placeholder: "Enter text to hash...", generate: "Generate hashes", clear: "Clear", copy: "Copy", copied: "Copied", loading: "Generating...", empty: "Enter some text and click Generate hashes." },
+    ja: { title: "ハッシュ生成ツール", placeholder: "ハッシュ化するテキストを入力...", generate: "ハッシュを生成", clear: "クリア", copy: "コピー", copied: "コピーしました", loading: "生成中...", empty: "テキストを入力して「ハッシュを生成」を押してください。" },
+    zh: { title: "哈希生成器", placeholder: "输入要计算哈希的文本……", generate: "生成哈希", clear: "清空", copy: "复制", copied: "已复制", loading: "生成中……", empty: "输入文本后点击“生成哈希”。" },
+    fr: { title: "Générateur de hachage", placeholder: "Saisissez le texte à hacher…", generate: "Générer les hachages", clear: "Effacer", copy: "Copier", copied: "Copié", loading: "Génération…", empty: "Saisissez un texte puis cliquez sur « Générer les hachages »." },
+    es: { title: "Generador de hash", placeholder: "Escribe el texto que quieres convertir en hash…", generate: "Generar hashes", clear: "Borrar", copy: "Copiar", copied: "Copiado", loading: "Generando…", empty: "Escribe un texto y pulsa «Generar hashes»." },
+  };
+  const t = T[locale] ?? T.en;
 
   const [input, setInput] = useState('');
   const [hashes, setHashes] = useState<Record<Algorithm, string>>({} as Record<Algorithm, string>);

@@ -31,11 +31,11 @@ const meta: Record<ActiveLocale, { title: string; description: string }> = {
     description: "用滑块探索GDP三种方法、凯恩斯乘数、费雪方程式。",
   },
   fr: {
-    title: "Calculateur macroéconomique — PIB, Multiplicateur, Inflation",
+    title: "Calculateur macroéconomique — PIB, multiplicateur, inflation",
     description: "Explorez les approches du PIB, le multiplicateur keynésien et l'équation de Fisher.",
   },
   es: {
-    title: "Calculadora macroeconómica — PIB, Multiplicador Keynesiano, Inflación",
+    title: "Calculadora macroeconómica — PIB, multiplicador keynesiano, inflación",
     description: "Explore los enfoques del PIB, el multiplicador keynesiano y la ecuación de Fisher.",
   },
 };
@@ -45,7 +45,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <MacroCalculators client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <MacroCalculators client:load locale={locale} />
     <RelatedUtilities locale={locale} current="macro-economics-calculator" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

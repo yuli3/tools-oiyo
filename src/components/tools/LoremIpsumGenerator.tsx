@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { Locale } from '../../lib/i18n';
 
 const LOREM_WORDS = [
   'lorem','ipsum','dolor','sit','amet','consectetur','adipiscing','elit','sed','do',
@@ -38,36 +39,16 @@ function buildParagraphs(words: string[], paraCount: number, wordsPerPara: numbe
 type GenMode = 'paragraphs' | 'words';
 type Lang = 'latin' | 'ko';
 
-const LoremIpsumGenerator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-  const t = locale === 'ko'
-    ? {
-        title: '로렘 입숨 생성기',
-        mode: '생성 방식',
-        byParagraph: '단락 수',
-        byWords: '단어 수',
-        count: '개수',
-        language: '텍스트 언어',
-        latin: '라틴어 (Lorem Ipsum)',
-        korean: '한국어 더미 텍스트',
-        generate: '생성하기',
-        copy: '복사',
-        copied: '복사됨',
-        placeholder: '생성하기 버튼을 누르면 텍스트가 나타나요.',
-      }
-    : {
-        title: 'Lorem Ipsum Generator',
-        mode: 'Generation Mode',
-        byParagraph: 'Paragraphs',
-        byWords: 'Words',
-        count: 'Count',
-        language: 'Text Language',
-        latin: 'Latin (Lorem Ipsum)',
-        korean: 'Korean Dummy Text',
-        generate: 'Generate',
-        copy: 'Copy',
-        copied: 'Copied',
-        placeholder: 'Click Generate to produce text.',
-      };
+const LoremIpsumGenerator: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+  const T = {
+    ko: { title: "로렘 입숨 생성기", mode: "생성 방식", byParagraph: "단락 수", byWords: "단어 수", count: "개수", language: "텍스트 언어", latin: "라틴어 (Lorem Ipsum)", korean: "한국어 더미 텍스트", generate: "생성하기", copy: "복사", copied: "복사됨", placeholder: "생성하기 버튼을 누르면 텍스트가 나타나요." },
+    en: { title: "Lorem ipsum generator", mode: "Generate by", byParagraph: "Paragraphs", byWords: "Words", count: "How many", language: "Text language", latin: "Latin (Lorem Ipsum)", korean: "Korean placeholder text", generate: "Generate", copy: "Copy", copied: "Copied", placeholder: "Click Generate to create text." },
+    ja: { title: "ダミーテキスト生成（Lorem Ipsum）", mode: "生成単位", byParagraph: "段落", byWords: "単語", count: "数", language: "テキストの言語", latin: "ラテン語 (Lorem Ipsum)", korean: "韓国語のダミーテキスト", generate: "生成する", copy: "コピー", copied: "コピーしました", placeholder: "「生成する」を押すとテキストが表示されます。" },
+    zh: { title: "Lorem Ipsum 占位文本生成器", mode: "生成方式", byParagraph: "按段落", byWords: "按词数", count: "数量", language: "文本语言", latin: "拉丁文 (Lorem Ipsum)", korean: "韩文占位文本", generate: "生成", copy: "复制", copied: "已复制", placeholder: "点击“生成”即可得到文本。" },
+    fr: { title: "Générateur de Lorem Ipsum", mode: "Générer par", byParagraph: "Paragraphes", byWords: "Mots", count: "Nombre", language: "Langue du texte", latin: "Latin (Lorem Ipsum)", korean: "Faux texte en coréen", generate: "Générer", copy: "Copier", copied: "Copié", placeholder: "Cliquez sur « Générer » pour créer le texte." },
+    es: { title: "Generador de Lorem Ipsum", mode: "Generar por", byParagraph: "Párrafos", byWords: "Palabras", count: "Cantidad", language: "Idioma del texto", latin: "Latín (Lorem Ipsum)", korean: "Texto de relleno en coreano", generate: "Generar", copy: "Copiar", copied: "Copiado", placeholder: "Pulsa «Generar» para crear el texto." },
+  };
+  const t = T[locale] ?? T.en;
 
   const [mode, setMode] = useState<GenMode>('paragraphs');
   const [genLang, setGenLang] = useState<Lang>('latin');

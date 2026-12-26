@@ -1,11 +1,17 @@
 import React, { useState, useRef } from 'react';
+import type { Locale } from '../../lib/i18n';
 import { ToolPanel } from './ToolPanel';
 
-const DogVisionSimulator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-    const t = {
-        ko: { title: "강아지가 보는 세상", upload: "이미지 업로드", desc: "반려견이 인지하는 색상 스펙트럼(이색형 색각)으로 세상을 재구성합니다.", compare: "원본과 비교", original: "원본", dog: "강아지 시선" },
-        en: { title: "Dog Vision Simulator", upload: "Upload Image", desc: "Reconstruct the world through a dog's color spectrum (Dichromacy).", compare: "Compare", original: "Original", dog: "Dog's View" }
-    }[locale === 'ko' ? 'ko' : 'en'];
+const DogVisionSimulator: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+    const T = {
+        ko: { title: "강아지가 보는 세상", subtitle: "강아지 눈으로 사진 보기", upload: "이미지 업로드", desc: "강아지가 보는 색(이색형 색각)으로 사진을 다시 그려요.", compare: "누르는 동안 원본 보기", original: "원본", dog: "강아지 시선" },
+        en: { title: "Dog vision simulator", subtitle: "See a photo through your dog's eyes", upload: "Upload image", desc: "Redraw a photo in the colors a dog can see (dichromatic vision).", compare: "Hold to see the original", original: "Original", dog: "Dog's view" },
+        ja: { title: "犬から見た世界", subtitle: "犬の目で写真を見る", upload: "画像をアップロード", desc: "犬が見ている色（2色型色覚）で写真を描き直します。", compare: "押している間は元の画像", original: "元の画像", dog: "犬の見え方" },
+        zh: { title: "狗狗眼中的世界", subtitle: "用狗狗的眼睛看照片", upload: "上传图片", desc: "按狗狗能看到的颜色（二色视觉）重新呈现照片。", compare: "按住查看原图", original: "原图", dog: "狗狗视角" },
+        fr: { title: "Le monde vu par un chien", subtitle: "Voyez une photo avec les yeux de votre chien", upload: "Importer une image", desc: "Redessine une photo avec les couleurs que voit un chien (vision dichromate).", compare: "Maintenir pour voir l'original", original: "Original", dog: "Vue du chien" },
+        es: { title: "Así ve el mundo un perro", subtitle: "Mira una foto con los ojos de tu perro", upload: "Subir imagen", desc: "Vuelve a dibujar una foto con los colores que ve un perro (visión dicromática).", compare: "Mantén pulsado para ver el original", original: "Original", dog: "Vista del perro" },
+    };
+    const t = T[locale] ?? T.en;
 
     const [image, setImage] = useState<string | null>(null);
     const [isOriginal, setIsOriginal] = useState(false);
@@ -54,7 +60,7 @@ const DogVisionSimulator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' 
     };
 
     return (
-        <ToolPanel title={t.title} subtitle="Perspective Shift" onReset={() => setImage(null)}>
+        <ToolPanel title={t.title} subtitle={t.subtitle} onReset={() => setImage(null)}>
             <div className="flex flex-col items-center gap-5 sm:gap-8">
                 <p className="text-sm font-medium text-muted-foreground text-center max-w-md">{t.desc}</p>
                 
@@ -62,7 +68,7 @@ const DogVisionSimulator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' 
                     {image ? (
                         <>
                             {isOriginal ? (
-                                <img src={image} className="max-w-full max-h-full object-contain" alt="Original" />
+                                <img src={image} className="max-w-full max-h-full object-contain" alt={t.original} />
                             ) : (
                                 <canvas ref={canvasRef} className="max-w-full max-h-full object-contain" />
                             )}

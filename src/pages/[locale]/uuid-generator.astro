@@ -19,8 +19,8 @@ const meta: Record<ActiveLocale, { title: string; description: string }> = {
   ko: { title: "UUID 생성기 — UUID v4 즉시 생성 & 복사", description: "UUID v4를 1개부터 50개까지 즉시 생성하세요. 대문자/소문자 토글, 하이픈 포함/제외, 전체 복사 기능 제공." },
   en: { title: "UUID Generator — Generate & Copy UUID v4 Instantly", description: "Generate 1 to 50 UUID v4s instantly. Supports uppercase toggle, hyphen toggle, and copy-all functionality." },
   ja: { title: "UUID生成器 — UUID v4を即時生成&コピー", description: "UUID v4を1個から50個まで即座に生成。大文字/小文字切替、ハイフン有無、一括コピー機能を提供。" },
-  fr: { title: "Générateur UUID — Générer et Copier des UUID v4", description: "Générez de 1 à 50 UUID v4 instantanément. Supporte la bascule majuscule, la bascule tirets et la copie globale." },
-  es: { title: "Generador UUID — Genera y Copia UUID v4 al Instante", description: "Genera de 1 a 50 UUID v4 al instante. Soporta alternancia de mayúsculas, guiones y copia de todos los resultados." },
+  fr: { title: "Générateur UUID — générer et copier des UUID v4", description: "Générez de 1 à 50 UUID v4 instantanément. Supporte la bascule majuscule, la bascule tirets et la copie globale." },
+  es: { title: "Generador UUID — genera y copia UUID v4 al instante", description: "Genera de 1 a 50 UUID v4 al instante. Soporta alternancia de mayúsculas, guiones y copia de todos los resultados." },
   zh: { title: "UUID 生成器 — 即时生成并复制 UUID v4", description: "即时生成 1 至 50 个 UUID v4。支持大小写切换、连字符切换和全部复制功能。" },
 };
 
@@ -42,7 +42,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <UuidGeneratorComp client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <UuidGeneratorComp client:load locale={locale} />
     <LocalOnlyNote locale={locale} />
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="uuid-generator" group="dev" />

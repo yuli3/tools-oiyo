@@ -31,11 +31,11 @@ const meta: Record<ActiveLocale, { title: string; description: string }> = {
     description: "通过15个实务场景练习复式记帐，即时获得反馈和T帐户可视化。",
   },
   fr: {
-    title: "Entraîneur d'écritures comptables — Quiz Débit/Crédit",
+    title: "Entraîneur d'écritures comptables — quiz Débit/Crédit",
     description: "Pratiquez la comptabilité en partie double avec 15 scénarios réels.",
   },
   es: {
-    title: "Entrenador de asientos contables — Quiz Debe/Haber",
+    title: "Entrenador de asientos contables — quiz Debe/Haber",
     description: "Practica contabilidad de partida doble con 15 escenarios del mundo real.",
   },
 };
@@ -45,7 +45,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <JournalEntryTrainer client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <JournalEntryTrainer client:load locale={locale} />
     <RelatedUtilities locale={locale} current="journal-entry-trainer" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

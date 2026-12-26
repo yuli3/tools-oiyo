@@ -2,6 +2,8 @@
 
 import { accountLabel } from '../../lib/account-names';
 import React, { useReducer, useMemo } from 'react';
+import type { Locale } from '../../lib/i18n';
+import { pick } from '../../lib/pick-locale';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -158,7 +160,7 @@ interface EntryRowProps {
   onUpdate: (field: keyof JournalEntry, value: string) => void;
   onRemove: () => void;
   canRemove: boolean;
-  locale: 'ko' | 'en';
+  locale: Locale;
 }
 
 const EntryRow: React.FC<EntryRowProps> = ({ entry, onUpdate, onRemove, canRemove, locale }) => (
@@ -168,49 +170,49 @@ const EntryRow: React.FC<EntryRowProps> = ({ entry, onUpdate, onRemove, canRemov
       value={entry.date}
       onChange={(e) => onUpdate('date', e.target.value)}
       className="border border-border rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
-      aria-label={locale === 'ko' ? '날짜' : 'Date'}
+      aria-label={pick(locale, { ko: '날짜', en: 'Date', ja: "日付", zh: "日期", fr: "Date", es: "Fecha" })}
     />
     <select
       value={entry.debitAccount}
       onChange={(e) => onUpdate('debitAccount', e.target.value)}
       className="border border-border rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
-      aria-label={locale === 'ko' ? '차변 계정' : 'Debit account'}
+      aria-label={pick(locale, { ko: '차변 계정', en: 'Debit account', ja: "借方の勘定科目", zh: "借方科目", fr: "Compte débité", es: "Cuenta del debe" })}
     >
-      <option value="">{locale === 'ko' ? '차변 계정' : 'Debit Acct'}</option>
+      <option value="">{pick(locale, { ko: '차변 계정', en: 'Debit Acct', ja: "借方科目", zh: "借方科目", fr: "Compte débité", es: "Cuenta del debe" })}</option>
       {ACCOUNTS.map((a) => <option key={a} value={a}>{accountLabel(a, locale)}</option>)}
     </select>
     <input
       type="number"
       value={entry.debitAmount}
       onChange={(e) => onUpdate('debitAmount', e.target.value)}
-      placeholder={locale === 'ko' ? '차변 금액' : 'Dr Amount'}
+      placeholder={pick(locale, { ko: '차변 금액', en: 'Dr Amount', ja: "借方金額", zh: "借方金额", fr: "Montant au débit", es: "Importe del debe" })}
       className="border border-border rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
-      aria-label={locale === 'ko' ? '차변 금액' : 'Debit amount'}
+      aria-label={pick(locale, { ko: '차변 금액', en: 'Debit amount', ja: "借方金額", zh: "借方金额", fr: "Montant au débit", es: "Importe del debe" })}
     />
     <select
       value={entry.creditAccount}
       onChange={(e) => onUpdate('creditAccount', e.target.value)}
       className="border border-border rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
-      aria-label={locale === 'ko' ? '대변 계정' : 'Credit account'}
+      aria-label={pick(locale, { ko: '대변 계정', en: 'Credit account', ja: "貸方の勘定科目", zh: "贷方科目", fr: "Compte crédité", es: "Cuenta del haber" })}
     >
-      <option value="">{locale === 'ko' ? '대변 계정' : 'Credit Acct'}</option>
+      <option value="">{pick(locale, { ko: '대변 계정', en: 'Credit Acct', ja: "貸方科目", zh: "贷方科目", fr: "Compte crédité", es: "Cuenta del haber" })}</option>
       {ACCOUNTS.map((a) => <option key={a} value={a}>{accountLabel(a, locale)}</option>)}
     </select>
     <input
       type="number"
       value={entry.creditAmount}
       onChange={(e) => onUpdate('creditAmount', e.target.value)}
-      placeholder={locale === 'ko' ? '대변 금액' : 'Cr Amount'}
+      placeholder={pick(locale, { ko: '대변 금액', en: 'Cr Amount', ja: "貸方金額", zh: "贷方金额", fr: "Montant au crédit", es: "Importe del haber" })}
       className="border border-border rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
-      aria-label={locale === 'ko' ? '대변 금액' : 'Credit amount'}
+      aria-label={pick(locale, { ko: '대변 금액', en: 'Credit amount', ja: "貸方金額", zh: "贷方金额", fr: "Montant au crédit", es: "Importe del haber" })}
     />
     <button
       onClick={onRemove}
       disabled={!canRemove}
       className="text-destructive hover:text-destructive disabled:opacity-30 text-xs font-bold px-2 py-1.5 rounded-lg border border-border hover:border-border transition-colors"
-      aria-label={locale === 'ko' ? '행 삭제' : 'Remove row'}
+      aria-label={pick(locale, { ko: '행 삭제', en: 'Remove row', ja: "行を削除", zh: "删除这一行", fr: "Supprimer la ligne", es: "Eliminar fila" })}
     >
-      {locale === 'ko' ? '삭제' : 'Del'}
+      {pick(locale, { ko: '삭제', en: 'Del', ja: "削除", zh: "删除", fr: "Suppr.", es: "Borrar" })}
     </button>
   </div>
 );
@@ -218,7 +220,7 @@ const EntryRow: React.FC<EntryRowProps> = ({ entry, onUpdate, onRemove, canRemov
 // ── Main Component ────────────────────────────────────────────────────────────
 
 interface TAccountVisualizerProps {
-  locale?: 'ko' | 'en';
+  locale?: Locale;
 }
 
 export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale = 'ko' }) => {
@@ -239,25 +241,23 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
   );
   const isBalanced = totalDebit === totalCredit;
 
-  const tabs: Array<{ key: ActiveTab; ko: string; en: string }> = [
-    { key: 'entries', ko: '분개 입력', en: 'Journal Entries' },
-    { key: 'taccounts', ko: 'T계정', en: 'T-Accounts' },
-    { key: 'trialbalance', ko: '잔액시산표', en: 'Trial Balance' },
+  const tabs: Array<{ key: ActiveTab } & Record<Locale, string>> = [
+    { key: 'entries', ko: '분개 입력', en: 'Journal Entries', ja: "仕訳入力", zh: "录入分录", fr: "Écritures", es: "Asientos" },
+    { key: 'taccounts', ko: 'T계정', en: 'T-Accounts', ja: "T勘定", zh: "T形账户", fr: "Comptes en T", es: "Cuentas en T" },
+    { key: 'trialbalance', ko: '잔액시산표', en: 'Trial Balance', ja: "残高試算表", zh: "试算平衡表", fr: "Balance de vérification", es: "Balance de comprobación" },
   ];
 
   return (
     <div className="my-6">
       <h2 className="sr-only">
-        {locale === 'ko' ? 'T계정 시각화기' : 'T-Account Visualizer'}
+        {pick(locale, { ko: 'T계정 시각화기', en: 'T-Account Visualizer', ja: "T勘定ビジュアライザー", zh: "T形账户生成器", fr: "Visualiseur de comptes en T", es: "Visualizador de cuentas en T" })}
       </h2>
       <p className="text-sm text-primary mb-6">
-        {locale === 'ko'
-          ? '분개를 입력하면 T계정과 잔액시산표를 자동 생성합니다.'
-          : 'Enter journal entries to auto-generate T-accounts and trial balance.'}
+        {pick(locale, { ko: '분개를 입력하면 T계정과 잔액시산표를 자동 생성합니다.', en: 'Enter journal entries to auto-generate T-accounts and trial balance.', ja: "仕訳を入力すると、T勘定と残高試算表を自動で作ります。", zh: "输入会计分录，自动生成T形账户和试算平衡表。", fr: "Saisissez des écritures pour générer automatiquement les comptes en T et la balance.", es: "Introduce asientos y se generan automáticamente las cuentas en T y el balance de comprobación." })}
       </p>
 
       {/* Tab selector */}
-      <div className="flex gap-2 mb-6" role="tablist" aria-label={locale === 'ko' ? '탭 선택' : 'Tab selection'}>
+      <div className="flex gap-2 mb-6" role="tablist" aria-label={pick(locale, { ko: '탭 선택', en: 'Tab selection', ja: "タブを選ぶ", zh: "选择标签", fr: "Choix de l'onglet", es: "Elige la pestaña" })}>
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -270,7 +270,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                 : 'bg-card text-foreground border-border hover:bg-muted'
             }`}
           >
-            {locale === 'ko' ? tab.ko : tab.en}
+            {tab[locale] ?? tab.en}
           </button>
         ))}
       </div>
@@ -280,11 +280,11 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
         <div role="tabpanel">
           <div className="hidden md:grid md:grid-cols-6 gap-2 px-3 mb-1">
             {[
-              locale === 'ko' ? '날짜' : 'Date',
-              locale === 'ko' ? '차변 계정' : 'Debit Acct',
-              locale === 'ko' ? '차변 금액' : 'Dr Amount',
-              locale === 'ko' ? '대변 계정' : 'Credit Acct',
-              locale === 'ko' ? '대변 금액' : 'Cr Amount',
+              pick(locale, { ko: '날짜', en: 'Date', ja: "日付", zh: "日期", fr: "Date", es: "Fecha" }),
+              pick(locale, { ko: '차변 계정', en: 'Debit Acct', ja: "借方科目", zh: "借方科目", fr: "Compte débité", es: "Cuenta del debe" }),
+              pick(locale, { ko: '차변 금액', en: 'Dr Amount', ja: "借方金額", zh: "借方金额", fr: "Montant au débit", es: "Importe del debe" }),
+              pick(locale, { ko: '대변 계정', en: 'Credit Acct', ja: "貸方科目", zh: "贷方科目", fr: "Compte crédité", es: "Cuenta del haber" }),
+              pick(locale, { ko: '대변 금액', en: 'Cr Amount', ja: "貸方金額", zh: "贷方金额", fr: "Montant au crédit", es: "Importe del haber" }),
               '',
             ].map((h, i) => (
               <span key={i} className="text-xs font-bold text-muted-foreground">{h}</span>
@@ -308,9 +308,9 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
             <button
               onClick={() => dispatch({ type: 'ADD_ENTRY' })}
               className="w-full py-2.5 border-2 border-dashed border-border text-primary font-bold rounded-xl hover:border-border hover:bg-muted transition-colors text-sm"
-              aria-label={locale === 'ko' ? '행 추가' : 'Add row'}
+              aria-label={pick(locale, { ko: '행 추가', en: 'Add row', ja: "行を追加", zh: "添加一行", fr: "Ajouter une ligne", es: "Añadir fila" })}
             >
-              + {locale === 'ko' ? '행 추가' : 'Add Row'}
+              + {pick(locale, { ko: '행 추가', en: 'Add Row', ja: "行を追加", zh: "添加一行", fr: "Ajouter une ligne", es: "Añadir fila" })}
             </button>
           )}
 
@@ -318,9 +318,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
           <div className={`mt-4 p-3 rounded-xl border text-sm ${isBalanced ? 'bg-muted border-border text-foreground' : 'bg-muted border-border text-destructive'}`}
             role="status" aria-live="polite">
             <span className="font-bold mr-2">{isBalanced ? '✓' : '!'}</span>
-            {locale === 'ko'
-              ? `차변 합계 ${totalDebit.toLocaleString()}원 / 대변 합계 ${totalCredit.toLocaleString()}원 ${isBalanced ? '— 균형' : '— 불균형'}`
-              : `Dr total ₩${totalDebit.toLocaleString()} / Cr total ₩${totalCredit.toLocaleString()} ${isBalanced ? '— Balanced' : '— Unbalanced'}`}
+            {pick(locale, { ko: `차변 합계 ${totalDebit.toLocaleString()}원 / 대변 합계 ${totalCredit.toLocaleString()}원 ${isBalanced ? '— 균형' : '— 불균형'}`, en: `Dr total ₩${totalDebit.toLocaleString()} / Cr total ₩${totalCredit.toLocaleString()} ${isBalanced ? '— Balanced' : '— Unbalanced'}`, ja: `借方合計 ₩${totalDebit.toLocaleString()} / 貸方合計 ₩${totalCredit.toLocaleString()} ${isBalanced ? '— 一致' : '— 不一致'}`, zh: `借方合计 ₩${totalDebit.toLocaleString()} / 贷方合计 ₩${totalCredit.toLocaleString()} ${isBalanced ? '— 平衡' : '— 不平衡'}`, fr: `Total débit ${totalDebit.toLocaleString()} ₩ / total crédit ${totalCredit.toLocaleString()} ₩ ${isBalanced ? '— équilibré' : '— déséquilibré'}`, es: `Total debe ${totalDebit.toLocaleString()} ₩ / total haber ${totalCredit.toLocaleString()} ₩ ${isBalanced ? '— cuadra' : '— no cuadra'}` })}
           </div>
         </div>
       )}
@@ -330,7 +328,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
         <div role="tabpanel">
           {tAccounts.length === 0 ? (
             <p className="text-muted-foreground text-sm text-center py-5 sm:py-8">
-              {locale === 'ko' ? '분개를 입력하면 T계정이 표시됩니다.' : 'Enter journal entries to see T-accounts.'}
+              {pick(locale, { ko: '분개를 입력하면 T계정이 표시됩니다.', en: 'Enter journal entries to see T-accounts.', ja: "仕訳を入力するとT勘定が表示されます。", zh: "输入分录后会显示T形账户。", fr: "Saisissez des écritures pour voir les comptes en T.", es: "Introduce asientos para ver las cuentas en T." })}
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -353,7 +351,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                     <div className="flex bg-card">
                       {/* Debit side */}
                       <div className="flex-1 border-r-2 border-input p-2">
-                        <p className="text-xs font-bold text-muted-foreground mb-1">{locale === 'ko' ? '차변 (Dr)' : 'Dr'}</p>
+                        <p className="text-xs font-bold text-muted-foreground mb-1">{pick(locale, { ko: '차변 (Dr)', en: 'Dr', ja: "借方 (Dr)", zh: "借方", fr: "D", es: "D" })}</p>
                         {acc.debits.length === 0 ? (
                           <div className="min-h-(--rows-h)" style={{ '--rows-h': `${maxRows * 24}px` } as React.CSSProperties} />
                         ) : (
@@ -367,7 +365,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                       </div>
                       {/* Credit side */}
                       <div className="flex-1 p-2">
-                        <p className="text-xs font-bold text-muted-foreground mb-1">{locale === 'ko' ? '대변 (Cr)' : 'Cr'}</p>
+                        <p className="text-xs font-bold text-muted-foreground mb-1">{pick(locale, { ko: '대변 (Cr)', en: 'Cr', ja: "貸方 (Cr)", zh: "贷方", fr: "C", es: "H" })}</p>
                         {acc.credits.length === 0 ? (
                           <div className="min-h-(--rows-h)" style={{ '--rows-h': `${maxRows * 24}px` } as React.CSSProperties} />
                         ) : (
@@ -384,7 +382,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                     {/* Balance row */}
                     <div className={`px-3 py-1.5 border-t-2 border-input ${colors.bg} flex justify-between`}>
                       <span className={`text-xs font-bold ${colors.text}`}>
-                        {locale === 'ko' ? '잔액' : 'Balance'}
+                        {pick(locale, { ko: '잔액', en: 'Balance', ja: "残高", zh: "余额", fr: "Solde", es: "Saldo" })}
                       </span>
                       <span className={`text-xs font-bold ${colors.text}`}>
                         {acc.balance.toLocaleString()}
@@ -403,21 +401,21 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
         <div role="tabpanel">
           {tAccounts.length === 0 ? (
             <p className="text-muted-foreground text-sm text-center py-5 sm:py-8">
-              {locale === 'ko' ? '분개를 입력하면 잔액시산표가 표시됩니다.' : 'Enter journal entries to see the trial balance.'}
+              {pick(locale, { ko: '분개를 입력하면 잔액시산표가 표시됩니다.', en: 'Enter journal entries to see the trial balance.', ja: "仕訳を入力すると残高試算表が表示されます。", zh: "输入分录后会显示试算平衡表。", fr: "Saisissez des écritures pour voir la balance.", es: "Introduce asientos para ver el balance de comprobación." })}
             </p>
           ) : (
             <div className="bg-card border border-border rounded-2xl overflow-hidden">
-              <table className="w-full text-sm" aria-label={locale === 'ko' ? '잔액시산표' : 'Trial Balance'}>
+              <table className="w-full text-sm" aria-label={pick(locale, { ko: '잔액시산표', en: 'Trial Balance', ja: "残高試算表", zh: "试算平衡表", fr: "Balance", es: "Balance de comprobación" })}>
                 <thead>
                   <tr className="bg-muted">
                     <th className="text-left px-4 py-3 text-xs font-bold text-foreground">
-                      {locale === 'ko' ? '계정과목' : 'Account'}
+                      {pick(locale, { ko: '계정과목', en: 'Account', ja: "勘定科目", zh: "会计科目", fr: "Compte", es: "Cuenta" })}
                     </th>
                     <th className="text-right px-4 py-3 text-xs font-bold text-foreground">
-                      {locale === 'ko' ? '차변' : 'Debit'}
+                      {pick(locale, { ko: '차변', en: 'Debit', ja: "借方", zh: "借方", fr: "Débit", es: "Debe" })}
                     </th>
                     <th className="text-right px-4 py-3 text-xs font-bold text-destructive">
-                      {locale === 'ko' ? '대변' : 'Credit'}
+                      {pick(locale, { ko: '대변', en: 'Credit', ja: "貸方", zh: "贷方", fr: "Crédit", es: "Haber" })}
                     </th>
                   </tr>
                 </thead>
@@ -437,7 +435,7 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                 <tfoot>
                   <tr className="bg-muted border-t-2 border-border">
                     <td className="px-4 py-3 font-bold text-foreground">
-                      {locale === 'ko' ? '합계' : 'Total'}
+                      {pick(locale, { ko: '합계', en: 'Total', ja: "合計", zh: "合计", fr: "Total", es: "Total" })}
                     </td>
                     <td className="px-4 py-3 text-right font-bold text-foreground">
                       {tAccounts.reduce((s, a) => s + a.debitTotal, 0).toLocaleString()}
@@ -458,9 +456,9 @@ export const TAccountVisualizer: React.FC<TAccountVisualizerProps> = ({ locale =
                 aria-live="polite"
               >
                 <span className="text-lg">{isBalanced ? '✓' : '!'}</span>
-                {locale === 'ko'
-                  ? isBalanced ? '차변합계 = 대변합계 — 균형 잡힌 시산표' : '차변합계 ≠ 대변합계 — 오류 확인 필요'
-                  : isBalanced ? 'Debit total = Credit total — Balanced' : 'Debit total ≠ Credit total — Check for errors'}
+                {isBalanced
+                  ? pick(locale, { ko: '차변 합계 = 대변 합계: 시산표가 맞습니다', en: 'Debit total = Credit total — Balanced', ja: '借方合計 = 貸方合計：試算表は一致しています', zh: '借方合计 = 贷方合计：试算平衡', fr: 'Total débit = total crédit : la balance est équilibrée', es: 'Total debe = total haber: la balanza cuadra' })
+                  : pick(locale, { ko: '차변 합계 ≠ 대변 합계: 틀린 곳을 찾아보세요', en: 'Debit total ≠ Credit total — Check for errors', ja: '借方合計 ≠ 貸方合計：誤りを確認してください', zh: '借方合计 ≠ 贷方合计：请检查错误', fr: 'Total débit ≠ total crédit : vérifiez les écritures', es: 'Total debe ≠ total haber: revise los asientos' })}
               </div>
             </div>
           )}

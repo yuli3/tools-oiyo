@@ -1,11 +1,17 @@
 import React, { type CSSProperties, useState } from 'react';
+import type { Locale } from '../../lib/i18n';
 import { ToolPanel as GameContainer } from './ToolPanel';
 
-const PaletteExtractor: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-    const t = {
-        ko: { title: "색상 팔레트 추출기", upload: "이미지 업로드", desc: "이미지에서 추출한 자연스러운 색 조합은 디자인의 가장 훌륭한 참고서가 됩니다.", hex: "HEX 복사" },
-        en: { title: "Color Palette Extractor", upload: "Upload Image", desc: "Discover natural color combinations from your photos.", hex: "Copy HEX" }
-    }[locale === 'ko' ? 'ko' : 'en'];
+const PaletteExtractor: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+    const T = {
+        ko: { title: "색상 팔레트 추출기", subtitle: "사진 속 색을 뽑아 배색 만들기", upload: "이미지 업로드", desc: "사진에서 뽑은 자연스러운 색 조합은 디자인할 때 좋은 참고가 돼요.", hex: "HEX 복사", copied: " 복사했어요.", uploaded: "올린 이미지" },
+        en: { title: "Color palette extractor", subtitle: "Pull a color scheme out of a photo", upload: "Upload image", desc: "Find natural color combinations in your photos.", hex: "Copy HEX", copied: " copied.", uploaded: "Uploaded image" },
+        ja: { title: "カラーパレット抽出ツール", subtitle: "写真の色から配色を作る", upload: "画像をアップロード", desc: "写真から取り出した自然な色の組み合わせは、デザインのよい参考になります。", hex: "HEXをコピー", copied: " をコピーしました。", uploaded: "アップロードした画像" },
+        zh: { title: "配色提取器", subtitle: "从照片里提取一套配色", upload: "上传图片", desc: "从照片中找出自然的颜色搭配，作为设计参考。", hex: "复制 HEX", copied: " 已复制。", uploaded: "已上传的图片" },
+        fr: { title: "Extracteur de palette de couleurs", subtitle: "Tirez une palette d'une photo", upload: "Importer une image", desc: "Trouvez des associations de couleurs naturelles dans vos photos.", hex: "Copier le HEX", copied: " copié.", uploaded: "Image importée" },
+        es: { title: "Extractor de paletas de colores", subtitle: "Saca una paleta de colores de una foto", upload: "Subir imagen", desc: "Descubre combinaciones de colores naturales en tus fotos.", hex: "Copiar HEX", copied: " copiado.", uploaded: "Imagen subida" },
+    };
+    const t = T[locale] ?? T.en;
 
     const [image, setImage] = useState<string | null>(null);
     const [palette, setPalette] = useState<string[]>([]);
@@ -57,18 +63,18 @@ const PaletteExtractor: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' })
 
     const copyToClipboard = (hex: string) => {
         navigator.clipboard.writeText(hex);
-        alert(`${hex} copied!`);
+        alert(`${hex}${t.copied}`);
     };
 
     return (
-        <GameContainer title={t.title} subtitle="Nature's Color Theory" onReset={() => { setImage(null); setPalette([]); }}>
+        <GameContainer title={t.title} subtitle={t.subtitle} onReset={() => { setImage(null); setPalette([]); }}>
             <div className="flex flex-col items-center gap-6 sm:gap-10">
                 <p className="text-sm font-medium text-muted-foreground text-center max-w-md">{t.desc}</p>
                 
                 <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 w-full items-center lg:items-start text-center">
                     <div className="w-full lg:w-1/2 aspect-square bg-muted/30 rounded-3xl border-4 border-dashed border-muted flex flex-col items-center justify-center overflow-hidden relative">
                         {image ? (
-                            <img src={image} alt="Uploaded" className="w-full h-full object-cover" />
+                            <img src={image} alt={t.uploaded} className="w-full h-full object-cover" />
                         ) : (
                             <label className="cursor-pointer flex flex-col items-center gap-4">
                                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl">🎨</div>
