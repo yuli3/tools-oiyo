@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T02:13:44.138Z",
+ "updatedAt": "2026-12-26T06:13:59.290Z",
  "counts": {
   "seoul": 282,
   "busan": 100,
@@ -26,7 +26,7 @@
    "name": "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)",
    "url": "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563",
    "ok": true,
-   "count": 54
+   "count": 55
   },
   {
    "id": "alio",
