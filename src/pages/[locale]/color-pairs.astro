@@ -1,6 +1,6 @@
 ---
 import ToolShell from '../../components/ToolShell.astro';
-// Migrated from blog.oiyo.net/{locale}/color-pairs/ on 2026-10-27 (W2). Copy is unchanged (Blog had ko/en copy; other locales fall back to en).
+// Migrated from blog.oiyo.net/{locale}/color-pairs/ on 2026-10-27 (W2). 2026-12-26: copy in all six languages.
 import Layout from '../../components/Layout.astro';
 import RelatedUtilities from '../../components/RelatedUtilities.astro';
 import ColorPairs from '../../components/tools/ColorPairs';
@@ -12,27 +12,30 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props as { locale: ActiveLocale };
 
-const meta: Record<string, { title: string; description: string }> = {
-  ko: { title: "컬러 짝 — Grey+White, Lime+Navy처럼 만져 보기", description: "두 색을 골라 패션과 UI에서 같이 쓰는 느낌을 봅니다. 한 페이지. 격자 URL 없음." },
-  en: { title: "Color pairs — Grey+White, Lime+Navy, and why they sit together", description: "Pick two colors and feel them in fashion or UI. One page. No pair-grid URLs." },
+const copy: Record<ActiveLocale, { title: string; description: string; lead: string; h2: string; body: string; note: string; link: string }> = {
+  ko: { title: "색 조합 미리보기 — 회색+흰색, 라임+네이비 직접 대 보기", description: "두 색을 골라 옷차림과 화면(UI)에서 함께 쓰면 어떻게 보이는지 확인합니다. 화면 모드에서는 글자 명암비도 잽니다.", lead: "유행 순위나 퍼스널 컬러 진단이 아니라, 두 색이 함께 어떻게 보이는지 보는 도구입니다.", h2: "숫자가 뜻하는 것", body: "옷차림 모드는 취향의 영역입니다. 화면 모드의 명암비만 실제로 잰 값입니다. 웹 접근성 기준(WCAG AA)은 본문 4.5 이상, 큰 글자 3 이상입니다.", note: "참고용 의견입니다. 인쇄용 CMYK 색이 아닙니다.", link: "퍼스널 컬러 테스트" },
+  en: { title: "Color pair preview — Grey+White, Lime+Navy, and why they sit together", description: "Pick two colors and see how they look together in an outfit or a UI. UI mode also measures text contrast.", lead: "Not a trend list and not a personal-color test. Just a way to see two colors side by side.", h2: "What the number means", body: "Fashion mode is taste. Only the UI contrast ratio is a measurement. WCAG AA asks for 4.5 for body text and 3 for large text.", note: "Opinion and reference only. Not print CMYK.", link: "Personal color test" },
+  ja: { title: "配色の組み合わせプレビュー — グレー×白、ライム×ネイビーを並べて確認", description: "2色を選んで、服装や画面（UI）で組み合わせたときの見え方を確かめます。UIモードでは文字のコントラスト比も測ります。", lead: "流行ランキングやパーソナルカラー診断ではなく、2色を並べて見るためのツールです。", h2: "数値の意味", body: "ファッションモードは好みの話です。実際に測った値はUIモードのコントラスト比だけです。WCAG AAの基準は本文4.5以上、大きな文字3以上です。", note: "参考としての意見です。印刷用のCMYKではありません。", link: "パーソナルカラー診断" },
+  zh: { title: "配色组合预览 — 灰配白、青柠绿配藏青，并排看效果", description: "选两种颜色，看看它们在穿搭和界面（UI）中搭配起来的效果。界面模式还会测量文字对比度。", lead: "这不是流行榜单，也不是个人色彩测试，只是把两种颜色放在一起看看。", h2: "数字的含义", body: "穿搭模式只是审美参考，真正测量的只有界面模式下的对比度。WCAG AA 要求正文不低于 4.5，大字不低于 3。", note: "仅为参考意见，并非印刷用 CMYK 色值。", link: "个人色彩测试" },
+  fr: { title: "Associations de couleurs — gris et blanc, vert citron et marine côte à côte", description: "Choisissez deux couleurs et voyez comment elles s'accordent dans une tenue ou une interface. Le mode interface mesure aussi le contraste du texte.", lead: "Ni palmarès des tendances ni test de colorimétrie : juste deux couleurs côte à côte.", h2: "Ce que signifie le chiffre", body: "Le mode « Mode » relève du goût. Seul le rapport de contraste du mode interface est une mesure. Le niveau WCAG AA demande 4,5 pour le texte courant et 3 pour le grand texte.", note: "Avis donné à titre indicatif. Ce ne sont pas des couleurs CMJN pour l'impression.", link: "Test de colorimétrie" },
+  es: { title: "Combinaciones de colores — gris y blanco, lima y azul marino lado a lado", description: "Elige dos colores y mira cómo combinan en la ropa o en una interfaz. El modo interfaz también mide el contraste del texto.", lead: "No es una lista de tendencias ni un test de colorimetría: solo dos colores uno al lado del otro.", h2: "Qué significa el número", body: "El modo moda es cuestión de gusto. Solo el contraste del modo interfaz es una medida. El nivel WCAG AA pide 4,5 para el texto normal y 3 para el texto grande.", note: "Opinión orientativa. No son colores CMYK para imprenta.", link: "Test de colorimetría" },
 };
-const m = meta[locale] ?? meta.en;
-const ko = locale === "ko";
+const m = copy[locale];
 const url = `https://tools.oiyo.net/${locale}/color-pairs/`;
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
-  <ToolShell title={m.title} description={ko ? "유행 순위가 아닙니다. 짝의 말입니다. 퍼스널 컬러 테스트도 아닙니다." : "Not a trend list. Words for a pair. Not a personal-color test."}>
+  <ToolShell title={m.title} description={m.lead}>
     
     <div class="mt-5 sm:mt-8">
       <ColorPairs client:load locale={locale} />
     </div>
     <section class="mt-6 text-sm leading-7 text-muted-foreground sm:mt-10">
-      <h2 class="text-lg font-bold text-foreground">{ko ? "이 숫자는 무엇인가" : "What the number is"}</h2>
-      <p class="mt-2">{ko ? "패션 모드는 취향입니다. UI 모드의 대비율만 측정값입니다. WCAG AA 본문은 4.5, 큰 글자는 3입니다." : "Fashion mode is taste. Only the UI contrast ratio is a measurement. WCAG AA is 4.5 for body, 3 for large type."}</p>
+      <h2 class="text-lg font-bold text-foreground">{m.h2}</h2>
+      <p class="mt-2">{m.body}</p>
     </section>
-    <p class="mt-5 text-xs text-muted-foreground sm:mt-8">{ko ? "의견·참고. 인쇄용 CMYK가 아닙니다." : "Opinion and reference. Not print CMYK."}</p>
+    <p class="mt-5 text-xs text-muted-foreground sm:mt-8">{m.note}</p>
     <p class="mt-4 text-sm">
-      <a class="font-bold underline" href="https://oiyo.net/ko/personal-color/test/">{ko ? "퍼스널 컬러 테스트" : "Personal color test"}</a>
+      <a class="font-bold underline" href={`https://oiyo.net/${locale}/personal-color/test/`}>{m.link}</a>
     </p>
     <RelatedUtilities locale={locale} current="color-pairs" group="color" />
   </ToolShell>

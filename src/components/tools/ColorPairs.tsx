@@ -44,8 +44,25 @@ function cleanHex(value: string) {
   return h.toUpperCase();
 }
 
+const T = {
+  comp: { ko: "보색", en: "Complement", ja: "補色", zh: "互补色", fr: "Complémentaire", es: "Complementario" },
+  analog: { ko: "유사색", en: "Analogous", ja: "類似色", zh: "邻近色", fr: "Analogue", es: "Análogo" },
+  split: { ko: "분할보색", en: "Split complement", ja: "分裂補色", zh: "分裂互补色", fr: "Complémentaire adjacente", es: "Complementario dividido" },
+  fashion: { ko: "옷차림", en: "Fashion", ja: "ファッション", zh: "穿搭", fr: "Mode", es: "Moda" },
+  body: { ko: "본문 글자처럼 잘 읽히는지 보세요.", en: "See if this reads as body text.", ja: "本文の文字として読みやすいか確かめてください。", zh: "看看作为正文文字是否清楚易读。", fr: "Vérifiez que le texte se lit bien.", es: "Comprueba si se lee bien como texto." },
+  button: { ko: "버튼", en: "Button", ja: "ボタン", zh: "按钮", fr: "Bouton", es: "Botón" },
+  off: { ko: "추천 목록에 없는 조합입니다. 취향으로 참고하세요.", en: "Not in the curated list. Taste, not science.", ja: "おすすめ一覧にない組み合わせです。好みの参考にしてください。", zh: "这组不在推荐列表中，仅供参考。", fr: "Cette paire n’est pas dans la sélection. Simple question de goût.", es: "Esta pareja no está en la selección. Es cuestión de gusto." },
+  auto: { ko: "자동 제안", en: "Auto suggestions", ja: "自動の提案", zh: "自动推荐", fr: "Suggestions", es: "Sugerencias" },
+  share: { ko: "공유 주소", en: "Share URL", ja: "共有URL", zh: "分享链接", fr: "Lien de partage", es: "Enlace para compartir" },
+  copied: { ko: "복사했어요", en: "Copied", ja: "コピーしました", zh: "已复制", fr: "Copié", es: "Copiado" },
+  contrast: { ko: "명암비", en: "contrast", ja: "コントラスト比", zh: "对比度", fr: "contraste", es: "contraste" },
+  aabody: { ko: "본문 AA 통과", en: "AA body", ja: "本文AA合格", zh: "正文 AA 达标", fr: "AA texte courant", es: "AA texto normal" },
+  aalarge: { ko: "큰 글자만 AA", en: "AA large", ja: "大きな文字のみAA", zh: "仅大字 AA 达标", fr: "AA grand texte", es: "AA texto grande" },
+  fail: { ko: "기준 미달", en: "fail", ja: "基準未満", zh: "未达标", fr: "insuffisant", es: "insuficiente" },
+} satisfies Record<string, Record<Locale, string>>;
+
 export default function ColorPairs({ locale = "ko" }: { locale?: Locale }) {
-  const lang: "en" | "ko" = locale === "ko" ? "ko" : "en";
+  const tr = (key: keyof typeof T) => T[key][locale] ?? T[key].en;
   const [a, setA] = useState("808080");
   const [b, setB] = useState("F5F5F5");
   const [use, setUse] = useState<Use>("fashion");
@@ -64,11 +81,11 @@ export default function ColorPairs({ locale = "ko" }: { locale?: Locale }) {
   const suggestions = useMemo(() => {
     const hsl = hexToHsl(a);
     return [
-      { id: "comp", hex: hslToHex((hsl.h + 180) % 360, hsl.s, hsl.l), label: lang === "ko" ? "보색" : "Complement" },
-      { id: "analog", hex: hslToHex((hsl.h + 30) % 360, hsl.s, hsl.l), label: lang === "ko" ? "유사색" : "Analogous" },
-      { id: "split", hex: hslToHex((hsl.h + 150) % 360, hsl.s, hsl.l), label: lang === "ko" ? "분할보색" : "Split" },
+      { id: "comp", hex: hslToHex((hsl.h + 180) % 360, hsl.s, hsl.l), label: tr("comp") },
+      { id: "analog", hex: hslToHex((hsl.h + 30) % 360, hsl.s, hsl.l), label: tr("analog") },
+      { id: "split", hex: hslToHex((hsl.h + 150) % 360, hsl.s, hsl.l), label: tr("split") },
     ];
-  }, [a, lang]);
+  }, [a, locale]);
   const match = catalog.pairs.find((row) => row.a === a && row.b === b);
 
   const apply = (nextA: string, nextB: string, nextUse = use) => {
@@ -101,7 +118,7 @@ export default function ColorPairs({ locale = "ko" }: { locale?: Locale }) {
       </div>
       <div className="flex gap-2">
         {(["fashion", "ui"] as const).map((mode) => (
-          <button key={mode} type="button" onClick={() => apply(a, b, mode)} className={`min-h-11 rounded-full px-4 text-sm font-black ${use === mode ? "bg-foreground text-background" : "border bg-card"}`}>{mode === "fashion" ? (lang === "ko" ? "패션" : "Fashion") : "UI"}</button>
+          <button key={mode} type="button" onClick={() => apply(a, b, mode)} className={`min-h-11 rounded-full px-4 text-sm font-black ${use === mode ? "bg-foreground text-background" : "border bg-card"}`}>{mode === "fashion" ? tr("fashion") : "UI"}</button>
         ))}
       </div>
       {use === "fashion" ? (
@@ -120,23 +137,23 @@ export default function ColorPairs({ locale = "ko" }: { locale?: Locale }) {
       ) : (
         <div className="rounded-3xl border p-4 sm:p-6 bg-(--pair-bg) text-(--pair-fg)" style={{ '--pair-bg': `#${a}`, '--pair-fg': `#${b}` } as CSSProperties}>
           <p className="text-2xl font-black">Aa</p>
-          <p className="mt-2 text-sm">{lang === "ko" ? "본문처럼 읽히는지 보세요." : "See if this reads as body text."}</p>
-          <button type="button" className="mt-4 rounded-full px-4 py-2 text-sm font-black bg-(--pair-bg) text-(--pair-fg)" style={{ '--pair-bg': `#${b}`, '--pair-fg': `#${a}` } as CSSProperties}>{lang === "ko" ? "버튼" : "Button"}</button>
-          <p className="mt-3 text-xs font-mono">contrast {ratio.toFixed(2)} {ratio >= 4.5 ? "AA body" : ratio >= 3 ? "AA large" : "fail"}</p>
+          <p className="mt-2 text-sm">{tr("body")}</p>
+          <button type="button" className="mt-4 rounded-full px-4 py-2 text-sm font-black bg-(--pair-bg) text-(--pair-fg)" style={{ '--pair-bg': `#${b}`, '--pair-fg': `#${a}` } as CSSProperties}>{tr("button")}</button>
+          <p className="mt-3 text-xs font-mono">{tr("contrast")} {ratio.toFixed(2)} · {ratio >= 4.5 ? tr("aabody") : ratio >= 3 ? tr("aalarge") : tr("fail")}</p>
         </div>
       )}
-      <p className="text-sm leading-6 text-muted-foreground">{match ? (match.mood[lang] ?? match.mood.en) : (lang === "ko" ? "큐레이션 밖의 짝입니다. 취향·참고." : "Not in the curated list. Taste, not science.")}</p>
+      <p className="text-sm leading-6 text-muted-foreground">{match ? ((match.mood as Partial<Record<Locale, string>>)[locale] ?? match.mood.en) : tr("off")}</p>
       <div className="flex flex-wrap gap-2">
         {catalog.pairs.map((row) => (
           <button key={row.id} type="button" onClick={() => apply(row.a, row.b)} className="flex items-center gap-2 rounded-full border bg-card px-3 py-2 text-xs font-bold">
             <span className="h-4 w-4 rounded-full bg-(--swatch)" style={{ '--swatch': `#${row.a}` } as CSSProperties} />
             <span className="h-4 w-4 rounded-full bg-(--swatch)" style={{ '--swatch': `#${row.b}` } as CSSProperties} />
-            {row.name[lang] ?? row.name.en}
+            {(row.name as Partial<Record<Locale, string>>)[locale] ?? row.name.en}
           </button>
         ))}
       </div>
       <div>
-        <p className="mb-2 text-xs font-black uppercase tracking-wider text-muted-foreground">{lang === "ko" ? "자동 제안" : "Auto suggestions"}</p>
+        <p className="mb-2 text-xs font-black uppercase tracking-wider text-muted-foreground">{tr("auto")}</p>
         <div className="flex flex-wrap gap-2">
           {suggestions.map((row) => (
             <button key={row.id} type="button" onClick={() => apply(a, row.hex)} className="rounded-full border px-3 py-2 text-xs font-bold">
@@ -149,8 +166,8 @@ export default function ColorPairs({ locale = "ko" }: { locale?: Locale }) {
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => void copyText(`#${a} / #${b}`, "hex")} className="min-h-11 rounded-xl border px-4 text-sm font-bold">#{a} / #{b}</button>
         <button type="button" onClick={() => void copyText(`background:#${a};color:#${b};`, "css")} className="min-h-11 rounded-xl border px-4 text-sm font-bold">CSS</button>
-        <button type="button" onClick={() => void copyText(window.location.href, "url")} className="min-h-11 rounded-xl border px-4 text-sm font-bold">{lang === "ko" ? "공유 URL" : "Share URL"}</button>
-        {copied && <span className="self-center text-xs font-bold text-success">{copied}</span>}
+        <button type="button" onClick={() => void copyText(window.location.href, "url")} className="min-h-11 rounded-xl border px-4 text-sm font-bold">{tr("share")}</button>
+        {copied && <span className="self-center text-xs font-bold text-success">{tr("copied")} · {copied}</span>}
       </div>
     </div>
   );
