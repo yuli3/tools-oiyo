@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Check Korea: is your pay legal?</title>
+<meta name="description" content="Check your monthly pay, severance or job offer in Korea against labor law. Free, no sign-up, and nothing you enter leaves your browser unless you use the assistant.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5d56'/%3E%3Cpath d='M7 10l4 13 5-13 5 13 4-13M6 16h20' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><h1>Is your pay in Korea right?</h1><p>Enter your hours and what you are paid. You see what the law says you are due, line by line. It is the same for every nationality.</p></header>
+<main>
+<div class="check">
+<form id="work-form" novalidate>
+<h2 class="wide">Your work</h2>
+<label>Hourly wage <span>(₩)</span><input name="hourlyWage" type="number" inputmode="numeric" min="1"></label>
+<label>Paid a month <span>(₩, before tax)</span><input name="paidPerMonth" type="number" inputmode="numeric" min="0"></label>
+<label>Days a week<input name="daysPerWeek" type="number" min="1" max="7"></label>
+<label>Hours a day <span>(no breaks)</span><input name="hoursPerDay" type="number" min="0.5" max="16" step="0.5"></label>
+<label class="wide">Do 5 or more people work there?<select name="fiveOrMoreWorkers"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>First day<input name="startDate" type="date"></label>
+<label>Last day <span>(or today)</span><input name="lastDate" type="date"></label>
+<p id="form-error" class="wide" role="alert"></p>
+</form>
+<section class="slip" aria-labelledby="slip-title">
+<h2 id="slip-title">Payslip check</h2>
+<p id="example-tag">This is an example. Change any number to check your own pay.</p>
+<p id="verdict" aria-live="polite"></p>
+<div id="bars" aria-hidden="true"></div>
+<table><tbody id="slip"></tbody></table>
+<p id="wage-line"></p>
+<h2>Severance <span lang="ko">퇴직금</span></h2>
+<div id="severance"></div>
+<ul id="notes"></ul>
+<button id="make-note" type="button">Make a note in Korean and English</button>
+</section>
+</div>
+<section id="note" tabindex="-1" hidden aria-labelledby="note-title">
+<h2 id="note-title">Take this to a free counselor</h2>
+<div class="two"><pre id="note-ko" lang="ko"></pre><pre id="note-en"></pre></div>
+<h2 style="margin-top:24px">Bring</h2><ul id="note-bring"></ul>
+<button id="print-note" type="button" class="plain">Print</button>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask in your own language</h2>
+  <p>The assistant fills in the form for you, checks a job offer, explains the rule and prepares the note.</p>
+  <p class="assistant-note">It runs in your browser with your own AI provider key. Your messages and the numbers in the form go to that provider, so leave out names.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<div class="more">
+<section aria-labelledby="law-title"><h2 id="law-title">The rules behind the numbers</h2><ul id="sources"></ul></section>
+<section aria-labelledby="help-title"><h2 id="help-title">Free help by phone</h2><ul id="help-list"></ul></section>
+</div>
+</main>
+<footer>An estimate, not legal advice. Rules checked on 26 December 2026. Made by <a href="https://tools.oiyo.net/en/">OIYO Tools</a>. Uses the open source agent runtime from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a> (Apache 2.0).</footer>
+</body>
+</html>
