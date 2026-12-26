@@ -1,0 +1,30 @@
+---
+// 인생 손익 계산기 ① 이직 손익 (2026-12-26). 계산: lib/kr-life-roi-2026.ts jobSwitchRoi (실수령 엔진 재사용)
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import JobSwitchRoi from "../../components/tools/life-roi/JobSwitchRoi";
+
+const title = "이직 손익 계산기 2026 — 연봉 차이를 세후로, 몇 달 만에 본전인지";
+const description = "지금 연봉과 제안 연봉을 세금·4대보험 뗀 실수령으로 바꾸고, 못 받는 성과급·출퇴근 시간까지 넣어 몇 년 다니면 얼마 이득인지, 몇 달 만에 본전인지 보여 줘요.";
+const ko = {
+  introTitle: "연봉 600만 원 오르면 통장엔 얼마 더 들어올까요?",
+  intro: "연봉 차이는 세금과 4대보험을 떼면 줄어들어요. 옮기면 못 받는 성과급, 늘어나는 출퇴근 시간도 손익이에요. 이 계산기는 두 연봉을 국세청 간이세액표와 2026년 보험 요율로 실수령으로 바꾸고, 한 번 드는 돈을 몇 달 만에 메꾸는지 그래프로 보여 줘요.",
+  howToTitle: "사용 방법",
+  steps: ["지금 연봉과 제안 연봉을 넣어요.", "출퇴근 시간과 옮기면 못 받는 성과급을 넣어요.", "전문가 모드에서 축하금·이사비·출퇴근 시간의 값을 더해요."],
+  highlightsTitle: "이렇게 계산해요",
+  highlights: [
+    { title: "세후로 비교", body: "연봉 ÷ 12를 월급으로 보고 간이세액표 소득세·지방소득세·4대보험을 뗀 실수령 × 12." },
+    { title: "본전 시점", body: "(못 받는 성과급 + 한 번 드는 돈 − 축하금) ÷ 월 실수령 차이." },
+    { title: "퇴직금", body: "1년 이상 다녔으면 옮겨도 퇴직금은 받으니 손익에 넣지 않고, 1년 미만이면 경고해요." },
+  ],
+  disclaimer: "일반 정보예요. 연말정산 결과·성과급·복지 차이는 회사마다 달라요.",
+};
+const faqs = [
+  { q: "연봉이 600만 원 오르면 실수령은 얼마나 늘어요?", a: "연봉 4,000만 원에서 4,600만 원으로 오르면 세금과 4대보험을 떼고 1년 약 466만 원(월 약 39만 원) 늘어요(2026년 간이세액표, 1인 기준)." },
+  { q: "1년 안 돼서 옮기면 퇴직금은요?", a: "퇴직금은 계속 근로기간 1년 이상일 때만 생겨요(근로자퇴직급여 보장법 제4조). 몇 달만 더 다니면 1년이 되는지 먼저 확인하세요." },
+  { q: "중간에 옮기면 연말정산은 어떻게 해요?", a: "새 회사에 전 회사 근로소득 원천징수영수증을 내면 합쳐서 해 줘요. 못 냈으면 5월 종합소득세 신고로 마무리해요." },
+];
+---
+<KrFinancePage slug="job-switch-roi-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <JobSwitchRoi client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 소득세법 시행령 별표2(근로소득 간이세액표), 국민연금법 제88조, 국민건강보험법 시행령 제44조, 고용보험료 징수법 시행령 제12조, 근로자퇴직급여 보장법 제4조·제9조. 공식 사이트: <a class="underline" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스</a> · <a class="underline" href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부(1350)</a></p>
+</KrFinancePage>

@@ -1,0 +1,30 @@
+---
+// 인생 손익 계산기 ③ 차 사기 vs 장기렌트 (2026-12-26). 계산: lib/kr-life-roi-2026.ts carBuyVsRent (autoTax·carBond2026 재사용)
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import CarBuyVsRent from "../../components/tools/life-roi/CarBuyVsRent";
+
+const title = "차 사기 vs 장기렌트 비교 계산기 2026 — 취득세·공채·자동차세·감가까지";
+const description = "차를 사면 드는 감가·취득세·공채·자동차세·보험·정비·이자와 장기렌트 월 대여료·보증금을 같은 기간으로 비교하고, 몇 년부터 사는 쪽이 유리한지 그래프로 보여 줘요.";
+const ko = {
+  introTitle: "월 55만 원 렌트, 사는 것보다 비쌀까요?",
+  intro: "장기렌트 월 대여료에는 보험·자동차세·정비가 들어 있어서 할부금과 그대로 비교하면 틀려요. 이 계산기는 차를 샀을 때 생기는 비용을 하나씩 더하고(되팔 값은 빼고), 렌트 비용과 같은 기간으로 맞춰 비교해요.",
+  howToTitle: "사용 방법",
+  steps: ["차값, 탈 기간, 렌트 견적의 월 대여료·보증금을 넣어요.", "되팔 값 비율과 1년 보험료를 넣어요.", "전문가 모드에서 할부 금리·지역(공채)·배기량을 바꿔요."],
+  highlightsTitle: "사면 드는 돈",
+  highlights: [
+    { title: "취득세", body: "부가세 뺀 차값의 7%, 경차 4%(75만 원 감면)." },
+    { title: "공채·자동차세", body: "지역·크기별 공채를 바로 팔 때 할인, 배기량별 자동차세(차령 경감 포함)." },
+    { title: "감가·이자", body: "차값 − 되팔 값, 할부 이자, 현금을 묶어 둔 이자." },
+  ],
+  disclaimer: "일반 정보예요. 보험료·되팔 값·렌트 조건은 실제 견적으로 바꿔 넣으세요.",
+};
+const faqs = [
+  { q: "장기렌트가 무조건 비싼가요?", a: "아니에요. 짧게 타거나 보험료가 비싼 경우(사고 이력, 첫 차) 렌트가 덜 들 수 있어요. 오래 탈수록 사는 쪽이 유리해지는 게 보통이라 그래프에서 기간별로 확인하세요." },
+  { q: "2027년에 장기렌트 세금이 바뀌나요?", a: "장기렌트 차의 취득세·자동차세를 자가용 수준으로 단계적으로 올리는 지방세법 개정안이 2026년 12월 21일 국회 행정안전위원회를 통과했어요. 본회의를 통과하면 렌트료에 반영될 수 있어요." },
+  { q: "전기차 취득세 감면은요?", a: "현행 최대 140만 원 감면은 2026년 12월 31일까지예요. 2027년 이후 한도(90만 원 안)는 국회 처리 중이라 전문가 모드에서 직접 넣어요." },
+];
+---
+<KrFinancePage slug="car-buy-vs-rent-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <CarBuyVsRent client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 지방세법 제12조①제2호(취득세율), 제127조(자동차세), 지방세특례제한법 제67조(경차), 시·도 도시철도채권·지역개발채권 조례. 공식 사이트: <a class="underline" href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스</a> · <a class="underline" href="https://www.car365.go.kr/" target="_blank" rel="noopener">자동차365(등록)</a></p>
+</KrFinancePage>

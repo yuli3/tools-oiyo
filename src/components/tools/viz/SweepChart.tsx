@@ -29,7 +29,7 @@ export default function SweepChart({ title, caption, points, current, marks = []
   const x0 = Math.min(...xs);
   const x1 = Math.max(...xs);
   const y0 = Math.min(0, ...ys);
-  const y1 = Math.max(...ys) * 1.08 || 1;
+  const y1 = Math.max(0, ...ys) * 1.08 || 1;
   const W = Math.max(240, width);
   const sx = (v: number) => PAD.l + ((v - x0) / (x1 - x0 || 1)) * (W - PAD.l - PAD.r);
   const sy = (v: number) => PAD.t + (1 - (v - y0) / (y1 - y0 || 1)) * (H - PAD.t - PAD.b);
