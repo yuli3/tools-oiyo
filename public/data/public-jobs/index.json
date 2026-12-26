@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T22:13:50.363Z",
+ "updatedAt": "2026-12-26T02:13:44.138Z",
  "counts": {
   "seoul": 282,
   "busan": 100,
@@ -25,9 +25,8 @@
    "id": "djcity",
    "name": "대전시 타기관 채용정보 (시·5개 구·의회·교육청·공사공단)",
    "url": "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563",
-   "ok": false,
-   "count": 24,
-   "error": "HTTP 404 https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_05&menuSeq=2563&pageIndex=3"
+   "ok": true,
+   "count": 54
   },
   {
    "id": "alio",
