@@ -32,11 +32,13 @@ export default function CarBuyVsRent() {
   const [loanRate, setLoanRate] = useState(6);
   const [insurance, setInsurance] = useState(1_000_000);
   const [maint, setMaint] = useState(500_000);
-  const [resale, setResale] = useState(50);
+  // null = 탈 기간에 맞춰 자동(5년 50%, 1년에 8%p씩). 직접 고치면 그 값을 그대로 써요.
+  const [resaleEdit, setResale] = useState<number | null>(null);
+  const resale = resaleEdit ?? Math.min(100, Math.max(0, 50 - (years - 5) * 8));
   const [savingsRate, setSavingsRate] = useState(3);
   const input = (y: number): CarInput => ({
     price, years: y, compact, electric, cc, evRelief, regionId: region, sizeClass: size, bondDiscount: 0.05, cash, loanRate: loanRate / 100,
-    insuranceYear: insurance, maintenanceYear: maint, resaleRatio: Math.max(0, resale - (y - years) * 8) / 100, rentMonthly: rent, rentDeposit: deposit, depositRefundable: refundable, savingsRate: savingsRate / 100,
+    insuranceYear: insurance, maintenanceYear: maint, resaleRatio: Math.min(100, Math.max(0, resale - (y - years) * 8)) / 100, rentMonthly: rent, rentDeposit: deposit, depositRefundable: refundable, savingsRate: savingsRate / 100,
   });
   const r = carBuyVsRent(input(years));
   const sweepPts = Array.from({ length: 8 }, (_, i) => i + 1).map((y) => ({ x: y, y: carBuyVsRent(input(y)).buySaves }));
@@ -52,7 +54,10 @@ export default function CarBuyVsRent() {
           <NumberField label="탈 기간" suffix="년" value={years} min={1} onChange={t(setYears)} />
           <MoneyField label="장기렌트 월 대여료" value={rent} onChange={t(setRent)} quick={[10_000, 50_000]} hint="견적서 금액(보험·자동차세·정비 포함)" />
           <MoneyField label="렌트 보증금·선납금" value={deposit} onChange={t(setDeposit)} />
-          <NumberField label="몇 년 뒤 되팔 값(차값 대비)" suffix="%" value={resale} step={5} onChange={(v) => t(setResale)(Math.min(100, v))} />
+          <div>
+            <NumberField label="탈 기간 뒤 되팔 값(차값 대비)" suffix="%" value={resale} step={5} onChange={(v) => t(setResale)(Math.min(100, v))} />
+            {resaleEdit === null && <p className="mt-1 text-xs text-muted-foreground">탈 기간을 바꾸면 되팔 값도 1년에 8%p씩 같이 바뀌어요. 직접 넣으면 그 값을 써요.</p>}
+          </div>
           <MoneyField label="1년 자동차보험료(살 때)" value={insurance} onChange={t(setInsurance)} />
         </div>
         <div className="flex flex-wrap gap-x-6">
@@ -103,7 +108,7 @@ export default function CarBuyVsRent() {
         <MoneyTable caption="사면 드는 돈" rows={r.buyRows.filter((x) => x.value !== 0)} total={{ label: "합계", value: r.buyTotal }} />
         <MoneyTable caption="렌트하면 드는 돈" rows={r.rentRows.filter((x) => x.value !== 0)} total={{ label: "합계", value: r.rentTotal }} />
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>취득세는 부가세를 뺀 차값의 {compact ? "4%에서 경차 감면 75만 원을 뺀 값" : "7%"}이에요(지방세법 제12조{compact ? ", 지방세특례제한법 제67조" : ""}).{electric && " 전기차 감면은 넣은 금액만 뺐어요."}</li>
+          <li>취득세는 부가세를 뺀 차값의 {compact ? "4%에서 경차 감면 75만 원을 뺀 값이에요" : "7%예요"}(지방세법 제12조{compact ? ", 지방세특례제한법 제67조" : ""}).{electric && " 전기차 감면은 넣은 금액만 뺐어요."}</li>
           <li>공채는 {r.bond.status === "exempt" ? "이 지역·크기에서 면제예요" : r.bond.status === "unknown" ? "이 지역 값을 확인하지 못해 0원으로 넣었어요" : `${won(r.bond.bondAmount ?? 0)}을 사서 바로 팔 때 할인 5%(${won(r.bondCost)})만 비용으로 봤어요`}.</li>
           <li>장기렌트 차 취득세·자동차세를 자가용 수준으로 올리는 지방세법 개정안이 2026-12-21 국회 행정안전위원회를 통과했어요(본회의 전). 통과되면 렌트료가 오를 수 있어요.</li>
           {expert && <li>렌트 계약의 주행거리 한도·중도 해지 위약금·만기 인수 가격은 넣지 않았어요. 견적서에서 꼭 확인하세요.</li>}

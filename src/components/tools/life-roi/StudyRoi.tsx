@@ -81,7 +81,7 @@ export default function StudyRoi() {
         />
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>가장 크게 흔드는 가정은 "오를 연봉"과 "가능성"이에요. 같은 직군 채용 공고의 연봉 범위로 확인해 보세요.</li>
-          {working && r.eduCredit > 0 && <li>본인 대학원·직업능력개발훈련 학비는 15% 세액공제(본인은 한도 없음)를 받아요. 낸 근로소득세를 넘지 못해서 {man(r.eduCredit)}로 계산했어요(소득세법 제59조의4③).</li>}
+          {working && r.eduCredit > 0 && <li>본인 대학원·직업능력개발훈련 학비는 15% 세액공제(본인은 한도 없음)를 받아요. 낸 근로소득세를 넘지 못해서 {man(r.eduCredit)}으로 계산했어요(소득세법 제59조의4③).</li>}
           {!working && <li>그만두고 공부하면 근로소득세가 없어 교육비 세액공제를 받기 어려워요. 그래서 0원으로 계산했어요.</li>}
           {expert && <li>{horizon}년 동안 받는 기대 이득을 연 {discount}%로 할인한 순현재가치(NPV)는 {man(r.npv)}이에요.</li>}
         </ul>
