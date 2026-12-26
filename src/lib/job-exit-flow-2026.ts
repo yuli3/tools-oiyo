@@ -1,6 +1,6 @@
 // 퇴사·해고·임금체불 상담 흐름 (2026-11-24, 로드맵 1단계 첫 흐름. CHOSEUN "상담하러 오는 사람들과 현업 전문가에게 도움이 되는 서비스").
 // 계산 없음. 몇 가지 질문으로 해당하는 상황(이직·퇴사, 해고, 임금체불)을 고르고, 기존 인생 사건 데이터(kr-desks-2026)의
-// 할 일·근거 조문·계산기·무료 창구를 한 화면에 모은 뒤, 상담 메모(consult-memo-2026)로 준비서를 만들어요.
+// 할 일·근거 조문·계산기·무료 상담처를 한 화면에 모은 뒤, 상담 메모(consult-memo-2026)로 준비서를 만들어요.
 // 기한 날짜는 계산하지 않아요. 조문에 적힌 기간과 기한 계산 도구 링크만 보여 줘요.
 import { KR_DESKS, type Desk } from "./kr-desks-2026.ts";
 import { buildConsultMemo } from "./consult-memo-2026.ts";
@@ -65,7 +65,7 @@ export function buildJobExitFlow(x: ExitInput) {
   ].filter(Boolean) as { date: string; what: string }[];
   const situation = `${HOW_TEXT[x.how]} · ${UNPAID_TEXT[x.unpaid]}${x.how === "dismissed" ? ` · 서면 통보 ${x.written === "yes" ? "받음" : x.written === "no" ? "못 받음" : "모름"} · 상시 근로자 ${x.size === "5plus" ? "5명 이상" : x.size === "under5" ? "5명 미만" : "모름"}` : ""}`;
   const memo = buildConsultMemo({ expert: "labor", situation, events, amount: x.amount, wants: x.wants, questions: x.questions });
-  const text = [memo.text, "", "8. 해당하는 조문 (원문 확인용)", ...(laws.length ? laws.map((l) => `- ${l}`) : ["- (없음)"]), "", "9. 무료 창구", ...help.map((h) => `- ${h}`)].join("\n");
+  const text = [memo.text, "", "8. 해당하는 조문 (원문 확인용)", ...(laws.length ? laws.map((l) => `- ${l}`) : ["- (없음)"]), "", "9. 무료 상담처", ...help.map((h) => `- ${h}`)].join("\n");
   return { asOf: JOB_EXIT_AS_OF, desks, steps: desks.map((d) => ({ id: d.id, title: d.title, steps: d.steps })), tools, help, laws, checks, memo: text };
 }
 

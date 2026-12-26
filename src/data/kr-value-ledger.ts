@@ -1,4 +1,4 @@
-// 한국 기준값 원본 장부 (2026-12-14, CHOSEUN "방향 전환: 원본 값 장부").
+// 한국 법정 요율·금액표 (2026-12-14, CHOSEUN "방향 전환: 원본 값 장부").
 // WHY: 범용 AI가 자주 틀리는 것은 "올해 값이 얼마이고 근거 원문이 어디냐"예요. 값마다 근거 법령·고시와 원문 주소,
 // 확인한 날을 붙여 사람과 AI가 인용할 수 있게 해요. 값은 여기 새로 적지 않고 계산에 쓰는 정본(kr-rates-2026/2027.mjs,
 // kr-min-wage.ts)에서 가져와요. 그래서 계산기와 장부가 어긋날 수 없어요.
@@ -101,7 +101,7 @@ export function ledgerState(e: LedgerEntry, today: string): "past" | "current" |
 
 export function ledgerJson() {
   return {
-    name: "OIYO 한국 기준값 원본 장부",
+    name: "OIYO 한국 법정 요율·금액표",
     url: "https://tools.oiyo.net/ko/kr-values-ledger/",
     asOf: KR_LEDGER_AS_OF,
     note: "원문을 읽은 값만 실어요. status가 announced인 값은 발표만 확인했고 시행령·고시 원문은 확인 전이에요.",

@@ -18,7 +18,7 @@ test("모든 도구 링크는 실제 페이지예요", () => {
   for (const d of KR_DESKS) for (const t of d.tools) assert.ok(exists(t.href), `${d.id} ${t.href}`);
 });
 
-test("모든 창구에 할 일과 무료 창구가 있어요", () => {
+test("모든 창구에 할 일과 무료 상담처가 있어요", () => {
   for (const d of KR_DESKS) assert.ok(d.steps.length >= 3 && d.help.length >= 1, d.id);
 });
 

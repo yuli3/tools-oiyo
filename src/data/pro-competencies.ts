@@ -19,7 +19,7 @@ export const CATEGORIES: { id: CategoryId; name: string; desc: string }[] = [
   { id: "docs", name: "서류·증빙", desc: "어떤 사실을 어떤 서류로 증명할지 정리하고 기록을 남기는 일" },
   { id: "consult", name: "상담·설계", desc: "결론을 바꾸는 질문을 먼저 하고, 선택지를 비교해 설명하는 일" },
   { id: "ethics", name: "업무 범위·윤리", desc: "자격법이 정한 업무 범위, 금지 행위, 성실·비밀유지 의무" },
-  { id: "digital", name: "전자 업무·데이터", desc: "홈택스·전자소송·인터넷등기소 같은 전자 창구와 데이터 분석·자동화" },
+  { id: "digital", name: "전자 업무·데이터", desc: "홈택스·전자소송·인터넷등기소 같은 온라인 민원 사이트와 데이터 분석·자동화" },
 ];
 
 /** domain: 법령 길잡이 분야(없으면 법령 길잡이 밖의 직업, 예: 경영지도사는 경영 도구와 이어져요). */
@@ -120,7 +120,7 @@ export const COMPETENCIES: Competency[] = [
   c("labor-docs", "labor", "docs", "근로계약·연차촉진·수습 서류", "연차 사용촉진 통보 순서, 수습 감액 요건처럼 서류로 남겨야 효력이 생기는 절차를 챙겨요.", { tools: ["annual-leave-promotion-planner", "probation-minimum-wage-checker"], skills: [BEN], mcp: ["plan_kr_annual_leave_promotion", "check_kr_probation_minimum_wage"], exclusive: true }),
   c("labor-benefit", "labor", "consult", "산재·실업급여 안내", "휴업급여, 실업급여 수급 요건, 자진퇴사 정당 사유를 사실관계로 확인해요.", { tools: ["industrial-accident-leave-pay-calculator", "unemployment-benefits-calculator", "voluntary-quit-unemployment-checker"], skills: [BEN], mcp: ["calculate_kr_injury_leave_pay", "calculate_unemployment_benefits", "check_kr_voluntary_quit_unemployment"], audience: ["pro", "public"] }),
   c("labor-scope", "labor", "ethics", "대리·서류 작성의 독점 범위", "노동 상담은 누구나 할 수 있지만, 사건 대리·서류 작성·노무관리진단은 공인노무사 업무예요(공인노무사법 제2조·제27조).", { tools: ["law-guide"], skills: [LAW], mcp: ["get_kr_professional_scope"] }),
-  c("labor-portal", "labor", "digital", "고용24·노동포털 전자 신고", "4대보험 취득·상실 신고, 진정 접수 같은 전자 창구 실무예요.", { tools: ["eportal-practice-guide"], skills: ["oiyo-kr-law-guide"], mcp: ["get_kr_practice_guide"] }),
+  c("labor-portal", "labor", "digital", "고용24·노동포털 전자 신고", "4대보험 취득·상실 신고, 진정 접수 같은 온라인 민원 처리예요.", { tools: ["eportal-practice-guide"], skills: ["oiyo-kr-law-guide"], mcp: ["get_kr_practice_guide"] }),
 
   // 행정사
   c("admin-law", "admin", "law", "행정절차법·행정심판법·행정기본법", "처분 사전통지·의견제출, 재량권 일탈, 행정심판 청구 요건을 읽어요.", { tools: ["administrative-law-guide"], skills: [LAW], mcp: ["search_kr_statutes"], audience: ["pro", "public"] }),
@@ -147,7 +147,7 @@ export const COMPETENCIES: Competency[] = [
   c("court-deposit", "court", "consult", "보증금 회수와 전세 보증", "임차권등기명령, 보증보험 가입 가능 여부를 사실관계로 확인해요.", { tools: ["auction-distribution-calculator", "jeonse-guarantee-calculator", "jeonse-monthly-converter"], mcp: ["diagnose_hug_guarantee"], audience: ["pro", "public"] }),
   c("court-debt", "court", "consult", "채무 조정 선택지", "개인회생 변제액과 기간을 계산해 선택지를 비교해요.", { tools: ["personal-rehabilitation-calculator"], audience: ["pro", "public"] }),
   c("court-scope", "court", "ethics", "법무사 업무 범위", "등기·공탁 신청 대리와 법원 제출 서류 작성은 법무사 업무예요(법무사법 제2조). 소송 대리는 변호사 업무예요(변호사법 제109조).", { tools: ["law-guide"], skills: [LAW], mcp: ["get_kr_professional_scope"] }),
-  c("court-efile", "court", "digital", "인터넷등기소·전자소송", "등기부 열람, 전자소송 제출 같은 전자 창구 실무예요.", { tools: ["eportal-practice-guide"], skills: ["oiyo-kr-law-guide"], mcp: ["get_kr_practice_guide"] }),
+  c("court-efile", "court", "digital", "인터넷등기소·전자소송", "등기부 열람, 전자소송 제출 같은 온라인 민원 처리예요.", { tools: ["eportal-practice-guide"], skills: ["oiyo-kr-law-guide"], mcp: ["get_kr_practice_guide"] }),
 
   // 보험계리사
   c("act-law", "actuary", "law", "보험업법과 기초서류 규제", "보험료·책임준비금 산출 기준, 기초서류 작성·변경 규정을 읽어요.", { tools: ["insurance-law-guide"], skills: [LAW], mcp: ["search_kr_statutes", "get_kr_professional_scope"] }),
@@ -311,14 +311,14 @@ export const TOOL_NAMES: Record<string, string> = {
   "kics-solvency-ratio-calculator": "지급여력비율(K-ICS) 원리",
   "disability-fault-claim-calculator": "장해·과실 보험금 계산기",
   "bookkeeping-data-bridge": "장부 입력 자료 정리기",
-  "my-books-desk": "내 사업 자료 작업대",
+  "my-books-desk": "통장·카드 내역 자동 정리",
   "business-partner-check": "거래처 휴폐업 점검",
   "tax-case-file": "세금 사건 파일",
   "ai-tax-brief": "세금 알림 브리프",
   "journal-entry-analytics": "전표 데이터 분석기",
   "permit-document-checklist": "영업신고 서류 점검표",
   "visa-stay-status-guide": "체류자격·외국인등록 기한 길잡이",
-  "eportal-practice-guide": "전자 창구 실무 길잡이",
+  "eportal-practice-guide": "온라인 민원 사이트 사용법",
   "pro-document-reading-guide": "전문가 서류 읽는 법",
   "insurance-explanation-record": "설명·적합성 기록 도우미",
   "tax-law-guide": "세금 법령 길잡이",

@@ -11,7 +11,7 @@ test("dismissed with unpaid wages gathers the three desks without duplicate tool
   assert.ok(r.checks.some((c) => c.includes("5명 미만")));
   assert.ok(r.memo.includes("- 2023-03-02 입사"));
   assert.ok(r.memo.includes("6,000,000원"));
-  assert.ok(r.memo.includes("9. 무료 창구"));
+  assert.ok(r.memo.includes("9. 무료 상담처"));
 });
 
 test("still working with no unpaid money has no desk; case file round-trips and rejects junk", () => {

@@ -169,7 +169,7 @@ export default function ScopeGuide({ initialCountry = "kr", selfHref }: { initia
             </div>
           )}
           {intent === "self" && country === "kr" && selfHref && (
-            <p className="mt-2 text-sm"><a className="font-semibold text-primary underline underline-offset-4" href={selfHref}>한국은 할 일 순서와 무료 창구 길잡이에서 이어서 볼 수 있어요</a></p>
+            <p className="mt-2 text-sm"><a className="font-semibold text-primary underline underline-offset-4" href={selfHref}>한국은 할 일 순서와 무료 상담처 길잡이에서 이어서 볼 수 있어요</a></p>
           )}
           {a.cite && <p className="mt-3 break-words text-xs text-muted-foreground">근거: {a.cite}</p>}
           {a.sources.length > 0 && (

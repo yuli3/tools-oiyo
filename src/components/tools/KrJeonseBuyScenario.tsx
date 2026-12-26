@@ -69,7 +69,7 @@ export default function KrJeonseBuyScenario() {
         return [
           { label: "매매 실제 비용", value: s.money(r.buyCost), tone: r.buyCost <= r.jeonseCost ? "primary" : undefined },
           { label: "전세 실제 비용", value: s.money(r.jeonseCost), tone: r.jeonseCost < r.buyCost ? "primary" : undefined },
-          { label: "갈림길 집값 상승률", value: even === null ? "—" : `연 ${(even * 100).toFixed(1)}%` },
+          { label: "손익분기 집값 상승률", value: even === null ? "—" : `연 ${(even * 100).toFixed(1)}%` },
         ];
       }}
       sliders={["growth", "mortgageRate", "years"]}
