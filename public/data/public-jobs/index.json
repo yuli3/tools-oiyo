@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-26T06:13:59.290Z",
+ "updatedAt": "2026-12-26T10:13:56.617Z",
  "counts": {
   "seoul": 282,
   "busan": 100,
   "daegu": 56,
-  "incheon": 114,
-  "gwangju-jeonnam": 72,
+  "incheon": 115,
+  "gwangju-jeonnam": 73,
   "daejeon": 217,
   "ulsan": 45,
   "sejong": 63,
@@ -18,7 +18,7 @@
   "gyeongnam": 103,
   "jeju": 23,
   "etc": 175,
-  "all": 1553
+  "all": 1554
  },
  "sources": [
   {
@@ -33,7 +33,7 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 344
+   "count": 345
   },
   {
    "id": "gojobs",
