@@ -19,7 +19,7 @@ import { ANNUAL_VALUES } from "../../data/annual-values";
 import { OFFICE_DESK_AS_OF } from "../../lib/office-desk-2026";
 
 const title = `실무 오피스 — 무엇을 하고 싶으세요? ${COUNTRIES.length}개 나라 전문가 업무 길잡이`;
-const description = `세금 신고 대리, 감사, 소송, 등기, 비자, 특허, 중개 같은 일 ${TASKS.length}가지를 ${COUNTRIES.length}개 나라에서 누구에게 맡겨야 하는지, 이 일로 돈을 벌려면 어떤 자격·등록이 필요한지 법령 원문 근거와 함께 알려 줘요. 한국은 할 일 순서·기한·무료 창구와 마감·신고리스트 도구도 있어요.`;
+const description = `세금 신고 대리, 감사, 소송, 등기, 비자, 특허, 중개 같은 일 ${TASKS.length}가지를 ${COUNTRIES.length}개 나라에서 누구에게 맡겨야 하는지, 이 일로 돈을 벌려면 어떤 자격·등록이 필요한지 법령 원문 근거와 함께 알려 줘요. 한국은 할 일 순서·기한·무료 상담처와 마감·신고리스트 도구도 있어요.`;
 const floors = officeFloors("ko");
 const seen = new Set<string>();
 const proTools = (floors.find((f) => f.id === "KR")?.rooms ?? []).flatMap((r) => r.tools).filter((t) => t.who === "pro" && !seen.has(t.href) && seen.add(t.href)).slice(0, 16).map((t) => ({ href: t.href, title: t.title }));
@@ -34,7 +34,7 @@ const shell = {
   highlights: [
     { title: "맡기기", body: "그 나라에서 이 일을 해도 되는 자격·등록 이름과, 자격 없는 사람에게 맡기면 생기는 문제." },
     { title: "돈 벌기", body: "이 일을 업으로 하려면 필요한 자격·등록, 또는 자격 없이도 되는 일인지." },
-    { title: "직접 하기", body: "본인이 직접 하는 규칙은 아직 정리 중이에요. 한국은 할 일 순서와 무료 창구 길잡이가 아래에 있어요." },
+    { title: "직접 하기", body: "본인이 직접 하는 규칙은 아직 정리 중이에요. 한국은 할 일 순서와 무료 상담처 길잡이가 아래에 있어요." },
     { title: "하지 않는 일", body: "자격사 소개·알선, 신고·소송 대리는 하지 않아요. 맡길 때는 그 나라 등록 명부에서 직접 확인하세요." },
   ],
   disclaimer: "법령 정보와 일반 정보예요. 세무·법률 자문, 신고·소송 대리가 아니에요. 개별 사안은 자격사나 무료 공식 창구에 확인하세요.",
@@ -57,7 +57,7 @@ const other = [["en", "English"], ["ja", "日本語"], ["fr", "Français"], ["es
     <div class="mt-3"><WorldScopeMap client:visible /></div>
   </section>
   <details id="office-prev" class="mt-8 rounded-xl border border-border p-4">
-    <summary class="min-h-11 cursor-pointer py-2 font-semibold">한국: 할 일 순서·무료 창구, 마감·신고리스트 (이전 화면)</summary>
+    <summary class="min-h-11 cursor-pointer py-2 font-semibold">한국: 할 일 순서·무료 상담처, 마감·신고리스트 (이전 화면)</summary>
     <div class="mt-3"><OfficeDesk client:visible proTools={proTools} values={values} asOf={OFFICE_DESK_AS_OF} /></div>
   </details>
   <details id="office-floors" class="mt-6 rounded-xl border border-border p-4">
@@ -76,6 +76,6 @@ const other = [["en", "English"], ["ja", "日本語"], ["fr", "Français"], ["es
       go(); addEventListener("hashchange", go);
     })();
   </script>
-  <p class="mt-4 text-sm text-muted-foreground">다른 언어: {other.map(([l, n], i) => (<>{i ? " · " : ""}<a class="underline underline-offset-4" href={`/${l}/${OFFICE_SLUGS[l]}/`}>{n}</a></>))} · 관련: <a class="underline underline-offset-4" href="/ko/kr-values-ledger/">기준값 원본 장부</a> · <a class="underline underline-offset-4" href="/ko/pro-competency-map/">전문 직업 역량 지도</a> · <a class="underline underline-offset-4" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline underline-offset-4" href="/ko/world-pro-scope-map/">나라별 업무 범위 지도</a> · <a class="underline underline-offset-4" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a></p>
+  <p class="mt-4 text-sm text-muted-foreground">다른 언어: {other.map(([l, n], i) => (<>{i ? " · " : ""}<a class="underline underline-offset-4" href={`/${l}/${OFFICE_SLUGS[l]}/`}>{n}</a></>))} · 관련: <a class="underline underline-offset-4" href="/ko/kr-values-ledger/">법정 요율·금액표</a> · <a class="underline underline-offset-4" href="/ko/pro-competency-map/">전문 직업 역량 지도</a> · <a class="underline underline-offset-4" href="/ko/law-guide/">법령 길잡이</a> · <a class="underline underline-offset-4" href="/ko/world-pro-scope-map/">나라별 업무 범위 지도</a> · <a class="underline underline-offset-4" href="/ko/tax-advisor-toolkit/">세무·회계 실무 도구 모음</a></p>
   <OfficeTeamInterest page="pro-office" />
 </KrFinancePage>

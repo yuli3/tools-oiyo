@@ -57,7 +57,7 @@ export default function ConsultMemo() {
         {r ? (
           <>
             <pre className="mt-3 whitespace-pre-wrap break-words rounded-lg border border-border bg-background p-3 text-sm leading-6">{r.text}</pre>
-            <p className="mt-2 text-sm">무료 창구: {r.free.join(" · ")}</p>
+            <p className="mt-2 text-sm">무료 상담처: {r.free.join(" · ")}</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">{r.tips.map((x) => <li key={x}>{x}</li>)}</ul>
           </>
         ) : <p className="mt-2 text-sm text-muted-foreground">무슨 일인지 적으면 메모가 여기에 만들어져요.</p>}

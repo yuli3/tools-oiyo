@@ -2876,7 +2876,7 @@ export const w7Pages: Record<W7Slug, Record<Locale, W7Page>> = {
    }
   },
   "zh": {
-   "title": "小费计算机 — 轻松分摊帐单",
+   "title": "小费计算器 — 轻松分摊帐单",
    "description": "输入消费金额、小费比例与人数，立即计算每人应付金额，支援10%至25%常见比例。",
    "c": {
     "introTitle": "小费计算能清楚分出总额和每人应付",
@@ -3160,7 +3160,7 @@ export const w7Pages: Record<W7Slug, Record<Locale, W7Page>> = {
    }
   },
   "zh": {
-   "title": "AA制计算机 — 支援均分、比例和个别设定",
+   "title": "AA制计算器 — 支援均分、比例和个别设定",
    "description": "输入总金额和人数，计算AA制分摊金额，支援均等、比例和个别固定金额模式。",
    "c": {
     "introTitle": "按均分、比例或固定金额分摊账单",

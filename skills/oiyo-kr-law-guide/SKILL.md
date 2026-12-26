@@ -70,7 +70,7 @@ description: 한국 세금·회계·노동·행정·등기(법원 서류)·보�
 - 보험 `references/insurance.md` — 청약철회·약관 취소·위법계약해지·승환 부활(일반인), 보험금 청구·거절·고지의무 해지(일반인), 사은품 한도·승환 점검(설계사·대리점), 계리·손해사정 업무 범위(종사자)
 
 - 직업별 역량 지도 `references/competencies.md` — 21개 직업의 역량 7분류와 연결 도구·MCP. 종사자가 "이 업무에 쓸 도구"를 물으면 여기서 고른다.
-- 실무 도구 `references/practice.md` — 과태료 감경·가산금, 수입 관세·FTA, IFRS 17 CSM, K-ICS, 장해·과실 보험금, 전표 데이터 분석, 보험 설명·적합성 기록 계산(`node scripts/guide.mjs calc ...`)과 실무 길잡이 4종(영업신고 서류, 체류 기한, 전자 창구 6곳, 전문가 서류 읽는 법: `node scripts/guide.mjs practice ...`). 종사자 실무 질문에도 먼저 필요한 값을 묻고 이 명령으로만 계산한다.
+- 실무 도구 `references/practice.md` — 과태료 감경·가산금, 수입 관세·FTA, IFRS 17 CSM, K-ICS, 장해·과실 보험금, 전표 데이터 분석, 보험 설명·적합성 기록 계산(`node scripts/guide.mjs calc ...`)과 실무 길잡이 4종(영업신고 서류, 체류 기한, 온라인 민원 사이트 6곳, 전문가 서류 읽는 법: `node scripts/guide.mjs practice ...`). 종사자 실무 질문에도 먼저 필요한 값을 묻고 이 명령으로만 계산한다.
 
 ## 쓸 수 있는 경로 (위에서부터)
 

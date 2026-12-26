@@ -1,6 +1,6 @@
 // 세금 알림 브리프 (2026-12-23). 클로드 듀엣·피클·뮤즈처럼 스스로 확인하고 먼저 말을 거는 AI가 부르는 엔진이에요.
 // 답은 "오늘 알릴 것이 있나"(notify) 하나로 시작해요. 알릴 날에만 말하고, 다음에 알릴 날(nextAlertOn)을 알려 줘서
-// AI가 날마다 확인하며 사용량을 쓰지 않게 해요. 새 세금 계산은 없고 일정(biz-checklist.ts)과 기준값 장부(kr-value-ledger.ts)를 그대로 써요.
+// AI가 날마다 확인하며 사용량을 쓰지 않게 해요. 새 세금 계산은 없고 일정(biz-checklist.ts)과 법정 요율·금액표(kr-value-ledger.ts)를 그대로 써요.
 // 사람을 알아볼 정보는 받지 않아요. 사업 형태만 짧은 코드(OB1-IG-E-P25)에 담아 AI·웹·API가 같이 써요.
 import { isKrNonBusinessDay } from "./kr-business-day.ts";
 import { monthlyBackoffice, type MonthTask, type TaxProfile } from "./biz-checklist.ts";

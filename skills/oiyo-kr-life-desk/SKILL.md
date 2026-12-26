@@ -23,7 +23,7 @@ description: Use when someone in Korea asks what to do for their job (유튜버�
 
 ## 전문가를 찾아가기 전
 
-- `node scripts/desk.mjs expert '<질문>'` 로 어떤 전문가가 흔히 맡는 일인지, 먼저 해 볼 도구, 챙길 서류, 무료 창구를 받아요. `expert-show <tax|labor|cpa|court|admin|broker|plan>` 는 한 분야 전체예요.
+- `node scripts/desk.mjs expert '<질문>'` 로 어떤 전문가가 흔히 맡는 일인지, 먼저 해 볼 도구, 챙길 서류, 무료 상담처를 받아요. `expert-show <tax|labor|cpa|court|admin|broker|plan>` 는 한 분야 전체예요.
 - 누구를 찾아갈지 알려 줄 때만 직업 이름을 써요. 특정 사무소·상품을 추천하지 않아요.
 
 ## 상담 메모

@@ -12,7 +12,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
 - `docs` 서류·증빙: 어떤 사실을 어떤 서류로 증명할지 정리하고 기록을 남기는 일
 - `consult` 상담·설계: 결론을 바꾸는 질문을 먼저 하고, 선택지를 비교해 설명하는 일
 - `ethics` 업무 범위·윤리: 자격법이 정한 업무 범위, 금지 행위, 성실·비밀유지 의무
-- `digital` 전자 업무·데이터: 홈택스·전자소송·인터넷등기소 같은 전자 창구와 데이터 분석·자동화
+- `digital` 전자 업무·데이터: 홈택스·전자소송·인터넷등기소 같은 온라인 민원 사이트와 데이터 분석·자동화
 
 ## 세무사 (세무사법 제2조)
 
@@ -75,7 +75,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `compare_kr_general_vs_simplified_vat`, `calculate_kr_incorporation_conversion`
   - 스킬: kr-tax-advisor, oiyo-business-strategist
 - **세무 프로그램 자료 연결** [전자 업무·데이터] (일반인도 씀): 통장·카드 내역을 분개 표로 바꿔 세무사랑·위하고·더존 등 프로그램의 엑셀 업로드 순서로 넘기고, 불공제·증빙·중복을 먼저 걸러요.
-  - 도구: 장부 입력 자료 정리기 https://tools.oiyo.net/ko/bookkeeping-data-bridge/ · 내 사업 자료 작업대 https://tools.oiyo.net/ko/my-books-desk/ · 거래처 휴폐업 점검 https://tools.oiyo.net/ko/business-partner-check/ · 전표 데이터 분석기 https://tools.oiyo.net/ko/journal-entry-analytics/
+  - 도구: 장부 입력 자료 정리기 https://tools.oiyo.net/ko/bookkeeping-data-bridge/ · 통장·카드 내역 자동 정리 https://tools.oiyo.net/ko/my-books-desk/ · 거래처 휴폐업 점검 https://tools.oiyo.net/ko/business-partner-check/ · 전표 데이터 분석기 https://tools.oiyo.net/ko/journal-entry-analytics/
   - MCP: `analyze_journal_entries`
   - 스킬: kr-tax-advisor
 - **세무대리 범위와 성실의무** [업무 범위·윤리]: 세무대리는 세무사 업무예요(세무사법 제2조). 개정 제20조 제3항(2026-06-24 시행)은 무자격자의 세무대리 암시 광고도 금지해요.
@@ -83,7 +83,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
 - **홈택스 전자신고·자료 조회** [전자 업무·데이터]: 간소화 자료, 전자세금계산서, 신고서 제출 화면을 다루는 실무 역량이에요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 
@@ -173,8 +173,8 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
-- **고용24·노동포털 전자 신고** [전자 업무·데이터]: 4대보험 취득·상실 신고, 진정 접수 같은 전자 창구 실무예요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+- **고용24·노동포털 전자 신고** [전자 업무·데이터]: 4대보험 취득·상실 신고, 진정 접수 같은 온라인 민원 처리예요.
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 
@@ -263,8 +263,8 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 도구: 법령 길잡이 18분야 https://tools.oiyo.net/ko/law-guide/
   - MCP: `get_kr_professional_scope`
   - 스킬: oiyo-kr-law-guide
-- **인터넷등기소·전자소송** [전자 업무·데이터]: 등기부 열람, 전자소송 제출 같은 전자 창구 실무예요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+- **인터넷등기소·전자소송** [전자 업무·데이터]: 등기부 열람, 전자소송 제출 같은 온라인 민원 처리예요.
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 
@@ -394,7 +394,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **유니패스 전자 통관** [전자 업무·데이터]: 통관 진행 조회와 전자 신고 실무예요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **통관업 범위와 명칭 제한** [업무 범위·윤리]: 관세사·관세법인·통관취급법인만 남의 의뢰로 통관업을 하고(관세사법 제3조), 유사명칭을 쓸 수 없어요(제25조).
@@ -430,7 +430,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 도구: 특허·상표 법령 길잡이 https://tools.oiyo.net/ko/ip-law-guide/
   - 스킬: oiyo-kr-law-guide
 - **특허로 전자출원** [전자 업무·데이터]: 전자출원과 수수료 납부, 심사 진행 조회 실무예요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
   - 스킬: oiyo-kr-law-guide
 - **변리 업무 범위와 명칭 제한** [업무 범위·윤리]: 변리사가 아니면 특허 등 대리를 업으로 할 수 없고(변리사법 제21조), 유사명칭을 쓸 수 없어요(제22조).
@@ -518,7 +518,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
   - 스킬: oiyo-kr-law-guide
 - **설계도서 작성** [서류·증빙] (자격사 업무와 맞닿음: 정보만, 준비 중): 허가·신고 대상 건축물의 설계는 건축사 업무예요(건축법 제23조).
 - **세움터 인허가 전자 신청** [전자 업무·데이터] (일반인도 씀): 건축물대장 열람과 인허가 신청을 세움터에서 해요.
-  - 도구: 영업신고 서류 점검표 https://tools.oiyo.net/ko/permit-document-checklist/ · 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+  - 도구: 영업신고 서류 점검표 https://tools.oiyo.net/ko/permit-document-checklist/ · 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
 - **위반건축물 상담** [상담·설계] (일반인도 씀): 무단 증축·용도변경을 원상복구나 추인으로 바로잡는 길을 정리해요.
   - 도구: 건축·인허가 법령 길잡이 https://tools.oiyo.net/ko/building-permit-law-guide/ · 과태료 감경·가산금 계산기 https://tools.oiyo.net/ko/fine-reduction-calculator/
   - MCP: `start_kr_law_intake`
@@ -578,7 +578,7 @@ GENERATED from tools-oiyo src/data/pro-competencies.ts. 기준일 2026-11-21. �
 - **소장·조정 신청서와 대리** [서류·증빙] (자격사 업무와 맞닿음: 정보만): 가사 소송 대리는 변호사, 가정법원 제출 서류 작성은 법무사도 해요.
   - 도구: 등기·법원 서류 길잡이 https://tools.oiyo.net/ko/registry-court-law-guide/
 - **전자소송·가족관계 증명** [전자 업무·데이터] (일반인도 씀): 전자소송과 가족관계증명서 발급을 온라인으로 해요.
-  - 도구: 전자 창구 실무 길잡이 https://tools.oiyo.net/ko/eportal-practice-guide/
+  - 도구: 온라인 민원 사이트 사용법 https://tools.oiyo.net/ko/eportal-practice-guide/
   - MCP: `get_kr_practice_guide`
 - **비변호사 법률사무 금지** [업무 범위·윤리]: 대가를 받고 이혼 상담·서류 작성·대리를 하면 변호사법 위반이에요(제109조).
   - 도구: 가사·이혼 법령 길잡이 https://tools.oiyo.net/ko/divorce-family-law-guide/

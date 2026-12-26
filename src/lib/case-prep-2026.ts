@@ -1,6 +1,6 @@
 // 상황별 상담 준비서 (2026-11-24, AI 전문가 집중 계획 2·3번: 전세·월세 보증금, 빌려준 돈).
 // 퇴사·해고·체불 흐름(job-exit-flow-2026)과 같은 방식이에요. 계산 없음, 판단 없음.
-// 몇 가지 질문으로 "먼저 확인할 것"을 고르고, 인생 사건 데이터(kr-desks-2026)의 할 일·조문·계산기·무료 창구를 모은 뒤
+// 몇 가지 질문으로 "먼저 확인할 것"을 고르고, 인생 사건 데이터(kr-desks-2026)의 할 일·조문·계산기·무료 상담처를 모은 뒤
 // 상담 메모(consult-memo-2026)로 준비서를 만들어요. 기한 날짜는 계산하지 않고 조문에 적힌 기간과 기한 도구 링크만 보여 줘요.
 import { KR_DESKS, type Desk } from "./kr-desks-2026.ts";
 import { buildConsultMemo } from "./consult-memo-2026.ts";
@@ -304,7 +304,7 @@ export function buildCasePrep(id: CaseFlowId, x: CaseInput) {
     "9. 해당하는 조문 (원문 확인용)",
     ...(laws.length ? laws.map((l) => `- ${l}`) : ["- (없음)"]),
     "",
-    "10. 무료 창구",
+    "10. 무료 상담처",
     ...d.help.map((h) => `- ${h}`),
     "",
     "11. 챙길 서류",

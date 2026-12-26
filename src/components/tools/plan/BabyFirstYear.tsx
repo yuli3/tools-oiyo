@@ -51,7 +51,7 @@ function icsFile(events: BabyEvent[]) {
   const esc = (s: string) => s.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, "\\n");
   const d = (s: string) => s.replaceAll("-", "");
   const next = (s: string) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + 1)).toISOString().slice(0, 10);
-  const body = events.map((e) => ["BEGIN:VEVENT", `UID:${d(e.date)}-${e.id}@tools.oiyo.net`, `DTSTAMP:${d(BABY_FLOW_AS_OF)}T000000Z`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(next(e.date))}`, `SUMMARY:${esc(e.label)}`, `DESCRIPTION:${esc(e.law || "아이 첫해 한 장")}`, "END:VEVENT"].join("\r\n"));
+  const body = events.map((e) => ["BEGIN:VEVENT", `UID:${d(e.date)}-${e.id}@tools.oiyo.net`, `DTSTAMP:${d(BABY_FLOW_AS_OF)}T000000Z`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(next(e.date))}`, `SUMMARY:${esc(e.label)}`, `DESCRIPTION:${esc(e.law || "아이 첫해 한눈에")}`, "END:VEVENT"].join("\r\n"));
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OIYO//baby-first-year//KO", "CALSCALE:GREGORIAN", ...body, "END:VCALENDAR"].join("\r\n");
 }
 

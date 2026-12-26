@@ -889,11 +889,11 @@ export const smallUtilities:Record<string,Record<Locale,{meta:{title:string;desc
     },
     "zh": {
       "meta": {
-        "title": "GPA计算机",
+        "title": "GPA计算器",
         "description": "输入各科成绩和学分计算平均绩点(GPA)。支持4.5分制和4.3分制。"
       },
       "content": {
-        "introTitle": "GPA计算机",
+        "introTitle": "GPA计算器",
         "intro": "GPA为已确认的数字绩点乘以学分后的总和，再除以总学分。字母等级换算、重修、计入范围和取整因学校而异，本工具不自动推定。",
         "formulaTitle": "计算原理",
         "formulas": [

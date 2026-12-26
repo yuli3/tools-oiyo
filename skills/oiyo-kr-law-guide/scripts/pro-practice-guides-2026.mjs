@@ -177,8 +177,8 @@ export const GUIDES                  = [
   },
   {
     slug: "eportal-practice-guide",
-    title: "전자 창구 실무 길잡이 — 홈택스·4대보험·등기·전자소송·유니패스·특허로",
-    intro: "세무·노무·법무·관세·특허 실무는 대부분 공공 전자 창구에서 끝나요. 창구마다 할 수 있는 일, 로그인 수단, 자주 놓치는 기한을 모았어요.",
+    title: "온라인 민원 사이트 사용법 — 홈택스·4대보험·등기·전자소송·유니패스·특허로",
+    intro: "세무·노무·법무·관세·특허 실무는 대부분 정부 온라인 사이트에서 끝나요. 사이트마다 할 수 있는 일, 로그인 수단, 자주 놓치는 기한을 모았어요.",
     competencies: ["tax-hometax", "labor-portal", "court-efile", "cu-unipass", "pt-efile"],
     cases: [
       {

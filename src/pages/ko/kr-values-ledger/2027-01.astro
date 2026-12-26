@@ -32,11 +32,11 @@ const penalty = [
   { when: "6개월 안", cut: 20, pay: 160000 },
   { when: "그 뒤", cut: 0, pay: 200000 },
 ];
-const title = "값 장부 2027년 1월호 — 최저시급 10,700원, 가산세 75% 감면, 1월에 챙길 날";
+const title = "2027년 1월부터 바뀌는 숫자 — 최저시급 10,700원, 가산세 75% 감면, 1월 신고 날짜";
 const description = `2027년 1월 1일에 바뀐 값을 모았어요. 최저시급 ${won(w27)}원(한 달 ${won(month(209))}원), 수습 ${won(probation)}원, 기한후신고 1주일 안 무신고가산세 75% 감면, 1월 15일 간소화·25일 부가세 신고. 넘겨 보는 잡지로도 볼 수 있어요.`;
 const ko = {
   introTitle: "1월호에 담은 것",
-  intro: "새해 첫 월급, 첫 신고, 첫 연말정산에 쓰는 숫자를 한 호로 묶었어요. 숫자마다 근거가 되는 법령·고시를 적었고, 같은 숫자는 값 장부와 계산기에서도 같은 값으로 써요.",
+  intro: "새해 첫 월급, 첫 신고, 첫 연말정산에 쓰는 숫자를 한 호로 묶었어요. 숫자마다 근거가 되는 법령·고시를 적었고, 요율·금액표와 계산기도 같은 숫자를 써요.",
   howToTitle: "읽는 방법",
   steps: ["잡지로 넘겨 보거나 아래 글로 읽어요.", "내 경우에 맞는 표 줄을 찾아요.", "계산기로 내 숫자를 넣어 확인해요."],
   highlightsTitle: "이번 호 숫자",
@@ -57,7 +57,7 @@ const max = 11000, min = 9000;
 ---
 <KrFinancePage slug="kr-values-ledger/2027-01" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
   <a href="/ko/kr-values-ledger/2027-01/magazine/" class="group flex items-center gap-4 rounded-lg border border-border bg-card p-3 no-underline">
-    <img src="/ko/kr-values-ledger/2027-01/magazine/cover.jpg" alt="값 장부 1월호 표지, 서울 3D 지도" width="120" height="94" class="aspect-square w-24 shrink-0 rounded object-cover sm:w-28" loading="eager" />
+    <img src="/ko/kr-values-ledger/2027-01/magazine/cover.jpg" alt="2027년 1월 숫자 안내 표지, 서울 3D 지도" width="120" height="94" class="aspect-square w-24 shrink-0 rounded object-cover sm:w-28" loading="eager" />
     <span>
       <span class="block text-lg font-semibold text-foreground">잡지로 넘겨 보기</span>
       <span class="mt-1 block text-base text-muted-foreground">표지부터 뒤표지까지 6면. 모서리를 잡고 끌면 종이처럼 넘어가요.</span>
@@ -136,7 +136,7 @@ const max = 11000, min = 9000;
         <li>놓쳤다면 1주일 안에 기한후신고</li>
         <li>반려동물 병원비·사료비 한 줄 따로</li>
       </ul>
-      <p class="mt-3 text-sm text-muted-foreground">물어볼 곳: 노동은 <a class="underline" href="https://www.moel.go.kr/" rel="noopener" target="_blank">고용노동부</a>(1350), 국세는 <a class="underline" href="https://www.hometax.go.kr/" rel="noopener" target="_blank">국세청 홈택스</a>(126). 모든 기준값과 근거 원문은 <a class="underline" href="/ko/kr-values-ledger/">값 장부</a>에 있어요.</p>
+      <p class="mt-3 text-sm text-muted-foreground">물어볼 곳: 노동은 <a class="underline" href="https://www.moel.go.kr/" rel="noopener" target="_blank">고용노동부</a>(1350), 국세는 <a class="underline" href="https://www.hometax.go.kr/" rel="noopener" target="_blank">국세청 홈택스</a>(126). 모든 기준값과 근거 원문은 <a class="underline" href="/ko/kr-values-ledger/">법정 요율·금액표</a>에 있어요.</p>
     </section>
   </article>
 </KrFinancePage>

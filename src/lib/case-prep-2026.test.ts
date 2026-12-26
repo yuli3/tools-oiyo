@@ -10,7 +10,7 @@ test("deposit: moved out without lease registration warns and builds memo", () =
   assert.ok(r.checks.some((c) => c.includes("이행청구")));
   assert.ok(r.memo.includes("- 2026-10-31 계약 만료(예정)"));
   assert.ok(r.memo.includes("200,000,000원"));
-  assert.ok(r.memo.includes("10. 무료 창구"));
+  assert.ok(r.memo.includes("10. 무료 상담처"));
   assert.ok(!r.tools.some((t) => t.href === "/ko/deposit-return-consult-prep/"));
   assert.equal(new Set(r.tools.map((t) => t.href)).size, r.tools.length);
 });
