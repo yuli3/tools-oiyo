@@ -1,15 +1,15 @@
 ---
-// 한국 기준값 원본 장부 (2026-12-14, CHOSEUN "방향 전환: 원본 값 장부"). 자료: data/kr-value-ledger.ts
+// 한국 법정 요율·금액표 (2026-12-14, CHOSEUN "방향 전환: 원본 값 장부"). 자료: data/kr-value-ledger.ts
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import { KR_LEDGER, KR_LEDGER_AS_OF, LEDGER_GROUPS, LEDGER_STATUS, ledgerState, ledgerJson, type LedgerEntry } from "../../data/kr-value-ledger";
 import { kstIsoDate } from "../../lib/local-date";
 
 const today = kstIsoDate();
-const title = "한국 기준값 원본 장부 — 최저임금·4대보험·세율과 근거 원문";
+const title = "한국 법정 요율·금액표 — 최저임금·4대보험·세율과 근거 법령";
 const description = "최저임금, 국민연금·건강보험·장기요양·고용보험 요율, 실업급여 상·하한, 육아휴직급여 상한, 소득세·상속세·증여세 세율과 공제, 카드 소득공제, 부가세 공제와 가산세를 근거 법령·고시 원문 주소와 확인한 날짜와 함께 한 표로 보여 줘요. 2027년 값은 확정과 발표를 나눠 적어요.";
 const ko = {
   introTitle: "값마다 근거 원문을 붙였어요",
-  intro: "계산기에 쓰는 값을 그대로 옮긴 장부예요. 값마다 어느 법령·고시에서 왔는지, 원문 주소가 어디인지, 언제 확인했는지 적었어요. 발표만 있고 시행령·고시 원문을 아직 읽지 못한 값은 따로 표시해요.",
+  intro: "계산기에 쓰는 숫자를 그대로 모은 표예요. 값마다 어느 법령·고시에서 왔는지, 원문 주소가 어디인지, 언제 확인했는지 적었어요. 발표만 있고 시행령·고시 원문을 아직 읽지 못한 값은 따로 표시해요.",
   howToTitle: "사용 방법",
   steps: ["찾는 값의 줄을 봐요.", "근거 이름을 눌러 원문을 열어요.", "글이나 보고서에 쓸 때는 줄마다 있는 인용 주소를 붙여요."],
   highlightsTitle: "주요 특징",
@@ -17,14 +17,14 @@ const ko = {
     { title: "계산기와 같은 값", body: "계산에 쓰는 정본 파일에서 값을 가져와요." },
     { title: "원문 주소", body: "법령·고시·공식 발표로 바로 가요." },
     { title: "확정과 발표 구분", body: "원문을 못 읽은 값은 확정이라 적지 않아요." },
-    { title: "기계용 사본", body: "같은 내용을 JSON으로도 내요." },
+    { title: "데이터 파일", body: "같은 내용을 JSON 파일로도 받을 수 있어요." },
   ],
   disclaimer: `일반 정보예요. 실제 신고·계약에는 원문과 담당 기관 안내를 확인해요. 기준일 ${KR_LEDGER_AS_OF}.`,
 };
 const faqs = [
   { q: "2027년 최저임금은 얼마인가요?", a: "시간급 10,700원이에요. 2027년 1월 1일부터 12월 31일까지 적용돼요." },
   { q: "\"발표\"라고 적힌 값은 믿어도 되나요?", a: "위원회나 부처가 발표한 값이에요. 시행령·고시 원문을 읽은 뒤에 \"시행 중\"이나 \"확정\"으로 바꿔요. 그 전까지 계산기는 2026년 값을 써요." },
-  { q: "이 장부를 인용해도 되나요?", a: "네. 줄마다 있는 인용 주소를 쓰면 그 값으로 바로 와요. 근거 원문 주소도 함께 적는 것을 권해요." },
+  { q: "이 표를 인용해도 되나요?", a: "네. 줄마다 있는 인용 주소를 쓰면 그 값으로 바로 와요. 근거 원문 주소도 함께 적는 것을 권해요." },
 ];
 const groups = (Object.keys(LEDGER_GROUPS) as LedgerEntry["group"][]).map((g) => ({ g, rows: KR_LEDGER.filter((e) => e.group === g) }));
 const label = (e: LedgerEntry) => {
@@ -45,7 +45,7 @@ const dataset = {
 };
 ---
 <KrFinancePage slug="kr-values-ledger" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
-  <p class="mb-6 text-base"><a class="inline-flex min-h-11 items-center font-semibold text-primary underline" href="/ko/kr-values-ledger/2027-01/">2027년 1월호: 1월에 바뀐 값을 잡지로 넘겨 보기 →</a></p>
+  <p class="mb-6 text-base"><a class="inline-flex min-h-11 items-center font-semibold text-primary underline" href="/ko/kr-values-ledger/2027-01/">2027년 1월부터 바뀌는 숫자 한눈에 보기 →</a></p>
   <div class="space-y-8">
     {groups.map(({ g, rows }) => (
       <section aria-labelledby={`ledger-${g}`}>
@@ -77,6 +77,6 @@ const dataset = {
       </section>
     ))}
   </div>
-  <p class="mt-6 text-xs text-muted-foreground">같은 내용의 기계용 사본: <a class="underline" href="/data/kr-values.json">/data/kr-values.json</a>. 공개 저장소 <a class="underline" href="https://github.com/yuli3/korea-public-values">한국 공공 값 장부</a>에서 JSON·CSV로 받아 쓸 수 있어요(데이터 CC BY 4.0, 출처 표기하면 상업 이용 가능). 값이 틀렸거나 원문이 바뀌었으면 <a class="underline" href="mailto:support@oiyo.net">support@oiyo.net</a>으로 알려 주세요. 기준일 {KR_LEDGER_AS_OF}.</p>
+  <p class="mt-6 text-xs text-muted-foreground">같은 내용을 프로그램용 파일로도 내려받을 수 있어요: <a class="underline" href="/data/kr-values.json">/data/kr-values.json</a>. 공개 저장소 <a class="underline" href="https://github.com/yuli3/korea-public-values">한국 법정 요율·금액 공개 데이터</a>에서 JSON·CSV로 받아 쓸 수 있어요(데이터 CC BY 4.0, 출처 표기하면 상업 이용 가능). 값이 틀렸거나 원문이 바뀌었으면 <a class="underline" href="mailto:support@oiyo.net">support@oiyo.net</a>으로 알려 주세요. 기준일 {KR_LEDGER_AS_OF}.</p>
   <script type="application/ld+json" set:html={JSON.stringify(dataset)} />
 </KrFinancePage>

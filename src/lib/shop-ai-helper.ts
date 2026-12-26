@@ -74,7 +74,7 @@ export const FORMS: Record<Form, { label: string; what: string; where: string }>
     where: "ChatGPT 프로젝트, Claude 프로젝트, Gemini Gem처럼 지침을 저장하는 기능에 붙여 넣어요.",
   },
   sheet: {
-    label: "구글 시트 한 장 대시보드",
+    label: "구글 시트 하나로 만드는 대시보드",
     what: "매출·지출·예약·재고를 표 하나에 적고, 맨 위 요약 칸으로 오늘 볼 숫자만 봐요. AI에게는 이 표를 보여 주고 요약을 시켜요.",
     where: "아래 꾸러미의 CSV를 구글 시트나 엑셀에서 열어요.",
   },
@@ -180,7 +180,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     id: "sales-dashboard",
-    title: "매출·지출 한 장 대시보드",
+    title: "매출·지출 한눈에 보는 대시보드",
     short: "매출 대시보드",
     pains: ["money"],
     form: "sheet",
@@ -188,10 +188,10 @@ export const USE_CASES: UseCase[] = [
     monthlyCost: 0,
     saves: "월말 정리 반나절 → 30분 (추정)",
     what: "하루 매출(매장·배달·온라인)과 지출을 한 표에 적으면 이번 주·이번 달 합계와 지난주 대비가 맨 위에 보여요.",
-    steps: ["꾸러미의 매출·지출 표를 구글 시트에서 열어요.", "마감 때 매출 세 칸만 적어요.", "통장·카드 내역은 내 사업 자료 작업대로 한 번에 분류해 지출 표에 붙여요."],
+    steps: ["꾸러미의 매출·지출 표를 구글 시트에서 열어요.", "마감 때 매출 세 칸만 적어요.", "통장·카드 내역은 통장·카드 내역 자동 정리로 한 번에 분류해 지출 표에 붙여요."],
     prompt: "아래는 우리 {noun} 이번 달 매출·지출 표야. 이번 달 남은 돈, 지난달보다 크게 늘거나 준 항목 3개, 다음 달에 줄일 수 있는 지출 하나를 쉬운 말로 알려 줘. 계산은 표 숫자만 써.\n\n[표 붙여 넣기]",
     example: "(가상 예시) 1인 반찬가게. 배달앱 수수료가 매출의 몇 %인지 처음으로 보고, 직접 주문 할인을 만들었어요.",
-    links: [["/ko/my-books-desk/", "내 사업 자료 작업대"], ["/ko/vat-credit-calculator/", "부가세 매입세액 공제"]],
+    links: [["/ko/my-books-desk/", "통장·카드 내역 자동 정리"], ["/ko/vat-credit-calculator/", "부가세 매입세액 공제"]],
   },
   {
     id: "stock-order",

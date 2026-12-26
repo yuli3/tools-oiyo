@@ -1,4 +1,4 @@
-# 한국 기준값 원본 장부
+# 한국 법정 요율·금액표
 
 GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-16. 웹: https://tools.oiyo.net/ko/kr-values-ledger/ · JSON: https://tools.oiyo.net/data/kr-values.json
 

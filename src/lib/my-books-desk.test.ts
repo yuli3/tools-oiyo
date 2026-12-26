@@ -4,14 +4,14 @@ import { DESK_MAX_FILES, DESK_SAMPLE_BANK, DESK_SAMPLE_CARD, buildDesk, deskLine
 
 const both = () => buildDesk([{ name: "통장.csv", text: DESK_SAMPLE_BANK }, { name: "카드.csv", text: DESK_SAMPLE_CARD }], "2026-12-09");
 
-test("작업대: 머리글로 통장·카드를 가려요", () => {
+test("통장·카드 정리: 머리글로 통장·카드를 가려요", () => {
   assert.equal(detectSource(DESK_SAMPLE_BANK), "bank");
   assert.equal(detectSource(DESK_SAMPLE_CARD), "card");
   assert.equal(detectSource("2026-10-01,무엇,1000", "법인카드_10월.xlsx"), "card");
   assert.equal(detectSource("2026-10-01,무엇,1000", "내역.xlsx"), "bank");
 });
 
-test("작업대: 엑셀 칸을 글로 바꿀 때 날짜가 하루 밀리지 않아요", () => {
+test("통장·카드 정리: 엑셀 칸을 글로 바꿀 때 날짜가 하루 밀리지 않아요", () => {
   const text = rowsToText([["거래일자", "적요", "출금액", "입금액"], [new Date(Date.UTC(2026, 9, 2)), "임차료\n10월", 880000, null], [null, null, null, null]]);
   assert.equal(text, "거래일자,적요,출금액,입금액\n2026-10-02,임차료 10월,880000,");
   assert.equal(rowsToText([["1,234,000", '가 "나"']]), `"1,234,000",가 '나'`);
@@ -21,7 +21,7 @@ test("작업대: 엑셀 칸을 글로 바꿀 때 날짜가 하루 밀리지 않�
   assert.equal(d.lines[0].account, "지급임차료");
 });
 
-test("작업대: 카드 파일이 있으면 통장의 카드대금을 두 번 세지 않아요", () => {
+test("통장·카드 정리: 카드 파일이 있으면 통장의 카드대금을 두 번 세지 않아요", () => {
   const d = both();
   assert.equal(d.totals.n, 17);
   assert.equal(d.totals.bankIn, 7_800_000);
@@ -35,7 +35,7 @@ test("작업대: 카드 파일이 있으면 통장의 카드대금을 두 번 �
   assert.ok(bankOnly.notes.some((n) => n.includes("카드 파일이 없어")));
 });
 
-test("작업대: 달별 돈 흐름은 통장 기준이고 합이 맞아요", () => {
+test("통장·카드 정리: 달별 돈 흐름은 통장 기준이고 합이 맞아요", () => {
   const d = both();
   assert.deepEqual(d.months.map((m) => m.month), ["2026-10", "2026-11"]);
   assert.equal(d.months[0].bankIn, 4_850_000);
@@ -46,7 +46,7 @@ test("작업대: 달별 돈 흐름은 통장 기준이고 합이 맞아요", () 
   assert.equal(d.months[0].cardUse + d.months[1].cardUse, 632_300);
 });
 
-test("작업대: 부가세 준비는 과세기간으로 묶고 세액을 계산하지 않아요", () => {
+test("통장·카드 정리: 부가세 준비는 과세기간으로 묶고 세액을 계산하지 않아요", () => {
   const d = both();
   assert.equal(d.vat.length, 1);
   const v = d.vat[0];
@@ -64,7 +64,7 @@ test("작업대: 부가세 준비는 과세기간으로 묶고 세액을 계산�
   assert.deepEqual(two.vat.map((x) => x.period), ["2026년 1기(1~6월)", "2026년 2기(7~12월)"]);
 });
 
-test("작업대: 같은 파일을 두 번 올리면 한 번만 세고, 계정을 바꾸면 다시 묶어요", () => {
+test("통장·카드 정리: 같은 파일을 두 번 올리면 한 번만 세고, 계정을 바꾸면 다시 묶어요", () => {
   const d = buildDesk([{ name: "a.csv", text: DESK_SAMPLE_CARD }, { name: "b.csv", text: DESK_SAMPLE_CARD }], "2026-12-09");
   assert.equal(d.files[1].duplicateOf, 0);
   assert.equal(d.totals.n, 8);
@@ -76,7 +76,7 @@ test("작업대: 같은 파일을 두 번 올리면 한 번만 세고, 계정을
   assert.equal(changed.totals.spend, base.totals.spend);
 });
 
-test("작업대: 내보내는 표와 한도", () => {
+test("통장·카드 정리: 내보내는 표와 한도", () => {
   const d = both();
   const csv = deskLinesCsv(d).split("\n");
   assert.equal(csv.length, 18);

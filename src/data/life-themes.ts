@@ -176,7 +176,7 @@ export const LIFE_THEMES: LifeTheme[] = [
       {
         slug: "youth-benefits-flow",
         href: "/ko/youth-benefits-flow/",
-        title: "청년 혜택 한 장",
+        title: "청년 혜택 한눈에",
         stepLabel: "내 청년 혜택 · 한 번에",
         summary: "나이·연봉·월세를 한 번 넣으면 중소기업 소득세 감면, 월세 세액공제, 청년월세 지원, 청년미래적금 기여금을 서로 겹치지 않게 이어서 계산해요.",
         keywords: ["청년혜택", "중소기업감면", "월세세액공제", "청년월세", "청년미래적금", "청년지원금"],
@@ -374,7 +374,7 @@ export const LIFE_THEMES: LifeTheme[] = [
       {
         slug: "monthly-rent-move-flow",
         href: "/ko/monthly-rent-move-flow/",
-        title: "월세 이사 한 장",
+        title: "월세 이사 한눈에",
         stepLabel: "월세로 이사 · 한 번에",
         summary: "보증금·월세·연봉을 한 번 넣으면 중개보수, 월세 세액공제, 청년월세 지원과 신고 기한을 이어서 보여 줘요.",
         keywords: ["월세이사", "중개보수", "월세세액공제", "청년월세", "임대차신고", "전입신고"],
@@ -606,7 +606,7 @@ export const LIFE_THEMES: LifeTheme[] = [
       {
         slug: "baby-first-year-flow",
         href: "/ko/baby-first-year-flow/",
-        title: "아이 첫해 한 장",
+        title: "아이 첫해 한눈에",
         stepLabel: "출생일 하나로 · 첫 12달",
         summary: "출생일과 부모 월급을 한 번 넣으면 출산휴가·배우자 휴가·6+6 육아휴직·부모급여·아동수당·연말정산을 이어 첫 12달 받는 돈과 출생신고·60일 신청 마감을 보여 줘요.",
         keywords: ["아이첫해", "부모급여", "아동수당", "첫만남이용권", "출생신고", "아이맞이지원금"],
@@ -834,7 +834,7 @@ export function aiThemesJson() {
     llmsTxt: "https://tools.oiyo.net/llms.txt",
     skillsRepo: "https://github.com/yuli3/oiyo-skills",
     description:
-      "한국 사용자의 막연한 생활 질문(노후 대비, 청년 혜택·지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리·취업)을 검증된 결정론적 OIYO 계산기 묶음·공공일자리 JSON·스킬·MCP로 연결하는 AI 비서용 테마 색인입니다.",
+      "한국 사용자의 막연한 생활 질문(노후 대비, 청년 혜택·지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리·취업)을 검증된 OIYO 계산기 묶음·공공일자리 JSON·스킬·MCP로 연결하는 AI 비서용 테마 색인입니다.",
     publicJobsFeeds: {
       pageUrl: "https://tools.oiyo.net/ko/public-jobs/",
       indexUrl: "https://tools.oiyo.net/data/public-jobs/index.json",

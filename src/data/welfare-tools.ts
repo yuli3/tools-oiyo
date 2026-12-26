@@ -7,7 +7,7 @@ export const welfareTools = [
   { slug: "unpaid-wage-guarantee-calculator", title: "체불임금 대지급금 계산기", description: "월급·퇴직금을 못 받았을 때 나라가 먼저 주는 간이·도산 대지급금을 나이별 상한과 2026년 6개월 확대까지 반영해 계산해요." },
   { slug: "industrial-accident-leave-pay-calculator", title: "산재 휴업급여 계산기", description: "평균임금 70%, 최저임금 보장, 2026 최고 보상기준을 반영해 산재로 쉬는 동안 받는 휴업급여를 계산해요." },
   { slug: "monthly-rent-tax-credit-calculator", title: "월세 세액공제 계산기", description: "총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도로 월세 세액공제와 지방소득세 환급을 계산해요." },
-  { slug: "retirement-pension-db-dc-calculator", title: "퇴직연금 DB형 vs DC형 비교", description: "임금 상승률과 운용 수익률에 따라 DB형과 DC형 중 무엇이 유리한지, 갈림길 수익률까지 보여 줘요." },
+  { slug: "retirement-pension-db-dc-calculator", title: "퇴직연금 DB형 vs DC형 비교", description: "임금 상승률과 운용 수익률에 따라 DB형과 DC형 중 무엇이 유리한지, 손익분기 수익률까지 보여 줘요." },
   { slug: "ordinary-wage-calculator", title: "통상임금 계산기", description: "재직 조건 붙은 상여도 넣는 2024년 대법원 판결 기준으로 통상임금 시급과 연장·야간·휴일수당, 연차수당을 계산해요." },
   { slug: "fixed-overtime-pay-checker", title: "포괄임금 고정 연장수당 점검", description: "고정 연장수당이 실제로 일한 시간의 법정 수당보다 적은지 확인하고, 모자란 돈을 3년치까지 계산해요." },
   { slug: "comprehensive-real-estate-tax-calculator", title: "종합부동산세 계산기", description: "공시가격으로 2026년 주택분 종부세를 계산해요. 12억·9억 공제, 다주택 중과, 재산세 중복분, 고령·장기보유 공제까지 반영해요." },

@@ -58,7 +58,7 @@ export default function PensionDbDc() {
           stats={[
             { label: "DB형 (그대로)", value: money(r.db) },
             { label: "DC형 (지금 바꾸면)", value: money(r.dc) },
-            { label: "갈림길 수익률", value: pct(be) },
+            { label: "손익분기 수익률", value: pct(be) },
           ]}
         />
         <ScenarioBlock
@@ -72,7 +72,7 @@ export default function PensionDbDc() {
           sweeps={["dcReturn", "wageGrowth", "yearsLeft"]}
           yLabel="DC − DB"
           formatY={roughWon}
-          caption={(k) => (k === "dcReturn" ? "0보다 위면 DC형이 유리해요. 선이 0을 지나는 곳이 갈림길 수익률이에요." : k === "wageGrowth" ? "월급이 빨리 오를수록 DB형이 유리해져요." : "오래 다닐수록 두 방식의 차이가 커져요.")}
+          caption={(k) => (k === "dcReturn" ? "0보다 위면 DC형이 유리해요. 선이 0을 지나는 곳이 손익분기 수익률이에요." : k === "wageGrowth" ? "월급이 빨리 오를수록 DB형이 유리해져요." : "오래 다닐수록 두 방식의 차이가 커져요.")}
         />
         <SweepChart
           title="DC형 적립금이 쌓이는 모습"

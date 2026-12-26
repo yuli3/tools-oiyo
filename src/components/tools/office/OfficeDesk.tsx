@@ -209,7 +209,7 @@ function Work({ today, proTools, values }: { today: string; proTools: Link[]; va
             <li><a className={chip} href="/ko/client-document-request/">자료 요청 문자 만들기</a></li>
             <li><a className={chip} href="/ko/year-end-settlement-consult-prep/">연말정산 준비서</a></li>
             <li><a className={chip} href="/ko/consult-memo-builder/">상담 메모 만들기</a></li>
-            <li><a className={chip} href="/ko/my-books-desk/">내 사업 자료 작업대</a></li>
+            <li><a className={chip} href="/ko/my-books-desk/">통장·카드 내역 자동 정리</a></li>
           </ul>
         </div>
         <div className={card}>
