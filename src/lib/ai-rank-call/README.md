@@ -1,0 +1,38 @@
+# 그 1위, 어디서요?
+
+가게로 “AI 검색 1위로 만들어 드려요”라는 광고 전화가 왔을 때, 통화하면서 바로 읽을 되물을 문장을 보여 줘요.
+동네와 업종을 고르면 AI 6곳이 이번 주에 실제로 어느 가게부터 말했는지 표로 보여 줘요. 출처: GenRank.com
+
+- 주소: https://tools.oiyo.net/ko/ai-rank-call/
+- 화면: `src/pages/ko/ai-rank-call/`, `src/components/ai-rank-call/`
+- 계산: `src/lib/ai-rank-call/facts.mjs` (시험 `facts.test.mjs`)
+- 자료 받기: `scripts/sync-ai-rank-call.mjs`, 매주 월요일 `.github/workflows/sync-ai-rank-call.yml`
+
+## 실행
+
+```bash
+npm ci
+GENRANK_API_KEY=발급받은키 node scripts/sync-ai-rank-call.mjs   # 전체는 15분쯤, 시험은 --limit 3
+node --test src/lib/ai-rank-call/facts.test.mjs
+npm run dev   # http://localhost:4321/ko/ai-rank-call/
+```
+
+키는 GitHub Actions 비밀값에만 두고, 브라우저로 보내지 않아요. 화면은 미리 만든 HTML이라 방문자가 많아도 API를 더 부르지 않아요.
+받은 곳이 기대한 수의 80%보다 적으면 앞 주 자료를 그대로 둬요.
+
+## 쓰는 GenRank API
+
+| 경로 | 쓰임 |
+|---|---|
+| `GET /api/v2/regions` | 재는 동네와 공개된 업종 |
+| `GET /api/v2/models?scope=regional` | AI 6곳 이름 |
+| `GET /api/v2/questions/results?slugs=…&region_id=…` | 이번 주 답에 나온 가게와 인용한 사이트 |
+| `GET /api/v2/questions/{slug}/history?region_id=…&weeks=4` | 주마다 AI가 가장 먼저 말한 가게 |
+
+순위표를 옮겨 싣지 않아요. AI마다 가장 먼저 말한 가게 하나와 우리가 센 숫자만 쓰고, 표 옆에 GenRank의 해당 쪽을 연결해요.
+
+## 숫자를 세는 방법
+
+- “가장 먼저 말한 가게”: 그 주 그 AI의 답에서 순서가 1번인 이름.
+- “모든 AI가 같은 가게부터 말한 경우”: AI 4곳 이상이 가게를 말한 동네·업종만 세요.
+- “지난주와 같은 가게부터 말한 AI”: 두 주 모두 가게를 말한 AI만 세요.

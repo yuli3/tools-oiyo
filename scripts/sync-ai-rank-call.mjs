@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// GenRank API에서 이번 주 자료를 받아 src/data/ai-rank-call/week.json을 만든다. 매주 월요일 GitHub Actions가 실행한다.
+//   GENRANK_API_KEY=… node scripts/sync-ai-rank-call.mjs [--limit 3]
+// 받은 동네·업종이 기대한 수의 80%보다 적으면 앞 주 파일을 그대로 두고 실패로 끝낸다.
+import { writeFileSync } from "node:fs"
+import { boardFacts, citedDomains, firstBoard, lastWeeks, mentionFacts, summarize } from "../src/lib/ai-rank-call/facts.mjs"
+
+const BASE = "https://www.genrank.com/api/v2"
+const KEY = process.env.GENRANK_API_KEY
+const GAP_MS = Number(process.env.GENRANK_GAP_MS ?? 2100) // 참가자 한도 분당 30건
+const TRADES = {
+  "services-beauty-hair": "미용실",
+  "places-cafes": "카페",
+  "places-dining": "음식점",
+  "services-health-dental": "치과",
+  "services-health-oriental": "한의원",
+}
+const OUT = new URL("../src/data/ai-rank-call/week.json", import.meta.url)
+
+if (!KEY) {
+  console.error("GENRANK_API_KEY가 없어요.")
+  process.exit(1)
+}
+const limitAt = process.argv.indexOf("--limit")
+const limit = limitAt > 0 ? Number(process.argv[limitAt + 1]) : Infinity
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let calls = 0
+
+async function get(path, params = {}) {
+  const url = `${BASE}${path}?${new URLSearchParams({ language: "ko", ...params })}`
+  for (let tryNo = 1; ; tryNo += 1) {
+    await sleep(calls++ ? GAP_MS : 0)
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(30_000) }).catch((e) => ({ ok: false, status: 0, error: e }))
+    if (res.ok) return res.json()
+    if (res.status === 404) return null
+    if (res.status === 401 || res.status === 403 || tryNo === 4) throw new Error(`${path} ${res.status || res.error?.message}`)
+    await sleep((Number(res.headers?.get("retry-after")) || 10 * tryNo) * 1000)
+  }
+}
+
+const { regions } = await get("/regions")
+const { models: rawModels } = await get("/models", { scope: "regional" })
+const models = rawModels.map((m) => ({ id: m.model_id, name: m.name }))
+const wanted = regions
+  .map((r) => ({ region: r, trades: r.leaves.filter((l) => TRADES[l.key] && l.published).map((l) => l.key) }))
+  .filter((r) => r.trades.length)
+  .slice(0, limit)
+const expected = wanted.reduce((a, r) => a + r.trades.length, 0)
+const places = []
+const failed = []
+
+for (const { region, trades } of wanted) {
+  const slugs = trades.map((t) => `${t}--${region.slug}`)
+  const batch = await get("/questions/results", { slugs: slugs.join(","), region_id: region.slug }).catch((e) => (failed.push(`${region.slug}: ${e.message}`), null))
+  for (const result of batch?.results ?? []) {
+    const slug = result.question.slug
+    const trade = trades[slugs.indexOf(slug)]
+    if (!trade) continue
+    try {
+      const history = await get(`/questions/${slug}/history`, { region_id: region.slug, weeks: 4 })
+      if (!history) continue
+      const weeks = lastWeeks(history.points)
+      const board = firstBoard(history, models, weeks)
+      const ok = result.responses.filter((r) => r.status === "ok")
+      places.push({
+        trade, tradeName: TRADES[trade], region: region.slug, regionName: region.name_ko,
+        slug, question: result.question.text, weeks, board,
+        facts: { ...boardFacts(board), ...mentionFacts(ok) },
+        cited: citedDomains(ok),
+      })
+    } catch (e) {
+      failed.push(`${slug}: ${e.message}`)
+    }
+  }
+}
+
+console.log(`부른 횟수 ${calls}, 받은 곳 ${places.length}/${expected}, 실패 ${failed.length}`)
+if (failed.length) console.log(failed.slice(0, 10).join("\n"))
+if (!places.length || places.length < expected * 0.8) {
+  console.error("너무 적게 받아서 앞 주 파일을 그대로 둬요.")
+  process.exit(1)
+}
+const week = places.map((p) => p.weeks.at(-1)).sort().at(-1)
+writeFileSync(OUT, `${JSON.stringify({ week, models, summary: summarize(places), places }, null, 0)}\n`)

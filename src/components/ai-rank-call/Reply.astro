@@ -1,0 +1,12 @@
+---
+interface Props { line: string }
+const { line } = Astro.props
+---
+<div data-ui="reply">
+  <blockquote>{line}</blockquote>
+  <div data-ui="acts">
+    <button type="button" data-do="big" data-line={line}>크게 보기</button>
+    <a href={`sms:?&body=${encodeURIComponent(line)}`}>문자로 쓰기</a>
+    <button type="button" data-do="copy" data-line={line}>문장 복사</button>
+  </div>
+</div>
