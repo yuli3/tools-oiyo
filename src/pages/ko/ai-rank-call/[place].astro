@@ -1,0 +1,58 @@
+---
+import Frame from "../../../components/ai-rank-call/Frame.astro"
+import Help from "../../../components/ai-rank-call/Help.astro"
+import Pick from "../../../components/ai-rank-call/Pick.astro"
+import Reply from "../../../components/ai-rank-call/Reply.astro"
+import { data, type Place } from "../../../data/ai-rank-call"
+import { dateKo, genrankPage, headline, josa, ownPage, slugOf } from "../../../lib/ai-rank-call/content"
+
+export function getStaticPaths() {
+  return data.places.map((place) => ({ params: { place: slugOf(place) }, props: { place } }))
+}
+const { place: p } = Astro.props as { place: Place }
+const f = p.facts
+const what = `${p.regionName} ${p.tradeName}`
+const line = f.distinct > 1
+  ? `${what}, 이번 주에 AI마다 먼저 말한 곳이 달라요. 어느 AI에서 1위인지 문자로 보내 주세요.`
+  : `${what}, 다음 주에도 1위인지 약속할 수 있어요? 계약서에 적어 주세요.`
+const own = [...new Map(p.cited.flatMap(([d, n]) => { const o = ownPage(d); return o ? [[o.name, { ...o, n }] as const] : [] })).values()]
+const rest = p.cited.filter(([d]) => !ownPage(d))
+const nearby = data.places.filter((x) => x.region === p.region && x !== p).concat(data.places.filter((x) => x.trade === p.trade && x !== p && x.region.split("-")[0] === p.region.split("-")[0]).slice(0, 8))
+---
+<Frame title={`${what} AI 1위는 어디일까요? 이번 주 AI 6곳의 답`} description={`“${p.question}”라고 물었어요. ${headline(p)} ${dateKo(data.week!)} 주 측정, 출처 GenRank.com.`} image={`/ai-rank-call/og-${p.trade.split("-").at(-1)}.png`}>
+  <h1>{what},<br />AI 1위는 어디?</h1>
+  <p><span data-ui="mark">{headline(p)}</span></p>
+  <Reply line={line} />
+
+  <table data-ui="board">
+    <caption>AI에게 “{p.question}”라고 물었을 때 가장 먼저 말한 {p.tradeName}{f.topCount > 1 && <> <span data-ui="soft">(노란 칸은 이번 주에 AI {f.topCount}곳이 겹친 가게)</span></>}</caption>
+    <thead><tr><th scope="col">AI</th>{p.weeks.map((w, i) => <th scope="col" data-ui={i < p.weeks.length - 2 ? "old" : undefined}>{i === p.weeks.length - 1 ? "이번 주" : i === p.weeks.length - 2 ? "지난주" : dateKo(w)}</th>)}</tr></thead>
+    <tbody>
+      {p.board.map((row, m) => (
+        <tr>
+          <th scope="row">{data.models[m].name}</th>
+          {row.map((name, i) => <td data-ui={[i < row.length - 2 && "old", i === row.length - 1 && "now", f.topCount > 1 && name === f.topName && "same", !name && "none"].filter(Boolean).join(" ") || undefined}>{name ?? "말한 가게 없음"}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p data-ui="src">{dateKo(p.weeks.at(-1)!)} 주까지 측정. <a href={genrankPage(p)}>출처: GenRank.com {what}</a>. AI 답변은 사실과 다를 수 있어요.</p>
+  <p>이번 주 답에 나온 {josa(p.tradeName, "은", "는")} 모두 <strong>{f.named}곳</strong>이고, AI 두 곳 이상이 같이 말한 곳은 <strong>{f.shared}곳</strong>이에요.{f.compared > 0 && <> 지난주와 이번 주에 같은 가게부터 말한 AI는 {f.compared}곳 가운데 {f.kept}곳이었어요.</>}</p>
+
+  <h2>돈 내기 전에 직접 고칠 수 있는 곳</h2>
+  {own.length ? (
+    <>
+      <p>AI가 이 질문에 답하면서 근거로 든 곳이에요. 아래는 사장님이 무료로 직접 고칠 수 있어요. 고친다고 1위가 되는 건 아니에요.</p>
+      <ul data-ui="cites">{own.map((o) => <li><span><strong>{o.name}</strong> <span data-ui="soft">AI {o.n}곳이 인용</span></span><a href={o.url}>{o.where}</a></li>)}</ul>
+    </>
+  ) : <p>이번 주에는 사장님이 직접 고칠 수 있는 곳을 인용한 AI가 없었어요.</p>}
+  {rest.length > 0 && <p data-ui="src">그 밖에 인용된 곳: {rest.map(([d]) => d).join(", ")}</p>}
+
+  <h2>다른 말도 들었다면</h2>
+  <p><a data-ui="go" href="/ko/ai-rank-call/">들은 말 고르기</a></p>
+
+  <h2>다른 동네, 다른 업종</h2>
+  <Pick trade={p.trade} region={p.region} />
+  <p data-ui="links">{nearby.map((x) => <a href={`/ko/ai-rank-call/${slugOf(x)}/`}>{x.regionName} {x.tradeName}</a>)}</p>
+  <Help />
+</Frame>

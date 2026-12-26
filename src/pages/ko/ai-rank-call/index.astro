@@ -1,0 +1,40 @@
+---
+import Frame from "../../../components/ai-rank-call/Frame.astro"
+import Help from "../../../components/ai-rank-call/Help.astro"
+import Pick from "../../../components/ai-rank-call/Pick.astro"
+import Reply from "../../../components/ai-rank-call/Reply.astro"
+import { data } from "../../../data/ai-rank-call"
+import { dateKo, GENRANK, SAYINGS, slugOf, SOURCES } from "../../../lib/ai-rank-call/content"
+
+const s = data.summary
+const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
+---
+<Frame title="그 1위, 어디서요? AI 검색 1위 광고 전화 되묻기" description="AI 검색 1위로 만들어 준다는 전화를 받았나요? 들은 말을 누르면 바로 되물을 한 문장이 나와요. 우리 동네 업종의 AI 1위가 실제로 어떤지도 보여 드려요.">
+  <h1>방금 뭐라고<br />하던가요?</h1>
+  <p data-ui="soft">들은 말을 누르면 되물을 말이 나와요. 통화하면서 그대로 읽으세요.</p>
+  <ul data-ui="heard">
+    {SAYINGS.map((x) => (
+      <li>
+        <details name="heard" id={x.id}>
+          <summary>“{x.heard}”</summary>
+          <Reply line={x.reply} />
+          <p data-ui="why">{x.why} <a data-ui="src" href={SOURCES[x.source].url}>{SOURCES[x.source].label}</a></p>
+        </details>
+      </li>
+    ))}
+  </ul>
+
+  <h2>AI 1위는 정말 정해져 있을까요?</h2>
+  {s && data.week ? (
+    <>
+      <p>동네와 업종 {s.places.toLocaleString("ko-KR")}가지를 AI 6곳에 똑같이 물었어요. 모든 AI가 같은 가게부터 말한 경우는 <strong data-ui="mark">{s.allSame.toLocaleString("ko-KR")}가지</strong>였어요.</p>
+      <p>지난주에 가장 먼저 말한 가게를 이번 주에도 먼저 말한 AI는 100번 가운데 <strong data-ui="mark">{Math.round((s.kept / s.compared) * 100)}번</strong>꼴이었어요.</p>
+      <p data-ui="src">{dateKo(data.week)} 주 측정. <a href={`${GENRANK}/r`}>출처: GenRank.com 지역 지수</a>를 우리가 세었어요.</p>
+      <Pick />
+      <p data-ui="links">{trades.map(([t, name]) => { const p = data.places.find((x) => x.trade === t)!; return <a href={`/ko/ai-rank-call/${slugOf(p)}/`}>{p.regionName} {name}</a> })}</p>
+    </>
+  ) : (
+    <p>이번 주 자료를 준비하고 있어요. 되물을 말과 신고하는 곳은 지금도 쓸 수 있어요. 지금 순위는 <a href={`${GENRANK}/r`}>GenRank.com 지역 지수</a>에서 볼 수 있어요.</p>
+  )}
+  <Help />
+</Frame>

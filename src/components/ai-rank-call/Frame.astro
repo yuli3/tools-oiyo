@@ -1,0 +1,69 @@
+---
+import "../../styles/ai-rank-call.css"
+interface Props { title: string; description: string; image?: string }
+const { title, description, image = "/ai-rank-call/og.png" } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site).href
+const og = new URL(image, Astro.site).href
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffe45c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      if (location.hostname === 'tools.oiyo.net') {
+        gtag('js', new Date()); gtag('config', 'G-915L6V38X6', { page_location: location.href.split('#')[0] });
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-915L6V38X6'; document.head.appendChild(s);
+      }
+    </script>
+  </head>
+  <body>
+    <a data-ui="skip" href="#main">본문으로 가기</a>
+    <header><a href="/ko/ai-rank-call/">그 1위, 어디서요?</a><span>광고 전화 되묻기</span></header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p><strong>출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a></strong> AI 답변 자료는 매주 새로 받아요. 가게 이름은 AI 답변에 나온 것일 뿐, 광고 전화와 아무 관계가 없어요.</p>
+      <p>이 화면은 법률 상담이 아니에요. 특정 업체가 사기라고 판단하지 않아요.</p>
+      <p><a href="https://github.com/yuli3/tools-oiyo/tree/main/src/pages/ko/ai-rank-call">소스 코드</a> <a href="/">OIYO 도구</a></p>
+    </footer>
+
+    <dialog id="big" aria-label="되물을 말 크게 보기"><p></p><button type="button">닫기</button></dialog>
+
+    <script>
+      const big = document.querySelector<HTMLDialogElement>("#big")!
+      big.querySelector("button")!.addEventListener("click", () => big.close())
+      document.addEventListener("click", async (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>("button[data-line]")
+        if (!button) return
+        const line = button.dataset.line!
+        if (button.dataset.do === "big") {
+          big.querySelector("p")!.textContent = line
+          big.showModal()
+          return
+        }
+        try {
+          await navigator.clipboard.writeText(line)
+          button.textContent = "복사했어요"
+        } catch {
+          button.textContent = "길게 눌러 복사해 주세요"
+        }
+        setTimeout(() => { button.textContent = "문장 복사" }, 2000)
+      })
+    </script>
+  </body>
+</html>
