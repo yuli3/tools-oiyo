@@ -3,22 +3,37 @@
 // 검색에 안 잡히게 noindex, 사이트맵 제외. 새 도우미는 GUIDES 에 한 줄 더하면 된다.
 // 주소의 [token] 은 Pages 환경변수 FAMILY_TOKEN 이고 저장소에는 없다. 값이 없으면 이 페이지는 만들어지지 않는다.
 import Layout from "../../../components/Layout.astro";
-import { PRIZE_RULES, familyPaths, kstToday, openCandidates, prizeGuideUrl, prizeMessage, skillZipPath } from "../../../lib/family-guide";
+import { PRIZE_RULES, familyPaths, kstToday, openCandidates, openSurveys, surveysUpdated, prizeGuideUrl, prizeMessage, skillZipPath } from "../../../lib/family-guide";
 import data from "../../../data/family-prize-candidates.json";
 
 export const getStaticPaths = familyPaths;
 const token = Astro.params.token!;
 
-const rows = openCandidates(kstToday());
+const today = kstToday();
+const rows = openCandidates(today);
+const surveys = openSurveys(today);
+const btn = "min-h-11 rounded-lg border px-4 text-base font-medium";
 const GUIDES = [
   { id: "prize", title: "상금헌터 도우미", body: "상금이 있는 공모전을 골라 주고, 요강을 확인하고, 초안을 만들고, 마감을 알려 줘요.", line: prizeMessage(token), url: prizeGuideUrl(token) },
 ];
 ---
 <Layout title="가족 도우미 — AI 비서에 링크 하나만 보내세요" description="가족용 안내 페이지예요." noindex locale="ko">
-  <main class="mx-auto max-w-2xl px-4 py-8">
+  <main class="mx-auto max-w-2xl px-4 py-8" data-api={`/f/${token}/api/entries`}>
     <h1 class="text-2xl font-bold">가족 도우미</h1>
     <p class="mt-2 text-sm text-muted-foreground">이 주소는 가족에게만 드린 것이에요. 다른 곳에 올리지 말아 주세요.</p>
     <p class="mt-2 text-muted-foreground">쓰는 AI 비서(메타 뮤즈, 피클, ChatGPT, Gemini, Claude 등)에 아래 글을 그대로 붙여 넣으면 돼요. 설치나 가입은 없어요.</p>
+
+    <section class="mt-6" aria-labelledby="who-h">
+      <h2 id="who-h" class="text-lg font-semibold">누가 쓰고 있나요?</h2>
+      <p class="mt-1 text-sm text-muted-foreground">별명만 적어요(예: 엄마, 큰누나). 이 휴대폰에 기억해 두고 「냈어요」 기록에 붙어요. 이름이나 전화번호는 적지 마세요.</p>
+      <div class="mt-2 flex gap-2">
+        <label class="sr-only" for="member">내 별명</label>
+        <input id="member" maxlength="20" autocomplete="off" class="min-h-11 flex-1 rounded-lg border bg-background px-3 text-base" placeholder="내 별명" />
+        <button type="button" id="member-save" class={btn}>저장</button>
+      </div>
+      <div id="member-chips" class="mt-2 flex flex-wrap gap-2"></div>
+      <p class="mt-2"><a class="underline" href="#log-h">우리 가족 기록 보기</a></p>
+    </section>
 
     {GUIDES.map((g) => (
       <section class="mt-6 rounded-xl border p-4">
@@ -52,9 +67,51 @@ const GUIDES = [
           <li class="rounded-lg border p-3">
             <a class="font-medium underline break-words" href={c.url} rel="noopener noreferrer nofollow" target="_blank">{c.name}</a>
             <p class="text-sm text-muted-foreground">마감 {c.deadlineNote} · 상금 {c.prize} · {c.field}</p>
+            <button type="button" class:list={[btn, "mt-2"]} data-sent data-kind="contest" data-title={c.name} data-url={c.url} data-deadline={c.deadline}>냈어요</button>
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="mt-6" aria-labelledby="survey-h">
+      <h2 id="survey-h" class="text-lg font-semibold">경품 설문 {surveys.length}건</h2>
+      <p class="text-sm text-muted-foreground">{surveysUpdated ? `5분 안쪽 설문만 골랐어요(${surveysUpdated} 갱신).` : "월요일과 목요일에 새로 모아요. 첫 목록은 다음 월요일에 올라와요."} 답변과 개인정보 동의는 직접 하고, 한 사람이 한 번만 응모해요.</p>
+      <ul class="mt-2 space-y-2">
+        {surveys.map((s) => (
+          <li class="rounded-lg border p-3">
+            <a class="font-medium underline break-words" href={s.url} rel="noopener noreferrer nofollow" target="_blank">{s.title}</a>
+            <p class="text-sm text-muted-foreground">마감 {s.deadlineNote} · 경품 {s.prize} · {s.minutes}{s.note ? ` · ${s.note}` : ""}</p>
+            <button type="button" class:list={[btn, "mt-2"]} data-sent data-kind="survey" data-title={s.title} data-url={s.url} data-deadline={s.deadline}>냈어요</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8" aria-labelledby="log-h">
+      <h2 id="log-h" class="text-lg font-semibold">우리 가족 기록</h2>
+      <p class="mt-1 text-sm text-muted-foreground">「냈어요」를 누른 것이 여기에 모여요. 발표가 나면 당첨·낙선을 눌러 주세요.</p>
+      <p id="log-status" class="mt-2 text-base" aria-live="polite"></p>
+      <table class="mt-3 w-full text-left text-base">
+        <caption class="sr-only">이번 달 가족별 결산</caption>
+        <thead><tr class="border-b"><th class="py-2">이번 달</th><th>낸 것</th><th>당첨</th><th>받은 금액</th></tr></thead>
+        <tbody id="log-summary"></tbody>
+      </table>
+      <ul id="log-list" class="mt-4 space-y-2"></ul>
+
+      <h3 class="mt-6 text-base font-semibold">목록에 없는 것 적기</h3>
+      <form id="manual" class="mt-2 grid gap-2">
+        <label class="text-sm" for="m-title">무엇을 냈나요</label>
+        <input id="m-title" maxlength="200" required class="min-h-11 rounded-lg border bg-background px-3 text-base" />
+        <label class="text-sm" for="m-url">주소(있으면)</label>
+        <input id="m-url" type="url" maxlength="500" class="min-h-11 rounded-lg border bg-background px-3 text-base" placeholder="https://" />
+        <label class="text-sm" for="m-kind">종류</label>
+        <select id="m-kind" class="min-h-11 rounded-lg border bg-background px-3 text-base">
+          <option value="contest">공모전</option><option value="survey">경품 설문·이벤트</option><option value="app">앱 적립</option><option value="other">기타</option>
+        </select>
+        <label class="text-sm" for="m-deadline">발표일(알면)</label>
+        <input id="m-deadline" type="date" class="min-h-11 rounded-lg border bg-background px-3 text-base" />
+        <button type="submit" class:list={[btn, "bg-primary text-primary-foreground"]}>기록하기</button>
+      </form>
     </section>
   </main>
   <script is:inline>
@@ -65,5 +122,100 @@ const GUIDES = [
       try { await navigator.clipboard.writeText(text); out.textContent = "복사했어요. AI 비서 대화창에 붙여 넣으세요."; }
       catch { out.textContent = "복사가 안 되면 위 글을 길게 눌러 복사하세요."; }
     }));
+  </script>
+  <script is:inline>
+    (() => {
+      const api = document.querySelector("main[data-api]").getAttribute("data-api");
+      const $ = (id) => document.getElementById(id);
+      const status = $("log-status");
+      const KEY = "oiyo-family-member";
+      const RESULT = { waiting: "발표 기다림", won: "당첨", lost: "낙선" };
+      const KIND = { contest: "공모전", survey: "설문", app: "앱 적립", other: "기타" };
+      let entries = [];
+      const me = () => (localStorage.getItem(KEY) || "").trim();
+      const say = (t) => { status.textContent = t; };
+      $("member").value = me();
+      $("member-save").addEventListener("click", () => {
+        const v = $("member").value.trim().slice(0, 20);
+        if (!v) return say("별명을 적어 주세요.");
+        localStorage.setItem(KEY, v); say(`「${v}」로 기록할게요.`); render();
+      });
+      async function call(body) {
+        const res = await fetch(api, { method: body ? "POST" : "GET", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(data.error || "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."), { data });
+        return data;
+      }
+      async function load() {
+        try { entries = (await call()).entries || []; render(); }
+        catch { say("기록을 불러오지 못했어요."); }
+      }
+      async function add(body, button) {
+        if (!me()) { $("member").focus(); return say("먼저 맨 위에 별명을 적고 저장해 주세요."); }
+        try {
+          const { entry } = await call({ action: "add", member: me(), ...body });
+          entries.unshift(entry); render(); say(`기록했어요: ${entry.title}`);
+          if (button) { button.textContent = "기록함"; button.disabled = true; }
+        } catch (e) { say(e.message); if (e.data && e.data.entry && button) { button.textContent = "기록함"; button.disabled = true; } }
+      }
+      document.querySelectorAll("[data-sent]").forEach((b) => b.addEventListener("click", () =>
+        add({ kind: b.dataset.kind, title: b.dataset.title, url: b.dataset.url, deadline: b.dataset.deadline }, b)));
+      $("manual").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        add({ kind: $("m-kind").value, title: $("m-title").value, url: $("m-url").value, announce: $("m-deadline").value });
+        $("manual").reset();
+      });
+      async function setResult(id, result, prize) {
+        try {
+          const { entry } = await call({ action: "result", id, result, prize_won: prize });
+          entries = entries.map((e) => (e.id === entry.id ? entry : e)); render(); say("결과를 바꿨어요.");
+        } catch (e) { say(e.message); }
+      }
+      async function remove(id) {
+        try { await call({ action: "remove", id }); entries = entries.filter((e) => e.id !== id); render(); say("지웠어요."); }
+        catch (e) { say(e.message); }
+      }
+      const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+      const won = (n) => `${Number(n || 0).toLocaleString("ko-KR")}원`;
+      function render() {
+        const month = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+        const by = new Map();
+        for (const e of entries) {
+          if (!String(e.created_at || "").startsWith(month)) continue;
+          const s = by.get(e.member) || { entries: 0, won: 0, prize: 0 };
+          s.entries++; if (e.result === "won") { s.won++; s.prize += e.prize_won || 0; }
+          by.set(e.member, s);
+        }
+        const sum = $("log-summary"); sum.replaceChildren();
+        if (!by.size) { const tr = el("tr"); const td = el("td", "py-2 text-muted-foreground", "이번 달 기록이 아직 없어요."); td.colSpan = 4; tr.append(td); sum.append(tr); }
+        for (const [m, s] of [...by].sort((a, b) => b[1].entries - a[1].entries)) {
+          const tr = el("tr", "border-b"); tr.append(el("td", "py-2", m), el("td", "", `${s.entries}건`), el("td", "", `${s.won}건`), el("td", "", won(s.prize))); sum.append(tr);
+        }
+        const chips = $("member-chips"); chips.replaceChildren();
+        for (const m of [...new Set(entries.map((e) => e.member))]) {
+          const c = el("button", "min-h-11 rounded-full border px-3 text-sm", m); c.type = "button";
+          c.addEventListener("click", () => { $("member").value = m; localStorage.setItem(KEY, m); say(`「${m}」로 기록할게요.`); render(); });
+          chips.append(c);
+        }
+        const mine = new Set(entries.filter((e) => e.member === me()).map((e) => e.url));
+        document.querySelectorAll("[data-sent]").forEach((b) => { const done = mine.has(b.dataset.url); b.textContent = done ? "기록함" : "냈어요"; b.disabled = done; });
+        const list = $("log-list"); list.replaceChildren();
+        for (const e of entries.slice(0, 60)) {
+          const li = el("li", "border-b pb-3");
+          li.append(el("p", "font-medium break-words", e.title));
+          li.append(el("p", "text-sm text-muted-foreground", `${e.member} · ${KIND[e.kind] || "기타"} · 적은 날 ${String(e.created_at).slice(0, 10)}${e.deadline ? ` · 마감 ${e.deadline}` : ""}${e.announce ? ` · 발표 ${e.announce}` : ""} · ${RESULT[e.result] || e.result}${e.result === "won" && e.prize_won ? ` ${won(e.prize_won)}` : ""}`));
+          const row = el("div", "mt-2 flex flex-wrap items-center gap-2");
+          const amount = el("input", "min-h-11 w-32 rounded-lg border bg-background px-3 text-base"); amount.inputMode = "numeric"; amount.placeholder = "받은 금액(원)"; amount.setAttribute("aria-label", "받은 금액(원)");
+          if (e.prize_won) amount.value = e.prize_won;
+          const b1 = el("button", "min-h-11 rounded-lg border px-3", "당첨"); b1.type = "button"; b1.addEventListener("click", () => setResult(e.id, "won", amount.value.replace(/[^0-9]/g, "") || null));
+          const b2 = el("button", "min-h-11 rounded-lg border px-3", "낙선"); b2.type = "button"; b2.addEventListener("click", () => setResult(e.id, "lost"));
+          const b3 = el("button", "min-h-11 rounded-lg px-3 text-sm underline", "잘못 적었어요"); b3.type = "button"; b3.addEventListener("click", () => remove(e.id));
+          row.append(amount, b1, b2);
+          if (e.member === me()) row.append(b3);
+          li.append(row); list.append(li);
+        }
+      }
+      load();
+    })();
   </script>
 </Layout>
