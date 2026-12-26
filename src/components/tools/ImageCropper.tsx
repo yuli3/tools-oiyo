@@ -1,11 +1,17 @@
 import React, { type CSSProperties, useState, useRef } from 'react';
+import type { Locale } from '../../lib/i18n';
 import { ToolPanel as GameContainer } from './ToolPanel';
 
-const ImageCropper: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-    const t = {
-        ko: { title: "이미지 비율 크로퍼", upload: "이미지 업로드", download: "크롭 및 다운로드", desc: "표준 화면비(3:2, 16:9, 1:1)에 맞춰 이미지를 정교하게 잘라냅니다.", ratio: "비율 선택" },
-        en: { title: "Image Cropper", upload: "Upload Image", download: "Crop & Download", desc: "Crop images to standard aspect ratios like 3:2, 16:9, and 1:1.", ratio: "Select Ratio" }
-    }[locale === 'ko' ? 'ko' : 'en'];
+const ImageCropper: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+    const T = {
+        ko: { title: "이미지 비율 자르기", subtitle: "원하는 비율로 깔끔하게", upload: "이미지 업로드", download: "잘라서 내려받기", desc: "3:2, 16:9, 1:1 같은 표준 화면비에 맞춰 이미지를 잘라요.", ratio: "비율 선택", focus: "중심 위치", original: "원본 이미지" },
+        en: { title: "Image cropper", subtitle: "Crop to the exact ratio you need", upload: "Upload image", download: "Crop and download", desc: "Crop images to standard aspect ratios like 3:2, 16:9 and 1:1.", ratio: "Choose a ratio", focus: "Focus point", original: "Original image" },
+        ja: { title: "画像トリミング（比率指定）", subtitle: "好きな比率できれいに切り抜き", upload: "画像をアップロード", download: "切り抜いてダウンロード", desc: "3:2、16:9、1:1などの標準的な比率に合わせて画像を切り抜きます。", ratio: "比率を選ぶ", focus: "中心の位置", original: "元の画像" },
+        zh: { title: "按比例裁剪图片", subtitle: "按需要的比例干净裁剪", upload: "上传图片", download: "裁剪并下载", desc: "按 3:2、16:9、1:1 等常用比例裁剪图片。", ratio: "选择比例", focus: "中心位置", original: "原图" },
+        fr: { title: "Recadrer une image", subtitle: "Recadrez au format exact dont vous avez besoin", upload: "Importer une image", download: "Recadrer et télécharger", desc: "Recadrez vos images aux formats courants : 3:2, 16:9, 1:1.", ratio: "Choisir un format", focus: "Point central", original: "Image d'origine" },
+        es: { title: "Recortar imagen", subtitle: "Recorta con la proporción exacta que necesitas", upload: "Subir imagen", download: "Recortar y descargar", desc: "Recorta imágenes a proporciones estándar como 3:2, 16:9 y 1:1.", ratio: "Elige una proporción", focus: "Punto central", original: "Imagen original" },
+    };
+    const t = T[locale] ?? T.en;
 
     const [image, setImage] = useState<string | null>(null);
     const [ratio, setRatio] = useState<number>(1.5); // 3:2
@@ -49,7 +55,7 @@ const ImageCropper: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => 
     };
 
     return (
-        <GameContainer title={t.title} subtitle="Framing Perfection" onReset={() => setImage(null)}>
+        <GameContainer title={t.title} subtitle={t.subtitle} onReset={() => setImage(null)}>
             <div className="flex flex-col items-center gap-5 sm:gap-8">
                 <p className="text-sm font-medium text-muted-foreground text-center max-w-md">{t.desc}</p>
                 
@@ -58,7 +64,7 @@ const ImageCropper: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => 
                     <div className="flex-1 aspect-square bg-muted/30 rounded-3xl border-4 border-dashed border-muted flex flex-col items-center justify-center overflow-hidden relative shadow-inner group">
                         {image ? (
                             <div className="relative w-full h-full flex items-center justify-center bg-muted">
-                                <img ref={imgRef} src={image} alt="Original" className="max-w-full max-h-full transition-opacity opacity-40" />
+                                <img ref={imgRef} src={image} alt={t.original} className="max-w-full max-h-full transition-opacity opacity-40" />
                                 {/* Dynamic Crop Box Overlay */}
                                 <div 
                                     style={{ '--crop-ratio': ratio } as CSSProperties}
@@ -102,7 +108,7 @@ const ImageCropper: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => 
                             </div>
 
                             <div className="space-y-4">
-                                <p className="text-xs font-black text-muted-foreground uppercase">FOCUS POINT</p>
+                                <p className="text-xs font-black text-muted-foreground uppercase">{t.focus}</p>
                                 <div className="space-y-2">
                                     <input type="range" min="0" max="100" value={cropPos.x} onChange={(e) => setCropPos({...cropPos, x: Number(e.target.value)})} className="w-full" />
                                     <input type="range" min="0" max="100" value={cropPos.y} onChange={(e) => setCropPos({...cropPos, y: Number(e.target.value)})} className="w-full" />

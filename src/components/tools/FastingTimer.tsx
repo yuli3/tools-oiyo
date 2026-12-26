@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import type { Locale } from '../../lib/i18n';
 import { ToolPanel } from './ToolPanel';
 
-const FastingTimer: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => {
-    const t = {
-        ko: { title: "간헐적 단식 타이머", desc: "단식과 식사 주기를 관리하여 대사 건강을 개선합니다.", start: "단식 시작", end: "단식 종료", status: "상태", fasting: "단식 중", eating: "식사 가능", target: "목표 시간", progress: "진행 상황", reset: "초기화" },
-        en: { title: "Fasting Timer", desc: "Manage fasting and eating windows to improve metabolic health.", start: "Start Fasting", end: "End Fasting", status: "Status", fasting: "Fasting", eating: "Eating Window", target: "Target Hours", progress: "Progress", reset: "Reset" }
-    }[locale === 'ko' ? 'ko' : 'en'];
+const FastingTimer: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
+    const T = {
+        ko: { title: "간헐적 단식 타이머", subtitle: "단식 시간과 식사 시간 나누기", desc: "단식 시간과 식사 시간을 나눠 관리해요.", start: "단식 시작", end: "단식 끝내기", status: "상태", fasting: "단식 중", eating: "식사 가능", target: "목표 시간", progress: "진행 상황", reset: "초기화", goal: "목표 {h}시간", hourShort: "{h}시간" },
+        en: { title: "Fasting timer", subtitle: "Split your day into fasting and eating windows", desc: "Track your fasting and eating windows.", start: "Start fasting", end: "End fast", status: "Status", fasting: "Fasting", eating: "Eating window", target: "Target hours", progress: "Progress", reset: "Reset", goal: "Goal: {h} hours", hourShort: "{h}h" },
+        ja: { title: "断続的断食タイマー", subtitle: "断食の時間と食事の時間を分けて管理", desc: "断食する時間と食べる時間を分けて記録します。", start: "断食を始める", end: "断食を終える", status: "状態", fasting: "断食中", eating: "食事OK", target: "目標時間", progress: "進み具合", reset: "リセット", goal: "目標 {h}時間", hourShort: "{h}時間" },
+        zh: { title: "轻断食计时器", subtitle: "把一天分成禁食和进食时段", desc: "记录禁食和进食的时间段。", start: "开始禁食", end: "结束禁食", status: "状态", fasting: "禁食中", eating: "可以进食", target: "目标时长", progress: "进度", reset: "重置", goal: "目标 {h} 小时", hourShort: "{h}小时" },
+        fr: { title: "Minuteur de jeûne intermittent", subtitle: "Alternez périodes de jeûne et fenêtres de repas", desc: "Suivez vos périodes de jeûne et vos fenêtres de repas.", start: "Commencer le jeûne", end: "Terminer le jeûne", status: "État", fasting: "Jeûne en cours", eating: "Fenêtre de repas", target: "Durée visée", progress: "Progression", reset: "Réinitialiser", goal: "Objectif : {h} heures", hourShort: "{h} h" },
+        es: { title: "Temporizador de ayuno intermitente", subtitle: "Divide el día en horas de ayuno y de comida", desc: "Controla tus horas de ayuno y tu ventana de comidas.", start: "Empezar ayuno", end: "Terminar ayuno", status: "Estado", fasting: "En ayuno", eating: "Ventana de comidas", target: "Horas objetivo", progress: "Progreso", reset: "Reiniciar", goal: "Objetivo: {h} horas", hourShort: "{h} h" },
+    };
+    const t = T[locale] ?? T.en;
 
     const [isFasting, setIsFasting] = useState(false);
     const [startTime, setStartTime] = useState<number | null>(null);
@@ -33,13 +39,13 @@ const FastingTimer: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => 
     const progress = Math.min((elapsed / (targetHours * 3600000)) * 100, 100);
 
     return (
-        <ToolPanel title={t.title} subtitle="Metabolic Health Assistant" onReset={() => { setIsFasting(false); setStartTime(null); setElapsed(0); }}>
+        <ToolPanel title={t.title} subtitle={t.subtitle} onReset={() => { setIsFasting(false); setStartTime(null); setElapsed(0); }}>
             <div className="flex flex-col items-center gap-6 sm:gap-10">
                 <p className="text-sm font-medium text-muted-foreground text-center max-w-md">{t.desc}</p>
                 
                 <div className="flex gap-4 p-1 bg-muted rounded-2xl w-full max-w-sm">
                     {[12, 16, 18, 20].map(h => (
-                        <button key={h} onClick={() => setTargetHours(h)} className={`flex-1 py-2 rounded-xl text-xs font-black transition-all ${targetHours === h ? 'bg-background shadow-sm text-primary' : 'text-muted-foreground'}`}>{h}H</button>
+                        <button key={h} onClick={() => setTargetHours(h)} className={`flex-1 py-2 rounded-xl text-xs font-black transition-all ${targetHours === h ? 'bg-background shadow-sm text-primary' : 'text-muted-foreground'}`}>{t.hourShort.replace('{h}', String(h))}</button>
                     ))}
                 </div>
 
@@ -57,7 +63,7 @@ const FastingTimer: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) => 
                     <div className="text-center z-10">
                         <p className="text-xs font-black text-muted-foreground uppercase mb-1">{isFasting ? t.fasting : t.eating}</p>
                         <h2 className="text-4xl font-black tabular-nums">{formatTime(elapsed)}</h2>
-                        <p className="text-xs text-muted-foreground mt-2">GOAL: {targetHours} HOURS</p>
+                        <p className="text-xs text-muted-foreground mt-2">{t.goal.replace('{h}', String(targetHours))}</p>
                     </div>
                 </div>
 
