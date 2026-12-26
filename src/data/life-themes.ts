@@ -372,6 +372,14 @@ export const LIFE_THEMES: LifeTheme[] = [
       "내 보증금·매매가·연소득·보유 주택 수를 바탕으로 OIYO tools(/data/ai-themes.json의 housing-moving 테마 도구와 https://api.oiyo.net/mcp)를 순서대로 계산해 전세 안전성, 대출 한도, 취득세·복비·비과세 기한을 진단해 줘.",
     tools: [
       {
+        slug: "monthly-rent-move-flow",
+        href: "/ko/monthly-rent-move-flow/",
+        title: "월세 이사 한 장",
+        stepLabel: "월세로 이사 · 한 번에",
+        summary: "보증금·월세·연봉을 한 번 넣으면 중개보수, 월세 세액공제, 청년월세 지원과 신고 기한을 이어서 보여 줘요.",
+        keywords: ["월세이사", "중개보수", "월세세액공제", "청년월세", "임대차신고", "전입신고"],
+      },
+      {
         slug: "jeonse-guarantee-calculator",
         href: "/ko/jeonse-guarantee-calculator/",
         title: "전세보증보험(126% 룰)·깡통전세 진단기",
