@@ -6,7 +6,7 @@
 // 같은 코드를 Claude 스킬(oiyo-ai-company-builder)과 api.oiyo.net MCP 도구가 씁니다.
 import { CHANNELS, INDUSTRIES, PAINS, SIZES,                                    } from "./shop-ai-helper.mjs";
 
-export const BLUEPRINT_AS_OF = "2026-12-22";
+export const BLUEPRINT_AS_OF = "2026-12-26";
 
                                                                                                   
                         
@@ -180,6 +180,8 @@ export function pickTables(input                )          {
                 
                  
               
+                                                  
+               
  
 
 const KPIS                              = [
@@ -196,16 +198,105 @@ const KPIS                              = [
   { id: "approvals", needs: "tasks", label: "사장님 승인 기다리는 일", table: "tasks", plain: "할 일 표에서 상태가 '승인 기다림'인 줄 수", sheets: "=COUNTIF('할 일'!D:D, \"승인 기다림\")", sql: "SELECT COUNT(*) FROM tasks WHERE status = '승인 기다림';" },
 ];
 
-export const CHARTS                                                              = [
-  { id: "weekly-sales", needs: "sales", label: "주별 매출 막대(최근 12주)", how: "매출 표를 주 단위로 묶어 금액 합계" },
-  { id: "channel-share", needs: "sales", label: "경로별 매출 비율", how: "이번 달 매출을 경로(매장·배달앱·온라인…)로 묶어 비율" },
-  { id: "expense-mix", needs: "expenses", label: "계정별 지출", how: "이번 달 지출을 계정으로 묶어 합계" },
-  { id: "rating-trend", needs: "reviews", label: "주별 평균 별점", how: "리뷰 표를 주 단위로 묶어 별점 평균" },
+// 대시보드 짜는 법 (2026-12-26). 세운이 보낸 레인 「AI 대시보드 설계」 영상에서 가져온 방법:
+// AI에게 "그래프 그려 줘"만 하면 파란 막대만 나와요. 화면을 질문 순서(목표 → 언제 바뀌었나 → 돈 흐름 → 몰리는 곳)로 나누고,
+// 질문마다 맞는 그래프 이름을 알려 주고, 강조 색은 하나만, 맨 아래에 할 일을 두면 회의에서 바로 쓰는 화면이 돼요.
+                                                        
+export const ZONES                                                    = {
+  goal: { place: "맨 위", question: "목표를 이뤘나?" },
+  change: { place: "가운데", question: "언제 바뀌었나?" },
+  flow: { place: "가운데", question: "돈이 어디로 흐르나?" },
+  where: { place: "아래", question: "언제·어디에 몰리나?" },
+};
+export const ZONE_ORDER         = ["goal", "change", "flow", "where"];
+
+                                                                                                                               
+/** 그래프 이름. AI에게 영어 이름까지 알려 주면 엉뚱한 그래프가 덜 나와요. */
+export const CHART_KINDS                                                                = {
+  "target-bar": { name: "목표선 막대", en: "bar chart with a target line", when: "목표까지 얼마 남았는지 볼 때" },
+  "overlap-bar": { name: "작년 겹친 막대", en: "overlapping bars, this year vs last year", when: "작년 같은 때와 견줄 때" },
+  slope: { name: "순위 변화 선", en: "slope chart", when: "두 때 사이 순위가 뒤집혔는지 볼 때" },
+  line: { name: "추세선", en: "line chart", when: "천천히 오르내리는 값을 볼 때" },
+  sankey: { name: "흐름도", en: "sankey diagram", when: "돈이 어디서 들어와 어디로 나가는지 볼 때" },
+  waterfall: { name: "증감 계단", en: "waterfall chart", when: "무엇이 늘리고 무엇이 줄였는지 볼 때" },
+  heatmap: { name: "색칠 표", en: "heatmap", when: "요일·시간대에 몰리는 곳을 볼 때" },
+  "diverging-bar": { name: "기준선 비교 막대", en: "diverging bar chart around a baseline", when: "기준보다 위인지 아래인지 볼 때" },
+};
+
+                        
+             
+             
+                  
+                
+              
+                             
+              
+ 
+
+export const CHARTS                                  = [
+  { id: "month-goal", needs: ["sales"], zone: "goal", kind: "target-bar", label: "이번 달 매출과 목표", how: "이번 달 매출 누계를 막대로, 사장님이 정한 이번 달 목표를 가로선으로 그려요. 목표 숫자는 사장님께 물어요", act: "목표선 아래면 남은 날 하루에 얼마를 더 팔아야 하는지 한 줄로 적어요" },
+  { id: "weekly-sales", needs: ["sales"], zone: "change", kind: "overlap-bar", label: "주별 매출 (최근 12주, 작년 같은 주 겹쳐 보기)", how: "매출 표를 주 단위로 묶어 합계를 막대로, 작년 같은 주는 옅은 막대로 겹쳐요. 이번 주 막대만 강조 색", act: "작년보다 낮은 주가 2주 이어지면 이유를 메모 칸에 남겨요" },
+  { id: "channel-rank", needs: ["sales"], zone: "change", kind: "slope", label: "판매 경로 순위 (지난달 → 이번 달)", how: "경로별 매출 합계를 지난달과 이번 달 두 줄로 세우고 선으로 이어요. 순위가 바뀐 경로만 강조 색", act: "순위가 내려간 경로 하나를 이번 달 손볼 곳으로 정해요" },
+  { id: "rating-trend", needs: ["reviews"], zone: "change", kind: "line", label: "주별 평균 별점", how: "리뷰 표를 주 단위로 묶어 별점 평균을 선으로 그려요", act: "별점이 떨어진 주의 리뷰 '고칠 점'을 모아 한 가지만 고쳐요" },
+  { id: "money-flow", needs: ["sales", "expenses"], zone: "flow", kind: "sankey", label: "이번 달 돈 흐름 (경로별 매출 → 계정별 지출 → 남은 돈)", how: "왼쪽은 경로별 매출, 가운데는 계정별 지출, 오른쪽은 남은 돈이에요. 선 굵기가 금액이에요", act: "가장 굵은 지출 줄 하나를 다음 달 줄일 후보로 정해요" },
+  { id: "margin-steps", needs: ["sales", "expenses"], zone: "flow", kind: "waterfall", label: "지난달 남은 돈 → 이번 달 남은 돈", how: "지난달 남은 돈에서 시작해 매출이 늘거나 준 만큼, 계정별 지출이 늘거나 준 만큼 계단으로 쌓아 이번 달 남은 돈에 닿아요. 늘린 것과 줄인 것은 두 색", act: "가장 크게 줄인 계단 하나의 이유를 적어요" },
+  { id: "booking-heat", needs: ["bookings"], zone: "where", kind: "heatmap", label: "요일 × 시간 예약", how: "예약 표를 요일(가로)과 시간(세로)으로 세어 칸마다 한 가지 색의 진하기로 칠해요", act: "가장 진한 칸 앞 시간에 준비 인원을 더 둬요" },
+  { id: "margin-bars", needs: ["products"], zone: "where", kind: "diverging-bar", label: "상품별 마진 (30% 기준선 위·아래)", how: "상품마다 (판매가 − 원가 − 수수료) ÷ 판매가를 30% 기준선에서 위·아래로 뻗는 막대로 그려요", act: "기준선 아래 상품은 값 올리기·원가 줄이기·빼기 중 하나를 골라요" },
+  { id: "stock-bars", needs: ["inventory"], zone: "where", kind: "diverging-bar", label: "품목별 재고 (최소 양 기준선 위·아래)", how: "품목마다 지금 양 − 최소 양을 기준선에서 위·아래로 뻗는 막대로 그려요", act: "기준선 아래 품목을 발주 목록에 올려요" },
 ];
+
+/** 대시보드 규칙: 만들기 문장에 그대로 들어가요. */
+export const DASHBOARD_RULES = [
+  "위에서 아래로 질문 순서대로 놓아요: 맨 위 '목표를 이뤘나', 가운데 '언제 바뀌었나'와 '돈이 어디로 흐르나', 아래 '언제·어디에 몰리나'.",
+  "강조 색은 하나만 써요. 꼭 봐야 할 막대·칸에만 칠하고 나머지는 회색으로 둬요.",
+  "숫자 칸 6개, 그래프 6개까지만 둬요. 나머지는 '자세히 보기'로 접어요.",
+  "그래프마다 제목 아래에 '그래서 할 일' 한 줄을 붙여요.",
+  "한 화면의 돈 단위는 하나(원 또는 만 원)로 맞추고 축에 단위를 적어요.",
+  "조각이 5개 넘는 원 그래프, 3D 그래프, 긴 범례는 쓰지 않아요.",
+  "맨 아래에 '이번 주 할 일' 체크리스트를 3개까지 둬요.",
+  "만들 수 있으면: 판매 경로 필터 버튼, 요약·자세히 바꾸기, 어두운 화면, PDF로 인쇄.",
+];
+
+const KPI_ACT                         = {
+  "week-sales": "지난주보다 낮으면 어느 경로에서 빠졌는지 봐요",
+  "month-margin": "0보다 작으면 가장 큰 지출 계정부터 봐요",
+  "no-proof": "영수증·세금계산서를 받아 증빙 칸을 고쳐요",
+  "low-stock": "거래처에 발주해요 (발주 문장은 AI가, 보내기는 사장님이)",
+  unconfirmed: "내일 예약 손님께 확인 연락을 보내요",
+  unreplied: "AI가 쓴 답글 초안을 확인하고 올려요",
+  dormant: "메시지에 동의한 단골께 안부를 보내요 (사장님 승인 뒤)",
+  "week-hours": "직원별로 주 15시간(주휴수당)·52시간(최대 근로) 선을 넘는지 봐요",
+  "posts-left": "이번 주 안에 올려요 (글은 AI 초안)",
+  "low-margin": "값 올리기·원가 줄이기·빼기 중 하나를 골라요",
+  approvals: "기다리는 승인부터 처리해요",
+};
 
 export function pickDashboard(tables         ) {
   const have = new Set(tables.map((t) => t.id));
-  return { kpis: KPIS.filter((k) => have.has(k.needs)).map(({ needs: _n, ...k }) => k), charts: CHARTS.filter((c) => have.has(c.needs)).map(({ needs: _n, ...c }) => c) };
+  const kpis = KPIS.filter((k) => have.has(k.needs)).map(({ needs: _n, ...k }) => ({ ...k, act: KPI_ACT[k.id] }));
+  const fit = CHARTS.filter((c) => c.needs.every((n) => have.has(n)));
+  // 칸마다 2개, 모두 6개까지. 순서는 질문 순서.
+  const charts          = ZONE_ORDER.flatMap((z) => fit.filter((c) => c.zone === z).slice(0, 2)).slice(0, 6).map(({ needs: _n, ...c }) => c);
+  return { kpis, charts, rules: DASHBOARD_RULES };
+}
+
+/** 만들기 문장의 대시보드 부분 */
+export function dashboardText(dash                                  )           {
+  return [
+    "## 대시보드 배치 (위에서 아래로)",
+    ...ZONE_ORDER.flatMap((z) => {
+      const cs = dash.charts.filter((c) => c.zone === z);
+      if (!cs.length) return [];
+      return [`### ${ZONES[z].place}: ${ZONES[z].question}`, ...cs.map((c) => `- ${c.label}: ${CHART_KINDS[c.kind].name}(${CHART_KINDS[c.kind].en}). ${c.how}. 그래서 할 일: ${c.act}`)];
+    }),
+    "",
+    "## 이번 주 할 일 칸 (숫자가 0보다 크거나 나쁠 때만 보여 주기)",
+    ...dash.kpis.filter((k) => k.act).map((k) => `- [ ] ${k.label}: ${k.act}`),
+    "",
+    "## 대시보드 규칙",
+    ...dash.rules.map((r) => `- ${r}`),
+    "- 쓰는 프로그램이 어떤 그래프를 못 그리면, 같은 질문에 답하는 가장 가까운 그래프로 바꾸고 무엇을 바꿨는지 알려 줘.",
+  ];
 }
 
                        
@@ -386,7 +477,7 @@ export function buildPrompt(input                , tables         , target      
     "",
     "## 대시보드 숫자",
     ...dash.kpis.map((k) => `- ${k.label}: ${k.plain}${target === "sheets" ? `\n  수식: ${k.sheets}` : target === "sqlite" || target === "supabase" ? `\n  SQL: ${k.sql}` : ""}`),
-    ...(dash.charts.length ? ["", "## 그래프", ...dash.charts.map((c) => `- ${c.label}: ${c.how}`)] : []),
+    ...(dash.charts.length ? ["", ...dashboardText(dash)] : []),
     ...(flows.length ? ["", "## 비서가 도는 순서 (신호 → AI → 사장님 → 결과)", ...flows.map((f) => `- ${f.label}: ${f.signal} → ${f.ai} → [사장님] ${f.owner} → ${f.done}${f.days.length ? ` (${dayText(f.days)})` : ""}`)] : []),
     "",
     "## 경영 점검 (내가 질문하면 이 방법으로)",

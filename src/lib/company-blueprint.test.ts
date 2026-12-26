@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { METHODS, METHOD_STAGES, TABLES, breakEven, buildBlueprint, pickTables, toSql, type BlueprintInput } from "./company-blueprint.ts";
+import { CHART_KINDS, METHODS, METHOD_STAGES, TABLES, ZONE_ORDER, breakEven, buildBlueprint, pickTables, toSql, type BlueprintInput } from "./company-blueprint.ts";
 
 const base: BlueprintInput = { industry: "food", size: "small", pains: ["stock", "review", "noshow"], channels: ["store", "delivery"], level: "some", budget: "free" };
 
@@ -66,4 +66,19 @@ test("경영 기법: 단계마다 하나 이상, 읽는 표가 실제로 있고 
 test("손익분기점", () => {
   assert.deepEqual(breakEven({ fixed: 6_000_000, ticket: 12_000, costPct: 50, days: 25 }), { unit: 6000, month: 1000, day: 40, sales: 12_000_000 });
   assert.equal(breakEven({ fixed: 1, ticket: 10_000, costPct: 100, days: 25 }), null);
+});
+
+test("대시보드: 질문 순서 배치, 그래프 6개까지, 이름·규칙·할 일이 만들기 문장에", () => {
+  const bp = buildBlueprint({ ...base, pains: ["money", "stock", "review", "noshow", "repeat", "staff", "promo", "price"] });
+  const { charts, kpis } = bp.dashboard;
+  assert.ok(charts.length > 0 && charts.length <= 6);
+  const order = charts.map((c) => ZONE_ORDER.indexOf(c.zone));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  for (const z of ZONE_ORDER) assert.ok(charts.filter((c) => c.zone === z).length <= 2, z);
+  for (const k of kpis) assert.ok(k.act, k.id);
+  for (const c of charts) assert.ok(bp.prompt.includes(CHART_KINDS[c.kind].en), c.id);
+  assert.ok(bp.prompt.includes("강조 색은 하나만") && bp.prompt.includes("이번 주 할 일"));
+  // 매출 표만 있으면 흐름도·색칠 표는 안 나와요(필요한 표가 없으니까).
+  const thin = buildBlueprint({ ...base, pains: [] }).dashboard.charts.map((c) => c.id);
+  assert.ok(thin.includes("month-goal") && !thin.includes("booking-heat"));
 });

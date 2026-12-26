@@ -139,7 +139,7 @@ export default function CompanyBlueprint() {
         </div>
         {view === "flow" && (bp.flows.length ? <FlowLanes flows={bp.flows} /> : <p className="text-sm text-muted-foreground">아래 「더 맞추기」에서 AI 직원 구조를 켜면 보여요.</p>)}
         {view === "calendar" && <WorkCalendar flows={bp.flows} employer={size !== "solo"} />}
-        {view === "numbers" && <DashboardMock kpis={bp.dashboard.kpis} hasSales={bp.dashboard.charts.some((c) => c.id === "weekly-sales")} />}
+        {view === "numbers" && <DashboardMock kpis={bp.dashboard.kpis} charts={bp.dashboard.charts} />}
         {view === "method" && <MethodDesk ranked={ranked} copied={copied === "method"} onCopy={(m) => void copy("method", `${m.ask}\n읽을 표: ${m.tables.map((t) => TABLES[t].label).join(", ")}${m.needs ? `\n표에 없는 것(${m.needs})은 먼저 물어봐.` : ""}\n그림으로 먼저 보여 주고, 설명은 내가 물을 때만 해 줘.`)} />}
       </section>
 
