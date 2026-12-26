@@ -305,7 +305,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
     {country ? <PropertyTaxCountryCalculator client:load country={country} /> : locale === 'ko' ? <KrPropertyScenario client:load /> : <KrPropertyEn client:load />}
-    {!country && <p class="mt-4 text-xs text-muted-foreground">근거: 지방세법 제111조·제111조의2·제112조·제151조, 시행령 제109조. 기준일 {REAL_ESTATE_TAX_AS_OF}.</p>}
+    {!country && <p class="mt-4 text-xs text-muted-foreground">{locale === 'ko' ? `근거: 지방세법 제111조·제111조의2·제112조·제151조, 시행령 제109조. 기준일 ${REAL_ESTATE_TAX_AS_OF}.` : `Sources: Local Tax Act Articles 111, 111-2, 112 and 151; Enforcement Decree Article 109. As of ${REAL_ESTATE_TAX_AS_OF}.`}</p>}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="property-tax-calculator" group="money" />
   </ToolShell>

@@ -305,7 +305,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
     {country ? <CapitalGainsTaxCountryCalculator client:load country={country} /> : locale === 'ko' ? <KrCapitalGainsScenario client:load /> : <KrCapitalGainsEn client:load />}
-    {!country && <p class="mt-4 text-xs text-muted-foreground">근거: 소득세법 제55조·제89조·제95조·제103조·제104조, 시행령 제154조·제160조. 기준일 {REAL_ESTATE_TAX_AS_OF}.</p>}
+    {!country && <p class="mt-4 text-xs text-muted-foreground">{locale === 'ko' ? `근거: 소득세법 제55조·제89조·제95조·제103조·제104조, 시행령 제154조·제160조. 기준일 ${REAL_ESTATE_TAX_AS_OF}.` : `Sources: Income Tax Act Articles 55, 89, 95, 103 and 104; Enforcement Decree Articles 154 and 160. As of ${REAL_ESTATE_TAX_AS_OF}.`}</p>}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="capital-gains-tax-calculator" group="money" />
   </ToolShell>
