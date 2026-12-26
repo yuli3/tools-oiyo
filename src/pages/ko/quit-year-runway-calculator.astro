@@ -1,0 +1,31 @@
+---
+// 인생 손익 계산기 ⑥ 퇴사 후 1년 (2026-12-26). 계산: lib/kr-life-roi-2026.ts quitYearRunway (krQuitPlan·regionalHealthPremium2026 재사용)
+// 「퇴사하면 얼마 받을까」(quit-one-stop)는 받는 돈 합계, 이 페이지는 달마다 통장 잔액(버티는 기간)을 봐요.
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import QuitYearRunway from "../../components/tools/life-roi/QuitYearRunway";
+
+const title = "퇴사 후 1년 버티기 계산기 2026 — 퇴직금·실업급여·건보료로 몇 달 버틸까";
+const description = "모아 둔 돈과 세후 퇴직금, 구직급여를 더하고 생활비·지역 건강보험료(임의계속가입 비교)·국민연금을 빼서 퇴사 뒤 달마다 통장 잔액과 바닥나는 달을 보여 줘요.";
+const ko = {
+  introTitle: "그만두면 몇 달 버틸 수 있을까요?",
+  intro: "퇴사하면 월급은 끊기지만 생활비는 그대로이고, 건강보험료는 지역가입으로 바뀌어요. 이 계산기는 퇴직금(퇴직소득세 뗀 값)과 구직급여를 넣고, 건강보험은 지역가입과 임의계속가입 중 싼 쪽으로 계산해 달마다 통장 잔액을 그려요.",
+  howToTitle: "사용 방법",
+  steps: ["월급·다닌 기간·모아 둔 돈·한 달 생활비를 넣어요.", "회사 사정으로 그만두는지(구직급여 대상) 골라요.", "전문가 모드에서 재산·국민연금·퇴사 뒤 소득을 더해요."],
+  highlightsTitle: "이어지는 계산",
+  highlights: [
+    { title: "퇴직금", body: "평균임금 × 30일 × 재직일수 ÷ 365에서 퇴직소득세를 뺀 값." },
+    { title: "구직급여", body: "평균임금 60%(상·하한) × 120~270일, 둘째 달부터 받는다고 봐요." },
+    { title: "건강보험", body: "지역가입(소득 + 재산)과 임의계속가입(직장 때 본인 몫) 중 싼 쪽." },
+  ],
+  disclaimer: "일반 정보예요. 구직급여는 고용센터, 건강보험료는 공단 결정으로 정해져요.",
+};
+const faqs = [
+  { q: "자진 퇴사도 실업급여를 받나요?", a: "원칙은 아니지만 임금 체불, 통근 곤란, 질병 같은 정당한 사유가 있으면 받을 수 있어요. 「자진 퇴사 실업급여」에서 사유를 확인하세요." },
+  { q: "임의계속가입이 뭐예요?", a: "직장에서 1년 이상 건강보험에 들었던 사람이 퇴사 뒤 최대 36개월 동안 직장 때 본인 몫 보험료만 내는 제도예요. 지역보험료가 더 비싸면 유리해요. 첫 지역보험료 납부기한에서 2개월 안에 신청해요." },
+  { q: "국민연금은 안 내도 되나요?", a: "소득이 없으면 납부예외를 신청할 수 있어요. 그 기간은 가입 기간에 들어가지 않으니, 여유가 있으면 나중에 추납할 수 있는지 국민연금공단에 물어보세요." },
+];
+---
+<KrFinancePage slug="quit-year-runway-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <QuitYearRunway client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 근로자퇴직급여 보장법 제8조·제9조, 소득세법 제48조·제55조(퇴직소득세), 고용보험법 제46조·제48조·별표1, 국민건강보험법 제110조(임의계속가입)·시행령 제44조·별표4, 국민연금법 제91조(납부예외). 공식 창구: <a class="underline" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24</a> · <a class="underline" href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a> · <a class="underline" href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단</a></p>
+</KrFinancePage>

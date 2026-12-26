@@ -1,0 +1,30 @@
+---
+// 인생 손익 계산기 ② 자격증·대학원 본전 (2026-12-26). 계산: lib/kr-life-roi-2026.ts studyRoi
+import KrFinancePage from "../../components/KrFinancePage.astro";
+import StudyRoi from "../../components/tools/life-roi/StudyRoi";
+
+const title = "자격증·대학원 본전 계산기 2026 — 학비를 몇 년 만에 돌려받을까";
+const description = "학비·교재비·공부하는 동안 못 버는 돈에서 지원금과 교육비 세액공제를 빼고, 오를 연봉의 세후 몫과 가능성으로 몇 년 뒤 본전인지, 10년 손익이 얼마인지 계산해요.";
+const ko = {
+  introTitle: "대학원 2천만 원, 언제 본전일까요?",
+  intro: "자격증·대학원은 학비만이 아니라 공부하는 동안 못 버는 돈까지 비용이에요. 반대로 회사를 다니며 내 학비를 내면 15% 세액공제로 일부를 돌려받아요. 오를 연봉은 세후로 바꾸고 '그렇게 될 가능성'을 곱해 기대 이득으로 비교해요.",
+  howToTitle: "사용 방법",
+  steps: ["학비 합계와 공부 기간을 넣어요.", "지금 연봉과 따고 나서 기대하는 연봉 차이, 가능성을 넣어요.", "회사를 다니며 공부하는지 골라요. 전문가 모드에서 지원금·할인율을 바꿔요."],
+  highlightsTitle: "이렇게 계산해요",
+  highlights: [
+    { title: "드는 돈", body: "학비 − 지원금 + 공부하는 동안 못 버는 세후 소득 − 교육비 세액공제(15%, 낸 세금 한도)." },
+    { title: "기대 이득", body: "(오른 연봉의 실수령 − 지금 실수령) × 가능성." },
+    { title: "본전·NPV", body: "공부 기간 + 드는 돈 ÷ 1년 기대 이득. 전문가 모드에서 할인한 순현재가치도 봐요." },
+  ],
+  disclaimer: "일반 정보예요. 연봉 인상과 가능성은 직접 넣는 기대치예요.",
+};
+const faqs = [
+  { q: "대학원 학비도 세액공제가 되나요?", a: "근로자 본인의 대학원 교육비는 15% 세액공제 대상이고 본인은 한도가 없어요(소득세법 제59조의4③). 다만 그해 낸 근로소득세보다 많이 돌려받지는 못해요. 회사가 대신 낸 학비는 빠져요." },
+  { q: "자격증 학원비도 공제되나요?", a: "일반 학원비는 본인 교육비 공제 대상이 아니에요. 고용노동부 직업능력개발훈련(국민내일배움카드 과정)의 본인 부담 수강료는 공제 대상이에요(지원받은 금액은 빼요)." },
+  { q: "가능성은 어떻게 정하나요?", a: "같은 직군 채용 공고에서 그 자격을 우대하는 비율, 회사 수당 규정, 합격률을 참고해 보수적으로 넣어 보세요. 그래프로 가능성을 바꿔 가며 비교할 수 있어요." },
+];
+---
+<KrFinancePage slug="study-payback-calculator" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <StudyRoi client:load />
+  <p class="mt-4 text-xs text-muted-foreground">근거: 소득세법 제59조의4③(교육비 세액공제), 같은 법 시행령 제118조의6, 소득세법 시행령 별표2(간이세액표). 공식 창구: <a class="underline" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24</a> · <a class="underline" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">Q-Net</a> · <a class="underline" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스(국세상담 126)</a></p>
+</KrFinancePage>

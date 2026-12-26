@@ -1,0 +1,51 @@
+---
+// 인생 손익 계산기 6종 모음 (2026-12-26, 새 기회 기안서 추천 ②). 큰 결정을 "몇 년 뒤 얼마"로 바꿔 보는 계산기 묶음.
+// 전세와 월세는 이미 있는 jeonse-vs-rent-calculator를 그대로 써요(같은 공식을 두 번 만들지 않아요).
+import KrFinancePage from "../../components/KrFinancePage.astro";
+
+const title = "인생 손익 계산기 6종 — 이직·자격증·차·부업·전세월세·퇴사를 숫자로";
+const description = "이직, 자격증·대학원, 차 사기와 장기렌트, 부업, 전세와 월세, 퇴사 후 1년. 고민되는 결정을 세금·4대보험까지 뗀 실제 돈으로 바꿔 몇 년 뒤 얼마 이득·손해인지 보여 주는 무료 계산기 모음이에요.";
+const tools = [
+  { n: 1, href: "/ko/job-switch-roi-calculator/", title: "이직 손익", q: "연봉 600만 원 오르면 통장엔 얼마 더 들어올까?", what: "세후 실수령 차이, 못 받는 성과급, 출퇴근 시간 → 본전까지 몇 달" },
+  { n: 2, href: "/ko/study-payback-calculator/", title: "자격증·대학원 본전", q: "학비 2천만 원, 몇 년 만에 돌려받을까?", what: "학비 − 지원금 − 교육비 공제 + 못 버는 돈 → 본전 연수·10년 손익" },
+  { n: 3, href: "/ko/car-buy-vs-rent-calculator/", title: "차 사기 vs 장기렌트", q: "월 55만 원 렌트가 사는 것보다 비쌀까?", what: "감가·취득세·공채·자동차세·보험·이자 vs 대여료 → 기간별 유불리" },
+  { n: 4, href: "/ko/side-hustle-roi-calculator/", title: "부업 시작", q: "월 100만 원 부업, 시간당 얼마 남을까?", what: "3.3%·5월 종합소득세·건보료 → 1년·시간당 남는 돈" },
+  { n: 5, href: "/ko/jeonse-vs-rent-calculator/", title: "전세와 월세", q: "전세대출 이자와 월세, 뭐가 덜 들까?", what: "대출 이자·보증금 기회비용·월세 세액공제 → 월 실질 주거비" },
+  { n: 6, href: "/ko/quit-year-runway-calculator/", title: "퇴사 후 1년", q: "그만두면 몇 달 버틸 수 있을까?", what: "퇴직금·구직급여 − 생활비·건보료·연금 → 달마다 통장 잔액" },
+];
+const ko = {
+  introTitle: "고민은 길게, 계산은 1분",
+  intro: "큰 결정일수록 '대충 이득일 것 같다'로 정하기 쉬워요. 여기 계산기들은 세금·4대보험·건강보험료까지 뗀 실제 돈으로 바꿔서, 몇 년 뒤 얼마 차이 나는지와 어떤 가정이 결과를 가장 크게 흔드는지 보여 줘요. 모두 쉬운 모드와 전문가 모드가 있어요.",
+  howToTitle: "이렇게 써요",
+  steps: ["고민에 맞는 계산기를 골라요.", "쉬운 모드에서 숫자 몇 개만 넣어요.", "그래프로 가정을 바꿔 보고, 더 정확히 보려면 전문가 모드로 바꿔요."],
+  highlightsTitle: "모든 계산기에 같은 원칙",
+  highlights: [
+    { title: "세후 실제 돈", body: "연봉·수입은 세금·4대보험·건강보험료를 뗀 손에 쥐는 돈으로 바꿔 비교해요." },
+    { title: "본전 시점", body: "한 번 드는 돈을 몇 달·몇 년 만에 메꾸는지 그래프로 보여 줘요." },
+    { title: "원문 근거", body: "계산마다 근거 조문과 공식 창구(홈택스·고용24·건보공단·위택스) 링크를 달아요." },
+  ],
+  disclaimer: "일반 정보예요. 2026년 요율·세법으로 계산한 어림이고 결정을 대신하지 않아요.",
+};
+const faqs = [
+  { q: "계산 기준은 언제예요?", a: "2026년 4대보험 요율, 국세청 근로소득 간이세액표, 소득세법·지방세법 현행 조문을 써요. 2027년 개정은 확정되는 대로 반영해요." },
+  { q: "입력한 연봉이 저장되나요?", a: "아니요. 계산은 브라우저 안에서만 하고 입력값을 서버로 보내지 않아요." },
+];
+---
+<KrFinancePage slug="life-roi" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+  <h2 class="mb-3 text-xl font-bold">어떤 결정이 고민이세요?</h2>
+  <ol class="divide-y divide-border border-y border-border">
+    {tools.map((t) => (
+      <li>
+        <a href={t.href} class="flex min-h-11 gap-3 py-3 hover:bg-muted">
+          <span class="w-6 shrink-0 text-right font-semibold tabular-nums text-primary" aria-hidden="true">{t.n}</span>
+          <span>
+            <span class="block font-semibold text-foreground">{t.title}</span>
+            <span class="block text-sm text-foreground">{t.q}</span>
+            <span class="block text-xs text-muted-foreground">{t.what}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-4 text-xs text-muted-foreground">계산은 이미 있는 오이요 계산 엔진(연봉 실수령, 종합소득세, 퇴직금·실업급여, 지역 건강보험료, 자동차세·공채)을 그대로 이어 써요.</p>
+</KrFinancePage>
