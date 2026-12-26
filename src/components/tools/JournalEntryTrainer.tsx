@@ -2,6 +2,8 @@
 
 import { accountLabel } from '../../lib/account-names';
 import React, { useReducer, useCallback } from 'react';
+import type { Locale } from '../../lib/i18n';
+import { pick } from '../../lib/pick-locale';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -15,6 +17,32 @@ interface QuizScenario {
   explanationKo: string;
   explanationEn: string;
 }
+
+// 2026-12-26: 문제 설명·해설의 일본어·중국어·프랑스어·스페인어 (id별).
+const SCENARIO_I18N: Record<number, Record<'ja' | 'zh' | 'fr' | 'es', [string, string]>> = {
+  1: { ja: ["現金で売上100万ウォンが発生", "現金の受け取り（資産の増加）→ 借方、売上の発生（収益）→ 貸方"], zh: ["现金销售100万韩元", "收到现金（资产增加）→ 借方；取得销售收入（收入）→ 贷方"], fr: ["Ventes au comptant de 1 000 000 wons", "Encaissement (hausse d'un actif) → débit ; chiffre d'affaires réalisé (produit) → crédit"], es: ["Ventas al contado de 1.000.000 de wones", "Cobro en efectivo (aumento de activo) → debe; ingreso por ventas → haber"] },
+  2: { ja: ["商品200万ウォンを掛けで仕入れ", "棚卸資産の増加（資産）→ 借方、買掛金の発生（負債）→ 貸方"], zh: ["赊购商品200万韩元", "存货增加（资产）→ 借方；应付账款增加（负债）→ 贷方"], fr: ["Achat de marchandises à crédit pour 2 000 000 wons", "Hausse des stocks (actif) → débit ; dette fournisseur (passif) → crédit"], es: ["Compra de mercancías a crédito por 2.000.000 de wones", "Aumento de existencias (activo) → debe; deuda con proveedores (pasivo) → haber"] },
+  3: { ja: ["給与350万ウォンを現金で支払い", "給与（費用）の発生 → 借方、現金の減少（資産）→ 貸方"], zh: ["以现金支付工资350万韩元", "发生工资费用 → 借方；现金减少（资产）→ 贷方"], fr: ["Salaires payés en espèces : 3 500 000 wons", "Charge de salaires → débit ; baisse de la trésorerie (actif) → crédit"], es: ["Pago de salarios en efectivo por 3.500.000 de wones", "Gasto de salarios → debe; disminución de efectivo (activo) → haber"] },
+  4: { ja: ["銀行から借入金500万ウォンを受け取り", "現金の増加（資産）→ 借方、借入金の発生（負債）→ 貸方"], zh: ["从银行借款500万韩元", "现金增加（资产）→ 借方；借款增加（负债）→ 贷方"], fr: ["Emprunt bancaire reçu : 5 000 000 wons", "Encaissement (hausse d'un actif) → débit ; emprunt (passif) → crédit"], es: ["Préstamo bancario recibido por 5.000.000 de wones", "Entrada de efectivo (aumento de activo) → debe; préstamo (pasivo) → haber"] },
+  5: { ja: ["減価償却費50万ウォンを計上", "減価償却費の発生（費用）→ 借方、減価償却累計額の増加（資産のマイナス）→ 貸方"], zh: ["计提折旧费50万韩元", "发生折旧费用（费用）→ 借方；累计折旧增加（资产备抵）→ 贷方"], fr: ["Dotation aux amortissements de 500 000 wons", "Dotation aux amortissements (charge) → débit ; amortissements cumulés (diminution d'actif) → crédit"], es: ["Registro de amortización por 500.000 wones", "Gasto por amortización → debe; amortización acumulada (resta del activo) → haber"] },
+  6: { ja: ["顧客から前受金150万ウォンを受け取り", "現金の増加（資産）→ 借方、前受金の発生（負債）→ 貸方"], zh: ["收到客户预收款150万韩元", "现金增加（资产）→ 借方；预收款增加（负债，需交付商品）→ 贷方"], fr: ["Acompte reçu d'un client : 1 500 000 wons", "Encaissement → débit ; acompte reçu (passif, obligation de livrer) → crédit"], es: ["Anticipo recibido de un cliente por 1.500.000 de wones", "Entrada de efectivo → debe; anticipo de clientes (pasivo, obligación de entregar) → haber"] },
+  7: { ja: ["売掛金300万ウォンを現金で回収", "現金の増加（資産）→ 借方、売掛金の減少（資産）→ 貸方"], zh: ["收回应收账款300万韩元现金", "现金增加（资产）→ 借方；应收账款减少（资产）→ 贷方"], fr: ["Encaissement de créances clients : 3 000 000 wons", "Hausse de la trésorerie → débit ; baisse des créances clients (actif) → crédit"], es: ["Cobro de clientes por 3.000.000 de wones", "Aumento de efectivo → debe; disminución de cuentas por cobrar (activo) → haber"] },
+  8: { ja: ["家賃60万ウォンを現金で前払い", "前払費用の増加（将来の便益、資産）→ 借方、現金の減少 → 貸方"], zh: ["以现金预付租金60万韩元", "预付费用增加（未来收益，资产）→ 借方；现金减少 → 贷方"], fr: ["Loyer payé d'avance en espèces : 600 000 wons", "Charge constatée d'avance (avantage futur, actif) → débit ; baisse de la trésorerie → crédit"], es: ["Alquiler pagado por adelantado en efectivo: 600.000 wones", "Gasto anticipado (beneficio futuro, activo) → debe; disminución de efectivo → haber"] },
+  9: { ja: ["未払いの支払利息20万ウォンが発生", "支払利息の発生（費用）→ 借方、未払利息（負債の増加）→ 貸方。実務では未払費用の勘定を使います。"], zh: ["发生应付未付的利息20万韩元", "发生利息费用（费用）→ 借方；应付利息（负债增加）→ 贷方。实务中使用应付费用科目。"], fr: ["Intérêts courus non payés : 200 000 wons", "Charge d'intérêts → débit ; intérêts courus à payer (passif) → crédit. En pratique, on utilise un compte de charges à payer."], es: ["Intereses devengados no pagados por 200.000 wones", "Gasto por intereses → debe; intereses a pagar (pasivo) → haber. En la práctica se usa una cuenta de gastos devengados."] },
+  10: { ja: ["有形固定資産1,000万ウォンを現金で取得", "有形固定資産の増加（資産）→ 借方、現金の減少（資産）→ 貸方"], zh: ["以现金购入固定资产1,000万韩元", "固定资产增加（资产）→ 借方；现金减少（资产）→ 贷方"], fr: ["Achat d'une immobilisation au comptant : 10 000 000 wons", "Hausse des immobilisations (actif) → débit ; paiement en espèces → crédit"], es: ["Compra de inmovilizado al contado por 10.000.000 de wones", "Aumento del inmovilizado (activo) → debe; pago en efectivo → haber"] },
+  11: { ja: ["未収収益80万ウォンを計上", "未収収益（資産、受け取る権利）→ 借方、収益の認識 → 貸方"], zh: ["确认应收收益80万韩元", "应收收益（资产，收款权利）→ 借方；确认收入 → 贷方"], fr: ["Produits à recevoir : 800 000 wons", "Produit à recevoir (actif, droit à encaisser) → débit ; produit constaté → crédit"], es: ["Ingresos devengados por 800.000 wones", "Ingreso a cobrar (activo, derecho de cobro) → debe; reconocimiento del ingreso → haber"] },
+  12: { ja: ["配当金200万ウォンを現金で支払い", "配当金（純資産の減少）→ 借方、現金の減少 → 貸方"], zh: ["以现金支付股利200万韩元", "股利（所有者权益减少）→ 借方；现金减少 → 贷方"], fr: ["Dividendes versés en espèces : 2 000 000 wons", "Dividendes (diminution des capitaux propres) → débit ; baisse de la trésorerie → crédit"], es: ["Pago de dividendos en efectivo por 2.000.000 de wones", "Dividendos (disminución del patrimonio) → debe; disminución de efectivo → haber"] },
+  13: { ja: ["棚卸減耗損30万ウォン", "減耗損（費用、売上原価など）→ 借方、棚卸資産の減少 → 貸方"], zh: ["存货盘亏损失30万韩元", "盘亏损失（费用，计入销售成本等）→ 借方；存货减少 → 贷方"], fr: ["Perte sur stock (démarque) : 300 000 wons", "Perte sur stock (charge) → débit ; baisse des stocks → crédit"], es: ["Pérdida por merma de existencias de 300.000 wones", "Pérdida por merma (gasto) → debe; disminución de existencias → haber"] },
+  14: { ja: ["社債1,000万ウォンを発行（現金で受け取り）", "現金の増加（資産）→ 借方、社債の発行（負債の増加）→ 貸方"], zh: ["发行债券1,000万韩元（收到现金）", "现金增加（资产）→ 借方；发行债券（长期负债增加）→ 贷方"], fr: ["Émission d'obligations au comptant : 10 000 000 wons", "Encaissement → débit ; emprunt obligataire (dette à long terme) → crédit"], es: ["Emisión de bonos al contado por 10.000.000 de wones", "Entrada de efectivo → debe; obligaciones emitidas (pasivo a largo plazo) → haber"] },
+  15: { ja: ["法人税250万ウォンを現金で納付", "法人税等の発生（費用）→ 借方、現金の減少 → 貸方"], zh: ["以现金缴纳企业所得税250万韩元", "所得税费用（费用）→ 借方；现金减少 → 贷方"], fr: ["Impôt sur les sociétés payé en espèces : 2 500 000 wons", "Charge d'impôt sur les sociétés → débit ; baisse de la trésorerie → crédit"], es: ["Pago en efectivo del impuesto sobre sociedades: 2.500.000 wones", "Gasto por impuesto sobre sociedades → debe; disminución de efectivo → haber"] },
+};
+const scenarioText = (sc: QuizScenario, locale: Locale, part: 'desc' | 'explanation'): string => {
+  if (locale === 'ko') return part === 'desc' ? sc.descKo : sc.explanationKo;
+  if (locale === 'en') return part === 'desc' ? sc.descEn : sc.explanationEn;
+  const tr = SCENARIO_I18N[sc.id]?.[locale];
+  if (!tr) return part === 'desc' ? sc.descEn : sc.explanationEn;
+  return part === 'desc' ? tr[0] : tr[1];
+};
 
 interface State {
   currentIdx: number;
@@ -267,25 +295,25 @@ function reducer(state: State, action: Action): State {
 
 interface TAccountDisplayProps {
   scenario: QuizScenario;
-  locale: 'ko' | 'en';
+  locale: Locale;
 }
 
 const TAccountDisplay: React.FC<TAccountDisplayProps> = ({ scenario, locale }) => {
   return (
     <div className="mt-6">
       <h3 className="text-sm font-bold text-muted-foreground mb-3">
-        {locale === 'ko' ? 'T계정 시각화' : 'T-Account Visualization'}
+        {pick(locale, { ko: 'T계정 시각화', en: 'T-Account Visualization', ja: "T勘定で見る", zh: "T形账户图示", fr: "Compte en T", es: "Cuenta en T" })}
       </h3>
       <div className="grid grid-cols-2 gap-4">
         {/* Debit T-account */}
         <div className="border-2 border-border rounded-xl overflow-hidden">
           <div className="bg-muted px-3 py-1.5 text-center text-xs font-bold text-foreground">
-            {scenario.correctDebit}
+            {accountLabel(scenario.correctDebit, locale)}
           </div>
           <div className="flex min-h-20">
             <div className="flex-1 border-r border-border p-2">
               <p className="text-xs font-bold text-muted-foreground mb-1">
-                {locale === 'ko' ? '차변 (Dr)' : 'Debit (Dr)'}
+                {pick(locale, { ko: '차변 (Dr)', en: 'Debit (Dr)', ja: "借方 (Dr)", zh: "借方 (Dr)", fr: "Débit (D)", es: "Debe (D)" })}
               </p>
               <p className="text-sm font-bold text-foreground">
                 {scenario.amount.toLocaleString()}
@@ -293,7 +321,7 @@ const TAccountDisplay: React.FC<TAccountDisplayProps> = ({ scenario, locale }) =
             </div>
             <div className="flex-1 p-2">
               <p className="text-xs font-bold text-muted-foreground mb-1">
-                {locale === 'ko' ? '대변 (Cr)' : 'Credit (Cr)'}
+                {pick(locale, { ko: '대변 (Cr)', en: 'Credit (Cr)', ja: "貸方 (Cr)", zh: "贷方 (Cr)", fr: "Crédit (C)", es: "Haber (H)" })}
               </p>
             </div>
           </div>
@@ -301,17 +329,17 @@ const TAccountDisplay: React.FC<TAccountDisplayProps> = ({ scenario, locale }) =
         {/* Credit T-account */}
         <div className="border-2 border-border rounded-xl overflow-hidden">
           <div className="bg-muted px-3 py-1.5 text-center text-xs font-bold text-foreground">
-            {scenario.correctCredit}
+            {accountLabel(scenario.correctCredit, locale)}
           </div>
           <div className="flex min-h-20">
             <div className="flex-1 border-r border-border p-2">
               <p className="text-xs font-bold text-muted-foreground mb-1">
-                {locale === 'ko' ? '차변 (Dr)' : 'Debit (Dr)'}
+                {pick(locale, { ko: '차변 (Dr)', en: 'Debit (Dr)', ja: "借方 (Dr)", zh: "借方 (Dr)", fr: "Débit (D)", es: "Debe (D)" })}
               </p>
             </div>
             <div className="flex-1 p-2">
               <p className="text-xs font-bold text-muted-foreground mb-1">
-                {locale === 'ko' ? '대변 (Cr)' : 'Credit (Cr)'}
+                {pick(locale, { ko: '대변 (Cr)', en: 'Credit (Cr)', ja: "貸方 (Cr)", zh: "贷方 (Cr)", fr: "Crédit (C)", es: "Haber (H)" })}
               </p>
               <p className="text-sm font-bold text-foreground">
                 {scenario.amount.toLocaleString()}
@@ -327,7 +355,7 @@ const TAccountDisplay: React.FC<TAccountDisplayProps> = ({ scenario, locale }) =
 // ── Main Component ────────────────────────────────────────────────────────────
 
 interface JournalEntryTrainerProps {
-  locale?: 'ko' | 'en';
+  locale?: Locale;
 }
 
 export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale = 'ko' }) => {
@@ -354,7 +382,7 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
     return (
       <div className="my-6">
         <h2 className="text-xl font-bold text-foreground mb-2">
-          {locale === 'ko' ? '결과 보기' : 'Quiz Results'}
+          {pick(locale, { ko: '결과 보기', en: 'Quiz Results', ja: "結果", zh: "测验结果", fr: "Résultats du quiz", es: "Resultados del test" })}
         </h2>
         <div className="flex flex-col items-center py-5 sm:py-8">
           <div className="w-28 h-28 rounded-full bg-muted border-4 border-border flex flex-col items-center justify-center mb-4">
@@ -362,21 +390,21 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
             <span className="text-sm text-primary">/ {SCENARIOS.length}</span>
           </div>
           <p className="text-lg font-bold text-muted-foreground mb-1">
-            {locale === 'ko' ? `정답률 ${pct}%` : `${pct}% Correct`}
+            {pick(locale, { ko: `정답률 ${pct}%`, en: `${pct}% Correct`, ja: `正答率 ${pct}%`, zh: `正确率 ${pct}%`, fr: `${pct} % de bonnes réponses`, es: `${pct} % de aciertos` })}
           </p>
           <p className="text-sm text-muted-foreground mb-6">
             {pct >= 80
-              ? locale === 'ko' ? '우수합니다! 분개 원리를 잘 이해하고 있습니다.' : 'Excellent! You understand journal entry principles well.'
+              ? pick(locale, { ko: '우수합니다! 분개 원리를 잘 이해하고 있습니다.', en: 'Excellent! You understand journal entry principles well.', ja: "お見事です！仕訳の基本がよくわかっています。", zh: "非常好！你已经很好地掌握了记账原理。", fr: "Excellent ! Vous maîtrisez bien les principes des écritures comptables.", es: "¡Excelente! Dominas bien los principios de los asientos contables." })
               : pct >= 60
-              ? locale === 'ko' ? '양호합니다. 헷갈리는 유형을 복습해 보세요.' : 'Good. Review the entry types you got wrong.'
-              : locale === 'ko' ? '분개의 기본 원리를 다시 학습해 보세요.' : 'Review the basic principles of journal entries.'}
+              ? pick(locale, { ko: '양호합니다. 헷갈리는 유형을 복습해 보세요.', en: 'Good. Review the entry types you got wrong.', ja: "よくできました。間違えた種類を復習しましょう。", zh: "不错。复习一下做错的类型吧。", fr: "Bien. Revoyez les types d'écritures que vous avez manqués.", es: "Bien. Repasa los tipos de asiento que has fallado." })
+              : pick(locale, { ko: '분개의 기본 원리를 다시 학습해 보세요.', en: 'Review the basic principles of journal entries.', ja: "仕訳の基本をもう一度確認しましょう。", zh: "再复习一下记账的基本原理吧。", fr: "Revoyez les principes de base des écritures comptables.", es: "Repasa los principios básicos de los asientos contables." })}
           </p>
           <button
             onClick={() => dispatch({ type: 'RESTART' })}
             className="px-4 sm:px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary transition-colors"
-            aria-label={locale === 'ko' ? '다시 시작' : 'Restart quiz'}
+            aria-label={pick(locale, { ko: '다시 시작', en: 'Restart quiz', ja: "最初からやり直す", zh: "重新开始", fr: "Recommencer le quiz", es: "Reiniciar el test" })}
           >
-            {locale === 'ko' ? '다시 시작' : 'Restart Quiz'}
+            {pick(locale, { ko: '다시 시작', en: 'Restart Quiz', ja: "最初からやり直す", zh: "重新开始", fr: "Recommencer le quiz", es: "Reiniciar el test" })}
           </button>
         </div>
       </div>
@@ -388,11 +416,11 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="sr-only">
-          {locale === 'ko' ? '회계 분개 연습기' : 'Journal Entry Trainer'}
+          {pick(locale, { ko: '회계 분개 연습기', en: 'Journal Entry Trainer', ja: "仕訳トレーニング", zh: "会计分录练习", fr: "Entraînement aux écritures comptables", es: "Práctica de asientos contables" })}
         </h2>
         <div className="flex items-center gap-2">
           <span className="text-sm font-bold text-foreground" aria-live="polite">
-            {locale === 'ko' ? `점수: ${state.score}/${SCENARIOS.length}` : `Score: ${state.score}/${SCENARIOS.length}`}
+            {pick(locale, { ko: `점수: ${state.score}/${SCENARIOS.length}`, en: `Score: ${state.score}/${SCENARIOS.length}`, ja: `得点: ${state.score}/${SCENARIOS.length}`, zh: `得分：${state.score}/${SCENARIOS.length}`, fr: `Score : ${state.score}/${SCENARIOS.length}`, es: `Puntuación: ${state.score}/${SCENARIOS.length}` })}
           </span>
           <span className="text-xs text-muted-foreground">
             ({state.currentIdx + 1}/{SCENARIOS.length})
@@ -411,16 +439,16 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
       {/* Scenario */}
       <div className="bg-card border border-border rounded-2xl p-5 mb-6">
         <p className="text-xs font-bold text-primary mb-1">
-          {locale === 'ko' ? `문제 ${state.currentIdx + 1}` : `Question ${state.currentIdx + 1}`}
+          {pick(locale, { ko: `문제 ${state.currentIdx + 1}`, en: `Question ${state.currentIdx + 1}`, ja: `第${state.currentIdx + 1}問`, zh: `第 ${state.currentIdx + 1} 题`, fr: `Question ${state.currentIdx + 1}`, es: `Pregunta ${state.currentIdx + 1}` })}
         </p>
         <p className="text-base font-bold text-foreground mb-0.5">
-          {locale === 'ko' ? currentScenario.descKo : currentScenario.descEn}
+          {scenarioText(currentScenario, locale, 'desc')}
         </p>
         {locale === 'ko' && (
           <p className="text-sm text-muted-foreground">{currentScenario.descEn}</p>
         )}
         <p className="text-sm font-bold text-muted-foreground mt-2">
-          {locale === 'ko' ? `금액: ${currentScenario.amount.toLocaleString()}원` : `Amount: ₩${currentScenario.amount.toLocaleString()}`}
+          {pick(locale, { ko: `금액: ${currentScenario.amount.toLocaleString()}원`, en: `Amount: ₩${currentScenario.amount.toLocaleString()}`, ja: `金額: ₩${currentScenario.amount.toLocaleString()}`, zh: `金额：₩${currentScenario.amount.toLocaleString()}`, fr: `Montant : ${currentScenario.amount.toLocaleString()} ₩`, es: `Importe: ${currentScenario.amount.toLocaleString()} ₩` })}
         </p>
       </div>
 
@@ -429,7 +457,7 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
         {/* Debit */}
         <div className="bg-card border border-border rounded-2xl p-4">
           <label className="block text-xs font-bold text-foreground mb-2" htmlFor="debit-account">
-            {locale === 'ko' ? '차변 계정 (Dr)' : 'Debit Account (Dr)'}
+            {pick(locale, { ko: '차변 계정 (Dr)', en: 'Debit Account (Dr)', ja: "借方の勘定科目 (Dr)", zh: "借方科目 (Dr)", fr: "Compte débité (D)", es: "Cuenta del debe (D)" })}
           </label>
           <select
             id="debit-account"
@@ -437,9 +465,9 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
             onChange={(e) => dispatch({ type: 'SELECT_DEBIT', payload: e.target.value })}
             disabled={state.checked}
             className="w-full border border-border rounded-xl px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-            aria-label={locale === 'ko' ? '차변 계정 선택' : 'Select debit account'}
+            aria-label={pick(locale, { ko: '차변 계정 선택', en: 'Select debit account', ja: "借方の勘定科目を選ぶ", zh: "选择借方科目", fr: "Choisir le compte débité", es: "Elige la cuenta del debe" })}
           >
-            <option value="">{locale === 'ko' ? '-- 계정 선택 --' : '-- Select Account --'}</option>
+            <option value="">{pick(locale, { ko: '-- 계정 선택 --', en: '-- Select Account --', ja: "-- 勘定科目を選択 --", zh: "-- 选择科目 --", fr: "-- Choisir un compte --", es: "-- Elige una cuenta --" })}</option>
             {ACCOUNTS.map((acc) => (
               <option key={acc} value={acc}>{accountLabel(acc, locale)}</option>
             ))}
@@ -449,7 +477,7 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
         {/* Credit */}
         <div className="bg-card border border-border rounded-2xl p-4">
           <label className="block text-xs font-bold text-foreground mb-2" htmlFor="credit-account">
-            {locale === 'ko' ? '대변 계정 (Cr)' : 'Credit Account (Cr)'}
+            {pick(locale, { ko: '대변 계정 (Cr)', en: 'Credit Account (Cr)', ja: "貸方の勘定科目 (Cr)", zh: "贷方科目 (Cr)", fr: "Compte crédité (C)", es: "Cuenta del haber (H)" })}
           </label>
           <select
             id="credit-account"
@@ -457,9 +485,9 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
             onChange={(e) => dispatch({ type: 'SELECT_CREDIT', payload: e.target.value })}
             disabled={state.checked}
             className="w-full border border-border rounded-xl px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-            aria-label={locale === 'ko' ? '대변 계정 선택' : 'Select credit account'}
+            aria-label={pick(locale, { ko: '대변 계정 선택', en: 'Select credit account', ja: "貸方の勘定科目を選ぶ", zh: "选择贷方科目", fr: "Choisir le compte crédité", es: "Elige la cuenta del haber" })}
           >
-            <option value="">{locale === 'ko' ? '-- 계정 선택 --' : '-- Select Account --'}</option>
+            <option value="">{pick(locale, { ko: '-- 계정 선택 --', en: '-- Select Account --', ja: "-- 勘定科目を選択 --", zh: "-- 选择科目 --", fr: "-- Choisir un compte --", es: "-- Elige una cuenta --" })}</option>
             {ACCOUNTS.map((acc) => (
               <option key={acc} value={acc}>{accountLabel(acc, locale)}</option>
             ))}
@@ -473,9 +501,9 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
           onClick={handleCheck}
           disabled={!canCheck}
           className="w-full py-3 rounded-xl font-bold text-sm transition-colors bg-primary text-white hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed"
-          aria-label={locale === 'ko' ? '정답 확인' : 'Check answer'}
+          aria-label={pick(locale, { ko: '정답 확인', en: 'Check answer', ja: "答え合わせ", zh: "查看答案", fr: "Vérifier", es: "Comprobar" })}
         >
-          {locale === 'ko' ? '정답 확인' : 'Check Answer'}
+          {pick(locale, { ko: '정답 확인', en: 'Check Answer', ja: "答え合わせ", zh: "查看答案", fr: "Vérifier", es: "Comprobar" })}
         </button>
       )}
 
@@ -488,18 +516,16 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
         >
           <p className={`text-base font-bold mb-1 ${state.isCorrect ? 'text-foreground' : 'text-destructive'}`}>
             {state.isCorrect
-              ? locale === 'ko' ? '정답입니다!' : 'Correct!'
-              : locale === 'ko' ? '오답입니다.' : 'Incorrect.'}
+              ? pick(locale, { ko: '정답입니다!', en: 'Correct!', ja: "正解です！", zh: "回答正确！", fr: "Bonne réponse !", es: "¡Correcto!" })
+              : pick(locale, { ko: '오답입니다.', en: 'Incorrect.', ja: "不正解です。", zh: "回答错误。", fr: "Mauvaise réponse.", es: "Incorrecto." })}
           </p>
           {!state.isCorrect && (
             <p className="text-sm text-muted-foreground mb-1">
-              {locale === 'ko'
-                ? `정답: 차변 — ${currentScenario.correctDebit} / 대변 — ${currentScenario.correctCredit}`
-                : `Answer: Debit — ${currentScenario.correctDebit} / Credit — ${currentScenario.correctCredit}`}
+              {pick(locale, { ko: `정답: 차변 — ${accountLabel(currentScenario.correctDebit, locale)} / 대변 — ${accountLabel(currentScenario.correctCredit, locale)}`, en: `Answer: Debit — ${accountLabel(currentScenario.correctDebit, locale)} / Credit — ${accountLabel(currentScenario.correctCredit, locale)}`, ja: `正解: 借方 — ${accountLabel(currentScenario.correctDebit, locale)} / 貸方 — ${accountLabel(currentScenario.correctCredit, locale)}`, zh: `答案：借方 — ${accountLabel(currentScenario.correctDebit, locale)} / 贷方 — ${accountLabel(currentScenario.correctCredit, locale)}`, fr: `Réponse : débit — ${accountLabel(currentScenario.correctDebit, locale)} / crédit — ${accountLabel(currentScenario.correctCredit, locale)}`, es: `Respuesta: debe — ${accountLabel(currentScenario.correctDebit, locale)} / haber — ${accountLabel(currentScenario.correctCredit, locale)}` })}
             </p>
           )}
           <p className="text-sm text-muted-foreground">
-            {locale === 'ko' ? currentScenario.explanationKo : currentScenario.explanationEn}
+            {scenarioText(currentScenario, locale, 'explanation')}
           </p>
 
           {/* T-account visualization */}
@@ -511,20 +537,20 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
               onClick={() => dispatch({ type: 'NEXT' })}
               className="flex-1 py-2.5 bg-primary text-white font-bold rounded-xl hover:bg-primary transition-colors text-sm"
               aria-label={state.currentIdx >= SCENARIOS.length - 1
-                ? locale === 'ko' ? '결과 보기' : 'View results'
-                : locale === 'ko' ? '다음 문제' : 'Next question'}
+                ? pick(locale, { ko: '결과 보기', en: 'View results', ja: "結果を見る", zh: "查看结果", fr: "Voir les résultats", es: "Ver resultados" })
+                : pick(locale, { ko: '다음 문제', en: 'Next question', ja: "次の問題", zh: "下一题", fr: "Question suivante", es: "Siguiente pregunta" })}
             >
               {state.currentIdx >= SCENARIOS.length - 1
-                ? locale === 'ko' ? '결과 보기' : 'View Results'
-                : locale === 'ko' ? '다음 문제' : 'Next Question'}
+                ? pick(locale, { ko: '결과 보기', en: 'View Results', ja: "結果を見る", zh: "查看结果", fr: "Voir les résultats", es: "Ver resultados" })
+                : pick(locale, { ko: '다음 문제', en: 'Next Question', ja: "次の問題", zh: "下一题", fr: "Question suivante", es: "Siguiente pregunta" })}
             </button>
             {state.currentIdx < SCENARIOS.length - 1 && (
               <button
                 onClick={() => dispatch({ type: 'SHOW_RESULTS' })}
                 className="px-4 py-2.5 border border-border text-foreground font-bold rounded-xl hover:bg-muted transition-colors text-sm"
-                aria-label={locale === 'ko' ? '결과 보기' : 'View results now'}
+                aria-label={pick(locale, { ko: '결과 보기', en: 'View results now', ja: "結果を見る", zh: "查看结果", fr: "Voir les résultats", es: "Ver resultados" })}
               >
-                {locale === 'ko' ? '결과 보기' : 'Results'}
+                {pick(locale, { ko: '결과 보기', en: 'Results', ja: "結果", zh: "结果", fr: "Résultats", es: "Resultados" })}
               </button>
             )}
           </div>
@@ -534,11 +560,9 @@ export const JournalEntryTrainer: React.FC<JournalEntryTrainerProps> = ({ locale
       {/* Principle reminder */}
       <div className="mt-6 p-3 bg-card border border-border rounded-xl text-xs text-muted-foreground">
         <span className="font-bold text-foreground">
-          {locale === 'ko' ? '분개 원칙: ' : 'Principle: '}
+          {pick(locale, { ko: '분개 원칙: ', en: 'Principle: ', ja: "仕訳のルール: ", zh: "记账规则：", fr: "Principe : ", es: "Principio: " })}
         </span>
-        {locale === 'ko'
-          ? '차변 = 자산 증가 · 비용 발생 | 대변 = 부채·자본 증가 · 수익 발생'
-          : 'Debit = asset increase · expense | Credit = liability/equity increase · revenue'}
+        {pick(locale, { ko: '차변 = 자산 증가 · 비용 발생 | 대변 = 부채·자본 증가 · 수익 발생', en: 'Debit = asset increase · expense | Credit = liability/equity increase · revenue', ja: "借方 = 資産の増加・費用の発生 | 貸方 = 負債・純資産の増加・収益の発生", zh: "借方 = 资产增加 · 费用发生 | 贷方 = 负债/所有者权益增加 · 收入取得", fr: "Débit = hausse d'un actif · charge | Crédit = hausse d'une dette ou des capitaux propres · produit", es: "Debe = aumento de activo · gasto | Haber = aumento de pasivo o patrimonio · ingreso" })}
       </div>
     </div>
   );

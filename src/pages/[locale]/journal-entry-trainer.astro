@@ -45,7 +45,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 ---
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
-    <JournalEntryTrainer client:load locale={locale === 'ko' ? 'ko' : 'en'} />
+    <JournalEntryTrainer client:load locale={locale} />
     <RelatedUtilities locale={locale} current="journal-entry-trainer" group="money" />
   </ToolShell>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
