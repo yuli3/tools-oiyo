@@ -83,7 +83,7 @@ export default function QuitYearRunway() {
           <li>건강보험은 지역가입 월 {won(r.regionalHealth)}과 임의계속가입 월 {won(r.continuedHealth)} 중 싼 쪽({r.healthChoice === "regional" ? "지역가입" : "임의계속가입"})으로 계산했어요. 임의계속가입은 퇴사 뒤 첫 지역보험료 고지서 납부기한에서 2개월 안에 신청해요.</li>
           <li>구직급여는 퇴사 다음 날부터 12개월 안에 다 받아야 해요. 자진 퇴사라도 임금 체불·통근 곤란 같은 사유가 있으면 받을 수 있어요.</li>
           <li>국민연금은 소득이 없으면 납부예외를 신청할 수 있지만 그 기간은 가입 기간에 들어가지 않아요.</li>
-          {expert && <li>퇴직금·퇴직소득세·구직급여는 「퇴사하면 얼마 받을까」와 같은 엔진이에요. 지역 건보료는 직전 연봉을 근로소득으로 넣고(50% 반영) 재산을 더한 2026년 기준 어림이에요.</li>}
+          {expert && <li>퇴직금·퇴직소득세·구직급여는 「퇴사하면 얼마 받을까」와 같은 방식으로 계산해요. 지역 건보료는 직전 연봉을 근로소득으로 넣고(50% 반영) 재산을 더한 2026년 기준 어림이에요.</li>}
         </ul>
         <p className="text-sm">더 보기: <a className="underline underline-offset-4" href="/ko/quit-one-stop-calculator/">퇴사하면 얼마 받을까</a> · <a className="underline underline-offset-4" href="/ko/quit-date-calendar/">퇴사 날짜 달력</a> · <a className="underline underline-offset-4" href="/ko/voluntary-quit-unemployment-checker/">자진 퇴사 실업급여</a> · 공식: <a className="underline underline-offset-4" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24(구직급여)</a> · <a className="underline underline-offset-4" href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단(1577-1000)</a> · <a className="underline underline-offset-4" href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단(1355)</a></p>
       </ResultBox>

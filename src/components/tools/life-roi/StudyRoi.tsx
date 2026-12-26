@@ -85,7 +85,7 @@ export default function StudyRoi() {
           {!working && <li>그만두고 공부하면 근로소득세가 없어 교육비 세액공제를 받기 어려워요. 그래서 0원으로 계산했어요.</li>}
           {expert && <li>{horizon}년 동안 받는 기대 이득을 연 {discount}%로 할인한 순현재가치(NPV)는 {man(r.npv)}이에요.</li>}
         </ul>
-        <p className="text-sm">공식 창구: <a className="underline underline-offset-4" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24(국민내일배움카드)</a> · <a className="underline underline-offset-4" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">Q-Net(국가자격 시험 일정·응시료)</a> · <a className="underline underline-offset-4" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스(교육비 공제)</a></p>
+        <p className="text-sm">공식 사이트: <a className="underline underline-offset-4" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24(국민내일배움카드)</a> · <a className="underline underline-offset-4" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">Q-Net(국가자격 시험 일정·응시료)</a> · <a className="underline underline-offset-4" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스(교육비 공제)</a></p>
       </ResultBox>
       <Foot>연봉 인상은 기대치예요. 실제로 오를지는 직장·직군에 따라 크게 달라요.</Foot>
     </div>
