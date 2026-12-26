@@ -196,7 +196,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
     {country ? <AnnualLeaveCountryCalculator client:load country={country} /> : <KrAnnualLeaveCalculator client:load locale={locale === 'ko' ? 'ko' : 'en'} />}
-    {!country && <p class="mt-4 text-xs text-muted-foreground">근거: 근로기준법 제60조·제61조, 대법원 2021다227100. 기준일 {ANNUAL_LEAVE_AS_OF}.</p>}
+    {!country && <p class="mt-4 text-xs text-muted-foreground">{locale === 'ko' ? `근거: 근로기준법 제60조·제61조, 대법원 2021다227100. 기준일 ${ANNUAL_LEAVE_AS_OF}.` : `Sources: Korean Labor Standards Act Articles 60–61; Supreme Court ruling 2021Da227100. As of ${ANNUAL_LEAVE_AS_OF}.`}</p>}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="annual-leave-calculator" group="money" />
   </ToolShell>

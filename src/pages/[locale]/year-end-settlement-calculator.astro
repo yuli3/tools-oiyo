@@ -304,7 +304,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
     {country ? <YearEndSettlementCountryCalculator client:load country={country} /> : locale === 'ko' ? <KrYearEndScenario client:load /> : <KrYearEndEn client:load />}
-    {!country && <p class="mt-4 text-xs text-muted-foreground">근거: 소득세법·조세특례제한법 2026년 귀속 조문. 기준일 {YEAR_END_AS_OF}.</p>}
+    {!country && <p class="mt-4 text-xs text-muted-foreground">{locale === 'ko' ? `근거: 소득세법·조세특례제한법 2026년 귀속 조문. 기준일 ${YEAR_END_AS_OF}.` : `Sources: Korean Income Tax Act and Restriction of Special Taxation Act, provisions for tax year 2026. As of ${YEAR_END_AS_OF}.`}</p>}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="year-end-settlement-calculator" group="money" />
   </ToolShell>
