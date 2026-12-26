@@ -23,10 +23,19 @@ export const prizeMessage = (token: string) => [
   "2. 그다음 아래 목록에서 마감이 4일 넘게 남은 공모전 중 나한테 맞는 걸 3개까지 골라 줘. 각각 공식 요강에서 참가 자격, 참가비, 낼 것, 마감일, 발표일을 확인하고, 고른 이유와 출품작 초안을 보여 줘.",
   "3. 확인하지 못한 내용은 \"미확인\"이라고 적어 줘. 참가비가 있거나 AI로 만든 작품을 막는 공모전은 따로 알려 줘.",
   "4. 접수, 결제, 회원가입, 약관 동의는 내가 직접 할게. 내 개인정보는 묻지 마.",
+  "5. 목록 아래쪽 경품 설문은 내가 직접 답할 거야. 대신 답하지 말고, 5분 안에 끝나는 것만 마감 순서로 알려 줘.",
   "",
   `공모전 목록(참고용): ${prizeGuideUrl(token)}`,
 ].join("\n");
 export const skillZipPath = (token: string) => `/f/${token}/oiyo-family-helper-skill.zip`;
+
+export interface Survey { deadline: string; deadlineNote: string; title: string; prize: string; minutes: string; note: string; site: string; url: string }
+const surveyData = (data as unknown as { surveys?: { updated: string; items: Survey[] } }).surveys ?? { updated: "", items: [] };
+export const surveysUpdated = surveyData.updated;
+/** 경품 설문(2026-12-26). 마감이 지나지 않은 것만. */
+export function openSurveys(today: string, items: Survey[] = surveyData.items): Survey[] {
+  return items.filter((s) => s.deadline >= today);
+}
 
 export interface Candidate { deadline: string; deadlineNote: string; name: string; prize: string; field: string; site: string; url: string; note: string; found: string }
 
@@ -46,6 +55,8 @@ export const PRIZE_RULES = [
   "확인하지 못한 것은 지어내지 말고 「미확인」이라고 말한다.",
   "참가비가 있거나 참가 자격(나이, 거주지, 학생 여부)이 안 맞으면 빼고 이유를 한 줄로 알려 준다.",
   "남의 글이나 그림을 베끼지 않는다. AI로 만든 작품을 금지하는 공모전이면 먼저 알려 준다.",
+  "가족 이름으로 내는 작품은 그 사람이 직접 만든 것만 낸다. 다른 사람이 만든 작품을 내 이름으로 내면 수상이 취소될 수 있다.",
+  "경품 설문은 본인이 직접 답한다. 한 사람이 여러 번 응모하지 않는다.",
 ];
 
 /** 링크 글은 자료만 담는다. 명령문(「~해라」「AI는 ~한다」)을 넣지 않는다. */
@@ -68,6 +79,15 @@ export function prizeGuideMarkdown(today: string, _token: string): string {
     "| 마감(한국 시간) | 공모전 | 상금 | 분야 | 공식 링크 | 자격 메모 |",
     "|---|---|---|---|---|---|",
     ...rows.map((c) => `| ${cell(c.deadlineNote)} | ${cell(c.name)} | ${cell(c.prize)} | ${cell(c.field)} | ${c.url} | ${cell(c.note)} |`),
+    "",
+    "## 경품 설문",
+    "",
+    surveyData.updated ? `- 설문 목록 기준일: ${surveyData.updated} (월요일과 목요일에 새로 모음)` : "- 설문 목록은 아직 없습니다.",
+    "- 답변, 개인정보 동의, 제출은 본인이 직접 하는 설문입니다. 한 사람이 여러 번 응모하면 당첨이 취소될 수 있습니다.",
+    "",
+    "| 마감(한국 시간) | 설문 | 경품 | 걸리는 시간 | 메모 | 공식 링크 |",
+    "|---|---|---|---|---|---|",
+    ...openSurveys(today).map((s) => `| ${cell(s.deadlineNote)} | ${cell(s.title)} | ${cell(s.prize)} | ${cell(s.minutes)} | ${cell(s.note)} | ${s.url} |`),
     "",
     "## 알아 둘 점",
     "",

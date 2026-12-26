@@ -1,5 +1,9 @@
 {
   "name": "tools-oiyo",
   "compatibility_date": "2026-10-16",
-  "pages_build_output_dir": "dist"
+  "pages_build_output_dir": "dist",
+  // 가족 장부(/f/<토큰>/api/entries). 표 구조는 db/family-schema.sql (2026-12-26).
+  "d1_databases": [
+    { "binding": "FAMILY_DB", "database_name": "oiyo-family", "database_id": "efbfb1a3-a9b3-4127-8eff-4fa3136b7186" }
+  ]
 }
