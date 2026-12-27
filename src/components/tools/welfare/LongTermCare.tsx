@@ -24,7 +24,7 @@ const pct = (r: number) => `${Math.round(r * 1000) / 10}%`;
 
 export default function LongTermCare() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<LtcInput>("welfare-ltc", EXAMPLE);
+  const [input, setInput, reset] = useSaved<LtcInput>("welfare-ltc", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<LtcInput>) => setInput({ ...input, ...p });

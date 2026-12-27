@@ -24,7 +24,7 @@ const FIRM = [
 
 export default function MaternityLeave() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<MaternityInput>("welfare-maternity", EXAMPLE);
+  const [input, setInput, reset] = useSaved<MaternityInput>("welfare-maternity", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<MaternityInput>) => setInput({ ...input, ...p });

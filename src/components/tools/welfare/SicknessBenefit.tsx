@@ -32,7 +32,7 @@ const YESNO = [
 
 export default function SicknessBenefit() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [s, setS, reset] = useSaved<State>("sickness-benefit", EXAMPLE);
+  const [s, setS, reset] = useSaved<State>("sickness-benefit", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const stage = stageOf(s.region);
   const r = sicknessBenefit({

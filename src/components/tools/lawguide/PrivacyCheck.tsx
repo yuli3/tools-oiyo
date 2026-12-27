@@ -34,7 +34,7 @@ export default function PrivacyCheck() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
   const easy = mode === "easy";
   const [tab, setTab] = useState<Tab>("breach");
-  const [b, setB] = useSaved<BreachInput>("privacy-breach-input", { knownAt: "", affected: 200, sensitive: false, hacking: false, contactUnknown: false });
+  const [b, setB] = useSaved<BreachInput>("privacy-breach-input", { knownAt: "", affected: 200, sensitive: false, hacking: false, contactUnknown: false }, { sensitive: true });
   const [ctx, setCtx] = useSaved<PolicyContext>("privacy-policy-ctx", { website: true, outsource: true });
   const [text, setText] = useState(SAMPLE_POLICY);
   // 서버 렌더와 첫 화면을 맞추려고 현재 시각은 브라우저에서만 읽어요.

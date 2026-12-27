@@ -31,7 +31,7 @@ const CITIES = (Object.keys(CITY_NAME) as City[]).map((value) => ({ value, label
 
 export default function DisabilityPension() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [s, setS, reset] = useSaved<State>("disability-pension", EXAMPLE);
+  const [s, setS, reset] = useSaved<State>("disability-pension", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const married = s.married === "yes";
   const income = {

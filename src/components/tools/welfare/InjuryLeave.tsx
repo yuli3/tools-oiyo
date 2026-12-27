@@ -21,7 +21,7 @@ const RULE_TEXT = {
 
 export default function InjuryLeave() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<InjuryInput>("welfare-injury", EXAMPLE);
+  const [input, setInput, reset] = useSaved<InjuryInput>("welfare-injury", EXAMPLE, { sensitive: true });
   const [wageInput, setWageInput] = useState<"monthly" | "daily">("monthly");
   const [monthly, setMonthly] = useState(Math.round(EXAMPLE.avgDailyWage * 30.4));
   const easy = mode === "easy";
