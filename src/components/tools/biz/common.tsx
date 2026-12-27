@@ -2,26 +2,32 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** 입력을 이 브라우저에 저장해 다시 열어도 이어서 쓰게 해요(서버로 보내지 않아요). */
-export function useSaved<T>(key: string, initial: T) {
+/**
+ * 입력을 저장해 다음 방문에 이어 써요. sensitive를 켜면(퇴사 사유·건강처럼 남이 보면 안 되는 입력, 2026-12-27)
+ * 탭을 닫으면 지워지는 sessionStorage에만 두고, 예전에 localStorage에 남은 값은 지워요(공유 PC 대비).
+ */
+export function useSaved<T>(key: string, initial: T, opts: { sensitive?: boolean } = {}) {
   const [value, setValue] = useState<T>(initial);
   const loaded = useRef(false);
+  const sensitive = opts.sensitive === true;
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(`oiyo-biz:${key}`);
+      if (sensitive) localStorage.removeItem(`oiyo-biz:${key}`);
+      const raw = (sensitive ? sessionStorage : localStorage).getItem(`oiyo-biz:${key}`);
       if (raw) setValue(JSON.parse(raw) as T);
     } catch {
       /* 저장소를 못 쓰면 예시로 시작 */
     }
     loaded.current = true;
-  }, [key]);
+  }, [key, sensitive]);
   useEffect(() => {
     if (!loaded.current) return;
     try {
-      localStorage.setItem(`oiyo-biz:${key}`, JSON.stringify(value));
+      (sensitive ? sessionStorage : localStorage).setItem(`oiyo-biz:${key}`, JSON.stringify(value));
     } catch {
       /* noop */
     }
-  }, [key, value]);
+  }, [key, value, sensitive]);
   const reset = () => setValue(initial);
   return [value, setValue, reset] as const;
 }
