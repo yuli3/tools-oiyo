@@ -10,6 +10,8 @@ What it does that a shared folder does not:
 
 ## Try it
 
+**In the browser:** [tools.oiyo.net/open-company-memory](https://tools.oiyo.net/open-company-memory/) replays answers recorded from a run on Meko (`demo/capture.mjs` records them). To run it yourself, read on.
+
 Node 20 or later. There is nothing to install.
 
 ```sh
