@@ -68,18 +68,19 @@ test('sample: every answer is there and no outdated one is', async () => {
   assert.ok(m.brief * 4 < m.list);
 });
 
-// A server that speaks the Meko tool names over streamable HTTP, answering as an event stream.
+// A server that answers in the shapes Meko returned on 2026-12-27, over streamable HTTP as an event stream.
 async function mockMeko() {
-  const memories = []; const messages = []; const calls = [];
-  const props = { conversation_create: 'agent_id session_id datapack_id title', conversation_add_message: 'conversation_id input output agent_id reasoning plan metadata datapack_id', conversation_get: 'conversation_id agent_id include_messages limit offset datapack_id', memory_add: 'text conversation_id agent_id metadata datapack_id', memory_search: 'query conversation_id agent_id limit datapack_id', memory_get_all: 'conversation_id agent_id page page_size datapack_id', memory_promote: 'conversation_id memory_ids agent_id datapack_id', track_token_usage: 'conversation_id name input_tokens output_tokens total_tokens datapack_id' };
+  const memories = []; const promoted = []; const messages = []; const calls = [];
+  const props = { conversation_create: 'agent_id session_id datapack_id title', conversation_add_message: 'conversation_id input output agent_id reasoning plan metadata datapack_id', conversation_get: 'conversation_id agent_id include_messages limit offset datapack_id', memory_add: 'text conversation_id agent_id metadata datapack_id', memory_search: 'query conversation_id agent_id limit datapack_id', memory_get_all: 'conversation_id agent_id page page_size promoted datapack_id', memory_promote: 'conversation_id memory_ids agent_id datapack_id', track_token_usage: 'conversation_id name input_tokens output_tokens total_tokens datapack_id' };
   const run = {
-    conversation_create: () => ({ conversation_id: 'c1' }),
-    conversation_add_message: (a) => { messages.push({ input: a.input, output: a.output }); return { message_id: 'm' }; },
+    conversation_create: () => ({ id: 'c1' }),
+    conversation_add_message: (a) => { JSON.parse(a.metadata); messages.push({ input: a.input, output: a.output }); return { message_id: 'm' }; },
     conversation_get: (a) => ({ messages: messages.slice(a.offset, a.offset + a.limit) }),
-    memory_add: (a) => { memories.push({ id: `mem-${memories.length}`, memory: a.text }); return { ok: true }; },
+    memory_add: (a) => { JSON.parse(a.metadata); memories.push({ id: `mem-${memories.length + promoted.length}`, memory: a.text }); return { results: [] }; },
     memory_search: (a) => (a.query === 'break' ? { error: 'quota' } : { results: memories.filter((m) => a.query.toLowerCase().split(' ').some((w) => m.memory.toLowerCase().includes(w))).slice(0, a.limit) }),
-    memory_get_all: (a) => ({ results: memories.slice((a.page - 1) * 2, a.page * 2), total_pages: Math.ceil(memories.length / 2) }),
-    memory_promote: () => ({ promoted: 1 }), track_token_usage: () => ({ ok: true }),
+    memory_get_all: (a) => { const from = a.promoted ? promoted : memories; return { [a.promoted ? 'promoted_memories' : 'memories']: from.slice((a.page - 1) * 2, a.page * 2).map((m) => ({ id: m.id, data: m.memory })), total_pages: Math.ceil(from.length / 2) }; },
+    // Like the real one: a promoted memory leaves the regular list.
+    memory_promote: (a) => { for (const id of a.memory_ids) promoted.push(...memories.splice(memories.findIndex((m) => m.id === id), 1)); return { inserted_ids: a.memory_ids }; }, track_token_usage: () => ({ ok: true }),
   };
   const server = createServer(async (req, res) => {
     let body = ''; for await (const c of req) body += c;
@@ -107,6 +108,10 @@ test('the same steps work through the Meko client', async () => {
     const w = await m.record({ ...fee, text: 'Delivery is free.', by: 'gemini' });
     const s = await m.settleTopic({ topic: 'delivery.fee', pick: w.record.id });
     assert.equal(s.impact.length, 1);
+    // Meko moves the settled record out of the list that search reads. It must still be the one an agent gets.
+    const after = await m.brief({ role: 'codex', task: 'delivery' });
+    assert.match(after.text, /Decided: Delivery is free\./);
+    assert.doesNotMatch(after.text, /\$4|Not settled/);
     assert.equal(calls.filter((c) => c.name === 'memory_promote').length, 1);
     assert.ok(calls.every((c) => c.arguments.datapack_id === 'dp'));
     await assert.rejects(store.search('break'), /quota/);

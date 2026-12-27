@@ -14,13 +14,15 @@ const args = rest.filter((a) => !a.startsWith('--'));
 const flag = (n) => { const i = rest.indexOf(`--${n}`); return i < 0 ? undefined : rest[i + 1]; };
 const store = (file) => (local ? new LocalStore({ file }) : new MekoStore({ apiKey: process.env.MEKO_API_KEY, datapackId: process.env.MEKO_DATAPACK_ID }));
 const say = (...x) => console.log(...x);
+// The sample always starts empty. On Meko it gets a datapack of its own, so it never mixes with your records.
+const sampleStore = async () => { const s = store(); if (!local) say(`Sample datapack: ${await s.freshDatapack(`ocm-sample-${Date.now().toString(36)}`)}`); return s; };
 // The MCP server speaks on stdout, so this note goes to stderr.
 const which = () => console.error(local ? 'Using the local stand-in (no MEKO_API_KEY, or --local).' : 'Using Meko.');
 
 const commands = {
   async demo() {
     which();
-    const { memory, clash, setDate } = await play(store());
+    const { memory, clash, setDate } = await play(await sampleStore());
     say('\n1. An agent asks before it works');
     setDate('2026-12-15');
     const b = await memory.brief({ role: 'codex', task: 'Update the delivery page with the area and the fee' });
@@ -35,17 +37,18 @@ const commands = {
   },
   async eval() {
     which();
-    const { memory } = await play(store());
+    const { memory } = await play(await sampleStore());
     const m = await measure(memory);
     for (const r of m.rows) say(`${r.found ? 'found  ' : 'MISSING'} ${r.outdated ? 'OUTDATED' : '        '} ${String(r.tokens).padStart(4)} tokens  ${r.q}`);
     say(`\nRight answer in the brief: ${m.found} of ${m.questions}`);
     say(`Outdated answer in the brief: ${m.outdated} of ${m.changed} questions whose answer had changed`);
     say(`Tokens read per question: ${m.brief} with a brief, ${m.list} with a one-line list of everything, ${m.documents} with the full documents`);
+    say(`Plain search, top 5: right answer ${m.search.found} of ${m.questions}, outdated answer ${m.search.outdated} of ${m.changed}, ${m.search.tokens} tokens`);
     if (rest.includes('--json')) writeFileSync('eval.json', JSON.stringify(m, null, 2));
   },
   async report() {
     which();
-    const { memory } = await play(store());
+    const { memory } = await play(await sampleStore());
     const m = await measure(memory);
     const file = args[0] ?? 'report.html';
     writeFileSync(file, page({ records: await memory.records(), events: await memory.store.events(), measured: m, source: memory.store.name }));

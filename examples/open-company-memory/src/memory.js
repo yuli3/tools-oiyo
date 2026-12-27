@@ -65,6 +65,7 @@ export class CompanyMemory {
     const hits = (await this.store.search(task, 12)).map(fromLine).filter(Boolean);
     const topics = [...new Set(hits.map((r) => r.topic))];
     // A search can return an old record without the one that replaced it, so every topic is read again in full.
+    // A settled record is no longer in the search at all, but the proposals it settled still are, so its topic is found.
     const everything = await this.records();
     const lines = [];
     const used = [];

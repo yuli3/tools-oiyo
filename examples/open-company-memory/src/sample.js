@@ -30,7 +30,9 @@ export async function measure(memory) {
   const rows = [];
   for (const { q, must, old } of QUESTIONS) {
     const b = await memory.brief({ role: 'eval', task: q });
-    rows.push({ q, tokens: b.tokens, found: b.text.includes(must), outdated: old ? b.text.includes(old) : false });
+    // The same question put straight to the store's own search, which is what an agent does without this tool.
+    const plain = (await memory.store.search(q, 5)).join('\n');
+    rows.push({ q, tokens: b.tokens, found: b.text.includes(must), outdated: old ? b.text.includes(old) : false, plain: { tokens: tokens(plain), found: plain.includes(must), outdated: old ? plain.includes(old) : false } });
   }
   const sum = rows.reduce((s, r) => s + r.tokens, 0);
   return {
@@ -40,6 +42,7 @@ export async function measure(memory) {
     outdated: rows.filter((r) => r.outdated).length,
     changed: QUESTIONS.filter((x) => x.old).length,
     brief: Math.round(sum / rows.length),
+    search: { tokens: Math.round(rows.reduce((s, r) => s + r.plain.tokens, 0) / rows.length), found: rows.filter((r) => r.plain.found).length, outdated: rows.filter((r) => r.plain.outdated).length },
     documents: tokens(everything),
     list: tokens(oneLiners),
   };

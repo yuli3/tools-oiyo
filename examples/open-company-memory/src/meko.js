@@ -77,7 +77,7 @@ export class MekoStore {
 
   async add(line, metadata) {
     const conversation_id = await this.openLog();
-    await this.call('memory_add', { text: line, metadata, conversation_id });
+    await this.call('memory_add', { text: line, metadata: JSON.stringify(metadata), conversation_id });
   }
 
   async search(query, limit = 25) {
@@ -85,14 +85,28 @@ export class MekoStore {
     return listOf(data).map(lineOf).filter(Boolean);
   }
 
-  async all() {
+  // Promotion moves a memory out of the regular list, and out of memory_search. Without the promoted list,
+  // the decision the owner just settled would be the one that is missing.
+  async all() { return [...(await this.#list(false)), ...(await this.#list(true))]; }
+
+  async #list(promoted) {
     const out = [];
     for (let page = 1; ; page++) {
-      const data = await this.call('memory_get_all', { page, page_size: 100, conversation_id: await this.openLog() });
+      const data = await this.call('memory_get_all', { page, page_size: 100, promoted, conversation_id: await this.openLog() });
       const items = listOf(data);
-      out.push(...items.map((m) => ({ line: lineOf(m), memoryId: m.id ?? m.memory_id })));
+      out.push(...items.map((m) => ({ line: lineOf(m), memoryId: m.id })));
       if (!items.length || page >= (data.total_pages ?? 1)) return out;
     }
+  }
+
+  // Makes an empty datapack for the sample, so a second run does not read what the first one settled.
+  async freshDatapack(name) {
+    const d = await this.call('datapack_create', { datapack_id: undefined, name, description: 'Made-up bakery for the Open Company Memory sample.', conversation_id: await this.openLog() });
+    const id = d.datapack_id ?? d.id ?? d.datapack?.id;
+    if (!id) throw new Error('datapack_create returned no id');
+    this.datapackId = id;
+    this.log = null;
+    return id;
   }
 
   // Meko promotion is one way and needs an owner or maintainer, so it is used only for what the owner settled.
@@ -104,7 +118,7 @@ export class MekoStore {
 
   async logEvent({ input, output, plan, reasoning, metadata, tokensIn, tokensOut }) {
     const conversation_id = await this.openLog();
-    await this.call('conversation_add_message', { conversation_id, input, output, plan, reasoning, metadata });
+    await this.call('conversation_add_message', { conversation_id, input, output, plan, reasoning, metadata: JSON.stringify(metadata) });
     await this.call('track_token_usage', { conversation_id, name: metadata.event, input_tokens: tokensIn, output_tokens: tokensOut, total_tokens: tokensIn + tokensOut });
   }
 
@@ -120,5 +134,5 @@ export class MekoStore {
   }
 }
 
-const listOf = (d) => (Array.isArray(d) ? d : d.results ?? d.memories ?? d.items ?? []);
-const lineOf = (m) => (typeof m === 'string' ? m : m.memory ?? m.text ?? m.content ?? null);
+const listOf = (d) => (Array.isArray(d) ? d : d.results ?? d.memories ?? d.promoted_memories ?? []);
+const lineOf = (m) => (typeof m === 'string' ? m : m.memory ?? m.data ?? null);

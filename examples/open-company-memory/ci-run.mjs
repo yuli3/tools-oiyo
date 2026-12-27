@@ -1,0 +1,22 @@
+// One full run against Meko in a new sample datapack. Prints results only, never Meko's raw answers, because they carry the account's name and email.
+import { MekoStore } from './src/meko.js';
+import { play, measure } from './src/sample.js';
+import { page } from './src/report.js';
+const store = new MekoStore({ apiKey: process.env.MEKO_API_KEY, datapackId: process.env.MEKO_DATAPACK_ID });
+const t0 = Date.now(); const T = () => `${((Date.now() - t0) / 1000).toFixed(0)}s`;
+const id = await store.freshDatapack(`ocm-sample-${Date.now().toString(36)}`);
+console.log(T(), 'datapack', id);
+const { memory, clash, setDate } = await play(store);
+console.log(T(), 'played', (await memory.records()).length, 'records;', clash[0].note);
+const m = await measure(memory);
+console.log(T(), 'RESULT', JSON.stringify(m));
+setDate('2026-12-15');
+const b = await memory.brief({ role: 'codex', task: 'Update the delivery page with the area and the fee' });
+console.log(b.text, b.tokens);
+const before = page({ records: await memory.records(), events: await store.events(), measured: m, source: 'Meko' });
+console.log('HTML', Buffer.from(before).toString('base64'));
+const s = await memory.settleTopic({ topic: 'delivery.fee', pick: clash[0].record.id });
+console.log(T(), 'settled', s.record.text, JSON.stringify(s.impact));
+console.log('after', (await memory.brief({ role: 'codex', task: 'Update the delivery page with the area and the fee' })).text);
+console.log('HTML2', Buffer.from(page({ records: await memory.records(), events: await store.events(), measured: m, source: 'Meko' })).toString('base64'));
+console.log(T(), 'done');
