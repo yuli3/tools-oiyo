@@ -49,6 +49,10 @@ export const KR_RATES_2026 = deepFreeze({
     ],
     // 2026-10-17 기준 현재 적용 구간. 결정적 응답을 위해 "오늘"이 아니라 고정값을 쓴다.
     defaultPayMonth: "2026-07",
+    // 2026-12-27 원문 확인: 국민연금법 부칙(법률 제20903호, 2025-04-02) 제4조① 사업장가입자 기여금·부담금은
+    // 각각 2026년 1만분의 475, 2027년 1만분의 500(… 2032년 625). law.go.kr lsiSeq 291347.
+    // payMonth가 2027-01 이후면 2027 요율을 쓴다. payMonth를 안 주면 기본 2026-07이라 2026 결과는 그대로다.
+    totalByYear: { 2026: 0.095, 2027: 0.10 },
   },
 
   health: {
@@ -213,6 +217,12 @@ export function pensionBounds(payMonth = KR_RATES_2026.pension.defaultPayMonth) 
   return list.find((b) => month >= b.fromMonth && month <= b.toMonth) ?? (month < list[0].fromMonth ? list[0] : list[list.length - 1]);
 }
 
+/** 국민연금 보험료율(합계). payMonth "YYYY-MM"의 해, 없거나 형식이 틀리면 기본 구간(2026). 2028 이후는 아직 넣지 않아 2027 값. */
+export function pensionRateFor(payMonth) {
+  const month = typeof payMonth === "string" && /^\d{4}-\d{2}$/.test(payMonth) ? payMonth : KR_RATES_2026.pension.defaultPayMonth;
+  return Number(month.slice(0, 4)) >= 2027 ? KR_RATES_2026.pension.totalByYear[2027] : KR_RATES_2026.pension.totalByYear[2026];
+}
+
 /** 직장가입자 근로자 부담 4대보험(산재 제외) 월액. */
 export function employeeInsurance2026(taxableMonthly, { payMonth } = {}) {
   const R = KR_RATES_2026;
@@ -226,7 +236,8 @@ export function employeeInsurance2026(taxableMonthly, { payMonth } = {}) {
   // 기준소득월액은 1천 원 미만을 버린 뒤 상·하한을 적용한다(국민연금법 시행령 제5조).
   const pensionBase = Math.min(bounds.cap, Math.max(bounds.floor, Math.floor(taxable / 1000) * 1000));
   // 연금·건강보험료는 전체 보험료를 10원 미만 절사한 뒤 노사가 절반씩 부담한다.
-  const nationalPension = floor10(pensionBase * R.pension.total) / 2;
+  const pensionTotal = pensionRateFor(payMonth);
+  const nationalPension = floor10(pensionBase * pensionTotal) / 2;
   const healthTotal = Math.min(R.health.employeeMonthlyCap, Math.max(R.health.monthlyFloor, floor10(taxable * R.health.total)));
   const healthInsurance = healthTotal / 2;
   const longTermCare = floor10((healthTotal * R.health.longTermCareRate) / R.health.total) / 2;
@@ -234,6 +245,7 @@ export function employeeInsurance2026(taxableMonthly, { payMonth } = {}) {
   return {
     pensionBase,
     pensionBounds: pensionBounds_,
+    pensionRate: pensionTotal / 2,
     nationalPension,
     healthInsurance,
     longTermCare,

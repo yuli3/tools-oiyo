@@ -3,6 +3,7 @@ import { dailyWageTax, dailyWorkerInsurance, parseWorkText, type InsuranceId } f
 import NumberField from "./payroll/NumberField";
 import OneLineInput from "./payroll/OneLineInput";
 import ResultSteps from "./payroll/ResultSteps";
+import { useKrPayMonth } from "./viz/useKrPayMonth";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const NAMES: Record<InsuranceId, string> = { pension: "국민연금", health: "건강보험", employment: "고용보험", accident: "산재보험" };
@@ -12,10 +13,11 @@ export default function DailyWorkerInsuranceChecker() {
   const [hoursWorked, setHoursWorked] = useState(56);
   const [dailyWage, setDailyWage] = useState(120_000);
   const [overOneMonth, setOverOneMonth] = useState(true);
+  const payMonth = useKrPayMonth();
 
   const monthlyPay = daysWorked * dailyWage;
   const valid = daysWorked > 0 && daysWorked <= 31 && hoursWorked >= 0 && dailyWage > 0;
-  const rows = valid ? dailyWorkerInsurance({ daysWorked, hoursWorked, monthlyPay, overOneMonth }) : null;
+  const rows = valid ? dailyWorkerInsurance({ daysWorked, hoursWorked, monthlyPay, overOneMonth, payMonth }) : null;
   const tax = dailyWageTax(dailyWage);
   const deductions = rows ? rows.reduce((sum, row) => sum + row.employeeDeduction, 0) : 0;
   const monthTax = (tax.incomeTax + tax.localTax) * daysWorked;
