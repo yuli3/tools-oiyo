@@ -27,7 +27,7 @@ const SIZE = [
 
 export default function DismissalNotice() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<DismissalNoticeInput>("labor-dismissal-notice", EXAMPLE);
+  const [input, setInput, reset] = useSaved<DismissalNoticeInput>("labor-dismissal-notice", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<DismissalNoticeInput>) => setInput({ ...input, ...p });
