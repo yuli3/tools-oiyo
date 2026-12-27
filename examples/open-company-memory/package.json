@@ -1,0 +1,15 @@
+{
+  "name": "open-company-memory",
+  "version": "0.1.0",
+  "description": "One set of current decisions, rules and progress for every AI agent on a team, kept in Meko.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "open-company-memory": "src/cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js demo",
+    "eval": "node src/cli.js eval",
+    "report": "node src/cli.js report"
+  }
+}
