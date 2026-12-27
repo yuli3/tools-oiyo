@@ -19,11 +19,11 @@ const { locale } = Astro.props as { locale: ActiveLocale };
 const meta: Record<ActiveLocale, { title: string; description: string }> = {
   ko: {
     title: "월급 실수령액 계산기 — 4대 보험·소득세 공제 후 실제 수령액",
-    description: "2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 근로소득공제·기본세율 6~45%로 월급 실수령액을 추정해요. 소득세는 간이세액표가 아닌 추정값이에요.",
+    description: "4대 보험(국민연금 4.75%, 2027년 1월부터 5%·건강보험 3.595%·장기요양·고용보험 0.9%)과 국세청 간이세액표 100% 칸으로 월급 실수령액을 계산해요.",
   },
   en: {
     title: "Korean Salary After-Tax Calculator — Take-Home Pay After Social Insurance & Income Tax",
-    description: "Estimate Korean take-home pay with 2026 rates: national pension 4.75%, health 3.595%, long-term care 13.14%, employment 0.9%, plus an income-tax estimate (6–45% brackets).",
+    description: "Estimate Korean take-home pay: national pension 4.75% (5% from January 2027), health 3.595%, long-term care, employment 0.9%, and income tax from the NTS withholding table at 100%.",
   },
   ja: {
     title: "韓国給与手取り額計算機 — 社会保険料と所得税を引いた手取り",
@@ -41,7 +41,7 @@ const content: Record<ActiveLocale, UtilityContent> = {
       "formulas": [
           {
               "title": "4대 보험 2026년 요율",
-              "body": "국민연금 4.75%(기준소득월액 41만~659만 원), 건강보험 3.595%, 장기요양 13.14%(건강보험료 기준), 고용보험 0.9%를 비과세를 뺀 보수에 적용해요."
+              "body": "국민연금 4.75%(2027년 1월부터 5%, 기준소득월액 41만~659만 원), 건강보험 3.595%, 장기요양 13.14%(건강보험료 기준), 고용보험 0.9%를 비과세를 뺀 보수에 적용해요."
           },
           {
               "title": "소득세는 추정값",
@@ -82,7 +82,7 @@ const content: Record<ActiveLocale, UtilityContent> = {
       "formulas": [
           {
               "title": "Four insurances, 2026 rates",
-              "body": "National pension 4.75% (base 410k–6.59M KRW), health 3.595%, long-term care 13.14% of health, and employment 0.9% on taxable pay."
+              "body": "National pension 4.75% (5% from January 2027; base 410k–6.59M KRW), health 3.595%, long-term care 13.14% of health, and employment 0.9% on taxable pay."
           },
           {
               "title": "Income tax is an estimate",
@@ -123,7 +123,7 @@ const content: Record<ActiveLocale, UtilityContent> = {
       "formulas": [
           {
               "title": "4大保険を自動計算",
-              "body": "国民年金4.75%、健康保険3.595%、介護保険（健康保険料の13.14%）、雇用保険0.9%を反映します。"
+              "body": "国民年金4.75%（2027年1月から5%）、健康保険3.595%、介護保険（健康保険料の13.14%）、雇用保険0.9%を反映します。"
           },
           {
               "title": "所得税は推定",
@@ -164,7 +164,7 @@ const content: Record<ActiveLocale, UtilityContent> = {
       "formulas": [
           {
               "title": "四大保险 2026年费率",
-              "body": "国民年金4.75%、健康保险3.595%、长期护理为健康保险费的13.14%、雇用保险0.9%。"
+              "body": "国民年金4.75%（2027年1月起5%）、健康保险3.595%、长期护理为健康保险费的13.14%、雇用保险0.9%。"
           },
           {
               "title": "所得税为估算",

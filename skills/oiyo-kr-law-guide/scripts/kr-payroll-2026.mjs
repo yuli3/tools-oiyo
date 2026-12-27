@@ -7,6 +7,13 @@
 import { AMOUNT, parseKrAmount } from "./kr-vat-2026.mjs";
 import { krMinWage } from "./kr-min-wage.mjs";
 
+// 국민연금 근로자 몫. 국민연금법 부칙(법률 제20903호, 2025-04-02) 제4조: 2026 1만분의 475, 2027 1만분의 500.
+// 스킬 묶음이 이 파일만 복사해 가서 kr-rates-2026.mjs를 가져오지 않고 여기 둬요. 같은 값인지는 테스트가 확인해요.
+export const PENSION_EMPLOYEE_BY_YEAR = { 2026: 0.0475, 2027: 0.05 }         ;
+export function pensionEmployeeFor(payMonth         )         {
+  return payMonth && /^\d{4}-\d{2}$/.test(payMonth) && Number(payMonth.slice(0, 4)) >= 2027 ? PENSION_EMPLOYEE_BY_YEAR[2027] : PENSION_EMPLOYEE_BY_YEAR[2026];
+}
+
 export const RATES_AS_OF = "2026-10-12";
 
 export const RATES = {
@@ -80,6 +87,8 @@ export function weeklyHolidayPay({ hourlyWage, daysPerWeek, hoursPerDay, employe
                      
                                          
                         
+                                                                 
+                    
  
 
                                    
@@ -99,7 +108,8 @@ export const floor10 = (won        ) => Math.floor(Math.round(won * 1e6) / 1e7) 
  * 고용·산재: 일용근로자는 하루만 일해도 적용(고용보험 65세 이후 신규 등 예외는 다루지 않음).
  * 보험료는 지급액 × 근로자 요율의 단순 추정이며 기준소득월액 상·하한은 반영하지 않는다.
  */
-export function dailyWorkerInsurance({ daysWorked, hoursWorked, monthlyPay, overOneMonth }            )                     {
+export function dailyWorkerInsurance({ daysWorked, hoursWorked, monthlyPay, overOneMonth, payMonth }            )                     {
+  const pensionEmployee = pensionEmployeeFor(payMonth);
   const meetsDaysOrHours = daysWorked >= 8 || hoursWorked >= 60;
   const pensionApplies = (overOneMonth && meetsDaysOrHours) || monthlyPay >= RATES.pensionIncomeThreshold;
   const healthApplies = overOneMonth && meetsDaysOrHours;
@@ -114,7 +124,7 @@ export function dailyWorkerInsurance({ daysWorked, hoursWorked, monthlyPay, over
       id: "pension",
       applies: pensionApplies,
       reason: pensionApplies && !(overOneMonth && meetsDaysOrHours) ? "월 소득이 220만 원 이상이라 일수와 관계없이 가입 대상입니다." : why,
-      employeeDeduction: pensionApplies ? floor10(monthlyPay * RATES.pensionEmployee) : 0,
+      employeeDeduction: pensionApplies ? floor10(monthlyPay * pensionEmployee) : 0,
     },
     {
       id: "health",

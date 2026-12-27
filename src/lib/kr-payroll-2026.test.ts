@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dailyWageTax, dailyWorkerInsurance, leaverHealthSettlement, parseLeaverText, parseWon, parseWorkText, RATES, weeklyHolidayPay } from "./kr-payroll-2026.ts";
+import { pensionRateFor } from "./kr-rates-2026.mjs";
+import { dailyWageTax, dailyWorkerInsurance, pensionEmployeeFor, leaverHealthSettlement, parseLeaverText, parseWon, parseWorkText, RATES, weeklyHolidayPay } from "./kr-payroll-2026.ts";
 
 test("pins the 2026 rates so a yearly change is a deliberate edit", () => {
   assert.equal(RATES.minimumWage, 10_320);
@@ -214,4 +215,17 @@ test('severance malformed, reversed, missing and unknown inputs never return a f
 test('severance requires whole-period hours confirmation and does not reuse old amounts',()=>{
  for(const weeklyHoursCondition of [undefined,'unknown','mixed','all_below_15','true'])assert.equal(severanceBoundary({...severanceFixture,weeklyHoursCondition}).ok,false);
  assert.equal(severanceBoundary({...severanceFixture,weeklyHoursCondition:'all_at_least_15'}).ok,true);
+});
+
+const byId = (rows: ReturnType<typeof dailyWorkerInsurance>) => Object.fromEntries(rows.map((r) => [r.id, r]));
+test("일용직 국민연금 2027-01부터 근로자 5.0% (국민연금법 부칙 법률 제20903호 제4조)", () => {
+  const base = { daysWorked: 10, hoursWorked: 80, monthlyPay: 1_000_000, overOneMonth: true };
+  const dec = byId(dailyWorkerInsurance({ ...base, payMonth: "2026-12" }));
+  const jan = byId(dailyWorkerInsurance({ ...base, payMonth: "2027-01" }));
+  assert.equal(dec.pension.employeeDeduction, 47_500);
+  assert.equal(jan.pension.employeeDeduction, 50_000);
+});
+
+test("일용직 연금 요율 = kr-rates-2026 정본과 같은 값", () => {
+  for (const m of [undefined, "2026-01", "2026-12", "2027-01", "2027-12"]) assert.equal(pensionEmployeeFor(m), pensionRateFor(m) / 2);
 });

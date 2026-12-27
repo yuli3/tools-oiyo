@@ -20,10 +20,13 @@ function MinWageNote() {
 }
 
 export default function KrWeeklyHolidayScenario() {
+  // 2026-12-26: 예시 시급은 오늘(기기 날짜)의 최저임금. 2027-01-01부터 10,700원, 해가 바뀌면 예시로 다시 그려요.
+  const mw = useKrMinWage();
   return (
     <ScenarioTool<WeeklyLite, Key>
+      key={mw.year}
       toolId="weekly-holiday-pay-calculator"
-      example={EXAMPLE}
+      example={{ ...EXAMPLE, hourly: mw.hourly }}
       assumptions={WEEKLY_ASSUMPTIONS}
       keys={KEYS}
       evaluate={weeklyMonthly}

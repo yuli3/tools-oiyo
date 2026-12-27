@@ -45,18 +45,20 @@ export function computeMonthlyInsurance(monthlyTaxable: number, onDate?: string)
 }
 
 /** grossManwon/nonTaxableManwon are in units of 10,000 KRW (만원), matching the UI sliders. */
-export function computeSalaryBreakdown(grossManwon: number, dependents: number, nonTaxableManwon: number): SalaryBreakdown {
-  return computeSalaryBreakdownWon(Math.max(0, grossManwon) * 10000, dependents, Math.max(0, nonTaxableManwon) * 10000);
+export function computeSalaryBreakdown(grossManwon: number, dependents: number, nonTaxableManwon: number, payMonth?: string): SalaryBreakdown {
+  return computeSalaryBreakdownWon(Math.max(0, grossManwon) * 10000, dependents, Math.max(0, nonTaxableManwon) * 10000, payMonth);
 }
 
 /** 원 단위 월 급여 버전. 연봉 입력 화면은 Math.round(연봉 ÷ 12)를 넘긴다. dependents는 공제대상가족 수(본인 포함). */
-export function computeSalaryBreakdownWon(grossWon: number, dependents: number, nonTaxableWon = 0): SalaryBreakdown {
+/** payMonth "YYYY-MM"를 주면 그 달의 국민연금 요율·상하한(2027-01부터 5.0%)을 써요. 안 주면 2026-07 구간. */
+export function computeSalaryBreakdownWon(grossWon: number, dependents: number, nonTaxableWon = 0, payMonth?: string): SalaryBreakdown {
   const family = Math.max(1, Math.floor(dependents || 1));
   let found: ReturnType<typeof simplifiedWithholding> | null = null;
   const r = netSalary2026({
     salary: Math.max(0, Math.round(grossWon)),
     nonTaxable: Math.max(0, Math.round(nonTaxableWon)),
     dependents: family,
+    payMonth,
     withholding: (i: { pay: number; family: number }) => (found = simplifiedWithholding(i)),
   });
   const w = found as ReturnType<typeof simplifiedWithholding> | null;

@@ -8,6 +8,7 @@ import NumberField from "../payroll/NumberField";
 import ResultSteps from "../payroll/ResultSteps";
 import BridgeChart from "../viz/BridgeChart";
 import ScenarioTool from "../viz/ScenarioTool";
+import { useKrPayMonth } from "../viz/useKrPayMonth";
 
 const KEYS = ["monthly", "dependents", "nonTaxable"] as const;
 type Key = (typeof KEYS)[number];
@@ -22,7 +23,7 @@ const T = {
     q2: "How many people, including you, are dependents?", f2: "You + spouse, children or parents with little income", people: "people",
     q3: "Do you get tax-free allowances such as meals?", f3: "Monthly tax-free allowance", h3: "Meal allowance is tax-free up to ₩200,000 a month, and so is a car allowance. Check the non-taxable line on your payslip.",
     result: "monthly take-home pay", net: "Monthly take-home", year: "Per year", rate: "Deducted share",
-    sweep: "National pension stops rising above about ₩6.37M a month, so the curve steepens slightly at high salaries.", chart: "What comes out of your salary",
+    sweep: "National pension stops rising above about ₩6.59M a month, so the curve steepens slightly at high salaries.", chart: "What comes out of your salary",
     b: ["Gross salary", "National pension", "Health + long-term care", "Employment insurance", "Income + local tax", "Paid into your account"],
     askTitle: "Good to know", ask: ["Income tax comes from the NTS simplified withholding table at 100%, the amount most employers withhold. If your employer chose 80% or 120%, the monthly tax changes; the difference is settled at year-end tax settlement.", "With children aged 8–20 the table takes off ₩20,830 for one child, ₩45,830 for two, and ₩33,330 more for each extra child."],
     head: (g: string, n: string) => `Of a ${g} monthly salary, about ${n} reaches your account.`,
@@ -38,7 +39,7 @@ const T = {
     q2: "あなたを含めて扶養家族は何人ですか？", f2: "本人＋所得がほとんどない配偶者・子・親", people: "人",
     q3: "食事手当のような非課税手当はありますか？", f3: "月の非課税手当", h3: "食事手当は月20万ウォンまで、自家用車手当も20万ウォンまで非課税です。給与明細の非課税欄を見てください。",
     result: "月の手取り", net: "月の手取り", year: "年間", rate: "差し引かれる割合",
-    sweep: "国民年金は月約637万ウォンを超えると増えないため、高い月給では曲線が少し急になります。", chart: "月給から差し引かれるもの",
+    sweep: "国民年金は月約659万ウォンを超えると増えないため、高い月給では曲線が少し急になります。", chart: "月給から差し引かれるもの",
     b: ["額面給与", "国民年金", "健康保険・介護保険", "雇用保険", "所得税・地方所得税", "口座に入る額"],
     askTitle: "知っておきたいこと", ask: ["所得税は国税庁の簡易税額表100%欄の値で、多くの会社が源泉徴収する額です。会社が80%や120%を選んでいれば月額が変わり、差額は年末調整で精算されます。", "8〜20歳の子がいると税額表から子1人20,830ウォン、2人45,830ウォン（3人目から1人33,330ウォンずつ追加）を差し引きます。"],
     head: (g: string, n: string) => `月給${g}のうち、約${n}が口座に入ります。`,
@@ -54,7 +55,7 @@ const T = {
     q2: "包括你在内，有几位受抚养人？", f2: "本人 + 几乎没有收入的配偶、子女、父母", people: "人",
     q3: "有餐补这类免税津贴吗？", f3: "每月免税津贴", h3: "餐补每月20万韩元以内免税，自驾车补贴也是20万韩元以内。请看工资单上的免税栏。",
     result: "每月实发工资", net: "每月实发", year: "一年", rate: "扣除比例",
-    sweep: "国民年金在月薪约637万韩元以上不再增加，所以高薪时曲线会稍微变陡。", chart: "工资里扣掉的钱",
+    sweep: "国民年金在月薪约659万韩元以上不再增加，所以高薪时曲线会稍微变陡。", chart: "工资里扣掉的钱",
     b: ["税前工资", "国民年金", "健康保险·长期护理", "雇佣保险", "所得税·地方所得税", "到账金额"],
     askTitle: "需要了解", ask: ["所得税取自国税厅简易扣缴税额表100%栏，也是大多数公司代扣的金额。若公司选择80%或120%，每月扣税会变，差额在年末结算时多退少补。", "有8至20岁子女时，税额表会减去：1名子女20,830韩元，2名45,830韩元，第3名起每人再减33,330韩元。"],
     head: (g: string, n: string) => `月薪${g}中约有${n}到账。`,
@@ -70,7 +71,7 @@ const T = {
     q2: "Combien de personnes à charge, vous compris ?", f2: "Vous + conjoint, enfants ou parents sans revenus notables", people: "pers.",
     q3: "Recevez-vous des indemnités non imposables (repas, etc.) ?", f3: "Indemnité mensuelle non imposable", h3: "L'indemnité repas est non imposable jusqu'à 200 000 ₩ par mois, tout comme l'indemnité véhicule. Regardez la ligne non imposable de votre fiche de paie.",
     result: "le salaire net mensuel", net: "Net mensuel", year: "Par an", rate: "Part prélevée",
-    sweep: "La pension nationale plafonne vers 6,37 M₩ par mois : la courbe se raidit un peu pour les hauts salaires.", chart: "Ce qui est prélevé sur le salaire",
+    sweep: "La pension nationale plafonne vers 6,59 M₩ par mois : la courbe se raidit un peu pour les hauts salaires.", chart: "Ce qui est prélevé sur le salaire",
     b: ["Salaire brut", "Pension nationale", "Santé + dépendance", "Assurance chômage", "Impôt sur le revenu + local", "Versé sur votre compte"],
     askTitle: "Bon à savoir", ask: ["L'impôt vient du barème simplifié de retenue du NTS, colonne 100 %, le montant que retiennent la plupart des employeurs. Si l'employeur a choisi 80 % ou 120 %, la retenue mensuelle change ; l'écart est régularisé en fin d'année.", "Avec des enfants de 8 à 20 ans, le barème retire 20 830 ₩ pour un enfant, 45 830 ₩ pour deux, puis 33 330 ₩ par enfant supplémentaire."],
     head: (g: string, n: string) => `Sur un salaire mensuel de ${g}, environ ${n} arrive sur votre compte.`,
@@ -86,7 +87,7 @@ const T = {
     q2: "¿Cuántas personas a cargo, incluido tú?", f2: "Tú + cónyuge, hijos o padres sin apenas ingresos", people: "pers.",
     q3: "¿Recibes pluses exentos como el de comida?", f3: "Plus mensual exento", h3: "El plus de comida está exento hasta 200.000 ₩ al mes, igual que el de vehículo. Mira la línea exenta de tu nómina.",
     result: "el salario neto mensual", net: "Neto mensual", year: "Al año", rate: "Parte retenida",
-    sweep: "La pensión nacional deja de subir a partir de unos 6,37 M₩ al mes, así que la curva se empina un poco en salarios altos.", chart: "Lo que se descuenta del salario",
+    sweep: "La pensión nacional deja de subir a partir de unos 6,59 M₩ al mes, así que la curva se empina un poco en salarios altos.", chart: "Lo que se descuenta del salario",
     b: ["Salario bruto", "Pensión nacional", "Salud + dependencia", "Seguro de empleo", "IRPF + impuesto local", "Lo que llega a tu cuenta"],
     askTitle: "Conviene saber", ask: ["El impuesto sale de la tabla simplificada de retención del NTS, columna 100 %, la que aplican la mayoría de empresas. Si la empresa eligió 80 % o 120 %, la retención mensual cambia; la diferencia se regulariza en el ajuste de fin de año.", "Con hijos de 8 a 20 años la tabla resta 20.830 ₩ por un hijo, 45.830 ₩ por dos y 33.330 ₩ más por cada hijo adicional."],
     head: (g: string, n: string) => `De un salario mensual de ${g}, llegan a tu cuenta unos ${n}.`,
@@ -113,8 +114,11 @@ export default function KrSalaryWorld({ lang }: { lang: WL }) {
   const m = (n: number) => cash(n, lang, CUR);
   const x = (n: number) => cashExact(n, lang, CUR);
   const list = useMemo(() => assumptions(lang), [lang]);
+  // 2026-12-27: 기기 날짜의 이번 달로 국민연금 요율을 골라요(2027-01부터 근로자 5%).
+  const payMonth = useKrPayMonth();
+  const at = (i: SalaryInput): SalaryInput => ({ ...i, payMonth });
   const summary = (i: SalaryInput, top?: TornadoBar) => {
-    const r = salaryBreakdown(i);
+    const r = salaryBreakdown(at(i));
     return {
       headline: t.head(m(r.gross), m(r.net)),
       driver: driverOf(lang, top, t.result, m),
@@ -122,7 +126,7 @@ export default function KrSalaryWorld({ lang }: { lang: WL }) {
     };
   };
   const bridge = (i: SalaryInput): BridgeStep[] => {
-    const r = salaryBreakdown(i);
+    const r = salaryBreakdown(at(i));
     return [
       { label: t.b[0], value: r.gross, kind: "total" },
       { label: t.b[1], value: -r.pension, kind: "add" },
@@ -140,7 +144,7 @@ export default function KrSalaryWorld({ lang }: { lang: WL }) {
       example={EXAMPLE}
       assumptions={list}
       keys={KEYS}
-      evaluate={salaryNet}
+      evaluate={(i) => salaryNet(at(i))}
       resultName={t.result}
       questions={({ input, edit }) => [
         {
@@ -174,7 +178,7 @@ export default function KrSalaryWorld({ lang }: { lang: WL }) {
       )}
       summary={summary}
       metrics={(i, s) => {
-        const r = salaryBreakdown(i);
+        const r = salaryBreakdown(at(i));
         return [
           { label: t.net, value: s.money(r.net), tone: "primary" },
           { label: t.year, value: s.money(r.net * 12) },
@@ -188,7 +192,7 @@ export default function KrSalaryWorld({ lang }: { lang: WL }) {
       askTitle={t.askTitle}
       ask={t.ask}
       expertFooter={(i) => {
-        const r = salaryBreakdown(i);
+        const r = salaryBreakdown(at(i));
         const w = r.withholding;
         const row = w.bracket ? `${x(w.bracket.from * 1000)}–${x(w.bracket.to * 1000)}` : w.belowTable ? t.rowBelow : t.rowOver;
         return (
