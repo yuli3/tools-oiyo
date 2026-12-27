@@ -533,12 +533,16 @@ export function monthlyPaidHours(weeklyHours        ) {
 
 // ── 해고예고수당 ──
 // 근로기준법 제26조: 30일 전에 예고하지 않으면 30일분 이상의 통상임금. 예외: 계속 근로 3개월 미만,
-// 천재·사변 등으로 사업을 계속할 수 없는 경우, 고의로 막대한 손해를 끼친 경우(시행규칙 별표). 예고가 30일보다
+// 천재·사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우(제2호), 고의로 막대한 손해를 끼친 경우(제3호, 시행규칙 별표). 예고가 30일보다
 // 짧으면 고용노동부는 30일분 전액을 줘야 한다고 봐요(일할 계산 아님). 해고예고수당은 해고가 정당한지와 별개예요.
                                                                  
                                        
                                
                               
+                                                                                   
+                              
+                                              
+                                  
                  
                       
                                
@@ -552,7 +556,8 @@ export function monthlyPaidHours(weeklyHours        ) {
 
 export function dismissalNoticePay(input                      ) {
   const hours = monthlyPaidHours(input.weeklyHours || 40);
-  const hourly = hours > 0 ? clamp0(input.monthlyOrdinaryWage) / hours : 0;
+  const byHour = input.wageUnit ? input.wageUnit === "hourly" : clamp0(input.hourlyOrdinaryWage ?? 0) > 0;
+  const hourly = byHour ? clamp0(input.hourlyOrdinaryWage ?? 0) : hours > 0 ? clamp0(input.monthlyOrdinaryWage) / hours : 0;
   const dailyHours = Math.min(8, clamp0(input.weeklyHours || 40) / 5);
   const daily = hourly * dailyHours;
   const full = won(daily * 30);
@@ -563,7 +568,9 @@ export function dismissalNoticePay(input                      ) {
   else if (input.exception !== "none") reason = input.exception;
   else reason = "due";
   return {
+    wageUnit: byHour ? "hourly"          : "monthly"         ,
     hourly: won(hourly),
+    monthlyPaidHours: hours,
     daily: won(daily),
     full,
     amount: reason === "due" ? full : 0,
