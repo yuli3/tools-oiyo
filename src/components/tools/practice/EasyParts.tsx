@@ -46,12 +46,12 @@ export function BigCalendar({ value, today, onAnswer }: { value?: string; today:
   const move = (n: number) => { const d = new Date(Date.UTC(y, m - 1 + n, 1)); setMonth([d.getUTCFullYear(), d.getUTCMonth() + 1]); };
   const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const nav = "motion-press min-h-12 rounded-xl px-2 text-lg font-bold text-primary hover:bg-muted";
+  const nav = "motion-press min-h-12 whitespace-nowrap rounded-xl px-1 text-lg font-bold text-primary hover:bg-muted";
   return (
     <div className="mt-4">
       <div className="flex items-center justify-between">
-        <button type="button" className={nav} onClick={() => move(-1)}>‹ 지난달</button>
-        <p className="text-xl font-bold text-foreground" aria-live="polite">{y}년 {m}월</p>
+        <button type="button" className={nav} onClick={() => move(-1)}>‹ 이전 달</button>
+        <p className="whitespace-nowrap text-lg font-bold text-foreground" aria-live="polite">{y}년 {m}월</p>
         <button type="button" className={nav} onClick={() => move(1)}>다음 달 ›</button>
       </div>
       <div className="mt-2 grid grid-cols-7 text-center">
