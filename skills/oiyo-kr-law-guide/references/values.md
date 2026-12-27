@@ -12,7 +12,7 @@ GENERATED from tools-oiyo src/data/kr-value-ledger.ts. 기준일 2026-12-16. 웹
 ## 국민연금
 
 - 국민연금 보험료율 (사업장가입자 합계): **9.5% (근로자 4.75%)** (2026-01-01 ~ 2026-12-31, 시행 중). 근거: 국민연금법 제88조 https://www.law.go.kr/법령/국민연금법/제88조 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#pension-rate-2026
-- 국민연금 보험료율 (사업장가입자 합계): **10% (근로자 5%)** (2027-01-01 ~ 2027-12-31, 발표 (시행령·고시 원문 확인 전)). 근거: 국민연금공단 보험료율 안내(국민연금법 제88조 단계 인상) https://ma.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108 · 확인한 날 2026-11-02 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#pension-rate-2027
+- 국민연금 보험료율 (사업장가입자 합계): **10% (근로자 5%)** (2027-01-01 ~ 2027-12-31, 확정 (시행 전)). 근거: 국민연금법 부칙(법률 제20903호, 2025-04-02) 제4조: 2027년 근로자·사용자 각 1만분의 500 https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291347&efYd=20261020 · 확인한 날 2026-12-27 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#pension-rate-2027
 - 국민연금 기준소득월액 하한·상한: **410,000원 · 6,590,000원** (2026-07-01 ~ 2027-06-30, 시행 중). 근거: 보건복지부고시 제2026-31호 https://www.law.go.kr/conAdmrulByLsPop.do?lsiSeq=237155 · 확인한 날 2026-10-17 · 인용 https://tools.oiyo.net/ko/kr-values-ledger/#pension-bounds-2026-07
 
 ## 건강보험·장기요양

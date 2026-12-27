@@ -91,3 +91,9 @@ test('src/components에 2024~2025 4대보험 요율 리터럴이 없다', () => 
   }
   assert.deepEqual(hits, []);
 });
+
+test("월급 계산기: 2027-01 지급분부터 국민연금 5.0%, 안 주면 2026 구간 그대로", () => {
+  assert.equal(computeSalaryBreakdownWon(3_500_000, 1, 200_000).pension, 156_750);
+  assert.equal(computeSalaryBreakdownWon(3_500_000, 1, 200_000, "2026-12").pension, 156_750);
+  assert.equal(computeSalaryBreakdownWon(3_500_000, 1, 200_000, "2027-01").pension, 165_000);
+});

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { localIsoDate } from "../../lib/local-date";
 import { annualLeaveStatus, unusedLeavePay } from "../../lib/kr-annual-leave";
 import DateField from "./payroll/DateField";
 import NumberField from "./payroll/NumberField";
@@ -41,6 +42,8 @@ export default function KrAnnualLeaveCalculator({ locale }: { locale: Lang }) {
   const t = T[locale];
   const [start, setStart] = useState("2024-03-04");
   const [asOf, setAsOf] = useState("2026-10-27");
+  // 2026-12-27: 기준일 기본값은 오늘(기기 날짜). 첫 그림은 서버 글과 같게 두고 화면이 뜬 뒤 바꿔요.
+  useEffect(() => setAsOf(localIsoDate()), []);
   const [hourly, setHourly] = useState(12_000);
   const [hours, setHours] = useState(8);
   const [unused, setUnused] = useState(5);

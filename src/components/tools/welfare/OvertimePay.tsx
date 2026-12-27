@@ -1,4 +1,5 @@
 // 연장·야간·휴일수당 (2026-11-16 개편). 공식은 통상임금·포괄임금 도구와 같은 premiumPay(lib/kr-welfare-2026.ts) 하나만 써요.
+import { useEffect } from "react";
 import { useKrMinWage } from "../viz/useKrMinWage";
 import { MIN_WAGE_2026, WELFARE_AS_OF, premiumPay } from "../../../lib/kr-welfare-2026";
 import { OVERTIME_ASSUMPTIONS, overtimeTotal, type OvertimeInput } from "../../../lib/kr-welfare-scenarios";
@@ -16,11 +17,17 @@ const EXAMPLE: OvertimeInput = { hourly: MIN_WAGE_2026, overtime: 10, night: 5, 
 
 export default function OvertimePay() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<OvertimeInput>("welfare-overtime", EXAMPLE);
+  const [input, setInput] = useSaved<OvertimeInput>("welfare-overtime", EXAMPLE);
   const easy = mode === "easy";
   const money = easy ? roughWon : exactWon;
   const edit = (p: Partial<OvertimeInput>) => setInput({ ...input, ...p });
   const mw = useKrMinWage();
+  // 2026-12-26: 예시 시급은 오늘(기기 날짜)의 최저임금(2027-01-01부터 10,700원). 직접 고친 입력은 그대로 둬요.
+  const untouched = (x: OvertimeInput) => (Object.keys(EXAMPLE) as (keyof OvertimeInput)[]).every((k) => x[k] === EXAMPLE[k]) && !x.smallFirm;
+  useEffect(() => {
+    if (mw.hourly !== EXAMPLE.hourly) setInput((cur) => (untouched(cur) ? { ...cur, hourly: mw.hourly } : cur));
+  }, [mw.hourly]);
+  const reset = () => setInput({ ...EXAMPLE, hourly: mw.hourly });
   const r = premiumPay(input.hourly, input, input.smallFirm);
   const reasons: string[] = [];
   if (input.smallFirm) reasons.push("직원 5명 미만 회사는 50% 가산이 없어서 일한 시간만큼만 받아요(야간 가산도 없어요).");

@@ -220,11 +220,13 @@ test("육아기 근로시간 단축 급여 2026: 처음 10시간 100%(250만), �
 
 test("수습 최저임금: 1년 이상·3개월 안·단순노무 아님일 때만 90%", () => {
   const base = { hourlyWage: 9_300, contractMonths: 0, monthsIntoProbation: 1, simpleLabor: false };
-  assert.equal(probationMinWage(base).minimum, 9_288);
-  assert.equal(probationMinWage(base).ok, true);
-  assert.equal(probationMinWage({ ...base, contractMonths: 6 }).minimum, 10_320);
-  assert.equal(probationMinWage({ ...base, simpleLabor: true }).why, "simpleLabor");
-  const after = probationMinWage({ ...base, monthsIntoProbation: 3 });
+  const d = "2026-12-26"; // 2026 최저임금 기준으로 고정(1월 1일 뒤 CI에서도 같은 답)
+  assert.equal(probationMinWage(base, d).minimum, 9_288);
+  assert.equal(probationMinWage(base, d).ok, true);
+  assert.equal(probationMinWage({ ...base, contractMonths: 6 }, d).minimum, 10_320);
+  assert.equal(probationMinWage({ ...base, simpleLabor: true }, d).why, "simpleLabor");
+  assert.equal(probationMinWage(base, "2027-01-04").minimum, 9_630);
+  const after = probationMinWage({ ...base, monthsIntoProbation: 3 }, d);
   assert.equal(after.shortHourly, 1_020);
   assert.equal(after.shortMonthly, 213_180);
 });
