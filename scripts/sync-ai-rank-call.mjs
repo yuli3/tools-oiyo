@@ -34,7 +34,10 @@ async function get(path, params = {}) {
     if (res.ok) return res.json()
     if (res.status === 404) return null
     if (res.status === 401 || res.status === 403 || tryNo === 4) throw new Error(`${path} ${res.status || res.error?.message}`)
-    await sleep((Number(res.headers?.get("retry-after")) || 10 * tryNo) * 1000)
+    const waitFor = Number(res.headers?.get("retry-after")) || 10 * tryNo
+    // 하루 한도를 다 쓰면 GenRank는 자정까지 기다리라고 답한다. 일요일(KST)은 하루 100건이라 전체를 받을 수 없다.
+    if (waitFor > 120) throw new Error(`한도를 다 썼어요. 남은 하루 ${res.headers.get("x-quota-remaining")}건, ${Math.ceil(waitFor / 60)}분 뒤 다시`)
+    await sleep(waitFor * 1000)
   }
 }
 
@@ -46,12 +49,15 @@ const wanted = regions
   .filter((r) => r.trades.length)
   .slice(0, limit)
 const expected = wanted.reduce((a, r) => a + r.trades.length, 0)
+// 동네·업종 하나에 두 건(이번 주 답, 4주 기록)이 든다.
+console.log(`받을 곳 ${expected}, 예상 사용량 ${expected * 2 + 2}건`)
 const places = []
 const failed = []
 
 for (const { region, trades } of wanted) {
   const slugs = trades.map((t) => `${t}--${region.slug}`)
   const batch = await get("/questions/results", { slugs: slugs.join(","), region_id: region.slug }).catch((e) => (failed.push(`${region.slug}: ${e.message}`), null))
+  if (failed.at(-1)?.includes("한도를 다 썼어요")) break
   for (const result of batch?.results ?? []) {
     const slug = result.question.slug
     const trade = trades[slugs.indexOf(slug)]
