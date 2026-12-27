@@ -58,6 +58,22 @@ function Hero({ title, amount, sub, minus }: { title: string; amount: string; su
   );
 }
 
+function Bars({ withheld, total }: { withheld: number; total: number }) {
+  const max = Math.max(withheld, total, 1);
+  return (
+    <figure className="bars" role="img" aria-label={`회사가 뗀 세금 ${won(withheld)}, 확정될 세금 ${won(total)}`}>
+      <div>
+        회사가 뗀 세금
+        <i><span style={{ width: `${(withheld / max) * 100}%` }} /></i>
+      </div>
+      <div>
+        확정될 세금
+        <i><span className={total > withheld ? "r" : "b"} style={{ width: `${(total / max) * 100}%` }} /></i>
+      </div>
+    </figure>
+  );
+}
+
 export default function App() {
   const [s, setS] = useState<State>(load);
   const set = (patch: Partial<State>) => setS((prev) => ({ ...prev, ...patch }));
@@ -117,6 +133,7 @@ export default function App() {
             minus={p.refund < 0}
             sub={p.guessed ? "회사가 뗀 세금을 어림해서 계산했어요. 정확한 값을 넣으면 더 맞아요." : "지방소득세까지 더한 금액이에요."}
           />
+          <Bars withheld={p.withheldLocal} total={p.totalTax} />
           <div className="fields">
             {money("salary", "올해 연봉 (비과세 빼고)")}
             <div className="two">

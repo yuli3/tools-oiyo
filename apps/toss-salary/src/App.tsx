@@ -83,6 +83,26 @@ function Hero({ title, amount, sub }: { title: string; amount: string; sub?: Rea
   );
 }
 
+function Split({ parts }: { parts: { label: string; value: number; tone: string }[] }) {
+  const total = parts.reduce((a, x) => a + x.value, 0) || 1;
+  return (
+    <figure className="viz">
+      <div className="split" role="img" aria-label={parts.map((x) => `${x.label} ${won(x.value)}`).join(", ")}>
+        {parts.map((x) => (x.value > 0 ? <span key={x.label} className={x.tone} style={{ flexGrow: x.value / total }} /> : null))}
+      </div>
+      <ul className="legend">
+        {parts.map((x) => (
+          <li key={x.label}>
+            <i className={x.tone} />
+            {x.label}
+            <b>{won(x.value)}</b>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
 export default function App() {
   const [s, setS] = useState<State>(load);
   const set = (patch: Partial<State>) => setS((prev) => ({ ...prev, ...patch }));
@@ -134,6 +154,13 @@ function SalaryView({ s, set }: ViewProps) {
         <MoneyField label="부양가족 수(본인 포함)" suffix="명" value={s.dependents} onChange={(n) => set({ dependents: Math.min(11, Math.max(1, n)) })} />
       </div>
       <Hero title="한 달 실수령액" amount={won(r.net)} sub={`1년이면 ${won(r.netYear)} · 공제율 ${r.effectiveRate}%`} />
+      <Split
+        parts={[
+          { label: "받는 돈", value: r.net, tone: "t1" },
+          { label: "4대 보험", value: r.rows.slice(0, 4).reduce((a, x) => a + x.value, 0), tone: "t2" },
+          { label: "세금", value: r.rows.slice(4).reduce((a, x) => a + x.value, 0), tone: "t3" },
+        ]}
+      />
       <ul className="rows">
         <Row label="세전 월급" value={won(r.gross)} />
         {r.rows.map((row) => (
