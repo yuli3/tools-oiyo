@@ -245,9 +245,11 @@ export interface SalaryInput {
   dependents: number;
   /** 월 비과세 수당(식대 등) */
   nonTaxable: number;
+  /** 보수를 받는 달 YYYY-MM. 국민연금 요율·상하한을 고른다(2027-01부터 5.0%). 없으면 2026-07 구간. */
+  payMonth?: string;
 }
 
-export const salaryBreakdown = (i: SalaryInput) => computeSalaryBreakdownWon(i.monthly, i.dependents, i.nonTaxable);
+export const salaryBreakdown = (i: SalaryInput) => computeSalaryBreakdownWon(i.monthly, i.dependents, i.nonTaxable, i.payMonth);
 export const salaryNet = (i: SalaryInput) => salaryBreakdown(i).net;
 
 export const SALARY_ASSUMPTIONS: Assumption<SalaryInput>[] = [

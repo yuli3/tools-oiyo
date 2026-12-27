@@ -32,9 +32,14 @@ test("ledger numbers are the same numbers the calculators use", () => {
 });
 
 test("values that only have an announcement are never shown as enacted", () => {
-  for (const id of ["pension-rate-2027", "health-rate-2027", "ltc-rate-2027", "employment-rate-2027"]) {
+  for (const id of ["health-rate-2027", "ltc-rate-2027", "employment-rate-2027"]) {
     assert.equal(KR_LEDGER.find((e) => e.id === id)!.status, "announced", id);
   }
+  // 2026-12-27 원문 확인: 국민연금법 부칙(법률 제20903호) 제4조라 확정.
+  const p27 = KR_LEDGER.find((e) => e.id === "pension-rate-2027")!;
+  assert.equal(p27.status, "enacted");
+  assert.match(p27.basis, /법률 제20903호/);
+  assert.match(p27.url, /law\.go\.kr/);
 });
 
 test("state follows the date, and the JSON carries a cite address per value", () => {

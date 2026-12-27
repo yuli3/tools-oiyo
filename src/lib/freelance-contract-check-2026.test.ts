@@ -34,7 +34,7 @@ test("받을 돈: 3.3%와 부가세", () => {
 });
 
 test("지급 기한 60일 넘으면 알려요", () => {
-  const r = checkContract("대금은 결과물을 넘긴 날부터 90일 이내 지급한다.", {}, 1_000_000);
+  const r = checkContract("대금은 결과물을 넘긴 날부터 90일 이내 지급한다.", {}, 1_000_000, "2026-12-26"); // 2026 지급분 3.3%
   assert.equal(r.payWithinDays, 90);
   assert.ok(r.notes.some((n) => n.includes("60일")));
   assert.equal(r.pay?.receive, 967_000);

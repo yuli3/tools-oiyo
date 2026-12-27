@@ -18,8 +18,11 @@ export const KR_RATES_2027 = Object.freeze({
     checkedAt: "2026-11-02", complete: false,
     nationalPension: Object.freeze({
       total: 0.10, employee: 0.05, employer: 0.05, unit: "ratio",
-      effectiveFrom: "2027-01-01", status: "official_guidance",
-      sourceUrl: "https://ma.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108",
+      effectiveFrom: "2027-01-01", status: "enacted",
+      // 2026-12-27 원문 확인: 국민연금법 부칙(법률 제20903호, 2025-04-02) 제4조①② (2027년 1만분의 500 / 지역 1천분의 100).
+      basis: "국민연금법 법률 제20903호 부칙 제4조", checkedAt: "2026-12-27",
+      sourceUrl: "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291347&efYd=20261020",
+      guidanceUrl: "https://ma.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108",
     }),
     healthInsurance: Object.freeze({
       total: 0.0719, unit: "ratio", status: "decision_announced",
