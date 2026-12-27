@@ -62,7 +62,7 @@ export class CompanyMemory {
 
   // What one agent needs for one task: what holds now, what is still open, and nothing that was replaced.
   async brief({ role, task, budget = 500 }) {
-    const hits = (await this.store.search(task, 12)).map(fromLine).filter(Boolean);
+    const hits = (await this.store.search(task, 6)).map(fromLine).filter(Boolean);
     const topics = [...new Set(hits.map((r) => r.topic))];
     // A search can return an old record without the one that replaced it, so every topic is read again in full.
     // A settled record is no longer in the search at all, but the proposals it settled still are, so its topic is found.
