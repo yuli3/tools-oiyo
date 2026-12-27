@@ -40,3 +40,26 @@ export function putCase(box: CaseBox, c: TaxCase): CaseBox | null {
 export const activeCase = (box: CaseBox) => box.cases.find((c) => c.id === box.active);
 export const newId = () => `case-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 export const localToday = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** 할 일 통장의 도장과 「잘 모르겠어요」 (2026-12-27). 사건 파일과 따로 두어 내려받는 파일 모양은 그대로예요. */
+const MARKS = "oiyo-tax-marks/1";
+export interface Marks { done: string[]; skipped: string[] }
+const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+const allMarks = (): Record<string, Partial<Marks>> => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MARKS) ?? "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  } catch {
+    return {};
+  }
+};
+export const readMarks = (id: string): Marks => ({ done: strings(allMarks()[id]?.done), skipped: strings(allMarks()[id]?.skipped) });
+/** 비면 지워요. 저장이 막힌 브라우저에서는 이번 화면에서만 써요. */
+export function writeMarks(id: string, m: Marks): void {
+  const { [id]: _, ...rest } = allMarks();
+  try {
+    localStorage.setItem(MARKS, JSON.stringify(m.done.length || m.skipped.length ? { ...rest, [id]: m } : rest));
+  } catch {
+    /* 저장이 막힌 브라우저 */
+  }
+}

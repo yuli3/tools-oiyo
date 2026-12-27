@@ -16,8 +16,10 @@ export interface BlogShellCopy {
 interface Props {
   slug: string; locale: Locale; title: string; description: string;
   shell?: BlogShellCopy; faqs?: { q: string; a: string }[]; faqTitle?: string; note?: string; koOnly?: boolean; group?: UtilityGroup;
+  /** 화면에만 쓰는 짧은 설명. 검색용 description은 그대로 둬요. */
+  lead?: string;
 }
-const { slug, locale, title, description, shell, faqs = [], faqTitle = '자주 묻는 질문', note, koOnly = false, group = 'money' } = Astro.props;
+const { slug, locale, title, description, shell, faqs = [], faqTitle = '자주 묻는 질문', note, koOnly = false, group = 'money', lead } = Astro.props;
 const url = `https://tools.oiyo.net/${locale}/${slug}/`;
 const c: UtilityContent | null = shell ? {
   introTitle: shell.introTitle, intro: shell.intro, formulaTitle: shell.highlightsTitle, formulas: shell.highlights,
@@ -28,7 +30,7 @@ const ld = utilityJsonLd({ name: title, description, url, locale, steps: c?.step
 const schema = c ? ld : ld.slice(0, 1);
 ---
 <Layout title={title} description={description} locale={locale} availableLocales={koOnly ? ['ko'] : [...locales]} canonicalURL={url}>
-  <ToolShell title={title} description={description}>
+  <ToolShell title={title} description={lead ?? description}>
     <slot />
     {note && <p class="text-xs text-muted-foreground">{note}</p>}
     {locale === 'ko' && <KrSkillLink slug={slug} />}

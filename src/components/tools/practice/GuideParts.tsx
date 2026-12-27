@@ -5,23 +5,33 @@ import { lawLinks, type AskOption, type Ready } from "../../../lib/tax-brief-gui
 
 export const field = "mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground";
 export const button = "motion-press min-h-11 rounded-md border border-border bg-background px-4 text-sm font-semibold text-foreground hover:bg-muted disabled:opacity-50";
-export const wide = "motion-press min-h-12 w-full rounded-md bg-primary px-4 text-base font-bold text-primary-foreground disabled:opacity-50";
-export const more = "flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary";
+export const wide = "motion-press min-h-14 w-full rounded-xl bg-primary px-4 text-lg font-bold text-primary-foreground disabled:opacity-50";
+export const more = "flex min-h-12 cursor-pointer items-center text-lg font-semibold text-primary";
 export const textLink = "min-h-11 text-sm text-muted-foreground underline";
-export const chip = (on: boolean) => `motion-press min-h-11 rounded-full border px-4 text-sm font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`;
-export const pickClass = "motion-press relative block min-h-20 w-full cursor-pointer rounded-md border border-border bg-background px-3 py-3 text-left hover:bg-muted focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary";
+export const chip = (on: boolean) => `motion-press min-h-12 rounded-full border-2 px-4 text-lg font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`;
+export const pickClass = "motion-press relative flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-border bg-background px-4 py-3 text-left hover:bg-muted focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary";
 
 export function PickFace({ icon, label, hint }: { icon?: string; label: string; hint?: string }) {
   return (
     <>
-      {icon && <span aria-hidden="true" className="block text-2xl leading-8">{icon}</span>}
-      <span className="block text-base font-semibold text-foreground">{label}</span>
-      {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
+      {icon && <span aria-hidden="true" className="shrink-0 text-3xl leading-9">{icon}</span>}
+      <span className="min-w-0">
+        <span className="block text-xl font-bold leading-7 text-foreground">{label}</span>
+        {hint && <span className="block text-base text-muted-foreground">{hint}</span>}
+      </span>
     </>
   );
 }
 
-export const PickGrid = ({ children }: { children: ReactNode }) => <div className="mt-3 grid grid-cols-2 gap-2">{children}</div>;
+/** 고를 것은 한 줄에 하나씩 크게 (2026-12-27 어르신 화면) */
+export const PickGrid = ({ children }: { children: ReactNode }) => <div className="mt-4 space-y-3">{children}</div>;
+/** 질문마다 왜 묻는지. 궁금한 사람만 펴요. */
+export const WhyAsk = ({ children }: { children: ReactNode }) => (
+  <details className="mt-1">
+    <summary className="flex min-h-11 cursor-pointer items-center text-base font-semibold text-primary underline">이 질문을 왜 하나요?</summary>
+    <p className="pb-2 text-lg leading-8 text-foreground">{children}</p>
+  </details>
+);
 export const Pick = ({ onClick, ...face }: { icon?: string; label: string; hint?: string; onClick: () => void }) => <button type="button" className={pickClass} onClick={onClick}><PickFace {...face} /></button>;
 
 /** 질문이 끝나고 결과가 나온 뒤에만 광고를 부르게 쪽의 [data-ads-after="result"]에 알려요(SEO.astro). */
@@ -46,11 +56,11 @@ export function AskFirst({ ask, onPick }: { ask: { q: string; options: AskOption
   const answer = useReveal<HTMLParagraphElement>(pick);
   return (
     <div className="mt-4">
-      <p className="text-base font-semibold text-foreground">{ask.q}</p>
+      <p className="text-xl font-bold leading-8 text-foreground">{ask.q}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {ask.options.map((o, i) => <button key={o.label} type="button" aria-pressed={pick === i} className={chip(pick === i)} onClick={() => { setPick(i); onPick?.(); }}>{o.label}</button>)}
       </div>
-      <p ref={answer} className="mt-2 border-l-4 border-primary pl-3 text-sm leading-6 text-foreground empty:hidden" aria-live="polite">{pick !== null ? ask.options[pick].then : ""}</p>
+      <p ref={answer} className="mt-2 border-l-4 border-primary pl-3 text-lg leading-8 text-foreground empty:hidden" aria-live="polite">{pick !== null ? ask.options[pick].then : ""}</p>
     </div>
   );
 }
@@ -62,14 +72,14 @@ export function ReadyAnswers({ ready, onOpen }: { ready: Ready[]; onOpen?: () =>
   if (!ready.length) return null;
   return (
     <div className="mt-4">
-      <p className="text-sm font-semibold text-muted-foreground">이런 것도 궁금하시죠?</p>
+      <p className="text-lg font-bold text-foreground">이런 것도 궁금하시죠?</p>
       <ul className="mt-1">
         {ready.map((r, i) => (
           <li key={r.q}>
-            <button type="button" aria-expanded={open === i} className="flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-semibold text-foreground" onClick={() => { setOpen(open === i ? null : i); onOpen?.(); }}>
+            <button type="button" aria-expanded={open === i} className="flex min-h-12 w-full items-center justify-between gap-2 text-left text-lg font-semibold text-foreground" onClick={() => { setOpen(open === i ? null : i); onOpen?.(); }}>
               {r.q}<span aria-hidden="true" className="text-muted-foreground">{open === i ? "−" : "+"}</span>
             </button>
-            {open === i && <p ref={answer} className="pb-2 text-sm leading-6 text-foreground">{r.a}<span className="mt-1 block text-xs text-muted-foreground">근거: {r.basis}</span></p>}
+            {open === i && <p ref={answer} className="pb-2 text-lg leading-8 text-foreground">{r.a}<span className="mt-1 block text-sm text-muted-foreground">근거: {r.basis}</span></p>}
           </li>
         ))}
       </ul>
