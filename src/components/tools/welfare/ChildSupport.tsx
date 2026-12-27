@@ -14,7 +14,7 @@ const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 export default function ChildSupport() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<SupportInput>("child-support", EXAMPLE);
+  const [input, setInput, reset] = useSaved<SupportInput>("child-support", EXAMPLE, { sensitive: true });
   const easy = mode === "easy";
   const r = childSupport(input);
   const edit = (p: Partial<SupportInput>) => setInput({ ...input, ...p });

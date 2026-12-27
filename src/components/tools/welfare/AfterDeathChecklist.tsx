@@ -32,8 +32,8 @@ const dday = (n: number) => (n < 0 ? `${-n}일 지남` : n === 0 ? "오늘까지
 
 export default function AfterDeathChecklist() {
   const [mode, setMode] = useAdvisoryMode(TOOL_ID);
-  const [input, setInput, reset] = useSaved<AfterDeathInput>("after-death-input", EXAMPLE);
-  const [done, setDone] = useSaved<string[]>("after-death-done", []);
+  const [input, setInput, reset] = useSaved<AfterDeathInput>("after-death-input", EXAMPLE, { sensitive: true });
+  const [done, setDone] = useSaved<string[]>("after-death-done", [], { sensitive: true });
   const [delay, setDelay] = useState(0);
   const easy = mode === "easy";
   const today = todayIso();
