@@ -79,7 +79,7 @@ export function ScenarioBlock<I>({ toolId, mode, input, onSlide, assumptions, ev
 }
 
 /** 결과 카드: 쉬운 문장 → 숫자 → (쉬운 모드) 이유 */
-export function ResultCard({ headline, reasons, easy, stats, children }: { headline: string; reasons: string[]; easy: boolean; stats: { label: string; value: string }[]; children?: ReactNode }) {
+export function ResultCard({ headline, reasons, easy, stats, children }: { headline: string; reasons: string[]; easy: boolean; stats: { label: string; value: string; sub?: string }[]; children?: ReactNode }) {
   return (
     <div className="space-y-3">
       <p aria-live="polite" className="text-lg font-semibold leading-7 text-foreground">
@@ -90,6 +90,7 @@ export function ResultCard({ headline, reasons, easy, stats, children }: { headl
           <div key={s.label}>
             <dt className="text-muted-foreground">{s.label}</dt>
             <dd className="tabular-nums text-xl font-bold text-foreground">{s.value}</dd>
+            {s.sub && <dd className="tabular-nums text-xs text-muted-foreground">{s.sub}</dd>}
           </div>
         ))}
       </dl>

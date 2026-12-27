@@ -213,11 +213,15 @@ export function noticePlain(i: DismissalNoticeInput) {
   const head = {
     enoughNotice: "30일 전에 알렸으니 해고예고수당은 없어요.",
     shortTenure: "일한 지 3개월이 안 돼 해고예고수당은 없어요(제26조 단서).",
-    disaster: "천재지변 등으로 사업을 계속할 수 없는 경우라 해고예고수당이 없어요. 이 사유는 회사가 증명해야 해요.",
+    disaster: "천재·사변 같은 부득이한 사유로 사업을 계속할 수 없는 경우라 해고예고수당이 없어요. 이 사유는 회사가 증명해야 해요.",
     misconduct: "고의로 큰 손해를 끼친 경우(시행규칙 별표)라 해고예고수당이 없어요. 이 사유는 회사가 증명해야 해요.",
-    due: `해고예고수당 약 ${roughWon(r.amount)}을 받을 수 있어요(30일분 통상임금).`,
+    due: `해고예고수당 약 ${roughWon(r.amount)}(${r.amount.toLocaleString("ko-KR")}원)을 받을 수 있어요(30일분 통상임금).`,
   }[r.reason];
-  const reasons = [`1일 통상임금 ${r.daily.toLocaleString("ko-KR")}원 × 30일로 계산했어요.`];
+  const reasons = [
+    r.wageUnit === "hourly"
+      ? `시급 ${r.hourly.toLocaleString("ko-KR")}원 × 하루 소정근로시간 = 1일 통상임금 ${r.daily.toLocaleString("ko-KR")}원, 여기에 30일을 곱했어요.`
+      : `1일 통상임금 ${r.daily.toLocaleString("ko-KR")}원 × 30일로 계산했어요.`,
+  ];
   if (r.reason === "due" && i.noticeDays > 0) reasons.push(`${i.noticeDays}일 전에 알렸어도 30일에 모자라면 고용노동부는 30일분 전액을 줘야 한다고 봐요.`);
   reasons.push("해고예고수당을 받아도 해고가 정당해지지는 않아요. 정당한 이유(제23조)는 따로 따져요.");
   return { headline: head, reasons };

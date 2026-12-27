@@ -193,6 +193,16 @@ test("해고예고수당: 30일분 전액, 30일 예고·3개월 미만·예외�
   assert.equal(dismissalNoticePay({ ...base, exception: "disaster" }).amount, 0);
 });
 
+test("해고예고수당: 시급으로 넣어도 같은 답, wageUnit이 우선", () => {
+  const base = { monthlyOrdinaryWage: 0, hourlyOrdinaryWage: 10_000, weeklyHours: 40, noticeDays: 0, tenureMonths: 12, exception: "none" as const, fivePlus: true };
+  const r = dismissalNoticePay(base);
+  assert.equal(r.wageUnit, "hourly");
+  assert.equal(r.daily, 80_000);
+  assert.equal(r.amount, 2_400_000);
+  assert.equal(dismissalNoticePay({ ...base, monthlyOrdinaryWage: 3_135_000, wageUnit: "monthly" }).hourly, 15_000);
+  assert.equal(dismissalNoticePay({ ...base, weeklyHours: 20 }).daily, 40_000); // 하루 4시간
+});
+
 test("휴업수당: 평균임금 70%, 통상임금 대체, 일부 임금 공제, 5명 미만 0", () => {
   const base = { threeMonthWages: 9_200_000, calendarDays: 92, monthlyOrdinaryWage: 3_650_000, shutdownDays: 10, paidDuringShutdown: 0, approvedReduction: false, fivePlus: true };
   const r = shutdownAllowance(base); // 1일 평균 100,000원, 통상 120,000원
