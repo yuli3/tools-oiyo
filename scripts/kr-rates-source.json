@@ -1,6 +1,6 @@
 {
   "repository": "yuli3/api-oiyo",
-  "commit": "12f140dfeaa887940dcb432d8d6cb839adbad0fa",
+  "commit": "20afc7093f79fe3a5db480629d30096c10d99a47",
   "files": {
     "kr-rates-2026.mjs": "8d5a8de9e0135ed030e8be34a272b603181746a6e51b660f49886834298f44db",
     "kr-rates-2027.mjs": "54c960ec5fa34f24b6ee90cc40fc397ccd5497e2445b3453fcc68aadaf9867f3",
