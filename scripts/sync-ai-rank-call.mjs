@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // GenRank API에서 이번 주 자료를 받아 src/data/ai-rank-call/week.json을 만든다. 매주 월요일 GitHub Actions가 실행한다.
 //   GENRANK_API_KEY=… node scripts/sync-ai-rank-call.mjs [--limit 3]
-// 받은 동네·업종이 기대한 수의 80%보다 적으면 앞 주 파일을 그대로 두고 실패로 끝낸다.
-import { writeFileSync } from "node:fs"
+// 오늘 남은 한도가 모자라면 그 안에서 받을 수 있는 동네까지만 받는다.
+// 받은 곳이 받으려던 수나 앞 주 파일의 80%보다 적으면 앞 주 파일을 그대로 두고 실패로 끝낸다.
+import { readFileSync, writeFileSync } from "node:fs"
 import { boardFacts, citedDomains, firstBoard, lastWeeks, mentionFacts, summarize } from "../src/lib/ai-rank-call/facts.mjs"
 
 const BASE = "https://www.genrank.com/api/v2"
@@ -25,12 +26,15 @@ const limitAt = process.argv.indexOf("--limit")
 const limit = limitAt > 0 ? Number(process.argv[limitAt + 1]) : Infinity
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let calls = 0
+let quota = { limit: null, left: Infinity }
 
 async function get(path, params = {}) {
   const url = `${BASE}${path}?${new URLSearchParams({ language: "ko", ...params })}`
   for (let tryNo = 1; ; tryNo += 1) {
     await sleep(calls++ ? GAP_MS : 0)
     const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(30_000) }).catch((e) => ({ ok: false, status: 0, error: e }))
+    const left = res.headers?.get("x-quota-remaining")
+    if (left != null) quota = { limit: res.headers.get("x-quota-limit"), left: Number(left) }
     if (res.ok) return res.json()
     if (res.status === 404) return null
     if (res.status === 401 || res.status === 403 || tryNo === 4) throw new Error(`${path} ${res.status || res.error?.message}`)
@@ -44,13 +48,17 @@ async function get(path, params = {}) {
 const { regions } = await get("/regions")
 const { models: rawModels } = await get("/models", { scope: "regional" })
 const models = rawModels.map((m) => ({ id: m.model_id, name: m.name }))
-const wanted = regions
+const all = regions
   .map((r) => ({ region: r, trades: r.leaves.filter((l) => TRADES[l.key] && l.published).map((l) => l.key) }))
   .filter((r) => r.trades.length)
   .slice(0, limit)
-const expected = wanted.reduce((a, r) => a + r.trades.length, 0)
-// 동네·업종 하나에 두 건(이번 주 답, 4주 기록)이 든다.
-console.log(`받을 곳 ${expected}, 예상 사용량 ${expected * 2 + 2}건`)
+const count = (list) => list.reduce((a, r) => a + r.trades.length, 0)
+// 동네·업종 하나에 두 건(이번 주 답, 4주 기록)이 든다. 여러 동네를 한 번에 물어도 동네마다 한 건으로 센다.
+const wanted = []
+for (const r of all) if ((count(wanted) + r.trades.length) * 2 <= quota.left) wanted.push(r)
+const expected = count(wanted)
+console.log(`하루 한도 ${quota.limit ?? "모름"}건, 남은 ${quota.left}건, 받을 곳 ${expected}/${count(all)}, 예상 사용량 ${expected * 2}건`)
+const before = JSON.parse(readFileSync(OUT, "utf8")).places.length
 const places = []
 const failed = []
 
@@ -82,7 +90,7 @@ for (const { region, trades } of wanted) {
 
 console.log(`부른 횟수 ${calls}, 받은 곳 ${places.length}/${expected}, 실패 ${failed.length}`)
 if (failed.length) console.log(failed.slice(0, 10).join("\n"))
-if (!places.length || places.length < expected * 0.8) {
+if (!places.length || places.length < Math.max(expected, before) * 0.8) {
   console.error("너무 적게 받아서 앞 주 파일을 그대로 둬요.")
   process.exit(1)
 }
