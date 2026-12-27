@@ -36,8 +36,8 @@ table{width:100%;border-collapse:collapse}tr{border-top:1px solid var(--line);ve
 td:last-child{width:104px;color:var(--mute);font-size:14px;padding-right:0}td p+p{margin-top:6px}.old{color:var(--mute);font-size:15px}.open b,.re b{color:var(--warn)}.open,.re{font-size:15px}
 @media(max-width:620px){.bar{grid-template-columns:110px 1fr 48px;font-size:14px}th{width:auto;display:block;padding-bottom:0}td{display:block;padding:4px 0}td:last-child{padding-bottom:12px;width:auto}td br{display:none}}
 </style><main><h1>What holds now at Harbor Bakery</h1><p class="lead">Three AI agents and one owner share these records. An agent reads only the lines that fit its task. The company is made up. Data from: ${esc(source)}.</p>
-<section class="nums"><h2>Tokens read for one question</h2>${bar('Brief from this tool', m.brief, 'me')}${bar('One line per record', m.list, '')}${bar('The full documents', m.documents, '')}
-<p class="lead">The brief held the right answer for ${m.found} of ${m.questions} questions, and an outdated answer for ${m.outdated} of the ${m.changed} whose answer had changed. Tokens are estimated at 4 characters each.</p></section>
+<section class="nums"><h2>Tokens read for one question</h2>${bar('Brief from this tool', m.brief, 'me')}${bar('Plain search, top 5', m.search.tokens, '')}${bar('One line per record', m.list, '')}${bar('The full documents', m.documents, '')}
+<p class="lead">The brief held the right answer for ${m.found} of ${m.questions} questions, and an outdated answer for ${m.outdated} of the ${m.changed} whose answer had changed. Plain search returned an outdated answer for ${m.search.outdated} of ${m.changed}. Tokens are estimated at 4 characters each.</p></section>
 ${kinds.map(([k, title]) => `<h2>${title}</h2><table>${current.filter((r) => r.kind === k).sort((a, b) => a.topic.localeCompare(b.topic)).map(row).join('')}</table>`).join('')}
 </main></html>`;
 }
