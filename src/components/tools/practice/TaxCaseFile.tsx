@@ -1,10 +1,12 @@
 // 사건 파일 (2026-12-23). 사실을 한 번만 적고 계산기·AI·세무 대리인에게 같은 것을 넘겨요.
 // 세운 원칙: 한 가지씩 묻고, 기한 그림 먼저, 우리가 먼저 묻고 답도 준비하고, 자세한 정보는 펼치면 차례로.
+// 2026-12-27: 처음 보이는 것은 쉬운 화면(한 번에 하나씩 묻기 → 할 일 통장)이고, 전에 있던 화면은 「자세히 보기」예요.
 // 정리 규칙: lib/tax-case.ts(질문·기한은 법령 길잡이와 같은 코드). 저장: lib/tax-case-store.ts(이 기기에만).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CASE_FACES, caseGuide, reliefSteps } from "../../../lib/tax-case-guide";
 import { CASE_MAX_CHARS, caseMarkdown, caseTopics, caseView, cleanAnswers, exportCase, newCase, parseCase, type TaxCase } from "../../../lib/tax-case";
-import { MAX_CASES, activeCase, localToday, newId, putCase, readBox, writeBox, type CaseBox } from "../../../lib/tax-case-store";
+import { MAX_CASES, activeCase, localToday, newId, putCase, readBox, readMarks, writeBox, writeMarks, type CaseBox, type Marks } from "../../../lib/tax-case-store";
+import { easyQuestions, koDate } from "../../../lib/tax-easy";
 import { receiptText } from "../../../lib/tax-receipt";
 import { TOPICS, monthsSince, visibleQuestions, type Question } from "../../../lib/kr-expert-guide-2026";
 import CompareBars from "../viz/CompareBars";
@@ -12,7 +14,9 @@ import DeadlineChart from "../viz/DeadlineChart";
 import MoneyField from "../viz/MoneyField";
 import { track } from "../viz/track";
 import { copyText, saveBlob } from "./copyText";
-import { AskFirst, Pick, PickGrid, ReadyAnswers, button, field, more, textLink, useAdsAfter, wide } from "./GuideParts";
+import { HelpBar, bigSub, useHeadingFocus } from "./EasyParts";
+import { AskFirst, Pick, PickGrid, ReadyAnswers, button, field, more, useAdsAfter, wide } from "./GuideParts";
+import { EasyAsk, EasyResult } from "./TaxCaseEasy";
 
 const TOOL = { tool_id: "tax-case-file" };
 const UNIT: Record<string, string> = { months: "개월", days: "일", people: "명", count: "채·개", years: "년", sqm: "㎡" };
@@ -38,38 +42,6 @@ function Answer({ q, value, onChange }: { q: Question; value: unknown; onChange:
   );
 }
 
-const optionsOf = (q: Question) => (q.kind === "yesno" ? [{ value: "yes", label: "네" }, { value: "no", label: "아니요" }] : q.options);
-const YES_NO: Record<string, string> = { yes: "⭕", no: "❌" };
-
-/** 한 번에 질문 하나. 고르는 질문은 누르면 바로 넘어가고, 적는 질문은 「다음」에서 저장해요. */
-function OneQuestion({ q, value, onAnswer, onSkip }: { q: Question; value: unknown; onAnswer: (v: string | number) => void; onSkip: () => void }) {
-  const [draft, setDraft] = useState<string | number | undefined>(value as string | number | undefined);
-  const options = optionsOf(q);
-  const unit = UNIT[q.unit ?? ""] ?? "";
-  return (
-    <>
-      <h2 className="mt-1 text-xl font-bold leading-8 text-foreground">{q.ask}</h2>
-      <p className="mt-1 text-sm leading-6 text-muted-foreground">{q.why}</p>
-      {options ? (
-        <PickGrid>{options.map((o) => <Pick key={o.value} icon={q.kind === "yesno" ? YES_NO[o.value] : undefined} label={o.label} onClick={() => onAnswer(o.value)} />)}</PickGrid>
-      ) : (
-        <form className="mt-3 space-y-3" onSubmit={(e) => { e.preventDefault(); if (draft !== undefined) onAnswer(draft); }}>
-          {q.kind === "number" && q.unit === "won"
-            ? <MoneyField label="대략 적어도 돼요 (예: 3억 5천)" value={typeof draft === "number" ? draft : 0} onChange={(v) => setDraft(v > 0 ? v : undefined)} />
-            : (
-              <label className="block text-sm text-muted-foreground">{q.kind === "date" ? "날짜" : `숫자${unit ? ` (${unit})` : ""}`}
-                <input className={field} type={q.kind === "date" ? "date" : "number"} min={q.kind === "number" ? 0 : undefined} step={q.kind === "number" ? "any" : undefined} inputMode={q.kind === "number" ? "decimal" : undefined} value={draft ?? ""}
-                  onChange={(e) => setDraft(e.target.value === "" ? undefined : q.kind === "number" ? Number(e.target.value) : e.target.value)} />
-              </label>
-            )}
-          <button type="submit" className={wide} disabled={draft === undefined}>다음</button>
-        </form>
-      )}
-      <button type="button" className={`mt-2 ${textLink}`} onClick={onSkip}>아직 몰라요</button>
-    </>
-  );
-}
-
 export default function TaxCaseFile() {
   const [box, setBox] = useState<CaseBox>({ active: null, cases: [] });
   const [ready, setReady] = useState(false);
@@ -77,13 +49,18 @@ export default function TaxCaseFile() {
   const [askDelete, setAskDelete] = useState(false);
   const [paste, setPaste] = useState("");
   const [picking, setPicking] = useState(false);
-  // 「아직 몰라요」와 「이전 질문」은 이 화면에서만 기억해요. 사건 파일에는 답만 남아요.
-  const [skipped, setSkipped] = useState<string[]>([]);
+  const [detail, setDetail] = useState(false);
+  // 「잘 모르겠어요」와 도장은 이 기기에 따로 적어요. 사건 파일에는 답만 남아요.
+  const [marks, setMarksState] = useState<Marks>({ done: [], skipped: [] });
   const [back, setBack] = useState<string | null>(null);
+  // 사용자가 한 번이라도 고른 뒤에만 새 제목으로 초점을 옮겨요. 처음 열 때는 움직이지 않아요.
+  const moved = useRef(false);
   const file = useRef<HTMLInputElement>(null);
   const today = localToday();
   useEffect(() => {
-    setBox(readBox());
+    const saved = readBox();
+    setBox(saved);
+    if (saved.active) setMarksState(readMarks(saved.active));
     setReady(true);
   }, []);
   const c = activeCase(box);
@@ -91,7 +68,7 @@ export default function TaxCaseFile() {
 
   const store = (next: CaseBox, message = "") => {
     if (next.active !== box.active) {
-      setSkipped([]);
+      setMarksState(next.active ? readMarks(next.active) : { done: [], skipped: [] });
       setBack(null);
     }
     setBox(next);
@@ -102,6 +79,10 @@ export default function TaxCaseFile() {
     const b = putCase(box, next);
     if (!b) return setNote(`사건은 ${MAX_CASES}건까지 담아요. 안 쓰는 사건을 지워 주세요.`);
     store(b, message);
+  };
+  const setMarks = (m: Marks) => {
+    setMarksState(m);
+    if (c) writeMarks(c.id, m);
   };
   const patch = (p: Partial<TaxCase>) => c && put({ ...c, ...p, updatedOn: today });
   const answer = (key: string, value: string | number | undefined) => {
@@ -131,8 +112,11 @@ export default function TaxCaseFile() {
   const topic = c && TOPICS.find((t) => t.id === c.topic);
   const questions = c && topic ? visibleQuestions(topic, c.answers) : [];
   const has = (q: Question) => c?.answers[q.key] !== undefined;
-  const cur = questions.find((q) => q.key === back) ?? questions.find((q) => !has(q) && !skipped.includes(q.key));
+  const cur = questions.find((q) => q.key === back) ?? questions.find((q) => !has(q) && !marks.skipped.includes(q.key));
   useAdsAfter(ready && !!c && !cur && !picking);
+  const easy = c ? easyQuestions(c.topic, c.answers) : [];
+  const curEasy = cur && easy.find((q) => q.key === cur.key);
+  const pickHead = useHeadingFocus(!c || picking ? "pick" : "work");
   const at = cur ? questions.indexOf(cur) : questions.length;
   const guide = c ? caseGuide(c.topic, c.answers) : null;
   const relief = c ? reliefSteps(c.answers.direction, monthsSince(String(c.answers.dueDate ?? ""), today)) : [];
@@ -140,19 +124,21 @@ export default function TaxCaseFile() {
   const waiting = questions.find((q) => q.kind === "date" && !has(q));
   const known = questions.filter(has).length;
   const start = (id: string) => {
+    moved.current = true;
     put(newCase(id, today, newId()));
     setPicking(false);
     track("case_new", { ...TOOL, topic: id }, true);
   };
   const go = (q: Question, v?: string | number) => {
+    moved.current = true;
     setBack(null);
     if (v === undefined) {
-      setSkipped((x) => (x.includes(q.key) ? x : [...x, q.key]));
+      if (!marks.skipped.includes(q.key)) setMarks({ ...marks, skipped: [...marks.skipped, q.key] });
       answer(q.key, undefined);
     } else answer(q.key, v);
   };
 
-  if (!ready) return <p className="text-sm text-muted-foreground">사건을 읽고 있어요.</p>;
+  if (!ready) return <p className="text-lg text-muted-foreground">사건을 읽고 있어요.</p>;
   const importer = (
     <details>
       <summary className={more}>저장한 파일이나 AI가 준 사건 불러오기</summary>
@@ -166,47 +152,61 @@ export default function TaxCaseFile() {
   const message = <p className="mt-2 text-sm text-foreground empty:hidden" aria-live="polite">{note}</p>;
 
   if (!c || !view || !topic || picking) return (
-    <section aria-labelledby="tc-pick" className="motion-step-in">
-      <h2 id="tc-pick" className="text-xl font-bold text-foreground">어떤 일이에요?</h2>
+    <section aria-labelledby="tc-pick" className="motion-step-in break-keep">
+      <h2 id="tc-pick" ref={pickHead} tabIndex={-1} className="scroll-mt-20 font-sans text-2xl font-bold leading-9 text-foreground outline-none">어떤 일이 있으세요?</h2>
       <PickGrid>{caseTopics().map((t) => <Pick key={t.id} {...(CASE_FACES[t.id] ?? { label: t.label })} onClick={() => start(t.id)} />)}</PickGrid>
       {box.cases.length > 0 && (
         <div className="mt-6">
-          <h3 className="text-sm font-semibold text-muted-foreground">하던 일 이어서 하기</h3>
+          <h3 className="text-lg font-bold text-foreground">하던 일 이어서 하기</h3>
           <ul className="mt-1 divide-y divide-border">
             {box.cases.map((x) => (
-              <li key={x.id}><button type="button" className="flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left text-sm font-semibold text-foreground" onClick={() => { store({ ...box, active: x.id }); setPicking(false); }}><span>{x.title}</span><span className="shrink-0 text-xs font-normal text-muted-foreground">{x.updatedOn}</span></button></li>
+              <li key={x.id}><button type="button" className="flex min-h-14 w-full items-center justify-between gap-3 py-2 text-left text-lg font-semibold text-foreground" onClick={() => { store({ ...box, active: x.id }); setPicking(false); }}><span>{x.title}</span><span className="shrink-0 text-base font-normal text-muted-foreground">{koDate(x.updatedOn)}</span></button></li>
             ))}
           </ul>
         </div>
       )}
+      <p className="my-5 text-base leading-7 text-muted-foreground">적은 내용은 이 기기에만 남아요. 이름이나 주민등록번호는 묻지 않아요.</p>
+      <HelpBar />
       <div className="mt-2">{importer}</div>
       {message}
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">적은 내용은 이 브라우저에만 저장하고 서버로 보내지 않아요. 이름·주민등록번호·계좌번호는 적지 않아도 돼요.</p>
     </section>
   );
 
+  const progress = <div className="flex gap-1.5" role="img" aria-label={`질문 ${questions.length}개 가운데 ${Math.min(at + 1, questions.length)}번째`}>{questions.map((q, i) => <span key={q.key} className={`h-2 flex-1 rounded-full ${i < at ? "bg-primary" : i === at ? "bg-primary/50" : "bg-muted"}`} />)}</div>;
+  if (cur && curEasy) return (
+    <section aria-label="질문" className="space-y-6 break-keep">
+      <div>
+        <p className="mb-3 flex items-center justify-between gap-3">
+          <button type="button" className="min-h-12 text-lg font-bold text-primary" onClick={() => (at > 0 ? setBack(questions[at - 1].key) : setPicking(true))}>← 뒤로</button>
+          <span className="text-lg text-muted-foreground">{at + 1} / {questions.length}</span>
+        </p>
+        {progress}
+      </div>
+      <EasyAsk key={`${c.id}-${cur.key}`} q={curEasy} value={c.answers[cur.key]} today={today} focus={moved.current || back !== null} onAnswer={(v) => go(cur, v)} onSkip={() => go(cur)} />
+      <HelpBar />
+    </section>
+  );
+  if (!detail) return (
+    <>
+      <EasyResult focus={moved.current} c={c} view={view} relief={relief} questions={easy} marks={marks} today={today} onMarks={setMarks} onEdit={setBack} onOther={() => setPicking(true)} onDetail={() => { setDetail(true); track("case_detail", TOOL, true); }} onTrack={(e) => track(e, { ...TOOL, topic: c.topic }, true)} />
+      {message}
+    </>
+  );
+
   return (
-    <div className="space-y-8">
-      <section aria-label="아는 것 적기">
-        <p className="flex items-center justify-between gap-3 text-sm text-foreground">
+    <div className="space-y-8 break-keep">
+      <section aria-label="아는 것">
+        <button type="button" className={bigSub} onClick={() => setDetail(false)}>← 할 일 통장으로</button>
+        <p className="mt-3 flex items-center justify-between gap-3 text-sm text-foreground">
           <span className="min-w-0 break-words">{c.title} · {questions.length}가지 중 {known}가지 적음</span>
           <button type="button" className="min-h-11 shrink-0 font-semibold text-primary underline" onClick={() => setPicking(true)}>다른 일</button>
         </p>
-        <div className="flex gap-1" aria-hidden="true">{questions.map((q) => <span key={q.key} className={`h-1.5 flex-1 rounded-full ${has(q) ? "bg-primary" : q === cur ? "bg-primary/40" : "bg-muted"}`} />)}</div>
-        <div className="mt-4" aria-live="polite">
-          {cur ? (
-            <div key={`${c.id}-${cur.key}`} className="motion-step-in">
-              <p className="text-xs font-semibold text-primary">{at + 1} / {questions.length}</p>
-              <OneQuestion q={cur} value={c.answers[cur.key]} onAnswer={(v) => go(cur, v)} onSkip={() => go(cur)} />
-              {at > 0 && <button type="button" className={`ml-4 ${textLink}`} onClick={() => setBack(questions[at - 1].key)}>이전 질문</button>}
-            </div>
-          ) : view.missing.length > 0 ? (
-            <div>
-              <p className="text-base font-semibold text-foreground">나중에 알게 되면 눌러서 적으세요</p>
-              <ul>{view.missing.map((q) => <li key={q.key}><button type="button" className="min-h-11 text-left text-sm font-semibold text-primary underline" onClick={() => setBack(q.key)}>{q.ask}</button></li>)}</ul>
-            </div>
-          ) : <p className="text-base font-semibold text-foreground">물어볼 것은 다 적었어요.</p>}
-        </div>
+        {view.missing.length > 0 && (
+          <div className="mt-2">
+            <p className="text-base font-semibold text-foreground">나중에 알게 되면 눌러서 적으세요</p>
+            <ul>{view.missing.map((q) => <li key={q.key}><button type="button" className="min-h-11 text-left text-sm font-semibold text-primary underline" onClick={() => setBack(q.key)}>{q.ask}</button></li>)}</ul>
+          </div>
+        )}
       </section>
 
       {(known > 0 || !cur) && (
@@ -285,7 +285,7 @@ export default function TaxCaseFile() {
           <div className="space-y-2 pb-2">
             {importer}
             {askDelete ? (
-              <button type="button" className={button} onClick={() => { const cases = box.cases.filter((x) => x.id !== c.id); store({ active: cases[0]?.id ?? null, cases }, "사건을 이 기기에서 지웠어요."); }}>정말 지우기</button>
+              <button type="button" className={button} onClick={() => { const cases = box.cases.filter((x) => x.id !== c.id); writeMarks(c.id, { done: [], skipped: [] }); store({ active: cases[0]?.id ?? null, cases }, "사건을 이 기기에서 지웠어요."); }}>정말 지우기</button>
             ) : (
               <button type="button" className={button} onClick={() => setAskDelete(true)}>이 사건 지우기</button>
             )}

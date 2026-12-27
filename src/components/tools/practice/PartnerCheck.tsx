@@ -9,6 +9,7 @@ import {
 import { groupLines, type PartnerGroup } from "../../../lib/partner-guide";
 import { track } from "../viz/track";
 import { copyText, saveBlob } from "./copyText";
+import { HelpBar, Passbook, bigMain, bigSub, useHeadingFocus } from "./EasyParts";
 import { AskFirst, LawLinks, Pick, PickFace, PickGrid, ReadyAnswers, button, field, more, pickClass, textLink, useAdsAfter, wide } from "./GuideParts";
 import PartnerPicture, { ClosedLine } from "./PartnerPicture";
 import { readTableFile } from "./readTableFile";
@@ -38,8 +39,8 @@ function Deal({ line, ask }: { line: PartnerLine; ask: boolean }) {
     <li className="py-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">{nameOf(line)}</p>
-          <p className="text-xs tabular-nums text-muted-foreground">{[row.date, row.supply !== null ? won(row.supply) : ""].filter(Boolean).join(" · ") || `${row.line}번째 줄`}</p>
+          <p className="truncate text-lg font-semibold text-foreground">{nameOf(line)}</p>
+          <p className="text-base tabular-nums text-muted-foreground">{[row.date, row.supply !== null ? won(row.supply) : ""].filter(Boolean).join(" · ") || `${row.line}번째 줄`}</p>
         </div>
         {ask && <CopyButton text={inquiryText(line)} label="문자 복사" className={`shrink-0 ${button}`} />}
       </div>
@@ -52,12 +53,12 @@ function Group({ group: g }: { group: PartnerGroup }) {
   const [all, setAll] = useState(false);
   const check = g.level === "check";
   return (
-    <article className="border-t border-border py-4">
+    <article className="motion-step-in py-2">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-lg font-bold leading-7 text-foreground">{g.guide.plain}</h3>
+        <h3 className="font-sans text-2xl font-bold leading-9 text-foreground">{g.guide.plain}</h3>
         <span className={`shrink-0 rounded-md px-2 py-1 text-sm font-bold tabular-nums ${check ? "bg-warning text-warning-foreground" : "bg-muted text-foreground"}`}>{num(g.lines.length)}건</span>
       </div>
-      <p className="mt-1 text-sm leading-6 text-foreground">{g.guide.what}</p>
+      <p className="mt-1 text-lg leading-8 text-foreground">{g.guide.what}</p>
       <ul className="mt-1 divide-y divide-border">{g.lines.slice(0, all ? MANY : SHOWN).map((l) => <Deal key={l.row.line} line={l} ask={check} />)}</ul>
       {!all && g.lines.length > SHOWN && <button type="button" className={textLink} onClick={() => setAll(true)}>{num(g.lines.length - SHOWN)}건 더 보기</button>}
       {all && g.lines.length > MANY && <p className="text-xs text-muted-foreground">화면에는 {MANY}건까지 보여요. 전체는 아래 점검표에 있어요.</p>}
@@ -95,6 +96,9 @@ export default function PartnerCheck() {
   const [done, setDone] = useState(0);
   const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [ok, setOk] = useState<string[]>([]);
+  const detail = useRef<HTMLElement>(null);
 
   const table = useMemo(() => readPartners(text, column), [text, column]);
   const numbers = useMemo(() => uniqueNumbers(table.rows), [table]);
@@ -103,6 +107,16 @@ export default function PartnerCheck() {
   const looked = statuses.size > 0;
 
   const groups = useMemo(() => groupLines(result), [result]);
+  const checks = groups.filter((g) => g.level === "check");
+  const sel = checks.find((g) => g.key === picked) ?? checks.find((g) => !ok.includes(g.key));
+  const mark = (key: string) => {
+    setOk(ok.includes(key) ? ok.filter((x) => x !== key) : [...ok, key]);
+    setPicked(ok.includes(key) ? key : null);
+  };
+  const select = (key: string) => {
+    setPicked(key);
+    requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  };
 
   const lookUp = async (targets: string[]) => {
     const mine = ++run.current;
@@ -129,6 +143,8 @@ export default function PartnerCheck() {
     setBusy(false);
     setError("");
     setMode("start");
+    setPicked(null);
+    setOk([]);
   };
   const load = (next: string, name: string) => {
     reset();
@@ -167,17 +183,18 @@ export default function PartnerCheck() {
   // 번호가 모두 틀렸으면 조회할 것이 없어도 결과를 보여요.
   const show = !!text && !busy && (looked || numbers.length === 0);
   useAdsAfter(show);
+  const head = useHeadingFocus(show ? "result" : text ? "busy" : mode);
   const stamp = sample ? "예시" : kst(checkedAt);
   const checked = result.lines.length - result.pending.length;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 break-keep">
       <section aria-label="점검할 목록 고르기">
         {!text ? (
           <div key={mode} className="motion-step-in">
             {mode === "start" && (
               <>
-                <h2 className="text-xl font-bold text-foreground">무엇을 가지고 있나요?</h2>
+                <h2 ref={head} tabIndex={-1} className="scroll-mt-24 font-sans text-3xl font-bold leading-10 text-foreground outline-none">무엇을 가지고 있나요?</h2>
                 <PickGrid>
                   <label className={pickClass}>
                     <PickFace icon="📄" label="엑셀·CSV 파일" hint="홈택스 매입 목록, 거래처 표" />
@@ -191,28 +208,29 @@ export default function PartnerCheck() {
             )}
             {mode === "paste" && (
               <>
-                <h2 className="text-xl font-bold text-foreground">번호를 붙여 넣으세요</h2>
-                <label className="mt-1 block text-sm text-muted-foreground">
+                <h2 ref={head} tabIndex={-1} className="scroll-mt-24 font-sans text-3xl font-bold leading-10 text-foreground outline-none">번호를 붙여 넣으세요</h2>
+                <label className="mt-2 block text-lg leading-8 text-foreground">
                   한 줄에 하나씩이면 돼요. 엑셀 표를 머리글까지 복사해 넣어도 읽어요.
-                  <textarea value={paste} onChange={(e) => setPaste(e.target.value)} spellCheck={false} placeholder="123-45-67890" className="mt-2 h-32 w-full rounded-md border border-border bg-background p-3 text-base text-foreground" />
+                  <textarea value={paste} onChange={(e) => setPaste(e.target.value)} spellCheck={false} placeholder="123-45-67890" className="mt-2 h-32 w-full rounded-md border border-border bg-background p-3 text-xl text-foreground" />
                 </label>
-                <button type="button" onClick={() => load(paste, "붙여 넣은 번호")} disabled={!paste.trim()} className={`mt-2 ${wide}`}>국세청에 조회하기</button>
-                <button type="button" className={`mt-2 ${textLink}`} onClick={() => setMode("start")}>이전으로</button>
+                <button type="button" onClick={() => load(paste, "붙여 넣은 번호")} disabled={!paste.trim()} className={`mt-3 ${bigMain}`}>국세청에 조회하기</button>
+                <button type="button" className={`mt-3 ${bigSub}`} onClick={() => setMode("start")}>← 뒤로</button>
               </>
             )}
             {mode === "help" && (
               <>
-                <h2 className="text-xl font-bold text-foreground">홈택스에서 이렇게 받아요</h2>
-                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-foreground">
+                <h2 ref={head} tabIndex={-1} className="scroll-mt-24 font-sans text-3xl font-bold leading-10 text-foreground outline-none">홈택스에서 이렇게 받아요</h2>
+                <ol className="mt-2 list-decimal space-y-2 pl-6 text-lg leading-8 text-foreground">
                   <li><a className="text-primary underline" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>에 로그인해요.</li>
                   <li>전자세금계산서 목록 조회에서 「매입」과 기간을 골라요.</li>
                   <li>목록을 엑셀로 내려받아 여기로 가져와요.</li>
                 </ol>
-                <p className="mt-2 text-sm text-muted-foreground">로그인은 홈택스에서만 하세요. 여기서는 비밀번호나 인증서를 묻지 않아요.</p>
-                <button type="button" className={`mt-2 ${textLink}`} onClick={() => setMode("start")}>이전으로</button>
+                <p className="mt-2 text-lg leading-8 text-foreground">로그인은 홈택스에서만 하세요. 여기서는 비밀번호나 인증서를 묻지 않아요.</p>
+                <button type="button" className={`mt-3 ${bigSub}`} onClick={() => setMode("start")}>← 뒤로</button>
               </>
             )}
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">고르면 바로 국세청에 조회해요. 사업자등록번호만 저희 서버로 보내고, 서버는 번호를 저장하지 않아요. 상호·금액·날짜는 이 브라우저 밖으로 나가지 않아요.</p>
+            <p className="my-5 text-base leading-7 text-muted-foreground">사업자등록번호만 저희 서버를 거쳐 국세청에 물어보고, 저장하지 않아요. 상호와 금액은 이 기기 밖으로 나가지 않아요.</p>
+            <HelpBar />
           </div>
         ) : (
           <p className="flex items-center justify-between gap-3 text-sm text-foreground">
@@ -228,10 +246,10 @@ export default function PartnerCheck() {
       {show && (
         <>
           <section aria-labelledby="pc-result">
-            <h2 id="pc-result" className="text-2xl font-bold leading-9 text-foreground">
+            <h2 id="pc-result" ref={head} tabIndex={-1} className="scroll-mt-24 font-sans text-3xl font-bold leading-10 text-foreground outline-none">
               {result.check.length ? <>거래 {num(checked)}건 중 <span className="text-primary">{num(result.check.length)}건</span>만 다시 보세요</> : <>다시 볼 거래가 <span className="text-primary">없어요</span></>}
             </h2>
-            <p className="mb-4 mt-1 text-sm text-muted-foreground">
+            <p className="mb-4 mt-1 text-lg leading-8 text-muted-foreground">
               {sample ? "지어낸 거래처예요. 국세청에 조회하지 않았어요." : `${stamp} 국세청 상태예요.`}
               {result.vatToCheck > 0 && ` 다시 볼 거래에 적힌 세액은 모두 ${won(result.vatToCheck)}이에요.`}
               {!table.hasDate && " 거래일이 없는 목록이라 지금 상태만 알려 드려요."}
@@ -239,10 +257,17 @@ export default function PartnerCheck() {
             <PartnerPicture lines={result.lines} />
           </section>
 
-          {groups.some((g) => g.level === "check") && (
+          {checks.length > 0 && (
             <section aria-labelledby="pc-check">
-              <h2 id="pc-check" className="mb-2 text-base font-semibold text-foreground">이렇게 확인하세요</h2>
-              {groups.filter((g) => g.level === "check").map((g) => <Group key={g.key} group={g} />)}
+              <h2 id="pc-check" className="mb-2 font-sans text-lg font-bold text-foreground">위에서부터 하나씩 확인하세요</h2>
+              <Passbook rows={checks.map((g) => ({ id: g.key, left: `${num(g.lines.length)}건`, label: g.guide.plain }))} done={ok} current={sel?.key} onSelect={select} onStamp={mark} />
+            </section>
+          )}
+          {sel && (
+            <section ref={detail} aria-label="지금 확인할 것" className="scroll-mt-20">
+              <p className="text-lg font-bold text-primary">지금은 이것만 보세요</p>
+              <Group key={sel.key} group={sel} />
+              <button type="button" className={`mt-2 ${bigMain}`} onClick={() => mark(sel.key)}>{ok.includes(sel.key) ? "아직 확인 안 했어요" : "확인했어요"}</button>
             </section>
           )}
           {groups.some((g) => g.level === "note") && (

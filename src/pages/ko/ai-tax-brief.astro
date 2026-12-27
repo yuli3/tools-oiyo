@@ -25,7 +25,7 @@ const faqs = [
   { q: "이 회사들과 제휴한 서비스인가요?", a: "아니요. 저희가 만든 것이고 Anthropic, 피클, Meta, Google, 국세청이 운영하거나 보증하지 않아요." },
 ];
 ---
-<KrFinancePage slug="ai-tax-brief" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
+<KrFinancePage slug="ai-tax-brief" locale="ko" title={title} description={description} shell={ko} faqs={faqs} lead="질문 세 개에 답하면 다음에 할 일을 날짜와 함께 적어 드려요." koOnly>
   <TaxBriefSetup client:load />
   <span data-ads-after="result" class="block h-px" aria-hidden="true"></span>
   <p class="mt-4 text-xs text-muted-foreground">이어서: <a class="underline" href="/ko/tax-calendar/">세금 달력</a> · <a class="underline" href="/ko/business-partner-check/">거래처 휴폐업 점검</a> · <a class="underline" href="/ko/tax-case-file/">세금 사건 파일</a></p>
