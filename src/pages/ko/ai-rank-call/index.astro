@@ -30,7 +30,7 @@ const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
     <>
       <p>동네와 업종 {s.places.toLocaleString("ko-KR")}가지를 AI 6곳에 똑같이 물었어요. 모든 AI가 같은 가게부터 말한 경우는 <strong data-ui="mark">{s.allSame.toLocaleString("ko-KR")}가지</strong>였어요.</p>
       <p>지난주에 가장 먼저 말한 가게를 이번 주에도 먼저 말한 AI는 100번 가운데 <strong data-ui="mark">{Math.round((s.kept / s.compared) * 100)}번</strong>꼴이었어요.</p>
-      <p data-ui="src">{dateKo(data.week)} 주 측정. <a href={`${GENRANK}/r`}>출처: GenRank.com 지역 지수</a>를 우리가 세었어요.</p>
+      <p data-ui="src">{dateKo(data.week)} 주 측정. <a href={`${GENRANK}/r`}>출처: GenRank.com 지역 지수</a>를 우리가 세었어요. <span data-ui="late" data-week={data.week} hidden>새 자료를 아직 못 받아서 이 주의 답을 보여 드려요.</span></p>
       <Pick />
       <p data-ui="links">{trades.map(([t, name]) => { const p = data.places.find((x) => x.trade === t)!; return <a href={`/ko/ai-rank-call/${slugOf(p)}/`}>{p.regionName} {name}</a> })}</p>
     </>
