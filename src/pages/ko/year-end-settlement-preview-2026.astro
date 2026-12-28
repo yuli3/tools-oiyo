@@ -1,5 +1,6 @@
 ---
 // 2026 귀속 연말정산 미리보기·간소화 시즌 안내 (2026-11-22, 전 분야 작업 1번). 엔진: lib/kr-year-end-preview-2026.ts
+import TossSalaryAppLink from "../../components/TossSalaryAppLink.astro";
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import Tool from "../../components/tools/nts/YearEndPreview2026";
 import { NTS_BULK, NTS_CARD, YE_PREVIEW_AS_OF } from "../../lib/kr-year-end-preview-2026";
@@ -38,10 +39,6 @@ const faqs = [
   </section>
   <Tool client:load />
   <YearEndSeasonTools />
-  <section aria-labelledby="ye-toss" class="mt-8 border-t border-border pt-4">
-    <h2 id="ye-toss" class="text-base font-semibold text-foreground">토스 앱에서 계산하기</h2>
-    <p class="mt-1 text-sm leading-6 text-muted-foreground">토스 「실수령액 계산기」의 연말정산 메뉴에 연봉과 쓴 돈을 넣으면 돌려받을 돈을 어림해 줘요. 월급·퇴직금, 연차, 실업급여도 같은 앱에 있어요.</p>
-    <a class="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href="https://minion.toss.im/jvHNlJAx" target="_blank" rel="noopener">휴대폰에서 토스 「실수령액 계산기」 열기</a>
-  </section>
+  <TossSalaryAppLink text="토스 「실수령액 계산기」의 연말정산 메뉴에 연봉과 쓴 돈을 넣으면 돌려받을 돈을 어림해 줘요. 월급·퇴직금, 연차, 실업급여도 같은 앱에 있어요." />
   <p class="mt-4 text-xs text-muted-foreground">근거: {NTS_CARD}, {NTS_BULK}, 소득세법 제5조·제70조·제128조·제137조·제140조·제164조. <a class="underline" href="/ko/year-end-settlement-calculator/">연말정산 계산기</a> · <a class="underline" href="/ko/dependent-deduction-checker/">부양가족 공제 체크</a> · <a class="underline" href="/ko/medical-expense-tax-credit-calculator/">의료비 세액공제</a> · <a class="underline" href="/ko/monthly-rent-tax-credit-calculator/">월세 세액공제</a> · <a class="underline" href="/ko/tax-season-checklist-2027/">1~3월 세무 시즌 점검표</a></p>
 </KrFinancePage>
