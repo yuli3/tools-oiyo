@@ -177,6 +177,8 @@ export function roughWon(n        )         {
   if (a >= 1e12) return `${sign}${trim(a / 1e12)}조 원`;
   if (a >= 1e8) return `${sign}${trim(a / 1e8)}억 원`;
   if (a >= 1e6) return `${sign}${trim(a / 1e4)}만 원`;
+  // WHY 2026-12-28: 시급(10,320원)이 10,300원으로 보여 최저임금보다 낮아 보였어요. 10만 원 미만에서 10원 단위로 딱 떨어지는 값은 그대로 보여요.
+  if (a < 1e5 && Number.isInteger(a) && a % 10 === 0) return `${sign}${a.toLocaleString("ko-KR")}원`;
   if (a >= 1e4) return `${sign}${(Math.round(a / 100) * 100).toLocaleString("ko-KR")}원`;
   return `${sign}${Math.round(a).toLocaleString("ko-KR")}원`;
 }
