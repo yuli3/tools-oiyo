@@ -8,5 +8,6 @@ const { line } = Astro.props
     <button type="button" data-do="big" data-line={line}>크게 보기</button>
     <a href={`sms:?&body=${encodeURIComponent(line)}`}>문자로 쓰기</a>
     <button type="button" data-do="copy" data-line={line}>문장 복사</button>
+    <button type="button" data-do="speak" data-line={line}>대신 말하기</button>
   </div>
 </div>

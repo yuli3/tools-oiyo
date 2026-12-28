@@ -90,6 +90,18 @@ const og = new URL(image, Astro.site).href
           return
         }
         const line = button.dataset.line!
+        if (button.dataset.do === "speak") {
+          if (!("speechSynthesis" in window)) { say("이 기기는 말하지 못해요"); return }
+          speechSynthesis.cancel()
+          const speech = new SpeechSynthesisUtterance(line)
+          speech.lang = "ko-KR"
+          speech.rate = 0.95
+          speech.onstart = () => { button.textContent = "말하는 중" }
+          speech.onend = () => { button.textContent = label }
+          speech.onerror = () => say("소리를 내지 못했어요")
+          speechSynthesis.speak(speech)
+          return
+        }
         if (button.dataset.do === "big") {
           big.querySelector("p")!.textContent = line
           big.showModal()
