@@ -61,6 +61,9 @@ export const slugOf = (p: { trade: string; region: string }) => `${p.trade.split
 
 export const GENRANK = "https://www.genrank.com/ko-kr"
 export const genrankPage = (p: { trade: string; region: string }) => `${GENRANK}/c/${p.trade}/r/${p.region}`
+/** 한국 화면에 뜨는 이름으로 바꾼다. 목록에 없는 AI는 GenRank가 준 이름 그대로. */
+const AI_KO: Record<string, string> = { "Naver AI Briefing": "네이버 AI 브리핑", "Naver AI Tab": "네이버 AI 탭", "Google AI Overviews": "구글 AI 개요", "GPT-6 Luna": "챗GPT 모델 GPT-6 Luna" }
+export const aiName = (name: string) => AI_KO[name] ?? name
 export const dateKo = (iso: string) => { const [, m, d] = iso.split("-").map(Number); return `${m}월 ${d}일` }
 
 /** 동네 쪽 첫 문장. 이번 주 표에서 바로 읽은 사실만 말한다. */

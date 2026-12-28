@@ -19,12 +19,13 @@ const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
           <summary>“{x.heard}”</summary>
           <Reply line={x.reply} />
           <p data-ui="why">{x.why} <a data-ui="src" href={SOURCES[x.source].url}>{SOURCES[x.source].label}</a></p>
+          {x.id === "first" && data.week && <p><a data-ui="go" href="#pick">우리 동네 AI 답 보기</a></p>}
         </details>
       </li>
     ))}
   </ul>
 
-  <h2>AI 1위는 정말 정해져 있을까요?</h2>
+  <h2 id="pick">AI 1위는 정말 정해져 있을까요?</h2>
   {s && data.week ? (
     <>
       <p>동네와 업종 {s.places.toLocaleString("ko-KR")}가지를 AI 6곳에 똑같이 물었어요. 모든 AI가 같은 가게부터 말한 경우는 <strong data-ui="mark">{s.allSame.toLocaleString("ko-KR")}가지</strong>였어요.</p>
