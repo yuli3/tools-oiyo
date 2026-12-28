@@ -18,3 +18,10 @@ body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "App
 .sub { font-size: 16px; margin: 24px 0 4px; }
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 2px 14px; color: #4e5968; font-size: 14px; line-height: 1.5; }
 .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: #3182f6; }
+.bars { margin: 16px 0 4px; display: grid; gap: 10px; }
+.bars div { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 14px; color: #4e5968; }
+.bars i { display: block; border-radius: 6px; background: #f2f4f6; }
+.bars span { display: block; height: 18px; border-radius: 6px; background: #d1d6db; min-width: 4px; transition: width 0.3s ease-out; }
+.bars span.b { background: #3182f6; }
+.bars span.r { background: #e42939; }
+@media (prefers-reduced-motion: reduce) { .bars span { transition: none; } }
