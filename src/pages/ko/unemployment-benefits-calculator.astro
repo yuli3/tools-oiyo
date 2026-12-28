@@ -1,4 +1,5 @@
 ---
+import TossSalaryAppLink from "../../components/TossSalaryAppLink.astro";
 import ToolShell from '../../components/ToolShell.astro';
 import Layout from "../../components/Layout.astro";
 import RelatedTools from "../../components/RelatedTools.astro";
@@ -40,6 +41,8 @@ import KrUnemploymentScenario from "../../components/tools/KrUnemploymentScenari
       <div class="mt-8 rounded-lg border border-border bg-muted/30 p-4 text-center text-xs text-muted-foreground">
         근거 법령: 대한민국 고용보험법 제40조~제50조 (2026년 최저임금 기준) · OIYO tools
       </div>
+
+      <TossSalaryAppLink text="토스 「실수령액 계산기」의 실업급여 메뉴에서도 계산할 수 있어요. 월급·퇴직금, 연차, 연말정산도 같은 앱에 있어요." />
 
       <RelatedTools currentId="unemployment-benefits" />
 

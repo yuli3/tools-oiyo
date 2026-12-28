@@ -1,4 +1,5 @@
 ---
+import TossSalaryAppLink from "../../components/TossSalaryAppLink.astro";
 import ToolShell from '../../components/ToolShell.astro';
 // Replaces blog.oiyo.net/{locale}/salary-calculator/ (2026-10-27, W10b). Korean take-home pay in every locale,
 // titled as Korean in each language (there is no country take-home calculator yet).
@@ -295,6 +296,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
       {" · "}
       <a class="underline" href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" rel="noopener" target="_blank">{locale === "ko" ? "국민건강보험공단 2026 보험료율" : "NHIS 2026 contribution rates"}</a>
     </p>
+    {locale === "ko" && <TossSalaryAppLink text="토스 「실수령액 계산기」에서도 월급 실수령액과 퇴직금을 계산할 수 있어요. 연말정산, 연차, 실업급여도 같은 앱에 있어요." />}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="salary-calculator" group="money" />
   </ToolShell>

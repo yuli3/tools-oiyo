@@ -1,0 +1,10 @@
+---
+// 토스 미니앱 「실수령액 계산기」 안내(12-28 공개). 컴퓨터에서는 토스 홈만 열려서 「휴대폰에서」라고 적는다.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<section aria-labelledby="toss-salary-app" class="mt-8 border-t border-border pt-4">
+  <h2 id="toss-salary-app" class="text-base font-semibold text-foreground">토스 앱에서 계산하기</h2>
+  <p class="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
+  <a class="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href="https://minion.toss.im/jvHNlJAx" target="_blank" rel="noopener">휴대폰에서 토스 「실수령액 계산기」 열기</a>
+</section>

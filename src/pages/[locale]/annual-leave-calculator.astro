@@ -1,4 +1,5 @@
 ---
+import TossSalaryAppLink from "../../components/TossSalaryAppLink.astro";
 import ToolShell from '../../components/ToolShell.astro';
 // Replaces blog.oiyo.net/{locale}/annual-leave-calculator/ (2026-10-27, W10b). Country pages keep Blog's checked
 // country rules; the Korean calculator is rewritten on src/lib/kr-annual-leave.ts (Blog took a years-of-service
@@ -197,6 +198,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
   <ToolShell title={m.title} description={m.description}>
     {country ? <AnnualLeaveCountryCalculator client:load country={country} /> : <KrAnnualLeaveCalculator client:load locale={locale === 'ko' ? 'ko' : 'en'} />}
     {!country && <p class="mt-4 text-xs text-muted-foreground">{locale === 'ko' ? `근거: 근로기준법 제60조·제61조, 대법원 2021다227100. 기준일 ${ANNUAL_LEAVE_AS_OF}.` : `Sources: Korean Labor Standards Act Articles 60–61; Supreme Court ruling 2021Da227100. As of ${ANNUAL_LEAVE_AS_OF}.`}</p>}
+    {locale === "ko" && <TossSalaryAppLink text="토스 「실수령액 계산기」의 연차 메뉴에서도 계산할 수 있어요. 월급·퇴직금, 연말정산, 실업급여도 같은 앱에 있어요." />}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="annual-leave-calculator" group="money" />
   </ToolShell>
