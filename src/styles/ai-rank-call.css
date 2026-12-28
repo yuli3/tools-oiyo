@@ -48,6 +48,14 @@ form[data-ui~="claim"] [data-ui~="go"] { justify-content: center; }
 [data-ui~="found"] p { margin: 4px 0 0; }
 #claim-result:not(:empty) { padding-bottom: 14px; }
 
+[data-ui~="hundred"] { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 14px 0 12px; }
+[data-ui~="hundred"] i { aspect-ratio: 1; border: 1.5px solid var(--rule); }
+[data-ui~="hundred"] [data-ui~="stay"] { background: var(--mark); border-color: var(--ink); }
+[data-ui~="falls"] { list-style: none; margin: 14px 0; padding: 0; }
+[data-ui~="falls"] li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+[data-ui~="falls"] strong { display: block; font-size: 19px; }
+[data-ui~="falls"] span { display: block; }
+
 [data-ui~="board"] { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 18px 0 8px; font-size: 15px; line-height: 1.35; }
 [data-ui~="board"] caption { text-align: left; font-size: 16px; padding-bottom: 10px; }
 [data-ui~="board"] th { font-weight: 700; text-align: left; vertical-align: top; padding: 10px 6px 10px 0; }

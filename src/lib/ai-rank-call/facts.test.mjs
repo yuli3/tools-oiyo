@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { boardFacts, citedDomains, claimReply, findShops, firstBoard, lastWeeks, mentionFacts, monthFacts, shopIndex, summarize } from "./facts.mjs"
+import { boardFacts, citedDomains, claimReply, falls, findShops, firstBoard, lastWeeks, mentionFacts, monthFacts, nextWeek, shopIndex, summarize } from "./facts.mjs"
 
 const models = [{ id: "a" }, { id: "b" }]
 const history = {
@@ -57,4 +57,16 @@ test("영업 전화가 댄 가게를 기록에서 찾아 횟수대로 되묻는�
   assert.match(claimReply(found[2]), /3번 가운데 1번만/)
   assert.deepEqual(findShops(shops, "모"), [])
   assert.match(claimReply(undefined), /화면을 지금 보내 주세요/)
+})
+
+test("새로 1위가 된 가게와 원래 1위이던 가게가 다음 주에도 남았는지 따로 센다", () => {
+  const board = [["가", "나", "나", "다"], ["가", "가", "나", "나"], ["가", null, "나", "나"]]
+  assert.deepEqual(nextWeek([{ board }]), { fresh: 2, freshKept: 2, seated: 2, seatedKept: 0 })
+})
+
+test("여러 AI가 같이 말했다가 줄어든 가게를 업종마다 하나씩 고른다", () => {
+  const rows = (then, now) => [0, 1, 2, 3, 4].map((i) => [i < then ? "가" : `나${i}`, i < now ? "가" : `다${i}`])
+  const place = (trade, then, now) => ({ trade, weeks: ["2026-12-20", "2026-12-27"], board: rows(then, now) })
+  const found = falls([place("cafe", 3, 1), place("cafe", 5, 1), place("dental", 4, 2), place("hair", 2, 0)])
+  assert.deepEqual(found.map((f) => [f.place.trade, f.name, f.then, f.now]), [["cafe", "가", 5, 1], ["dental", "가", 4, 2]])
 })
