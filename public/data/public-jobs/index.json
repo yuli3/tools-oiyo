@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-28T06:16:32.468Z",
+ "updatedAt": "2026-12-28T10:15:50.275Z",
  "counts": {
-  "seoul": 294,
-  "busan": 129,
-  "daegu": 63,
+  "seoul": 298,
+  "busan": 156,
+  "daegu": 66,
   "incheon": 125,
-  "gwangju-jeonnam": 75,
-  "daejeon": 227,
+  "gwangju-jeonnam": 79,
+  "daejeon": 230,
   "ulsan": 47,
-  "sejong": 74,
-  "gyeonggi": 190,
-  "gangwon": 113,
-  "chungbuk": 71,
-  "chungnam": 93,
-  "jeonbuk": 59,
-  "gyeongbuk": 65,
-  "gyeongnam": 118,
+  "sejong": 76,
+  "gyeonggi": 194,
+  "gangwon": 115,
+  "chungbuk": 73,
+  "chungnam": 94,
+  "jeonbuk": 60,
+  "gyeongbuk": 66,
+  "gyeongnam": 122,
   "jeju": 26,
-  "etc": 179,
-  "all": 1663
+  "etc": 171,
+  "all": 1710
  },
  "sources": [
   {
@@ -33,14 +33,14 @@
    "name": "잡알리오 (공공기관·연구기관, 근무지별)",
    "url": "https://job.alio.go.kr/recruit.do",
    "ok": true,
-   "count": 375
+   "count": 390
   },
   {
    "id": "gojobs",
    "name": "나라일터 (국가기관·지자체·교육청·공공기관, 최근 공고)",
    "url": "https://www.gojobs.go.kr/apmList.do",
    "ok": true,
-   "count": 994
+   "count": 1049
   },
   {
    "id": "koreakr",
