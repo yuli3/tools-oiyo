@@ -16,12 +16,20 @@ const known = data.places.map((p) => `${p.trade.split("-").at(-1)}-${p.region}`)
 </form>
 <p data-ui="src" id="pick-note" role="status"></p>
 <script>
+  const note = document.querySelector("#pick-note")!
+  let slow: ReturnType<typeof setTimeout>
+  // 뒤로 돌아왔을 때 앞서 띄운 안내를 지운다.
+  addEventListener("pageshow", () => { clearTimeout(slow); note.textContent = "" })
   document.querySelector<HTMLFormElement>("form[data-ui='pick']")?.addEventListener("submit", (event) => {
     event.preventDefault()
     const form = event.currentTarget as HTMLFormElement
     const pick = new FormData(form)
     const slug = `${pick.get("trade")}-${pick.get("region")}`
-    if (form.dataset.known!.split(" ").includes(slug)) location.href = `/ko/ai-rank-call/${slug}/`
-    else document.querySelector("#pick-note")!.textContent = "이 동네의 이 업종은 아직 재지 않아요. 다른 업종이나 가까운 동네를 골라 주세요."
+    if (!navigator.onLine) note.textContent = "인터넷이 끊겨 있어요. 위의 되물을 말은 지금도 읽을 수 있어요."
+    else if (form.dataset.known!.split(" ").includes(slug)) {
+      note.textContent = "여는 중이에요."
+      slow = setTimeout(() => { note.textContent = "여는 데 오래 걸려요. 되물을 말은 지금도 읽을 수 있어요. 버튼을 다시 눌러도 돼요." }, 3000)
+      location.href = `/ko/ai-rank-call/${slug}/`
+    } else note.textContent = "이 동네의 이 업종은 아직 재지 않아요. 다른 업종이나 가까운 동네를 골라 주세요."
   })
 </script>

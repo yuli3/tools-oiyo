@@ -36,9 +36,14 @@ const nearby = data.places.filter((x) => x.region === p.region && x !== p).conca
       ))}
     </tbody>
   </table>
-  <p data-ui="src">{dateKo(p.weeks.at(-1)!)} 주까지 측정. <a href={genrankPage(p)}>출처: GenRank.com {what}</a>. AI 답변은 사실과 다를 수 있어요.</p>
+  <p data-ui="src">{dateKo(p.weeks.at(-1)!)} 주까지 측정. <a href={genrankPage(p)}>출처: GenRank.com {what}</a>. AI가 적은 이름 그대로 견줬고, 지점 이름이 다르면 다른 곳으로 셌어요. AI 답변은 사실과 다를 수 있어요.</p>
   <p>이번 주 답에 나온 {josa(p.tradeName, "은", "는")} 모두 <strong>{f.named}곳</strong>이고, AI 두 곳 이상이 같이 말한 곳은 <strong>{f.shared}곳</strong>이에요.{f.compared > 0 && <> 지난주와 이번 주에 같은 가게부터 말한 AI는 {f.compared}곳 가운데 {f.kept}곳이었어요.</>}</p>
-  <p data-ui="src">매주 월요일에 새 답으로 바뀌어요. 계약하기 전에 한 번 더 확인해 보세요.</p>
+  <p data-ui="src"><a href={genrankPage(p)}>출처: GenRank.com {what}</a>, {dateKo(p.weeks.at(-1)!)} 주. <span data-ui="late" data-week={p.weeks.at(-1)} hidden>새 자료를 아직 못 받아서 이 주의 답을 보여 드려요.</span></p>
+  <p>매주 월요일에 새 답으로 바뀌어요. 계약하기 전에 한 번 더 확인해 보세요.</p>
+  <div data-ui="acts plain">
+    <button type="button" data-do="later" data-title={`${what} AI 답 다시 보기`}>월요일 알림을 달력에 넣기</button>
+    <button type="button" data-do="share" data-title={`${what} AI 1위, AI마다 이렇게 달라요`}>아는 사장님께 보내기</button>
+  </div>
 
   <h2>돈 내기 전에 직접 고칠 수 있는 곳</h2>
   {own.length ? (
@@ -48,6 +53,7 @@ const nearby = data.places.filter((x) => x.region === p.region && x !== p).conca
     </>
   ) : <p>이번 주에는 사장님이 직접 고칠 수 있는 곳을 인용한 AI가 없었어요.</p>}
   {rest.length > 0 && <p data-ui="src">그 밖에 인용된 곳: {rest.map(([d]) => d).join(", ")}</p>}
+  <p data-ui="src"><a href={genrankPage(p)}>인용 출처: GenRank.com {what}</a>, {dateKo(p.weeks.at(-1)!)} 주.</p>
 
   <h2>다른 말도 들었다면</h2>
   <p><a data-ui="go" href="/ko/ai-rank-call/">들은 말 고르기</a></p>
