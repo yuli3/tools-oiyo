@@ -5,7 +5,7 @@ import { dateKo, genrankPage, josa } from "../../lib/ai-rank-call/content"
 import Reply from "./Reply.astro"
 
 const [top] = falls(data.places.filter((p) => !p.trade.startsWith("services-health")), 1)
-const sample = top && shopIndex([top.place]).find((s) => s.name === top.name)
+const sample = top && shopIndex([top.place]).find((s: { name: string }) => s.name === top.name)
 ---
 <details name="heard" id="claim">
   <summary>“○○ 가게도 저희가 1위로 만들었어요”</summary>
