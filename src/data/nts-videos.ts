@@ -4,12 +4,6 @@
 // ID·제목은 company-brain projects/oiyo-ecosystem/nts-youtube-topics-2026-11-21.json(주간 스캔)에서만 가져온다.
 export interface OfficialVideoRef { id: string; title: string }
 
-const yearEnd: OfficialVideoRef[] = [
-  { id: 'uU7I8GFTZ6Y', title: '연말정산 환급금, 미리 확인할 수 있다고?! 홈택스 연말정산 미리보기!' },
-  { id: 'fbAB2xuza38', title: '연말정산 미리보기로 세금 절약하기!' },
-  { id: 'zowXyUe887k', title: '기부금 세액공제, 5가지 유형과 이월공제의 비밀! [국세매거진]' },
-  { id: '_GRH8_78czQ', title: '올해 연말정산, 달라진 공제 혜택 놓치지 마세요! 미리보기로 환급액 확인하기!' },
-];
 const gift: OfficialVideoRef[] = [
   { id: 'P5dcYumxZRE', title: '부모님 카드 썼는데 증여세? 상속·증여 제대로 알아보기' },
   { id: 'TNunAQvnhFo', title: '결혼할 때 부모님이 주신 돈, 증여세 얼마나 줄일 수 있을까?' },
@@ -25,24 +19,33 @@ const incorporation: OfficialVideoRef[] = [
 
 export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
   // 2026-12-21 주간: 12월 연말정산 체크리스트·프리랜서·대학생·AI 챗봇 영상(국세청 12-14~12-18).
+  // 2026-12-28 주간: 연말정산 택스시그널 3편(12-24~12-26)과 쇼츠(이직·부양가족·결정세액·놓치기 쉬운 공제, 12-22~12-28).
   'year-end-settlement-preview-2026': [
+    { id: 'zadEZkSXYP4', title: '연말정산 환급금 늘리는 절세팁! 놓치기 쉬운 세액공제 항목 확인하기' },
+    { id: 'GJpRl4ft2Cc', title: '연말정산, 잘못 신청하면 세금 폭탄?! 꼭 알아야 할 주의사항 3가지[택스시그널]' },
+    { id: 'NmkyiIrG3ac', title: '올해가 가기 전 꼭 확인하세요! 놓치고 있던 세금 혜택은?' },
     { id: 'LX9Ntm3PYfI', title: '연말정산 혜택부터 12월 31일 전 체크리스트까지 [국세매거진]' },
-    { id: 'seSK0N_IAes', title: '연말정산 전에 꼭 확인하세요! 놓치기 쉬운 체크리스트 TOP 5[국세매거진]' },
-    yearEnd[0],
-    yearEnd[3],
   ],
   'year-end-settlement-calculator': [
+    { id: 'H7pfDeSAz08', title: '연말정산, 13월의 월급을 받는 기준은 무엇일까? 결정세액의 의미까지!' },
+    { id: 'xaL_tOpItuU', title: '13월의 월급일까, 세금 폭탄일까? 연말정산 환급의 비밀[택스시그널]' },
+    { id: 'XTXCcU6hz68', title: '연말정산, 아는 만큼 돌려받는다! 월세부터 맞벌이까지 절세 꿀팁[택스시그널]' },
     { id: 'LX9Ntm3PYfI', title: '연말정산 혜택부터 12월 31일 전 체크리스트까지 [국세매거진]' },
-    { id: 'sOlUb1zVtho', title: '프리랜서도 연말정산을 한다고?! 국세청 AI 챗봇 활용법까지! [국세매거진]' },
-    { id: 'ujTwp_GuSv0', title: '2026 국세청과 함께하는 연말정산[대학생 편]' },
-    yearEnd[2],
   ],
   'year-end-settlement-consult-prep': [
+    { id: 'GJpRl4ft2Cc', title: '연말정산, 잘못 신청하면 세금 폭탄?! 꼭 알아야 할 주의사항 3가지[택스시그널]' },
     { id: 'fMt9B9BPmm0', title: '연말정산 궁금증, 이제 AI 챗봇에게 물어보세요![국세매거진]' },
     { id: 'sOlUb1zVtho', title: '프리랜서도 연말정산을 한다고?! 국세청 AI 챗봇 활용법까지! [국세매거진]' },
   ],
-  'midyear-leaver-year-end-settlement': yearEnd.slice(0, 2),
-  'monthly-rent-tax-credit-calculator': [{ id: 'kAbfKTjVujg', title: '월세 내고 있다면 꼭 확인하세요! 놓치기 쉬운 월세 세액공제·소득공제' }],
+  'midyear-leaver-year-end-settlement': [
+    { id: 'LoQvvvrbRbQ', title: '올해 이직했다면 연말정산은 어떻게 할까? 이전 직장 소득도 합산해야 합니다!' },
+    { id: 'H7pfDeSAz08', title: '연말정산, 13월의 월급을 받는 기준은 무엇일까? 결정세액의 의미까지!' },
+    { id: 'xaL_tOpItuU', title: '13월의 월급일까, 세금 폭탄일까? 연말정산 환급의 비밀[택스시그널]' },
+  ],
+  'monthly-rent-tax-credit-calculator': [
+    { id: 'XTXCcU6hz68', title: '연말정산, 아는 만큼 돌려받는다! 월세부터 맞벌이까지 절세 꿀팁[택스시그널]' },
+    { id: 'kAbfKTjVujg', title: '월세 내고 있다면 꼭 확인하세요! 놓치기 쉬운 월세 세액공제·소득공제' },
+  ],
   'gift-tax-calculator': gift,
   'inheritance-tax-calculator': [gift[0]],
   'family-loan-interest-checker': familyTransfer,
@@ -81,6 +84,7 @@ export const NTS_VIDEOS: Record<string, OfficialVideoRef[]> = {
   'work-child-incentive-calculator': [{ id: 'F1gn-AclNZI', title: '2026년 상반기분 근로장려금 신청하세요!' }],
   // 2026-12-14 주간: 부모님 국민연금과 부양가족 공제, 연금저축 중도해지, 주식 양도세 기본공제(국세청 12-07~12-09).
   'dependent-deduction-checker': [
+    { id: '8bzYhEbSv70', title: '연말정산 부양가족 공제, 부모님과 시가족도 가능할까? 놓치기 쉬운 주의사항!' },
     { id: 'lm0iyWlAw5Q', title: '부모님이 국민연금을 받아도 공제가 가능하다?! 알아두면 든든한 연금 절세 상식 [국세매거진]' },
     { id: 'Z8jT2YrO8o0', title: '국민연금 받는 부모님, 연말정산 부양가족 공제 가능할까?' },
   ],
