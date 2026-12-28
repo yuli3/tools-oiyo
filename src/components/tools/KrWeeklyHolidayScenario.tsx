@@ -63,7 +63,7 @@ export default function KrWeeklyHolidayScenario() {
       }}
       sliders={["hourly", "days", "hours"]}
       sweeps={["hours", "days", "hourly"]}
-      sweepCaption={(a) => (a.key === "hours" || a.key === "days" ? "주 15시간을 넘는 순간 주휴수당이 생겨서 곡선이 뛰어올라요. 주 40시간부터는 주휴가 8시간으로 고정돼요." : undefined)}
+      sweepCaption={(a) => (a.key === "hours" || a.key === "days" ? "주 15시간이 되는 순간 주휴수당이 생겨서 곡선이 뛰어올라요. 주 40시간부터는 주휴가 8시간으로 고정돼요." : undefined)}
       charts={(i, s) => <BridgeChart title="한 주 받는 돈" steps={weeklyBridge(i)} format={s.money} />}
       ask={[
         "그 주에 정해진 날을 모두 나와야(개근) 주휴수당이 생겨요.",

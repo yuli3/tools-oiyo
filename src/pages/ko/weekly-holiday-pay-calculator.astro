@@ -4,10 +4,11 @@ import { krMinWage } from "../../lib/kr-min-wage";
 import Korea2027Comparison from "../../components/tools/Korea2027Comparison";
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import KrWeeklyHolidayScenario from "../../components/tools/KrWeeklyHolidayScenario";
-import { RATES, RATES_AS_OF, weeklyHolidayPay } from "../../lib/kr-payroll-2026";
+import { RATES_AS_OF, weeklyHolidayPay } from "../../lib/kr-payroll-2026";
 
-const title = "주휴수당 계산기 2026 — 알바 주휴수당·주급·월급 환산";
+// WHY 2026-12-28: 제목·예시는 빌드한 날의 최저임금 해로 맞춰요(2027-01-01 이후 빌드부터 10,700원). 계산 화면은 기기 날짜로 바로 바뀌어요.
 const mw = krMinWage();
+const title = `주휴수당 계산기 ${mw.year} — 알바 주휴수당·주급·월급 환산`;
 const description = `시급과 주 근무일·하루 근무시간을 넣으면 확인한 적용조건에 따른 주휴수당·주급과 월 환산 비교액을 보여줘요. ${mw.year}년 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원 기준.`;
 
 const sample = weeklyHolidayPay({ hourlyWage: mw.hourly, daysPerWeek: 5, hoursPerDay: 4 });
@@ -16,10 +17,10 @@ const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const ko = {
   eyebrow: "인건비 도구",
   introTitle: "주휴수당은 언제, 얼마나 주나요?",
-  intro: `4주 평균 1주 소정근로시간이 15시간 이상인지, 해당 1주의 근로관계가 유지됐는지, 근로 의무가 있는 날을 개근했는지 순서대로 확인해요. 의무가 없는 공휴일을 결근으로 세거나 다음 주 근무 예정만으로 자격을 정하지 않아요. 이 도구는 통상적인 주 40시간·5일제를 기준으로 소정근로시간에 비례한 금액을 비교해요. 근무일별 시간이 다르거나 일반적인 근무형태가 아니면 별도 확인이 필요해요. 예를 들어 자격을 확인한 주 5일·하루 4시간 근무에서 시급이 ${won(RATES.minimumWage)}이면 주휴수당 비교액은 ${won(sample.holidayPay)}이에요. 월 4.345주 환산액은 실제 월급이나 법정 최저월급을 확정하는 금액이 아니에요.`,
+  intro: `4주 평균 1주 소정근로시간이 15시간 이상인지, 해당 1주의 근로관계가 유지됐는지, 근로 의무가 있는 날을 개근했는지 순서대로 확인해요. 의무가 없는 공휴일을 결근으로 세거나 다음 주 근무 예정만으로 자격을 정하지 않아요. 이 도구는 통상적인 주 40시간·5일제를 기준으로 소정근로시간에 비례한 금액을 비교해요. 근무일별 시간이 다르거나 일반적인 근무형태가 아니면 별도 확인이 필요해요. 예를 들어 자격을 확인한 주 5일·하루 4시간 근무에서 시급이 ${won(mw.hourly)}(${mw.year}년 최저임금)이면 주휴수당 비교액은 ${won(sample.holidayPay)}이에요. 월 4.345주 환산액은 실제 월급이나 법정 최저월급을 확정하는 금액이 아니에요.`,
   howToTitle: "사용 방법",
   steps: [
-    "맨 위 칸에 \"주 5일 하루 4시간 시급 10320원\"처럼 한 줄로 적거나 예시를 누릅니다.",
+    `맨 위 칸에 "주 5일 하루 4시간 시급 ${mw.hourly}원"처럼 한 줄로 적거나 예시를 누릅니다.`,
     "채워진 시급·주 근무일·하루 근무시간을 확인하고 필요하면 고칩니다.",
     "주휴수당, 주급, 월 환산액과 \"어떻게 계산했나요?\"를 확인합니다.",
   ],

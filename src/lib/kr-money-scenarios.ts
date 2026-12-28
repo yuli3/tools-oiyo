@@ -149,7 +149,7 @@ export function weeklyPlain(i: WeeklyLite, top?: TornadoBar) {
   const r = weeklyResult(i);
   const reasons: string[] = [];
   if (r.weeklyHours < 15) reasons.push(`일주일에 ${r.weeklyHours}시간이라 15시간이 안 돼서 주휴수당이 없어요. 하루 ${Math.ceil(((15 - r.weeklyHours) / i.days) * 2) / 2}시간만 늘려도 생겨요.`);
-  else reasons.push(`일주일에 15시간 넘게 일해서, 그 주를 다 나오면 하루치(${(r.holidayHours).toFixed(1)}시간)를 더 받아요.`);
+  else reasons.push(`4주 평균 일주일에 15시간 이상 일해서, 그 주에 정해진 날을 다 나오면 하루치(${(r.holidayHours).toFixed(1)}시간)를 더 받아요.`);
   if (r.belowMinimumWage) reasons.push(`시급이 ${krMinWage().year}년 최저임금 ${krMinWage().hourly.toLocaleString("ko-KR")}원보다 낮아요. 최저임금 위반일 수 있어요.`);
   reasons.push("월급은 한 주 받는 돈 × 4.345주로 어림했어요.");
   return {
