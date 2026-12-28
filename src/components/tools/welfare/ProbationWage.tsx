@@ -43,7 +43,7 @@ export default function ProbationWage() {
       `[수습 최저임금 점검] 기준일 ${WELFARE_AS_OF}`,
       `시급 ${exactWon(input.hourlyWage)}, 계약 ${contract === "open" ? "기간 없음" : `${input.contractMonths}개월`}, 수습 ${input.monthsIntoProbation}개월째, 단순노무 ${input.simpleLabor ? "예" : "아니요"}`,
       `적용 최저 시급 ${exactWon(r.minimum)} → ${r.ok ? "충족" : `부족 시급 ${exactWon(r.shortHourly)}, 월 ${exactWon(r.shortMonthly)}`}`,
-      "근거: 최저임금법 제5조②, 시행령 제3조, 고용노동부고시(단순노무직종), 2026 최저임금 10,320원.",
+      `근거: 최저임금법 제5조②, 시행령 제3조, 고용노동부고시(단순노무직종), ${mw.year} 최저임금 ${mw.hourly.toLocaleString("ko-KR")}원.`,
       `https://tools.oiyo.net/ko/${TOOL_ID}/`,
     ].join("\n");
 

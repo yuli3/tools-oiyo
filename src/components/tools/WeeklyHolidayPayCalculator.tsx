@@ -40,8 +40,8 @@ export default function WeeklyHolidayPayCalculator() {
     <div>
       <OneLineInput
         label="근무 조건을 한 줄로 적어 보세요"
-        placeholder="예: 주 5일 하루 4시간 시급 10320원"
-        examples={["주 5일 하루 4시간 시급 10320원", "주 3일 하루 6시간 시급 1만1천원", "주 2일 하루 7시간 시급 10320원"]}
+        placeholder={`예: 주 5일 하루 4시간 시급 ${mw.hourly}원`}
+        examples={[`주 5일 하루 4시간 시급 ${mw.hourly}원`, "주 3일 하루 6시간 시급 1만1천원", `주 2일 하루 7시간 시급 ${mw.hourly}원`]}
         onApply={applyText}
       />
 

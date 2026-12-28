@@ -317,7 +317,7 @@ const ROLES                               = [
   { id: "books", label: "AI 장부 담당", human: false, pains: ["money", "tax", "price"], does: ["통장·카드 내역을 지출 표로 정리하고 증빙 없는 줄을 표시해요.", "세금 기한 2주 전에 할 일을 올려요.", "원가가 바뀌면 마진 낮은 상품을 알려요."], reads: ["sales", "expenses", "products"], writes: ["expenses", "tasks"], routine: "매주 금요일, 신고 기한 2주 전", asksBefore: ["돈이 나가는 모든 일", "가격 바꾸기", "신고서 제출(사장님이나 세무 대리인이 해요)"] },
   { id: "promo", label: "AI 홍보 담당", human: false, pains: ["promo", "repeat"], does: ["이번 주 소식으로 SNS·카톡 글 초안을 써요.", "동의한 단골 가운데 오래 안 온 분께 보낼 안부 글을 써요."], reads: ["posts", "customers", "products"], writes: ["posts"], routine: "매주 월요일", asksBefore: ["광고성 메시지 보내기", "할인·이벤트 약속"] },
   { id: "stock", label: "AI 재고 담당", human: false, pains: ["stock"], does: ["발주 필요 품목을 거래처별 발주 문자로 묶어요."], reads: ["inventory", "suppliers"], writes: ["tasks"], routine: "발주 요일 전날", asksBefore: ["발주 보내기(돈이 나가요)"] },
-  { id: "people", label: "AI 인사 담당", human: false, pains: ["staff"], does: ["가능 시간으로 근무표 초안을 짜요.", "주 15시간 넘는 사람과 근로계약서 빠진 사람을 표시해요."], reads: ["staff", "shifts"], writes: ["shifts", "tasks"], routine: "매주 목요일(다음 주 근무표)", asksBefore: ["근무표 확정", "급여·계약 바꾸기"] },
+  { id: "people", label: "AI 인사 담당", human: false, pains: ["staff"], does: ["가능 시간으로 근무표 초안을 짜요.", "주 15시간 이상인 사람과 근로계약서 빠진 사람을 표시해요."], reads: ["staff", "shifts"], writes: ["shifts", "tasks"], routine: "매주 목요일(다음 주 근무표)", asksBefore: ["근무표 확정", "급여·계약 바꾸기"] },
   { id: "docs", label: "AI 문서 담당", human: false, pains: ["docs"], does: ["안내문·환불 규정·동의서 초안을 써요."], reads: ["decisions"], writes: ["tasks"], routine: "필요할 때", asksBefore: ["계약서·규정 확정(전문가 확인 권장)"] },
 ];
 

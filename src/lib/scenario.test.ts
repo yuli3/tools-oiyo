@@ -92,6 +92,8 @@ test("한국어 금액 읽기", () => {
 test("표기·범위 도우미", () => {
   assert.equal(roughWon(2_639_940_000), "26.4억 원");
   assert.equal(roughWon(43_999), "44,000원");
+  assert.equal(roughWon(10_320), "10,320원");
+  assert.equal(roughWon(10_700), "10,700원");
   assert.equal(roughWon(16_000_000), "1,600만 원");
   assert.equal(compactWon(10_017), "1.00만");
   assert.equal(compactWon(120_000_000), "1.2억");
