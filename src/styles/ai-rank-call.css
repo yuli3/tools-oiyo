@@ -29,6 +29,8 @@ p { margin: 0 0 12px; }
 [data-ui~="acts"] { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 [data-ui~="acts"] button, [data-ui~="acts"] a, [data-ui~="go"] { font: inherit; font-weight: 700; min-height: 48px; padding: 10px 13px; border: 2px solid var(--ink); background: none; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; border-radius: 0; }
 [data-ui~="acts"] :first-child, [data-ui~="go"] { background: var(--ink); color: #fff; }
+[data-ui~="reply"] [data-ui~="acts"] { display: grid; grid-template-columns: 1fr 1fr; }
+[data-ui~="reply"] [data-ui~="acts"] > * { justify-content: center; }
 [data-ui~="plain"] :first-child { background: none; color: var(--ink); }
 [data-ui~="why"] { padding: 14px 0 18px; margin: 0; }
 
