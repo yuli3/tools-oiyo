@@ -67,3 +67,56 @@ export function summarize(places) {
     compared: sum((p) => p.facts.compared),
   }
 }
+
+/** 네 주를 합친 숫자. same = AI 4곳 이상이 답한 주에 모두 같은 가게부터 말한 횟수, stayed = 한 AI가 네 주 내내 같은 가게부터 말한 횟수. */
+export function monthFacts(places) {
+  const month = { checks: 0, same: 0, rows: 0, stayed: 0 }
+  for (const { board, weeks } of places) {
+    weeks.forEach((_, w) => {
+      const said = board.map((row) => row[w]).filter(Boolean)
+      if (said.length < 4) return
+      month.checks += 1
+      if (new Set(said).size === 1) month.same += 1
+    })
+    for (const row of board) {
+      if (row.length < 4 || row.some((name) => !name)) continue
+      month.rows += 1
+      if (new Set(row).size === 1) month.stayed += 1
+    }
+  }
+  return month
+}
+
+/** 가게마다 어느 AI(줄)가 어느 주(칸)에 가장 먼저 말했는지. hits는 [줄, 칸] 목록, asked는 그 동네·업종에서 가게를 말한 답의 수. */
+export function shopIndex(places) {
+  return places.flatMap(({ board }, place) => {
+    const shops = new Map()
+    let asked = 0
+    board.forEach((row, m) => row.forEach((name, w) => {
+      if (!name) return
+      asked += 1
+      shops.set(name, [...(shops.get(name) ?? []), [m, w]])
+    }))
+    return [...shops].map(([name, hits]) => ({ name, place, asked, hits }))
+  })
+}
+
+const plain = (text) => text.toLowerCase().replace(/[\s()·.,'"“”‘’&-]/g, "")
+
+/** 띄어쓰기와 기호를 빼고 찾는다. 이름이 똑같은 가게를 먼저, 그다음 많이 나온 가게를 앞에 둔다. */
+export function findShops(shops, query, limit = 5) {
+  const q = plain(query)
+  if (q.length < 2) return []
+  return shops
+    .filter((s) => plain(s.name).includes(q))
+    .sort((a, b) => Number(plain(b.name) === q) - Number(plain(a.name) === q) || b.hits.length - a.hits.length)
+    .slice(0, limit)
+}
+
+/** 대조한 결과로 되물을 문장. 기록에 있는 횟수만 말한다. */
+export function claimReply(shop) {
+  if (!shop) return "그 가게가 1위로 나온 화면을 지금 보내 주세요. 어느 AI, 며칠 답인지도요."
+  const n = shop.hits.length
+  if (n * 2 >= shop.asked) return `그 가게, 지난 4주 답 ${shop.asked}번 가운데 ${n}번 먼저 나왔네요. 광고 덕분이라는 근거도 보내 주세요.`
+  return `그 가게, 지난 4주 답 ${shop.asked}번 가운데 ${n}번만 먼저 나왔던데요. 나머지는요?`
+}

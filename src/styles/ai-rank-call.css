@@ -37,6 +37,15 @@ form[data-ui~="pick"] label { font-size: 15px; color: var(--soft); }
 form[data-ui~="pick"] select { display: block; width: 100%; font: inherit; font-size: 19px; font-weight: 700; color: var(--ink); min-height: 52px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: #fff; }
 form[data-ui~="pick"] [data-ui~="go"] { grid-column: 1 / -1; justify-content: center; }
 
+form[data-ui~="claim"] { display: grid; gap: 10px; padding: 4px 0 14px; }
+form[data-ui~="claim"] label { font-size: 15px; color: var(--soft); }
+form[data-ui~="claim"] input { font: inherit; font-size: 22px; font-weight: 700; width: 100%; min-height: 54px; padding: 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); appearance: none; }
+form[data-ui~="claim"] [data-ui~="go"] { justify-content: center; }
+[data-ui~="found"] { padding: 12px 0; border-top: 1px solid var(--rule); }
+[data-ui~="found"] strong { font-size: 19px; }
+[data-ui~="found"] p { margin: 4px 0 0; }
+#claim-result:not(:empty) { padding-bottom: 14px; }
+
 [data-ui~="board"] { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 18px 0 8px; font-size: 15px; line-height: 1.35; }
 [data-ui~="board"] caption { text-align: left; font-size: 16px; padding-bottom: 10px; }
 [data-ui~="board"] th { font-weight: 700; text-align: left; vertical-align: top; padding: 10px 6px 10px 0; }
