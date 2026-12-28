@@ -1,8 +1,11 @@
 ---
 import { data } from "../../data/ai-rank-call"
-import { claimReply } from "../../lib/ai-rank-call/facts.mjs"
-import { dateKo } from "../../lib/ai-rank-call/content"
+import { claimReply, falls, shopIndex } from "../../lib/ai-rank-call/facts.mjs"
+import { dateKo, genrankPage, josa } from "../../lib/ai-rank-call/content"
 import Reply from "./Reply.astro"
+
+const [top] = falls(data.places.filter((p) => !p.trade.startsWith("services-health")), 1)
+const sample = top && shopIndex([top.place]).find((s) => s.name === top.name)
 ---
 <details name="heard" id="claim">
   <summary>“○○ 가게도 저희가 1위로 만들었어요”</summary>
@@ -11,6 +14,7 @@ import Reply from "./Reply.astro"
     <input id="claim-name" name="shop" type="search" required minlength="2" maxlength="40" autocomplete="off" enterkeyhint="search" />
     <button data-ui="go" type="submit">4주 기록과 대조하기</button>
   </form>
+  {sample && <p id="claim-sample">예를 들어 ‘{josa(sample.name, "’은", "’는")} {top.place.regionName} {top.place.tradeName} 답 {sample.asked}번 가운데 {sample.hits.length}번 가장 먼저 나왔어요. <a data-ui="src" href={genrankPage(top.place)}>출처: GenRank.com {top.place.regionName} {top.place.tradeName}</a></p>}
   <div id="claim-result" role="status"></div>
   <div id="claim-reply" hidden><Reply line={claimReply(undefined)} /></div>
   <p data-ui="why soft">AI 6곳이 {data.places.length.toLocaleString("ko-KR")}개 동네·업종에서 4주 동안({dateKo(data.week!)} 주까지) 가장 먼저 말한 가게에서 찾아요. 적은 이름은 이 기기 밖으로 나가지 않아요. 출처: <a href="https://www.genrank.com/ko-kr/r">GenRank.com</a></p>
@@ -68,6 +72,7 @@ import Reply from "./Reply.astro"
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault()
+    document.querySelector("#claim-sample")?.remove()
     const query = String(new FormData(form).get("shop")).trim()
     result.textContent = "기록을 찾는 중이에요."
     const slow = setTimeout(() => { result.textContent = "기록을 받는 데 오래 걸려요. 아래 문장을 먼저 읽으셔도 돼요."; setReply(claimReply(undefined)) }, 3000)

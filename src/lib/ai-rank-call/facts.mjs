@@ -120,3 +120,31 @@ export function claimReply(shop) {
   if (n * 2 >= shop.asked) return `그 가게, 지난 4주 답 ${shop.asked}번 가운데 ${n}번 먼저 나왔네요. 광고 덕분이라는 근거도 보내 주세요.`
   return `그 가게, 지난 4주 답 ${shop.asked}번 가운데 ${n}번만 먼저 나왔던데요. 나머지는요?`
 }
+
+/** 1위의 다음 주. fresh = 앞 주에는 1위가 아니다가 새로 가장 먼저 나온 경우, seated = 앞 주에도 1위였던 경우. 세 주 모두 가게를 말한 AI만 센다. */
+export function nextWeek(places) {
+  const next = { fresh: 0, freshKept: 0, seated: 0, seatedKept: 0 }
+  for (const { board } of places) for (const row of board) for (let w = 1; w < row.length - 1; w += 1) {
+    const [before, now, after] = row.slice(w - 1, w + 2)
+    if (!before || !now || !after) continue
+    const kind = before === now ? "seated" : "fresh"
+    next[kind] += 1
+    if (now === after) next[`${kind}Kept`] += 1
+  }
+  return next
+}
+
+/** 여러 AI가 같이 가장 먼저 말했다가 이번 주에 크게 줄어든 가게. 업종이 겹치지 않게 고른다. */
+export function falls(places, limit = 3) {
+  const all = places.flatMap((place) => place.weeks.slice(0, -1).map((week, w) => {
+    const [name, then] = mode(place.board.map((row) => row[w]))
+    const now = place.board.filter((row) => row.at(-1) === name).length
+    const answered = place.board.filter((row) => row.at(-1)).length
+    return { place, week, name, then, now, answered }
+  }))
+  const picked = []
+  for (const f of all.filter((f) => f.answered >= 5 && f.then >= 3).sort((a, b) => b.then - b.now - (a.then - a.now) || b.then - a.then || b.week.localeCompare(a.week))) {
+    if (picked.length < limit && !picked.some((p) => p.place.trade === f.place.trade)) picked.push(f)
+  }
+  return picked
+}

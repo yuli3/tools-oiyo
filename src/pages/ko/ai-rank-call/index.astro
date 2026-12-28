@@ -5,11 +5,15 @@ import Help from "../../../components/ai-rank-call/Help.astro"
 import Pick from "../../../components/ai-rank-call/Pick.astro"
 import Reply from "../../../components/ai-rank-call/Reply.astro"
 import { data } from "../../../data/ai-rank-call"
-import { dateKo, GENRANK, SAYINGS, slugOf, SOURCES } from "../../../lib/ai-rank-call/content"
-import { monthFacts } from "../../../lib/ai-rank-call/facts.mjs"
+import { dateKo, GENRANK, genrankPage, SAYINGS, slugOf, SOURCES } from "../../../lib/ai-rank-call/content"
+import { falls, monthFacts, nextWeek } from "../../../lib/ai-rank-call/facts.mjs"
 
 const s = data.summary
 const month = monthFacts(data.places)
+const next = nextWeek(data.places)
+const kept = next.fresh ? Math.round((next.freshKept / next.fresh) * 100) : 0
+const seatedKept = next.seated ? Math.round((next.seatedKept / next.seated) * 100) : 0
+const stories = falls(data.places.filter((p) => !p.trade.startsWith("services-health")))
 const n = (value: number) => value.toLocaleString("ko-KR")
 const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
 ---
@@ -25,6 +29,7 @@ const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
           <summary>“{x.heard}”</summary>
           <Reply line={x.reply} />
           <p data-ui="why">{x.why} <a data-ui="src" href={SOURCES[x.source].url}>{SOURCES[x.source].label}</a></p>
+          {x.id === "first" && next.fresh > 0 && <p>새로 1위가 된 가게 100곳 가운데 <strong data-ui="mark">{100 - kept}곳</strong>은 바로 다음 주에 자리를 내줬어요. <a href="#next">어떻게 셌는지 보기</a></p>}
           {x.id === "first" && data.week && <p><a data-ui="go" href="#pick">우리 동네 AI 답 보기</a></p>}
         </details>
       </li>
@@ -32,11 +37,33 @@ const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
     ))}
   </ul>
 
-  <h2 id="pick">AI 1위는 정말 정해져 있을까요?</h2>
+  {data.week && next.fresh > 0 && (
+    <>
+      <h2 id="next">1위가 됐다 쳐요. 다음 주에는요?</h2>
+      <p>새로 1위가 된 가게를 100곳이라고 하면, 다음 주에도 1위인 곳은 <strong data-ui="mark">{kept}곳</strong>이에요.</p>
+      <div data-ui="hundred" role="img" aria-label={`가게 100곳 가운데 ${kept}곳만 노란색으로 남아 있는 그림`}>{Array.from({ length: 100 }, (_, i) => <i data-ui={i < kept ? "stay" : undefined}></i>)}</div>
+      <p data-ui="src">노란 칸이 다음 주에도 1위인 곳. 전에도 1위이던 가게는 100곳 가운데 {seatedKept}곳이 남았어요. 새로 1위가 된 {n(next.fresh)}번을 {dateKo(data.week)} 주까지 4주 기록에서 셌고, 출처는 GenRank.com {trades.map(([t, name], i) => <>{i > 0 && ", "}<a href={`${GENRANK}/c/${t}`}>{name}</a></>)}예요.</p>
+      <Reply line="다음 주에도 1위면 그때 다시 얘기해요. 오늘은 결제 안 해요." />
+      {stories.length > 0 && (
+        <ul data-ui="falls">
+          {stories.map((f) => (
+            <li>
+              <strong>{f.place.regionName} {f.place.tradeName} ‘{f.name}’</strong>
+              <span>{dateKo(f.week)} 주에는 AI {f.then}곳이 가장 먼저 말했고, {dateKo(data.week!)} 주에는 {f.now ? `${f.now}곳이에요` : "한 곳도 없어요"}.</span>
+              <span data-ui="links"><a href={`/ko/ai-rank-call/${slugOf(f.place)}/`}>AI별로 보기</a><a href={genrankPage(f.place)}>출처: GenRank.com {f.place.regionName} {f.place.tradeName}</a></span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p data-ui="src">가게가 잘못해서가 아니에요. AI의 답이 주마다 바뀌는 거예요. 이 가게들은 광고 전화와 관계없어요.</p>
+    </>
+  )}
+
+  <h2 id="pick">우리 동네 1위는 AI마다 같을까요?</h2>
   {s && data.week ? (
     <>
       <p>동네와 업종마다 AI 6곳에 똑같이 묻고 4주 동안 {n(month.checks)}번 견줬어요. 모든 AI가 같은 가게부터 말한 건 <strong data-ui="mark">{month.same > 0 && month.same < 10 ? "딱 " : ""}{n(month.same)}번</strong>이에요. 이번 주에는 {n(s.places)}가지 가운데 {n(s.allSame)}가지였어요.</p>
-      <p>한 AI만 따로 봐도 그래요. 4주 내내 같은 가게부터 말한 경우는 100번 가운데 <strong data-ui="mark">{Math.round((month.stayed / month.rows) * 100)}번</strong>꼴이에요. 이번 달 1위를 사도 다음 달까지 간다는 보장이 없어요.</p>
+      <p>한 AI가 4주 내내 같은 가게부터 말한 경우도 100번 가운데 {Math.round((month.stayed / month.rows) * 100)}번꼴이에요.</p>
       <p data-ui="src">{dateKo(data.week)} 주 측정. <a href={`${GENRANK}/r`}>출처: GenRank.com 지역 지수</a>를 우리가 세었어요. <span data-ui="late" data-week={data.week} hidden>새 자료를 아직 못 받아서 이 주의 답을 보여 드려요.</span></p>
       <Pick />
       <p data-ui="links">{trades.map(([t, name]) => { const p = data.places.find((x) => x.trade === t)!; return <a href={`/ko/ai-rank-call/${slugOf(p)}/`}>{p.regionName} {name}</a> })}</p>
