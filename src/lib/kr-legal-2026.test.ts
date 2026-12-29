@@ -60,6 +60,18 @@ test("2026 법인세율 10/20/22/25%", () => {
   assert.equal(corporateTax2026(100_000_000, true), 20_000_000);
 });
 
+test("소규모 부동산임대 법인: 법인세법 제55조 제1항 제2호 표의 구간 경계", () => {
+  const EOK = 100_000_000;
+  assert.equal(corporateTax2026(200 * EOK, true), 40 * EOK);
+  assert.equal(corporateTax2026(300 * EOK, true), 62 * EOK); // 40억 + 100억 × 22%
+  assert.equal(corporateTax2026(3000 * EOK, true), 656 * EOK);
+  assert.equal(corporateTax2026(3100 * EOK, true), 681 * EOK); // 656억 + 100억 × 25%
+  // 이익이 1원 늘었다고 세금이 줄면 안 돼요.
+  for (const edge of [2 * EOK, 200 * EOK, 3000 * EOK]) {
+    assert.ok(corporateTax2026(edge + 1, true) >= corporateTax2026(edge, true));
+  }
+});
+
 test("개인사업자 1억: 기본세율 35% 구간", () => {
   const r = soleProprietorTax(100_000_000);
   assert.equal(r.base, 98_500_000);
