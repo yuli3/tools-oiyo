@@ -4,6 +4,7 @@ import { YEAR_END_AS_OF } from '../../lib/kr-year-end-2026';
 import { sweep, tornado } from '../../lib/scenario';
 import { YEAR_END_KEYS, YEAR_END_LANGUAGES, YEAR_END_UI, type YearEndKey } from '../../data/year-end-preview-ui';
 import { VIZ_TEXT, VizLangProvider, money, type VizLang } from './viz/i18n';
+import MoneyField from './viz/MoneyField';
 import SweepChart from './viz/SweepChart';
 import { useScenario } from './viz/useScenario';
 import YearEndSettlementCalculator from './YearEndSettlementCalculator';
@@ -29,7 +30,7 @@ export default function KrYearEndScenario({ locale = 'ko' }: { locale?: VizLang 
   const questionRef = useRef<HTMLHeadingElement>(null);
   const t = YEAR_END_UI[lang];
   const v = VIZ_TEXT[lang];
-  const format = (n: number) => money(n, lang, 'KRW');
+  const format = (n: number) => lang === 'ko' ? `${Math.round(n).toLocaleString('ko-KR')}원` : money(n, lang, 'KRW');
   const currentKey = YEAR_END_KEYS[step];
   const fieldValid = (key: YearEndKey) => Number.isFinite(input[key]) && input[key] >= (key === 'persons' ? 1 : 0)
     && (!['persons', 'children'].includes(key) || Number.isInteger(input[key]));
@@ -67,11 +68,14 @@ export default function KrYearEndScenario({ locale = 'ko' }: { locale?: VizLang 
   const field = (key: YearEndKey) => {
     const count = key === 'persons' || key === 'children';
     return <div key={key} className="space-y-3">
+      {count ? <>
       <label className="block font-semibold" htmlFor={`ye-preview-${key}`}>{t.fields[key]}</label>
       <input id={`ye-preview-${key}`} type="number" inputMode="numeric" min={key === 'persons' ? 1 : 0} step={count ? 1 : 'any'}
         value={Number.isFinite(input[key]) ? input[key] : ''} onChange={(e) => update(key, e.target.value === '' ? NaN : Number(e.target.value))}
         aria-describedby={`ye-preview-${key}-hint`} aria-invalid={!fieldValid(key) || (key === 'children' && input.children >= input.persons)}
         className="min-h-14 w-full min-w-0 rounded-md border border-border bg-background px-4 text-xl font-semibold tabular-nums focus:outline-2 focus:outline-offset-2 focus:outline-primary" />
+      </> : <MoneyField id={`ye-preview-${key}`} label={t.fields[key]} value={input[key]} onChange={(value) => update(key, value)}
+        strict lang={lang} describedBy={`ye-preview-${key}-hint`} invalid={!fieldValid(key)} quick={[100_000, 1_000_000, 10_000_000]} />}
       <p id={`ye-preview-${key}-hint`} className="text-sm leading-relaxed text-muted-foreground">{t.hints[key]}</p>
       {tags[key] && <p className="text-sm font-medium text-primary">{tags[key] === 'example' ? v.tagExample : v.tagGuess}</p>}
     </div>;
@@ -117,7 +121,7 @@ export default function KrYearEndScenario({ locale = 'ko' }: { locale?: VizLang 
             {!expert && <button type="button" disabled={!valid} onClick={showResult} className={SECONDARY}>{v.seeResult}</button>}
           </div>
         </div>
-        <div ref={resultRef} tabIndex={-1} data-year-end-result className="min-w-0 space-y-5 border-t border-border pt-5 focus:outline-2 focus:outline-offset-4 focus:outline-primary md:border-t-0 md:border-l md:pl-6 md:pt-0">
+        <div ref={resultRef} tabIndex={-1} data-year-end-result className="scroll-mt-24 min-w-0 space-y-5 border-t border-border pt-5 focus:outline-2 focus:outline-offset-4 focus:outline-primary md:border-t-0 md:border-l md:pl-6 md:pt-0">
           {!result ? <div role="alert" className="space-y-2 text-sm leading-relaxed"><p>{t.invalid}</p><button type="button" onClick={moveToInput} className={SECONDARY}>{t.edit}</button></div> : <>
             <div aria-live="polite" aria-atomic="true" className="space-y-3 bg-muted px-4 py-6">
               <p className="text-sm font-medium">{t.estimate}</p>
@@ -125,7 +129,7 @@ export default function KrYearEndScenario({ locale = 'ko' }: { locale?: VizLang 
               <p className="font-semibold">{refund === 0 ? t.zero : refund > 0 ? t.refund : t.due}</p>
             </div>
             {(hasExample || hasGuess) && <p className="text-sm leading-relaxed text-muted-foreground">{hasExample && t.example} {hasGuess && v.hasGuess}</p>}
-            <p className="text-sm leading-relaxed">{driver ? `${t.driver} ${t.fields[driver.key as YearEndKey]}` : t.none}</p>
+            <p className="text-sm leading-relaxed">{driver ? `${t.driver} ${t.names[driver.key as YearEndKey]}` : t.none}</p>
             <p className="text-sm text-muted-foreground">{t.asOf} {YEAR_END_AS_OF}</p>
             <details className="border-t border-border pt-2">
               <summary className="min-h-11 cursor-pointer py-3 font-semibold">{t.basis}</summary>
