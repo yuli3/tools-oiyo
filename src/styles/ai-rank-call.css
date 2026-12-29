@@ -17,13 +17,36 @@ p { margin: 0 0 12px; }
 [data-ui~="src"] { font-size: 15px; color: var(--soft); }
 [data-ui~="mark"] { background: linear-gradient(transparent 52%, var(--mark) 52% 94%, transparent 94%); }
 
-[data-ui~="heard"] { list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
-[data-ui~="heard"] > li { border-bottom: 1px solid var(--rule); }
-[data-ui~="heard"] summary { list-style: none; cursor: pointer; min-height: 60px; padding: 15px 34px 15px 0; font-size: 20px; line-height: 1.45; font-weight: 600; position: relative; }
-[data-ui~="heard"] summary::-webkit-details-marker { display: none; }
-[data-ui~="heard"] summary::after { content: ""; position: absolute; right: 6px; top: 26px; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
-[data-ui~="heard"] details[open] summary { color: var(--soft); font-weight: 400; }
-[data-ui~="heard"] details[open] summary::after { transform: rotate(-135deg); top: 31px; }
+[data-ui~="try"] { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 18px 0 0; }
+[data-ui~="try"] button { font: inherit; font-weight: 700; font-size: 18px; min-height: 56px; padding: 10px 18px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+[data-ui~="try"] p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--soft); }
+
+/* 통화 한 통. 줄 사이를 비우지 않고 이어서, 쉬지 않고 말하는 느낌을 낸다. */
+[data-ui~="call"] { list-style: none; margin: 22px 0 16px; padding: 0; }
+[data-ui~="call"] > li { scroll-margin-top: 90px; }
+[data-ui~="said"] { margin: 0; padding: 5px 0; font-size: clamp(23px, 6.2vw, 30px); line-height: 1.5; letter-spacing: -.03em; color: var(--soft); transition: color .2s, opacity .2s; }
+[data-ui~="said"] a { display: inline; padding: 7px 0; color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--pen); text-underline-offset: 6px; }
+[data-ui~="cut"] { display: none; }
+[data-ui~="call"]:not([data-live]) > li:target [data-ui~="cut"], [data-ui~="call"] > [data-open] [data-ui~="cut"] { display: block; padding: 8px 0 18px; }
+[data-open] [data-ui~="tail"] { text-decoration: line-through 3px var(--pen); }
+[data-unsaid] [data-ui~="said"] { opacity: .8; }
+[data-unsaid] [data-ui~="said"] a { text-decoration-color: var(--rule); }
+[data-ringing] > li:not([data-now]) [data-ui~="said"] { opacity: .55; }
+[data-now] [data-ui~="said"] { color: var(--ink); }
+[data-now] [data-ui~="said"] a { background: linear-gradient(transparent 20%, var(--mark) 20% 84%, transparent 84%); }
+[data-ui~="stumble"] { margin: 0 0 10px; font-size: 19px; color: var(--soft); }
+[data-ui~="line"] { position: fixed; inset: auto 0 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px max(20px, calc((100vw - 680px) / 2)) calc(12px + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
+[data-ui~="line"][hidden] { display: none; }
+[data-ui~="line"] p { margin: 0; font-size: 16px; line-height: 1.4; }
+[data-ui~="line"] button { flex: none; font: inherit; font-weight: 700; min-height: 48px; padding: 10px 14px; border: 2px solid #fff; background: none; color: #fff; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { [data-ui~="said"] { transition: none; } }
+/* 넓은 화면: 왼쪽은 상대의 말, 오른쪽은 바로 그 줄 옆에 놓이는 내 말. */
+@media (min-width: 1080px) {
+  [data-ui~="call"] { width: 1000px; margin-left: calc((680px - 1000px) / 2); }
+  [data-ui~="call"] > li { display: grid; grid-template-columns: 500px 1fr; column-gap: 48px; }
+  [data-ui~="call"] [data-ui~="reply"] { margin: 0; }
+}
+
 [data-ui~="reply"] { background: var(--mark); margin: 0 -20px; padding: 20px; }
 [data-ui~="reply"] blockquote { margin: 0; font-size: clamp(25px, 7vw, 34px); line-height: 1.36; letter-spacing: -.025em; font-weight: 800; }
 [data-ui~="acts"] { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
