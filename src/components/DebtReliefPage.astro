@@ -1,5 +1,6 @@
 ---
 import ToolShell from './ToolShell.astro';
+import LineShare from './LineShare.astro';
 // Shared shell for the W5 country debt relief tools (2026-10-27).
 import Layout from './Layout.astro';
 import UtilityArticle, { type UtilityContent } from './UtilityArticle.astro';
@@ -17,6 +18,7 @@ const schema = utilityJsonLd({ name: t.title, description: t.description, url, l
   <ToolShell title={t.title} description={t.description}>
     <p slot="meta" class="text-sm font-semibold">{t.jurisdiction}</p>
     <slot />
+    <LineShare title={t.title} url={url} lang={t.languageTag} />
     <UtilityArticle c={c} />
     <section class="space-y-2 border-t border-border pt-6">
       <h2 class="text-lg font-bold">{sourcesTitle}</h2>

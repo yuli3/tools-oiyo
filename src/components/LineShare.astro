@@ -1,0 +1,22 @@
+---
+// 일본어·대만 도구 쪽의 「LINE으로 보내기」(2026-12-29). LINE 앱의 공유 화면을 여는 공식 주소만 쓴다.
+// https://developers.line.biz/en/docs/line-login/using-line-url-scheme/ — PC판 LINE은 이 주소를 못 열어 터치 기기에서만 보인다.
+// 보내는 것은 쪽 제목과 주소뿐이다. 입력값과 계산 결과는 넣지 않는다.
+interface Props { title: string; url: string; lang: string }
+const { title, url, lang } = Astro.props;
+const label = lang.startsWith('ja') ? 'LINEで送る' : lang === 'zh-Hant-TW' ? '用 LINE 傳送' : undefined;
+const note = lang.startsWith('ja') ? 'ページのリンクだけを送ります。入力内容は含まれません。' : '只會傳送本頁連結，不包含你輸入的內容。';
+const text = `${title}\n${url}?utm_source=line&utm_medium=share`;
+---
+{label && (
+  <p data-line-share data-telemetry-ignore class="mt-6 hidden flex-wrap items-center gap-x-3 gap-y-1 pointer-coarse:flex">
+    <a href={`https://line.me/R/share?text=${encodeURIComponent(text)}`} rel="noopener" class="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{label}</a>
+    <span class="text-xs text-muted-foreground">{note}</span>
+  </p>
+)}
+<script>
+  document.querySelector('[data-line-share] a')?.addEventListener('click', () => {
+    const g = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    g?.('event', 'share', { method: 'line', content_type: 'tool', item_id: location.pathname.split('/')[2] ?? '' });
+  });
+</script>

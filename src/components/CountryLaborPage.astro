@@ -1,5 +1,6 @@
 ---
 import ToolShell from './ToolShell.astro';
+import LineShare from './LineShare.astro';
 import Layout from './Layout.astro';
 import LaborSourceGuide from './LaborSourceGuide.astro';
 import CountryLaborCalculator from './tools/CountryLaborCalculator';
@@ -14,6 +15,7 @@ const schema={'@context':'https://schema.org','@type':'WebApplication',name:t.ti
     <p slot="meta" class="text-sm font-medium">{t.jurisdiction}</p>
     <p class="text-sm leading-relaxed">{t.intro}</p>
     <CountryLaborCalculator client:load tool={tool}/>
+    <LineShare title={t.title} url={url} lang={t.languageTag} />
     {tool==='jp'&&<LaborSourceGuide guide="jp"/>}
     <section class="space-y-3 border-t border-border pt-4">
       <h2 class="text-lg font-semibold">{t.sources}</h2>
