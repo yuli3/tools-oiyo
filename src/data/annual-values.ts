@@ -28,17 +28,17 @@ export type AnnualValue = {
   until?: string;
 };
 
-export const ANNUAL_VALUES_AS_OF = "2026-12-14";
+export const ANNUAL_VALUES_AS_OF = "2026-12-29";
 
 export const ANNUAL_VALUES: AnnualValue[] = [
   { id: "holidays", label: "공휴일 표(기한 계산)", file: "src/lib/kr-business-day.ts", cycle: "jan", year: 2027, next: { year: 2028, status: "unknown", note: "2027까지 있음. 2028 월력요항은 2027년 6월쯤 발표" }, expectMonth: 6 },
   { id: "min-wage", label: "최저임금", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "10,700원(kr-rates-2027.mjs). 최저임금 비교는 kr-min-wage.ts가 1월 1일에 날짜로 전환. 실업급여 하한·산재 최저보상은 고시 확인 전이라 2026 값" }, expectMonth: 8 },
-  { id: "pension-rate", label: "국민연금 보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "9.5% → 10%(국민연금공단 안내, kr-rates-2027.mjs insuranceEvidence)" } },
+  { id: "pension-rate", label: "국민연금 보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "9.5% → 10%. 국민연금법 법률 제20903호 부칙 제4조(2026-12-27 원문 확인)" } },
   { id: "pension-bounds", label: "국민연금 기준소득월액 상·하한", file: "src/lib/kr-rates-2026.mjs", cycle: "jul", year: 2026, next: { year: 2027, status: "unknown", note: "2027-07 구간은 2027년 초 고시" }, expectMonth: 2 },
-  { id: "health-rate", label: "건강보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "7.19%(2026-09-08 건정심), 시행령 개정 확인 전" }, expectMonth: 12 },
-  { id: "ltc-rate", label: "장기요양보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "소득 대비 0.9994%(2026-10-30 발표)" }, expectMonth: 12 },
+  { id: "health-rate", label: "건강보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "7.19% 동결. 시행령 제44조① 1만분의 719(2026-12-29 원문 확인, 12월 개정 없음)" }, expectMonth: 12 },
+  { id: "ltc-rate", label: "장기요양보험료율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "enacted", note: "소득 대비 0.9994%. 시행령 제4조 100만분의 9,994(대통령령 제37003호, 2026-12-29 공포)" }, expectMonth: 12 },
   { id: "health-caps", label: "건강보험료 월 상·하한", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "복지부 고시(보통 12월)" }, expectMonth: 12 },
-  { id: "employment-rate", label: "고용보험 실업급여 요율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "1.8% → 2.0%(2026-09-01 고용보험위원회 확정, 2027년 시행 예정). 시행령 개정 확인 전" }, expectMonth: 12 },
+  { id: "employment-rate", label: "고용보험 실업급여 요율", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "announced", note: "1.8% → 2.0%(2026-09-01 고용보험위원회 확정, 2027년 시행 예정). 2026-12-29 기준 시행령 제12조는 1천분의 18 그대로, 개정령 공포 안 됨" }, expectMonth: 12 },
   { id: "unemployment-daily", label: "실업급여 1일 상·하한", file: "src/lib/kr-rates-2026.mjs", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "2026-09-01 개편 방안: 주 6일분 지급, 상한을 하한의 103%로 연동. 법·시행령 개정 전이고 시행일 미정. 1일 금액은 기사에 없음" } },
   { id: "parental-leave", label: "육아휴직·출산전후휴가 급여 한도", file: "src/lib/kr-welfare-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "고용노동부 고시" }, expectMonth: 12 },
   { id: "injury-wage-cap", label: "산재 최고·최저 보상기준 금액", file: "src/lib/kr-injury-disability-2026.ts", cycle: "jan", year: 2026, next: { year: 2027, status: "unknown", note: "2026: 268,299 / 82,560원. 최저는 최저임금 × 8시간이라 2027은 85,600원 예상, 최고는 고시" }, expectMonth: 12 },
