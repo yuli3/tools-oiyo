@@ -39,11 +39,19 @@ for (const locale of ['ko', 'en', 'ja', 'zh', 'fr', 'es']) {
     assert.ok(html.includes(`lang="${locale}"`));
     assert.ok(html.includes(YEAR_END_UI[locale].fields.salary));
     assert.match(html, /aria-describedby="ye-preview-salary-hint"/);
-    assert.equal((html.match(/type="number"/g) ?? []).length, 1);
+    assert.equal((html.match(/inputmode="decimal"/gi) ?? []).length, 1);
+    assert.equal((html.match(/type="number"/g) ?? []).length, 0);
+    const moneyInputs = (html.match(/<input\b[^>]*>/g) ?? []).filter((input) => /\binputmode="decimal"/i.test(input));
+    assert.equal(moneyInputs.length, 1);
+    assert.match(moneyInputs[0], /\bid="ye-preview-salary"/);
+    assert.match(moneyInputs[0], /\btype="text"/);
+    assert.match(moneyInputs[0], /\bvalue="50,000,000"/);
     assert.equal((html.match(/<figure/g) ?? []).length, 1);
     assert.ok(html.includes(`data-refund="${expected}"`));
     const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    assert.ok(html.includes(escape(money(Math.abs(expected), locale, 'KRW'))));
+    // WHY #26: Korean results now spell out 원 instead of the currency symbol; the calculated refund must stay the same.
+    const expectedDisplay = locale === 'ko' ? `${Math.round(Math.abs(expected)).toLocaleString('ko-KR')}원` : money(Math.abs(expected), locale, 'KRW');
+    assert.ok(html.includes(escape(expectedDisplay)));
     assert.ok(html.includes('aria-live="polite"'));
     assert.ok(html.includes('https://www.hometax.go.kr/'));
     assert.ok(html.includes('https://www.nts.go.kr/'));
