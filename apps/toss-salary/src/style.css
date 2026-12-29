@@ -103,5 +103,7 @@ body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "App
 .sec-cartax .bars .v { text-align: right; font-variant-numeric: tabular-nums; }
 .sec-cartax .bars .on { color: #191f28; font-weight: 700; }
 .sec-cartax .bars .on .fill { background: #3182f6; }
+.sec-cartax .bars .over { color: #6b7684; font-weight: 400; }
+.sec-cartax .bars .over .fill { background: #e5e8eb; }
 .sec-cartax .fields { gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .sec-cartax .bars .fill { transition: none; } }

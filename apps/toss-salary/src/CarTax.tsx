@@ -48,6 +48,7 @@ export default function CarTax() {
   const { base, options } = prepayPlan({ fuel: s.fuel, cc: s.cc, taxYear, regYear: ok ? year : taxYear - 1, regHalf: s.regHalf });
   const month = picked ?? nextPrepayMonth(today, options);
   const pick = options.find((o) => o.month === month) ?? options[0];
+  const over = pick.closes < today;
   const max = Math.max(1, ...options.map((o) => o.saving));
 
   return (
@@ -58,18 +59,18 @@ export default function CarTax() {
       </header>
       <section className="hero" aria-live="polite">
         <p className="hero-title">{taxYear}년 {pick.month}월에 한 번에 내면</p>
-        <p className="hero-amount">{ok ? `${won(pick.saving)} 덜 내요` : "차 정보를 확인해 주세요"}</p>
-        <p className="hero-sub">{ok ? `1년 세금 ${won(base.total)} → ${won(pick.total)}` : `${taxYear - 1}년까지 등록한 차를 계산해요. ${taxYear}년에 산 차는 날짜로 나눠 내요.`}</p>
+        <p className="hero-amount">{ok ? over ? "신청 기간이 지났어요" : `${won(pick.saving)} 덜 내요` : "차 정보를 확인해 주세요"}</p>
+        <p className="hero-sub">{ok ? over ? `${day(pick.closes)}에 끝났어요. 다른 달을 눌러 보세요.` : `1년 세금 ${won(base.total)} → ${won(pick.total)}` : `${taxYear - 1}년까지 등록한 차를 계산해요. ${taxYear}년에 산 차는 날짜로 나눠 내요.`}</p>
       </section>
       {ok ? (
         <figure className="viz">
           <figcaption>막대를 누르면 달이 바뀌어요. <b>빨리 낼수록 더 깎여요.</b></figcaption>
           <div className="bars">
             {options.map((o) => (
-              <button key={o.month} type="button" className={o.month === pick.month ? "on" : undefined} aria-pressed={o.month === pick.month} onClick={() => setPicked(o.month)}>
+              <button key={o.month} type="button" className={[o.month === pick.month ? "on" : "", o.closes < today ? "over" : ""].join(" ").trim() || undefined} aria-pressed={o.month === pick.month} onClick={() => setPicked(o.month)}>
                 <span className="m">{o.month}월</span>
                 <span className="track"><span className="fill" style={{ width: `${(o.saving / max) * 100}%` }} /></span>
-                <span className="v">{won(o.saving)}</span>
+                <span className="v">{o.closes < today ? "지났어요" : won(o.saving)}</span>
               </button>
             ))}
           </div>
@@ -99,7 +100,7 @@ export default function CarTax() {
       ) : null}
       <footer className="foot">
         <p>자가용 승용차 기준 추정치예요. 영업용·승합·화물차와 경차·장애인 감면은 넣지 않았어요. 신청은 위택스(서울은 이택스)나 시·군·구청에서 하고, 정확한 금액은 고지서로 확인하세요.</p>
-        <p>근거: 지방세법 제127조·제128조·제151조, 시행령 제125조 · {AUTO_TAX_AS_OF} 확인</p>
+        <p>근거: 지방세법 제127조·제128조·제151조, 시행령 제122조·제125조, 지방세기본법 제24조 · {AUTO_TAX_AS_OF} 확인</p>
       </footer>
     </main>
   );
