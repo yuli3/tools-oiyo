@@ -26,7 +26,7 @@
 | `SweepChart` | `title, caption?, points, current, marks?, formatX, formatY, onPick?, xLabel, yLabel` |
 | `TornadoChart` | `bars, mode, format, delta?, limit?` |
 | `BridgeChart` | `title, caption?, steps, format` |
-| `CompareBars` | `title, caption?, items[{label,value,current?}], format` |
+| `CompareBars` | `title, caption?, items[{label,value,current?}], format, currentNote?`(기본 "(지금)") |
 | `MoneyField` | `label, value, onChange, allowNegative?, hint?` ("6억 3천만" 입력 가능) |
 | `Term` | `k`(용어 키, `src/data/advisory-glossary.ts`), children. 누르면 아래에 한 줄 풀이 |
 | `useScenario(toolId, example, assumptions, keys)` (2026-11-16) | 입력값·예시/가정 표시·슬라이더 기준점. `edit(patch, keys, tag?)`, `slide(key, v)`, `keepAsGuess(keys)`, `hasExample`, `hasGuess` |

@@ -13,7 +13,7 @@ export const krFinanceTools = [
   { slug: 'vat-penalty-calculator', title: '부가세 가산세 계산기', description: '기한후신고·수정신고 감면과 세금계산서 가산세를 날짜로 계산해요.' },
   { slug: 'deemed-rent-vat-calculator', title: '간주임대료 계산기', description: '상가 보증금의 간주임대료와 부가세를 과세기간 일수로 계산해요.' },
   { slug: 'first-home-tax-calculator', title: '생애최초 취득세 감면 계산기', description: '12억 원 이하 생애최초 주택의 취득세 감면(최대 200만·300만 원)을 계산해요.' },
-  { slug: 'auto-tax-calculator', title: '자동차세 계산기', description: '배기량·차령 경감·지방교육세와 1월 연납 할인을 계산해요.' },
+  { slug: 'auto-tax-calculator', title: '자동차세 연납 계산기', description: '자동차세를 계산하고 1월·3월·6월·9월에 한 번에 내면 얼마를 덜 내는지 비교해요.' },
   { slug: 'car-buy-vs-rent-calculator', title: '차 사기 vs 장기렌트 비교 계산기', description: '감가·취득세·공채·자동차세·보험·이자와 렌트 대여료를 같은 기간으로 비교해 몇 년부터 사는 쪽이 유리한지 보여 줘요.' },
   { slug: 'life-roi', title: '인생 손익 계산기 6종', description: '이직·자격증·차·부업·전세와 월세·퇴사 후 1년을 세후 실제 돈으로 바꿔 몇 년 뒤 얼마 이득인지 보여 줘요.' },
   { slug: 'weekly-holiday-pay-calculator', title: '주휴수당 계산기', description: '시급·주 근무일·하루 시간으로 주휴수당과 주급·월 환산액을 계산해요.' },

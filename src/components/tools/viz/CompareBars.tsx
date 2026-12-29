@@ -9,7 +9,7 @@ interface Item {
 }
 
 /** 전후 비교: 두세 경우를 나란히 놓고 차이를 강조해요. */
-export default function CompareBars({ title, caption, items, format }: { title: string; caption?: string; items: Item[]; format: (n: number) => string }) {
+export default function CompareBars({ title, caption, items, format, currentNote }: { title: string; caption?: string; items: Item[]; format: (n: number) => string; /** "(지금)" 대신 붙일 말 */ currentNote?: string }) {
   const max = Math.max(1, ...items.map((i) => Math.abs(i.value)));
   const diff = items.length === 2 ? items[1].value - items[0].value : null;
   const t = useVizText();
@@ -21,7 +21,7 @@ export default function CompareBars({ title, caption, items, format }: { title: 
             <div className="flex items-baseline justify-between gap-2 text-xs">
               <span className={i.current ? "font-semibold text-foreground" : "text-muted-foreground"}>
                 {i.label}
-                {i.current && t.now}
+                {i.current && (currentNote ?? t.now)}
               </span>
               <span className="tabular-nums text-foreground">{format(i.value)}</span>
             </div>
