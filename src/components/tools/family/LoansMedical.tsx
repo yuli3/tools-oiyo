@@ -8,6 +8,7 @@ import ModeToggle from "../viz/ModeToggle";
 import { VizLangProvider, type VizText } from "../viz/i18n";
 import { track } from "../viz/track";
 import { useAdvisoryMode } from "../viz/useAdvisoryMode";
+import { worldYear } from "../../../lib/world-year";
 
 export type LoansMedicalTool = "us-rap" | "jp-jasso" | "de-bafoeg" | "us-aca" | "jp-kogaku" | "de-bg";
 export const LOANS_MEDICAL_TOOL_ID: Record<LoansMedicalTool, string> = {
@@ -28,7 +29,7 @@ export default function LoansMedical({ tool }: { tool: LoansMedicalTool }) {
   const [v, setV] = useState(init[tool]);
   const [k, setK] = useState(0);
   const [x, setX] = useState(tool === "de-bafoeg" ? 2026 : 0);
-  const [flag, setFlag] = useState(false);
+  const [flag, setFlag] = useState(tool === "us-aca" ? worldYear() === 2027 : false);
   const [band, setBand] = useState<KogakuBand>("u");
   const upd = <T,>(set: (a: T) => void) => (a: T) => { set(a); track("tool_calculate", { tool_id: id }, true); };
   const num = (label: string, val: number, set: (a: number) => void, suffix?: string, step = 1, int = false) => (

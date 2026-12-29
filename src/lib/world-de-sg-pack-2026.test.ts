@@ -27,7 +27,13 @@ test("de min wage, e-invoice", () => {
 test("sg cpf and notice", () => {
   const r = sgCpf({ monthlyWage: 5000, age: 30 });
   assert.equal(r.employer, 850); assert.equal(r.employee, 1000);
-  assert.equal(sgCpf({ monthlyWage: 10_000, age: 58 }).employee, 1440);
+  assert.equal(sgCpf({ monthlyWage: 10_000, age: 58, year: 2026 }).employee, 1440);
+  // 2027 senior rates (cpf.gov.sg): above 55 to 60 = 16.5% + 19%, above 60 to 65 = 13% + 13%, wage capped at $8,000.
+  const s58 = sgCpf({ monthlyWage: 10_000, age: 58, year: 2027 });
+  assert.equal(s58.employee, 1520); assert.equal(s58.employer, 1320); assert.equal(s58.year, 2027);
+  const s62 = sgCpf({ monthlyWage: 5_000, age: 62, year: 2027 });
+  assert.equal(s62.employee, 650); assert.equal(s62.employer, 650);
+  assert.equal(sgCpf({ monthlyWage: 5000, age: 30, year: 2027 }).employer, 850);
   assert.equal(sgCpf({ monthlyWage: 700, age: 30 }).computed, false);
   assert.equal(sgNotice({ startDate: "2020-01-01", noticeDate: "2026-11-02" }).lastDay, "2026-11-29");
   assert.equal(sgNotice({ startDate: "2026-09-01", noticeDate: "2026-11-02" }).lastDay, "2026-11-02");

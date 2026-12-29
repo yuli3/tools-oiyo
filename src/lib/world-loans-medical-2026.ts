@@ -11,6 +11,7 @@
 // - DE Belastungsgrenze (BMG, Stand 13.04.2026): 2 % der jährlichen Bruttoeinnahmen zum Lebensunterhalt, 1 % für
 //   schwerwiegend chronisch Kranke; Freibeträge für Angehörige nennt die Krankenkasse (hier Eingabe).
 
+import { pickWorldYear } from "./world-year.ts";
 export const LOANS_MEDICAL_AS_OF = "2026-12-25";
 export type Tone = "warn" | "info" | "good";
 export type AItem = { tone: Tone; text: string; cite: string };
@@ -70,7 +71,7 @@ export function deBafoegRepayment(x: { loanPart: number; endYear?: number }) {
 export const ACA_OOP = { 2026: [10_600, 21_200], 2027: [12_000, 24_000] } as const;
 const ACA_CITE = "HealthCare.gov, out-of-pocket maximum/limit";
 export function usAcaOutOfPocket(x: { year?: 2026 | 2027; family?: boolean; expectedCostShare?: number }) {
-  const year = x.year === 2027 ? 2027 : 2026;
+  const year = pickWorldYear(x.year); // plan year = calendar year unless chosen
   const cap = ACA_OOP[year][x.family ? 1 : 0];
   const share = z(x.expectedCostShare);
   const pay = Math.min(cap, share);

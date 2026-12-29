@@ -2,9 +2,14 @@
 // Salaire net en France (2026) : cotisations salariales simplifiées + impôt sur le revenu (barème LF 2026, quotient familial sans plafonnement).
 // Partagé par FranceSalaryCalculator (ancien écran) et FranceSalaryScenario (mode simple/expert).
 import {                                  } from "./scenario.mjs";
+import { pickWorldYear,                } from "./world-year.mjs";
 
-// PASS 2026 (arrêté du 22 décembre 2025)
-export const PASS = 48_060;
+// PASS 2026 (arrêté du 22 décembre 2025) et PASS 2027 (arrêté du 18 novembre 2026, JO du 28 novembre 2026: 48 900 €).
+// Les cotisations suivent l'année civile de la paie: 2027 à partir du 1er janvier 2027 sans redéploiement.
+export const PASS_BY_YEAR                            = { 2026: 48_060, 2027: 48_900 };
+export const passFor = (year          ) => PASS_BY_YEAR[pickWorldYear(year)];
+/** PASS 2026 (kept for older imports; prefer passFor(year)). */
+export const PASS = PASS_BY_YEAR[2026];
 
 /** CSG (6,8% déductible + 2,4% non déductible) + CRDS 0,5% = 9,7% */
 const CSG_CRDS_RATE = 0.097;
@@ -12,13 +17,14 @@ const CSG_CRDS_RATE = 0.097;
 const CSG_CRDS_NON_DEDUCTIBLE_RATE = 0.029;
 
 /** Assiette CSG/CRDS: 98,25% du brut jusqu'à 4×PASS, 100% au-delà */
-export function csgBase(annualGross        )         {
+export function csgBase(annualGross        , year         )         {
+    const PASS = passFor(year);
     const abattu = Math.min(annualGross, PASS * 4);
     return abattu * 0.9825 + Math.max(0, annualGross - PASS * 4);
 }
 
 /** Calcul cotisations salariales annuelles */
-export function calcCotisations(annualGross        )   
+export function calcCotisations(annualGross        , year         )   
                     
                                  
                          
@@ -26,7 +32,8 @@ export function calcCotisations(annualGross        )
                            
                   
   {
-    const assietteCsg = csgBase(annualGross);
+    const PASS = passFor(year);
+    const assietteCsg = csgBase(annualGross, year);
     const csgCrds = Math.round(assietteCsg * CSG_CRDS_RATE);
     const csgCrdsNonDeductible = Math.round(assietteCsg * CSG_CRDS_NON_DEDUCTIBLE_RATE);
 
@@ -87,10 +94,12 @@ export function calcIR(annualGross        , cotisationsTotal        , csgCrdsNon
                                
                 
                 
+                                                               
+                
  
 
 export function frSalary(i              ) {
-  const c = calcCotisations(i.gross);
+  const c = calcCotisations(i.gross, i.year);
   const netBeforeIR = Math.max(0, i.gross - c.total);
   const ir = calcIR(i.gross, c.total, c.csgCrdsNonDeductible, i.parts);
   const annualNet = Math.max(0, netBeforeIR - ir);
@@ -101,7 +110,7 @@ export const frAnnualNet = (i              ) => frSalary(i).annualNet;
 const eur = (n        ) => `${Math.round(n).toLocaleString("fr-FR")} €`;
 
 export const FR_SALARY_ASSUMPTIONS                             = [
-  { key: "gross", label: "Salaire brut annuel", plain: "Salaire brut", unit: "won", kind: "assumption", get: (i) => i.gross, set: (i, v) => ({ ...i, gross: Math.max(0, Math.round(v / 100) * 100) }), range: (a) => [Math.max(15_000, a * 0.5), Math.max(a * 2, 40_000)], marks: [{ at: PASS, label: "1 PASS" }] },
+  { key: "gross", label: "Salaire brut annuel", plain: "Salaire brut", unit: "won", kind: "assumption", get: (i) => i.gross, set: (i, v) => ({ ...i, gross: Math.max(0, Math.round(v / 100) * 100) }), range: (a) => [Math.max(15_000, a * 0.5), Math.max(a * 2, 40_000)], marks: [{ at: passFor(), label: "1 PASS" }] },
   { key: "parts", label: "Parts fiscales", plain: "Parts fiscales", unit: "count", kind: "fact", get: (i) => i.parts, set: (i, v) => ({ ...i, parts: Math.max(1, Math.round(v * 2) / 2) }), range: () => [1, 5] },
 ];
 

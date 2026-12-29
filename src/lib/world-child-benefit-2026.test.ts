@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { auFtbA, caChildBenefit, deKindergeld, frAllocationsFamiliales, usChildTaxCredit, esCapi, cnChildcareSubsidy, twChildAllowance, sgChildSupport } from "./world-child-benefit-2026.ts";
 
 test("US 2026: $2,200 per child, $50 per $1,000 over the threshold, refundable up to $1,700 and 15% over $2,500", () => {
-  const a = usChildTaxCredit({ children: 2, magi: 120_000, earnedIncome: 120_000, joint: true });
+  const a = usChildTaxCredit({ children: 2, magi: 120_000, earnedIncome: 120_000, joint: true, year: 2026 });
   assert.equal(a.credit, 4400);
   assert.equal(a.refundableMax, 3400);
-  const b = usChildTaxCredit({ children: 1, magi: 210_500, earnedIncome: 210_500, joint: false });
+  const b = usChildTaxCredit({ children: 1, magi: 210_500, earnedIncome: 210_500, joint: false, year: 2026 });
   assert.equal(b.reduction, 550); // 10,500 over → 11 steps
   assert.equal(b.credit, 1650);
-  const c = usChildTaxCredit({ children: 2, magi: 12_500, earnedIncome: 12_500, joint: false, taxBeforeCredits: 0 });
+  const c = usChildTaxCredit({ children: 2, magi: 12_500, earnedIncome: 12_500, joint: false, year: 2026, taxBeforeCredits: 0 });
   assert.equal(c.refundable, 1500); // 15% × 10,000
-  assert.equal(usChildTaxCredit({ children: 0, otherDependents: 1, magi: 50_000, earnedIncome: 50_000, joint: true }).refundableMax, 0);
+  assert.equal(usChildTaxCredit({ children: 0, otherDependents: 1, magi: 50_000, earnedIncome: 50_000, joint: true, year: 2026 }).refundableMax, 0);
 });
 
 test("Germany 2026: 259 € per child and month", () => {
@@ -58,4 +58,9 @@ test("Bundle D: ES CAPI, CN 育儿补贴, TW 育兒津貼, SG Child Support Pack
   assert.equal(sg.babyGift, 10000);
   assert.equal(sg.credits, 32000);
   assert.equal(sgChildSupport({ birth: "2020-06-01" }).credits, 2000 * (2036 - 2027 + 1));
+});
+test("US 2027: $2,300 per child, refundable up to $1,800 (Rev. Proc. 2026-35); default stays tax year 2026", () => {
+  const a = usChildTaxCredit({ children: 2, magi: 120_000, earnedIncome: 120_000, joint: true, year: 2027 });
+  assert.equal(a.credit, 4600); assert.equal(a.refundableMax, 3600); assert.equal(a.year, 2027);
+  assert.equal(usChildTaxCredit({ children: 1, magi: 50_000, earnedIncome: 50_000, joint: true }).year, 2026);
 });

@@ -6,11 +6,11 @@
 // - Deadlines: IRS Pub 509 (2026), 2026 Form 1040-ES; weekend/legal holiday rule (IRC 7503 as stated in Pub 509).
 // - SE tax: IRS Topic 554/560 and SE tax page (15.3% on 92.35%, SS wage base $184,500, Additional Medicare 0.9%).
 // - Brackets, standard deduction, QBI thresholds and the $400 minimum QBI deduction: IR-2025-103, Rev. Proc. 2025-32.
-// - Estimated tax safe harbor: 2026 Form 1040-ES. Interest 2026 Q1-Q4 7/6/7/7%: irs.gov quarterly interest rates.
+// - Estimated tax safe harbor: 2026 Form 1040-ES. Interest 2026 Q1-Q4 7/6/7/7%, 2027 Q1 8%: irs.gov quarterly interest rates.
 // - Penalties: IRS failure-to-file / failure-to-pay pages, Rev. Proc. 2025-32 §3.52 ($535 minimum for returns filed in 2027).
 // - 2027 (read 2026-12-03): IR-2026-133 and Rev. Proc. 2026-35 §3.01 (brackets), §3.15 (standard deduction $16,600 / $33,200),
 //   §3.28 (QBI threshold $208,300 / $416,600, minimum $415 from $1,030 of QBI); SSA contribution and benefit base $192,300.
-//   The 2027 minimum late-filing penalty (returns due in 2028) and 2027 interest rates were not read and are not used.
+//   2027 Q1 interest 8%: IR-2026-144 (2026-11-24), Rev. Rul. 2026-25. The 2027 minimum late-filing penalty (returns due in 2028) was not read and is not used.
 // - Appeals: Pub 556 (Tax Court 90/150 days), CDP FAQ (30 days), Topic 308 (refund claims 3 years / 2 years).
 // - Depreciation: Rev. Proc. 2025-32 §3.24 (Section 179 $2,560,000 / $4,090,000), Pub 946 (bonus 100% after 2025-01-19,
 //   MACRS Table A-1), 26 CFR 1.263(a)-1(f) (de minimis $2,500 / $5,000).
@@ -173,16 +173,18 @@ export function usEstimatedTax(x                ) {
   if (!needed) items.push({ tone: "good", text: owedAfterWh < 1_000 ? "You expect to owe less than $1,000 after withholding, so estimated payments are not required." : "Withholding already covers the safe harbor amount.", cite: "2026 Form 1040-ES" });
   else items.push({ tone: "info", text: `Safe harbor: pay the smaller of 90% of this year's tax (${usd(currentReq)}) and ${high ? "110%" : "100%"} of last year's tax${priorReq === Infinity ? " (not available without a full prior-year return)" : ` (${usd(priorReq)})`}. After withholding, about ${usd(toPay)} in four payments.`, cite: "2026 Form 1040-ES" });
   if (high) items.push({ tone: "info", text: `Last year's AGI was over ${usd(x.mfs ? 75_000 : 150_000)}, so the prior-year option is 110%.`, cite: "2026 Form 1040-ES" });
-  items.push({ tone: "info", text: "Short payments are charged at the underpayment interest rate (7% in 2026 Q1, 6% in Q2, 7% in Q3 and Q4) on Form 2210. Withholding counts as paid evenly through the year.", cite: "IRS quarterly interest rates, Form 2210" });
+  items.push({ tone: "info", text: "Short payments are charged at the underpayment interest rate (7% in 2026 Q1, 6% in Q2, 7% in Q3 and Q4; 8% in 2027 Q1) on Form 2210. Withholding counts as paid evenly through the year.", cite: "IRS quarterly interest rates, Form 2210" });
   return { required, toPay, needed, schedule, items };
 }
 
 // ── 4. Penalties and interest ─────────────────────────────────────────
-/** Underpayment rate for individuals by calendar quarter. 2027 is not published yet: the last known rate is reused. */
-export const US_INTEREST                         = { "2026-1": 0.07, "2026-2": 0.06, "2026-3": 0.07, "2026-4": 0.07 };
+/** Underpayment rate for individuals by calendar quarter. 2027 Q1: IR-2026-144 / Rev. Rul. 2026-25 (8%).
+ *  Quarters not yet published reuse the latest published rate. */
+export const US_INTEREST                         = { "2026-1": 0.07, "2026-2": 0.06, "2026-3": 0.07, "2026-4": 0.07, "2027-1": 0.08 };
+const LATEST_INTEREST_KEY = "2027-1";
 const rateOn = (isoDate        ) => {
   const y = Number(isoDate.slice(0, 4)), q = Math.floor((Number(isoDate.slice(5, 7)) - 1) / 3) + 1;
-  return US_INTEREST[`${y}-${q}`] ?? US_INTEREST["2026-4"];
+  return US_INTEREST[`${y}-${q}`] ?? US_INTEREST[LATEST_INTEREST_KEY];
 };
 export const MIN_LATE_FILING_PENALTY_2027 = 535;
 
@@ -217,7 +219,7 @@ export function usPenalty(x              ) {
   const r = { failureToFile: Math.round(ftf), failureToPay: Math.round(ftp), interest: Math.round(interest) };
   if (fileMonths) items.push({ tone: "warn", text: `Failure-to-file: 5% per month or part of a month, up to 25%, reduced by the failure-to-pay penalty for the same months${filed && days(fileDue, filed) > 60 ? `; at least ${usd(MIN_LATE_FILING_PENALTY_2027)} (or 100% of the tax, if less) when over 60 days late` : ""}: ${usd(r.failureToFile)}.`, cite: "IRS failure-to-file penalty, Rev. Proc. 2025-32 §3.52" });
   if (payMonths) items.push({ tone: "warn", text: `Failure-to-pay: ${x.installment ? "0.25% (approved payment plan)" : "0.5%"} per month, up to 25%: ${usd(r.failureToPay)}.`, cite: "IRS failure-to-pay penalty" });
-  if (r.interest) items.push({ tone: "warn", text: `Interest compounds daily at the underpayment rate (2026: 7/6/7/7% by quarter; later quarters use 7% until published): ${usd(r.interest)}. Interest is not waived by penalty relief.`, cite: "IRC 6621/6622, IRS quarterly interest rates" });
+  if (r.interest) items.push({ tone: "warn", text: `Interest compounds daily at the underpayment rate (2026: 7/6/7/7% by quarter; 2027 Q1: 8%; later quarters use 8% until published): ${usd(r.interest)}. Interest is not waived by penalty relief.`, cite: "IRC 6621/6622, IRS quarterly interest rates" });
   if (!fileMonths && !payMonths) items.push({ tone: "good", text: "Filed and paid on time: no late penalties.", cite: "IRS penalties" });
   items.push({ tone: "info", text: "First-time abatement can remove failure-to-file and failure-to-pay penalties if you had no penalties in the prior 3 years. The IRS has been moving it to automatic relief for 2025 returns onward.", cite: "IRS first-time abate page" });
   return { ...r, total: r.failureToFile + r.failureToPay + r.interest, fileMonths, payMonths, items };

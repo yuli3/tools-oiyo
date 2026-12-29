@@ -37,6 +37,6 @@ test("US 2026 federal + FICA", () => {
 
 test("JP / FR / ES match the existing salary libraries", () => {
   assert.equal(jpTakeHome({ annual: 5_000_000 }).net, jpSalary({ salary: 5_000_000, age40: false, health: 0.0985 }).annualNet);
-  assert.equal(frTakeHome({ annual: 40_000 }).net, frSalary({ gross: 40_000, parts: 1 }).annualNet);
+  assert.equal(frTakeHome({ annual: 40_000, year: 2026 }).net, frSalary({ gross: 40_000, parts: 1, year: 2026 }).annualNet);
   assert.equal(esTakeHome({ annual: 30_000 }).net, esSalary({ gross: 30_000, children: 0, pagas: 12 }).annualNet);
 });
