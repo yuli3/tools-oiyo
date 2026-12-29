@@ -1,11 +1,12 @@
 // GENERATED from tools-oiyo src/lib/world-de-sg-pack-2026.ts by scripts/build-advisor-skill.mjs. Do not edit here.
 // New countries: Germany and Singapore, first pack (2026-11-22, world pro-gap #9).
 // DE: Einkommensteuertarif 2026 (§32a EStG), Kündigungsfristen (§622 BGB), Mindestlohn and Minijob, E-Rechnung timeline.
-// SG: income tax (IRAS, YA 2024 onwards), CPF contributions from 1 January 2026, statutory notice period (Employment Act, MOM).
+// SG: income tax (IRAS, YA 2024 onwards), CPF contributions from 1 January 2026 and 2027, statutory notice period (Employment Act, MOM).
 // General information only: not tax or legal advice. Facts: /mnt/project-files/notes/de-sg-facts-2026-11-22.md
 // Not computed because not verified: DE Kirchensteuer, Kinderfreibetrag, Kündigungsschutzgesetz;
 // SG YA 2026 rebate, CPF for wages of $750 or less, CPF rounding rules.
 
+import { pickWorldYear } from "./world-year.mjs";
 export const DESG_AS_OF = "2026-11-22";
                                             
                                                                
@@ -149,24 +150,29 @@ export function sgIncomeTax(x                                                   
   return { asOf: DESG_AS_OF, ya, resident: x.resident, tax, rebate, payable: r2(tax - rebate), marginal, items };
 }
 
-// ── Singapore: CPF contributions from 1 January 2026 ───────────────
+// ── Singapore: CPF contributions from 1 January 2026 and 1 January 2027 ──
 export const SG_OW_CEILING = 8_000;
 /** [max age, employer %, employee %] for wages above $750 a month. */
 export const SG_CPF_2026                                             = [[55, 17, 20], [60, 16, 18], [65, 12.5, 12.5], [70, 9, 7.5], [Infinity, 7.5, 5]];
-export function sgCpf(x                                      ) {
-  const wage = pos(x.monthlyWage), age = pos(x.age);
-  const band = SG_CPF_2026.find(([a]) => age <= a) ;
+/** From 1 January 2027 (cpf.gov.sg "changes to the CPF contribution rates for senior workers ... from 1 January 2027", Budget 2026). */
+export const SG_CPF_2027                                             = [[55, 17, 20], [60, 16.5, 19], [65, 13, 13], [70, 9, 7.5], [Infinity, 7.5, 5]];
+export function sgCpf(x                                                     ) {
+  const wage = pos(x.monthlyWage), age = pos(x.age), year = pickWorldYear(x.year);
+  const table = year === 2027 ? SG_CPF_2027 : SG_CPF_2026;
+  const band = table.find(([a]) => age <= a) ;
   const label = age <= 55 ? "55 and below" : age <= 60 ? "above 55 to 60" : age <= 65 ? "above 60 to 65" : age <= 70 ? "above 65 to 70" : "above 70";
-  if (wage <= 750) return { asOf: DESG_AS_OF, computed: false, ageBand: label, employerRate: band[1], employeeRate: band[2], employer: null, employee: null, total: null, cappedWage: null, items: [{ tone: "warn"        , text: "For monthly wages of $750 or less, lower phased-in rates apply. They are not computed here.", cite: "cpf.gov.sg" }] };
+  if (wage <= 750) return { asOf: DESG_AS_OF, year, computed: false, ageBand: label, employerRate: band[1], employeeRate: band[2], employer: null, employee: null, total: null, cappedWage: null, items: [{ tone: "warn"        , text: "For monthly wages of $750 or less, lower phased-in rates apply. They are not computed here.", cite: "cpf.gov.sg" }] };
   const base = Math.min(wage, SG_OW_CEILING);
   const employer = r2((base * band[1]) / 100), employee = r2((base * band[2]) / 100);
   const items          = [
-    { tone: "info", text: `Age ${label}: employer ${band[1]}% and employee ${band[2]}% of ordinary wages (total ${band[1] + band[2]}%).`, cite: "CPF contribution rates from 1 January 2026" },
+    { tone: "info", text: `Age ${label}: employer ${band[1]}% and employee ${band[2]}% of ordinary wages (total ${band[1] + band[2]}%) in ${year}.`, cite: `CPF contribution rates from 1 January ${year}` },
     { tone: "info", text: `Ordinary wages count up to the Ordinary Wage ceiling of $${SG_OW_CEILING.toLocaleString("en-SG")} a month from 1 January 2026${wage > SG_OW_CEILING ? "; wages above it are not counted" : ""}. The annual salary ceiling is $102,000.`, cite: "CPF changes in 2026" },
     { tone: "warn", text: "Amounts here are not rounded. CPF rounding rules, additional wages (bonuses) and the senior worker Transition Offset are not applied.", cite: "—" },
   ];
-  if (age > 55 && age <= 65) items.push({ tone: "info", text: "From 1 January 2026 rates for ages above 55 to 65 rose by 1.5 points (employer +0.5, employee +1).", cite: "cpf.gov.sg" });
-  return { asOf: DESG_AS_OF, computed: true, ageBand: label, employerRate: band[1], employeeRate: band[2], cappedWage: base, employer, employee, total: r2(employer + employee), takeHomeAfterCpf: r2(wage - employee), items };
+  if (age > 55 && age <= 65) items.push(year === 2027
+    ? { tone: "info", text: `From 1 January 2027 rates for ages above 55 to 65 rise again (above 55 to 60: total 35.5%; above 60 to 65: total 26%). The increase goes to the Retirement Account, up to the Full Retirement Sum.`, cite: "cpf.gov.sg" }
+    : { tone: "info", text: "From 1 January 2026 rates for ages above 55 to 65 rose by 1.5 points (employer +0.5, employee +1). They rise again on 1 January 2027.", cite: "cpf.gov.sg" });
+  return { asOf: DESG_AS_OF, year, computed: true, ageBand: label, employerRate: band[1], employeeRate: band[2], cappedWage: base, employer, employee, total: r2(employer + employee), takeHomeAfterCpf: r2(wage - employee), items };
 }
 
 // ── Singapore: notice period ────────────────────────────────────────

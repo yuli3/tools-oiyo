@@ -59,7 +59,11 @@ test("penalties and interest", () => {
   assert.equal(r.fileMonths, 4);
   assert.equal(r.failureToPay, 200);
   assert.equal(r.failureToFile, 1_800); // 4 × 4.5%
-  assert.ok(r.interest > 170 && r.interest < 185, String(r.interest));
+  // 2027 Q2–Q3 are not published yet, so the latest rate (2027 Q1 8%, IR-2026-144) is used: about $203.
+  assert.ok(r.interest > 195 && r.interest < 210, String(r.interest));
+  // A 2026 Q4 → 2027 Q1 span uses 7% then 8%.
+  const span = usPenalty({ tax: 10_000, due: "2026-10-15", paid: "2027-02-15" });
+  assert.ok(span.interest > 240 && span.interest < 270, String(span.interest));
   // small tax, >60 days: minimum $535 or 100% of tax
   assert.equal(usPenalty({ tax: 400, due: "2027-04-15", filed: "2027-07-01" }).failureToFile, 400);
   assert.equal(usPenalty({ tax: 5_000, due: "2027-04-15", filed: "2027-07-01" }).failureToFile, 750);

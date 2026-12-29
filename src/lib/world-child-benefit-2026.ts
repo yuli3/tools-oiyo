@@ -2,6 +2,7 @@
 // General information only: eligibility (residence, custody, SSN, study rules) is assumed, not checked.
 // Sources read 2026-12-25:
 // - US: Rev. Proc. 2025-32 §4.05 (2026: credit $2,200 per qualifying child, refundable up to $1,700);
+//   Rev. Proc. 2026-35 (2027: $2,300, refundable up to $1,800; IRS 2027 inflation adjustments, read 2026-12-29);
 //   26 U.S.C. §24 (b) $50 per $1,000 or fraction of MAGI over $400,000 joint / $200,000 other (h)(3);
 //   (d)(1)(B)(i) refundable part limited to 15% of earned income over $2,500 (h)(6); (h)(4) $500 per other dependent.
 // - DE: BMBFSFJ „Kindergeld“ (Stand 01.01.2026): 259 € pro Kind und Monat; bis 18, in Ausbildung bis 25, arbeitslos bis 21.
@@ -13,6 +14,7 @@
 // - FR: CAF « Barème allocations familiales » au 1er avril 2026: 2 enfants 152,25 / 76,13 / 38,06 €; 3 enfants 347,32 /
 //   173,66 / 86,83 €; 4 enfants 542,38 / 271,19 / 135,60 €; 5 enfants 737,45 / 368,72 / 184,37 €; +195,07 / 97,53 / 48,77 € par enfant en plus; plafonds 79 980 / 106 604 € (2 enfants), +6 664 € par enfant.
 
+import type { WorldYear } from "./world-year.ts";
 export const CHILD_BENEFIT_AS_OF = "2026-12-25";
 export type Tone = "warn" | "info" | "good";
 export type CItem = { tone: Tone; text: string; cite: string };
@@ -21,10 +23,17 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 
 // ── United States: Child Tax Credit, tax year 2026 ──
 export const US_CTC_2026 = { perChild: 2200, refundablePerChild: 1700, otherDependent: 500, earnedThreshold: 2500, refundRate: 0.15, phaseJoint: 400_000, phaseOther: 200_000, phaseStep: 1000, phasePerStep: 50 } as const;
-const US_CITE = "Rev. Proc. 2025-32 §4.05; 26 U.S.C. §24";
+/** Tax year 2027: Rev. Proc. 2026-35 (IRS 2027 inflation adjustments): $2,300 per child, refundable up to $1,800. Other figures are fixed in §24. */
+export const US_CTC_2027 = { ...US_CTC_2026, perChild: 2300, refundablePerChild: 1800 } as const;
+const US_CTC: Record<WorldYear, { perChild: number; refundablePerChild: number; otherDependent: number; earnedThreshold: number; refundRate: number; phaseJoint: number; phaseOther: number; phaseStep: number; phasePerStep: number }> = { 2026: US_CTC_2026, 2027: US_CTC_2027 };
+const US_CITES: Record<WorldYear, string> = { 2026: "Rev. Proc. 2025-32 §4.05; 26 U.S.C. §24", 2027: "Rev. Proc. 2026-35; 26 U.S.C. §24" };
+const usd0 = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-export function usChildTaxCredit(x: { children: number; otherDependents?: number; magi: number; earnedIncome: number; joint: boolean; taxBeforeCredits?: number }) {
-  const P = US_CTC_2026;
+export function usChildTaxCredit(x: { children: number; otherDependents?: number; magi: number; earnedIncome: number; joint: boolean; taxBeforeCredits?: number; year?: number }) {
+  // A return-year tool: 2026 unless 2027 is chosen (people filing in early 2027 file for 2026).
+  const year: WorldYear = Number(x.year) === 2027 ? 2027 : 2026;
+  const P = US_CTC[year];
+  const US_CITE = US_CITES[year];
   const kids = Math.max(0, Math.round(x.children || 0));
   const others = Math.max(0, Math.round(x.otherDependents || 0));
   const gross = kids * P.perChild + others * P.otherDependent;
@@ -39,15 +48,15 @@ export function usChildTaxCredit(x: { children: number; otherDependents?: number
   const usedAgainstTax = tax == null ? null : Math.min(credit, Math.max(0, tax));
   const refundable = tax == null ? Math.min(childPart, refundCap) : Math.min(Math.max(0, childPart - Math.min(childPart, Math.max(0, tax))), refundCap);
   const items: CItem[] = [
-    { tone: "info", text: `${kids} qualifying child${kids === 1 ? "" : "ren"} × $2,200${others ? ` + ${others} other dependent${others === 1 ? "" : "s"} × $500` : ""} = $${gross.toLocaleString("en-US")} before the income limit.`, cite: US_CITE },
+    { tone: "info", text: `${kids} qualifying child${kids === 1 ? "" : "ren"} × ${usd0(P.perChild)}${others ? ` + ${others} other dependent${others === 1 ? "" : "s"} × $500` : ""} = $${gross.toLocaleString("en-US")} before the income limit.`, cite: US_CITE },
     reduction > 0
       ? { tone: "warn", text: `Modified AGI is $${over.toLocaleString("en-US")} over $${threshold.toLocaleString("en-US")}: the credit drops by $50 for each $1,000 (or part of $1,000), so by $${reduction.toLocaleString("en-US")}.`, cite: US_CITE }
       : { tone: "good", text: `Modified AGI is not over $${threshold.toLocaleString("en-US")} (${x.joint ? "married filing jointly" : "other filers"}): no phase-out.`, cite: US_CITE },
-    { tone: "info", text: `Refundable part (Additional Child Tax Credit): up to $1,700 per child and no more than 15% of earned income over $2,500, here $${refundCap.toLocaleString("en-US", { maximumFractionDigits: 0 })}.`, cite: US_CITE },
-    { tone: "info", text: "The child must be under 17 at the end of 2026 and both you and the child need a valid Social Security number. The $500 credit for other dependents is not refundable.", cite: "IRS Tax Tip 2026-17; 26 U.S.C. §24" },
+    { tone: "info", text: `Refundable part (Additional Child Tax Credit): up to ${usd0(P.refundablePerChild)} per child and no more than 15% of earned income over $2,500, here $${refundCap.toLocaleString("en-US", { maximumFractionDigits: 0 })}.`, cite: US_CITE },
+    { tone: "info", text: `The child must be under 17 at the end of ${year} and both you and the child need a valid Social Security number. The $500 credit for other dependents is not refundable.`, cite: year === 2027 ? "26 U.S.C. §24" : "IRS Tax Tip 2026-17; 26 U.S.C. §24" },
   ];
   if (tax != null) items.push({ tone: "info", text: `With $${Math.round(tax).toLocaleString("en-US")} of tax before credits, $${(usedAgainstTax ?? 0).toLocaleString("en-US")} of the credit reduces tax and about $${Math.round(refundable).toLocaleString("en-US")} can come back as a refund.`, cite: US_CITE });
-  return { asOf: CHILD_BENEFIT_AS_OF, gross, reduction, credit, refundableMax: Math.round(Math.min(childPart, refundCap)), refundable: Math.round(refundable), items };
+  return { asOf: CHILD_BENEFIT_AS_OF, year, gross, reduction, credit, refundableMax: Math.round(Math.min(childPart, refundCap)), refundable: Math.round(refundable), items };
 }
 
 // ── Germany: Kindergeld 2026 ──

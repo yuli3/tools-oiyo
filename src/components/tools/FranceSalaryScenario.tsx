@@ -1,5 +1,5 @@
 // Salaire net France (mode simple/expert, effet des hypothèses, page en français) (2026-11-17). Calcul : lib/france-salary.ts
-import { FR_SALARY_ASSUMPTIONS, PASS, frAnnualNet, frSalary, frSalaryPlain, type FrSalaryLite } from "../../lib/france-salary";
+import { FR_SALARY_ASSUMPTIONS, passFor, frAnnualNet, frSalary, frSalaryPlain, type FrSalaryLite } from "../../lib/france-salary";
 import ChoiceChips from "./payroll/ChoiceChips";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
@@ -59,7 +59,7 @@ export default function FranceSalaryScenario() {
         ];
       }}
       sliders={["gross"]}
-      sweepCaption={() => `La ligne pointillée marque 1 PASS (${eur(PASS)}) : au-delà, la retraite de base est plafonnée et la tranche 2 AGIRC-ARRCO commence.`}
+      sweepCaption={() => `La ligne pointillée marque 1 PASS (${eur(passFor())}) : au-delà, la retraite de base est plafonnée et la tranche 2 AGIRC-ARRCO commence.`}
       charts={(i) => {
         const r = frSalary(i);
         return (

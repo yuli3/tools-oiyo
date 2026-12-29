@@ -78,10 +78,13 @@ export function jpTakeHome(x                                                    
     items: [{ tone: "info", text: "令和8年分の概算: 協会けんぽ東京 9.85%（変更可）、厚生年金 9.15%、雇用保険 0.5%、子ども・子育て支援金、所得税（復興特別所得税込み）と住民税 10%＋均等割。", cite: "japan-salary（tools.oiyo.net/ja/japan-salary-calculator）" },
       { tone: "warn", text: "標準報酬月額は月額で近似、賞与・扶養・各種控除は含みません。住民税は前年所得で決まるため、実際の天引きとずれます。", cite: "—" }]            };
 }
-export function frTakeHome(x                                    ) {
-  const r = frSalary({ gross: pos(x.annual), parts: Number(x.parts) >= 1 ? Number(x.parts) : 1 });
-  return { asOf: TAKE_HOME_AS_OF, currency: "EUR", gross: pos(x.annual), cotisations: r.total, netBeforeIR: r.netBeforeIR, impotRevenu: r.ir, net: r.annualNet, monthlyNet: r.monthlyNet,
-    items: [{ tone: "info", text: "Cotisations salariales simplifiées 2026 (PASS 48 060 €), CSG/CRDS 9,7 %, impôt sur le revenu au barème LF 2026 avec quotient familial.", cite: "france-salary (tools.oiyo.net/fr/france-salary-calculator)" },
+export function frTakeHome(x                                                   ) {
+  const year = pickWorldYear(x.year);
+  const r = frSalary({ gross: pos(x.annual), parts: Number(x.parts) >= 1 ? Number(x.parts) : 1, year });
+  return { asOf: TAKE_HOME_AS_OF, year, currency: "EUR", gross: pos(x.annual), cotisations: r.total, netBeforeIR: r.netBeforeIR, impotRevenu: r.ir, net: r.annualNet, monthlyNet: r.monthlyNet,
+    items: [{ tone: "info", text: year === 2027
+        ? "Cotisations salariales simplifiées 2027 (PASS 48 900 €, arrêté du 18 novembre 2026), CSG/CRDS 9,7 %. L'impôt sur le revenu reste au barème LF 2026 : la loi de finances 2027 n'était pas promulguée au 29 décembre 2026."
+        : "Cotisations salariales simplifiées 2026 (PASS 48 060 €), CSG/CRDS 9,7 %, impôt sur le revenu au barème LF 2026 avec quotient familial.", cite: "france-salary (tools.oiyo.net/fr/france-salary-calculator)" },
       { tone: "warn", text: "Estimation : complémentaire santé, prévoyance, plafonnement du quotient familial et prélèvement à la source au taux personnalisé non pris en compte.", cite: "—" }]            };
 }
 export function esTakeHome(x                                                        ) {

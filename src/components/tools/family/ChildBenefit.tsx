@@ -29,6 +29,7 @@ export default function ChildBenefit({ country }: { country: BenefitCountry }) {
   const [earned, setEarned] = useState(90_000);
   const [joint, setJoint] = useState(true);
   const [others, setOthers] = useState(0);
+  const [taxYear, setTaxYear] = useState<2026 | 2027>(2026);
   const [c3, setC3] = useState(0);
   const [birth, setBirth] = useState(country === "sg" ? "2027-05-01" : "2025-03-15");
   const upd = (f: () => void) => { f(); track("tool_calculate", { tool_id: id }, true); };
@@ -38,19 +39,25 @@ export default function ChildBenefit({ country }: { country: BenefitCountry }) {
   const toggle = <ModeToggle mode={mode} onChange={setMode} />;
 
   if (country === "us") {
-    const r = usChildTaxCredit({ children: a, otherDependents: easy ? 0 : others, magi: income, earnedIncome: easy ? income : earned, joint });
+    const r = usChildTaxCredit({ children: a, otherDependents: easy ? 0 : others, magi: income, earnedIncome: easy ? income : earned, joint, year: taxYear });
     const f = fmt("USD", "en-US");
     return (
       <VizLangProvider value={{ lang: "en", currency: "USD" }}>
         <div className="space-y-4">
           {toggle}
+          <label className="flex min-h-11 flex-col gap-1 text-sm">Tax year
+            <select className="min-h-11 rounded-md border px-3 text-base" value={taxYear} onChange={(e) => upd(() => setTaxYear(e.target.value === "2027" ? 2027 : 2026))}>
+              <option value="2026">2026 (return filed in 2027)</option>
+              <option value="2027">2027 ($2,300 per child)</option>
+            </select>
+          </label>
           {n("Qualifying children under 17", a, setA, undefined, 1, true)}
           {n(easy ? "Household income (modified AGI)" : "Modified AGI", income, setIncome, "USD", 1000)}
           <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5" checked={joint} onChange={(e) => upd(() => setJoint(e.target.checked))} />Married filing jointly</label>
           {!easy && n("Earned income (wages, self-employment)", earned, setEarned, "USD", 1000)}
           {!easy && n("Other dependents (credit of $500 each)", others, setOthers, undefined, 1, true)}
-          <LaborResult mode={mode} headline={`Child Tax Credit for 2026: ${f(r.credit)}`} sub={`Up to ${f(r.refundableMax)} of it can be paid as a refund even with no tax.`} items={r.items} dates={[]} datesTitle="Dates"
-            note={`General information from Rev. Proc. 2025-32 and 26 U.S.C. §24, not tax advice. Checked ${CHILD_BENEFIT_AS_OF}. Nothing you type leaves your browser.`} />
+          <LaborResult mode={mode} headline={`Child Tax Credit for ${r.year}: ${f(r.credit)}`} sub={`Up to ${f(r.refundableMax)} of it can be paid as a refund even with no tax.`} items={r.items} dates={[]} datesTitle="Dates"
+            note={`General information from ${r.year === 2027 ? "Rev. Proc. 2026-35" : "Rev. Proc. 2025-32"} and 26 U.S.C. §24, not tax advice. Checked ${CHILD_BENEFIT_AS_OF}. Nothing you type leaves your browser.`} />
           <CompareBars title="Credit before and after the income limit" items={[{ label: "Before the income limit", value: r.gross }, { label: "Your credit", value: r.credit, current: true }, { label: "Refundable part", value: r.refundableMax }]} format={f} />
         </div>
       </VizLangProvider>
