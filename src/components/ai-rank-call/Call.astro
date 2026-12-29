@@ -1,0 +1,165 @@
+---
+import { data } from "../../data/ai-rank-call"
+import { CLAIM, SAYINGS, SOURCES, type Saying } from "../../lib/ai-rank-call/content"
+import Claim from "./Claim.astro"
+import Reply from "./Reply.astro"
+
+interface Props { kept: number; counted: boolean }
+const { kept, counted } = Astro.props
+const at = SAYINGS.findIndex((x) => x.id === "first") + 1
+const beats: (Saying | typeof CLAIM)[] = data.week ? [...SAYINGS.slice(0, at), CLAIM, ...SAYINGS.slice(at)] : SAYINGS
+---
+<div data-ui="try">
+  <button type="button" id="ring">전화 받아 보기</button>
+  <p>통화 중이 아니면 연습해 보세요. 상대의 말이 점점 빨라져요. 소리가 나요.</p>
+</div>
+<ol data-ui="call" id="call">
+  {beats.map((x) => (
+    <li id={x.id} data-stumble={x.stumble}>
+      <p data-ui="said"><span>{x.before}</span><a href={`#${x.id}`}>{x.heard}</a><span data-ui="tail">{x.after}</span></p>
+      <div data-ui="cut">
+        <p data-ui="stumble" hidden></p>
+        {"reply" in x ? (
+          <>
+            <Reply line={x.reply} />
+            <p data-ui="why">{x.why} <a data-ui="src" href={SOURCES[x.source].url}>{SOURCES[x.source].label}</a></p>
+            {x.id === "first" && counted && <p>새로 1위가 된 가게 100곳 가운데 <strong data-ui="mark">{100 - kept}곳</strong>은 바로 다음 주에 자리를 내줬어요. <a href="#next">어떻게 셌는지 보기</a></p>}
+            {x.id === "first" && data.week && <p><a data-ui="go" href="#pick">우리 동네 AI 답 보기</a></p>}
+          </>
+        ) : <Claim />}
+      </div>
+    </li>
+  ))}
+</ol>
+<p data-ui="src">통화 내용은 정부와 신고 센터가 알린 피해 사례의 말을 이어 우리가 지었어요. 실제 업체의 통화가 아니에요.</p>
+<div data-ui="line" id="line" hidden>
+  <p role="status"></p>
+  <button type="button">전화 끊기</button>
+</div>
+
+<script>
+  const call = document.querySelector<HTMLOListElement>("#call")!
+  const ring = document.querySelector<HTMLButtonElement>("#ring")!
+  const bar = document.querySelector<HTMLElement>("#line")!
+  const status = bar.querySelector("p")!
+  const beats = [...call.children] as HTMLLIElement[]
+  const calm = matchMedia("(prefers-reduced-motion: reduce)")
+  const saidOf = (li: HTMLElement) => li.querySelector<HTMLElement>("[data-ui='said']")!
+  /** 통화마다 하나씩 올린다. 끊긴 통화의 늦은 소리와 시계는 이 값이 달라서 멈춘다. */
+  let run = 0
+  let live = false
+  let started = 0
+
+  function open(id: string | null) {
+    call.dataset.live = ""
+    call.toggleAttribute("data-cut", !!id)
+    let past = false
+    for (const li of beats) {
+      const on = li.id === id
+      li.toggleAttribute("data-open", on)
+      li.toggleAttribute("data-unsaid", past)
+      li.querySelector("a")!.setAttribute("aria-expanded", String(on))
+      if (on) past = true
+      else li.querySelector<HTMLElement>("[data-ui='stumble']")!.hidden = true
+    }
+  }
+
+  const show = (node: Element) => {
+    const box = node.getBoundingClientRect()
+    if (box.top < 70 || box.bottom > innerHeight - 130) scrollTo({ top: scrollY + box.top - innerHeight * 0.28, behavior: calm.matches ? "auto" : "smooth" })
+  }
+
+  /** 자른 줄을 위로 올려 되물을 말이 한 화면에 들어오게 한다. */
+  const toTop = (li: HTMLElement) => scrollTo({ top: scrollY + li.getBoundingClientRect().top - 24, behavior: calm.matches ? "auto" : "smooth" })
+
+  /** 소리가 나지 않는 기기에서도 글이 같은 빠르기로 넘어가게, 읽는 데 걸릴 시간이 지나면 다음으로 간다. */
+  function speak(text: string, pitch: number, rate: number) {
+    return new Promise<void>((done) => {
+      const length = 700 + (text.length * 145) / rate
+      if (!("speechSynthesis" in window)) { setTimeout(done, length); return }
+      const speech = new SpeechSynthesisUtterance(text)
+      const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith("ko"))
+      speech.lang = "ko-KR"
+      speech.pitch = pitch
+      speech.rate = rate
+      const voice = pitch < 1 ? voices.at(-1) : voices[0]
+      if (voice) speech.voice = voice
+      let silent = setTimeout(done, length)
+      speech.onstart = () => { clearTimeout(silent); silent = setTimeout(done, length * 2.5) }
+      speech.onend = () => { clearTimeout(silent); done() }
+      speechSynthesis.speak(speech)
+    })
+  }
+
+  function stop(text: string) {
+    run++
+    live = false
+    if ("speechSynthesis" in window) speechSynthesis.cancel()
+    for (const li of beats) li.removeAttribute("data-now")
+    call.removeAttribute("data-ringing")
+    ring.textContent = "다시 받아 보기"
+    status.textContent = text
+    bar.querySelector("button")!.textContent = "닫기"
+  }
+
+  async function answer() {
+    open(null)
+    const mine = ++run
+    live = true
+    started = Date.now()
+    call.dataset.ringing = ""
+    bar.hidden = false
+    bar.querySelector("button")!.textContent = "전화 끊기"
+    status.textContent = "통화 중이에요. 들은 말을 눌러 자르세요."
+    if ("speechSynthesis" in window) speechSynthesis.cancel()
+    for (const [i, li] of beats.entries()) {
+      li.dataset.now = ""
+      show(li)
+      await speak(saidOf(li).textContent!.replace("○○", "옆 동네"), 0.85, 1.1 + i * 0.09)
+      if (mine !== run) return
+      li.removeAttribute("data-now")
+    }
+    stop("카드 번호까지 갔어요. 다시 받아서 더 일찍 잘라 보세요.")
+  }
+
+  async function cut(li: HTMLLIElement) {
+    const heard = beats.findIndex((x) => x.hasAttribute("data-now"))
+    const left = beats.length - 1 - heard
+    const seconds = Math.max(1, Math.round((Date.now() - started) / 1000))
+    stop(`${seconds}초 만에 잘랐어요. ${left ? `상대가 하려던 말 ${left}마디를 안 들어도 돼요.` : "마지막 말에서 끊었어요."}`)
+    const mine = run
+    const reply = li.querySelector<HTMLElement>("[data-ui='reply']")!
+    if (reply.parentElement!.id === "claim-reply") reply.parentElement!.hidden = false
+    await speak(reply.querySelector("blockquote")!.textContent!, 1.15, 1)
+    if (mine !== run) return
+    const stumble = li.querySelector<HTMLElement>("[data-ui='stumble']")!
+    stumble.textContent = `“${li.dataset.stumble}”`
+    stumble.hidden = false
+    await speak(li.dataset.stumble!, 0.85, 0.8)
+  }
+
+  call.addEventListener("click", (event) => {
+    const phrase = (event.target as Element).closest<HTMLAnchorElement>("[data-ui='said'] a")
+    if (!phrase) return
+    event.preventDefault()
+    const li = phrase.closest("li")!
+    const again = li.hasAttribute("data-open")
+    const practising = live
+    open(again ? null : li.id)
+    history.replaceState(null, "", again ? location.pathname : `#${li.id}`)
+    if (practising) void cut(li)
+    else if (!again) { stop(""); bar.hidden = true; ring.textContent = "전화 받아 보기" }
+    if (!again) toTop(li)
+  })
+  ring.addEventListener("click", () => void answer())
+  bar.querySelector("button")!.addEventListener("click", () => {
+    if (live) stop("전화를 끊었어요.")
+    else { stop(""); bar.hidden = true }
+  })
+  addEventListener("pagehide", () => { if (live) stop("") })
+
+  const first = location.hash.slice(1)
+  const asked = beats.find((li) => li.id === first)
+  open(asked ? first : null)
+  if (asked) toTop(asked)
+</script>

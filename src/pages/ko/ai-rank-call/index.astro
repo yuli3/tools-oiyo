@@ -1,11 +1,11 @@
 ---
 import Frame from "../../../components/ai-rank-call/Frame.astro"
-import Claim from "../../../components/ai-rank-call/Claim.astro"
+import Call from "../../../components/ai-rank-call/Call.astro"
 import Help from "../../../components/ai-rank-call/Help.astro"
 import Pick from "../../../components/ai-rank-call/Pick.astro"
 import Reply from "../../../components/ai-rank-call/Reply.astro"
 import { data } from "../../../data/ai-rank-call"
-import { dateKo, GENRANK, genrankPage, SAYINGS, slugOf, SOURCES } from "../../../lib/ai-rank-call/content"
+import { dateKo, GENRANK, genrankPage, slugOf } from "../../../lib/ai-rank-call/content"
 import { falls, monthFacts, nextWeek } from "../../../lib/ai-rank-call/facts.mjs"
 
 const s = data.summary
@@ -17,25 +17,10 @@ const stories = falls(data.places.filter((p) => !p.trade.startsWith("services-he
 const n = (value: number) => value.toLocaleString("ko-KR")
 const trades = [...new Map(data.places.map((p) => [p.trade, p.tradeName]))]
 ---
-<Frame title="그 1위, 어디서요? AI 검색 1위 광고 전화 되묻기" description="AI 검색 1위로 만들어 준다는 전화를 받았나요? 들은 말을 누르면 바로 되물을 한 문장이 나와요. 우리 동네 업종의 AI 1위가 실제로 어떤지도 보여 드려요.">
-  <h1>방금 뭐라고<br />하던가요?</h1>
-  <p data-ui="soft">들은 말을 누르면 되물을 말이 나와요. 통화하면서 그대로 읽으세요.</p>
-  <ul data-ui="heard">
-    {SAYINGS.map((x, i) => (
-      <>
-      {i === 1 && data.week && <li><Claim /></li>}
-      <li>
-        <details name="heard" id={x.id}>
-          <summary>“{x.heard}”</summary>
-          <Reply line={x.reply} />
-          <p data-ui="why">{x.why} <a data-ui="src" href={SOURCES[x.source].url}>{SOURCES[x.source].label}</a></p>
-          {x.id === "first" && next.fresh > 0 && <p>새로 1위가 된 가게 100곳 가운데 <strong data-ui="mark">{100 - kept}곳</strong>은 바로 다음 주에 자리를 내줬어요. <a href="#next">어떻게 셌는지 보기</a></p>}
-          {x.id === "first" && data.week && <p><a data-ui="go" href="#pick">우리 동네 AI 답 보기</a></p>}
-        </details>
-      </li>
-      </>
-    ))}
-  </ul>
+<Frame title="그 1위, 어디서요? AI 검색 1위 광고 전화 되묻기" description="AI 검색 1위로 만들어 준다는 전화를 받았나요? 들은 말을 누르면 상대의 말을 끊고 되물을 한마디가 나와요. 연습 통화도 할 수 있어요. 우리 동네 업종의 AI 1위가 실제로 어떤지도 보여 드려요.">
+  <h1>광고 전화,<br />여기서 자르세요</h1>
+  <p data-ui="soft">가게에 걸려 오는 AI 1위 광고 전화 한 통을 그대로 펼쳤어요. <strong>지금 통화 중이면 들은 말을 누르세요.</strong> 상대의 말을 끊고 되물을 한마디가 나와요.</p>
+  <Call kept={kept} counted={next.fresh > 0} />
 
   {data.week && next.fresh > 0 && (
     <>

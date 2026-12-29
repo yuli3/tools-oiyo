@@ -7,34 +7,37 @@ export const SOURCES = {
   kakao: { label: "카카오비즈니스 피해 예방 안내", url: "https://kakaobusiness.gitbook.io/main/ad/ads-safety/user-guard/adspolicy/damage" },
 } as const
 
-export const SAYINGS: { id: string; heard: string; reply: string; why: string; source: keyof typeof SOURCES }[] = [
+/** 광고 전화 한 통의 순서. before·after는 통화처럼 읽히게 우리가 지은 말이고, stumble은 연습 통화에서 말이 끊긴 상대가 하는 말이다. */
+export interface Saying { id: string; before: string; heard: string; after: string; stumble: string; reply: string; why: string; source: keyof typeof SOURCES }
+export const CLAIM = { id: "claim", before: "", heard: "○○ 가게도 저희가 1위로 만들었어요", after: ". 거기 지금 줄 서요.", stumble: "어, 거기가… 제가 다시 확인하고요…" }
+export const SAYINGS: Saying[] = [
   {
-    id: "first", heard: "AI 검색 1위로 만들어 드려요",
-    reply: "그 1위, 어디서요? 어느 AI에 뭐라고 물었을 때인지 문자로 보내 주세요.",
-    why: "같은 질문을 해도 AI마다 먼저 말하는 가게가 달라요. 구글도 검색 1위를 보장할 수 있는 업체는 없다고 안내해요.", source: "google",
-  },
-  {
-    id: "official", heard: "구글·네이버 공식 업체예요",
+    id: "official", before: "안녕하세요 사장님, 저희 ", heard: "구글·네이버 공식 업체예요", after: ". 잠깐 통화 괜찮으시죠?", stumble: "아, 이름이요? 그게 저희 회사가…",
     reply: "회사 이름과 담당자 이름을 문자로 보내 주세요. 제가 고객센터에 물어볼게요.",
     why: "수사 의뢰된 업체 가운데 구글 광고 담당자라며 ‘공식 파트너’ 명함을 보여 준 곳이 있었어요.", source: "ftc",
   },
   {
-    id: "government", heard: "정부 지원 대상에 뽑히셨어요",
+    id: "government", before: "사장님 가게가 이번에 ", heard: "정부 지원 대상에 뽑히셨어요", after: ". 정말 축하드려요.", stumble: "공고요? 그건 따로 없고요…",
     reply: "어느 기관, 무슨 사업이에요? 공고 주소를 보내 주세요.",
     why: "지원 사업에 뽑혔다는 전화로 시작하는 광고대행 사기를 정부가 따로 주의하라고 했어요.", source: "mss",
   },
   {
-    id: "cheap", heard: "한 달에 만 원대예요",
+    id: "first", before: "그래서 ", heard: "AI 검색 1위로 만들어 드려요", after: ". 요즘 손님들 다 AI한테 묻잖아요.", stumble: "어느 AI냐고요? 그게 여러 군데라…",
+    reply: "그 1위, 어디서요? 어느 AI에 뭐라고 물었을 때인지 문자로 보내 주세요.",
+    why: "같은 질문을 해도 AI마다 먼저 말하는 가게가 달라요. 구글도 검색 1위를 보장할 수 있는 업체는 없다고 안내해요.", source: "google",
+  },
+  {
+    id: "cheap", before: "비용도 ", heard: "한 달에 만 원대예요", after: ". 하루 커피 한 잔 값도 안 돼요.", stumble: "한꺼번에요? 그건 결제하실 때…",
     reply: "몇 달 계약이고, 오늘 빠져나가는 돈은 모두 얼마예요?",
     why: "월 1만 1천 원이라더니 196만 원을 한 번에 결제한 사례가 있었어요.", source: "ftc",
   },
   {
-    id: "refund", heard: "매출 안 오르면 전액 돌려드려요",
+    id: "refund", before: "그리고 ", heard: "매출 안 오르면 전액 돌려드려요", after: ". 손해 보실 게 없죠.", stumble: "계약서에는 그렇게까지는 안 적는데요…",
     reply: "그 말을 계약서에 그대로 적어 주세요. 기준 금액과 날짜도요.",
     why: "말로 한 매출 약속을 계약서에 넣지 않는 것은 신고 센터가 적어 둔 대표 피해예요.", source: "kiaf",
   },
   {
-    id: "card", heard: "카드 번호만 불러 주세요",
+    id: "card", before: "오늘 딱 한 자리 남아서요, ", heard: "카드 번호만 불러 주세요", after: ". 바로 넣어 드릴게요.", stumble: "아니 사장님, 잠깐만요…",
     reply: "전화로는 카드 번호를 안 드려요. 끊을게요.",
     why: "정부는 계약 전에 결제 정보를 먼저 주지 말라고 해요. 동의 없이 결제한 업체가 수사 의뢰됐어요.", source: "ftc",
   },
