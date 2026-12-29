@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import SalaryApp from "./App.tsx";
+import CarTax from "./CarTax.tsx";
 // 연말정산·연차·실업급여 화면은 각 앱 폴더의 것을 그대로 불러요(화면·계산을 두 벌로 두지 않아요).
 import YearEndApp from "../../toss-year-end/src/App.tsx";
 import LeaveApp from "../../toss-annual-leave/src/App.tsx";
@@ -7,6 +8,7 @@ import UnemploymentApp from "../../toss-unemployment/src/App.tsx";
 
 const SECTIONS = [
   { id: "salary", label: "월급·퇴직금", View: SalaryApp },
+  { id: "cartax", label: "자동차세", View: CarTax },
   { id: "yearend", label: "연말정산", View: YearEndApp },
   { id: "leave", label: "연차", View: LeaveApp },
   { id: "unemployment", label: "실업급여", View: UnemploymentApp },

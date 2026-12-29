@@ -90,3 +90,20 @@ body { font-family: "Toss Product Sans", -apple-system, BlinkMacSystemFont, "App
 .sec-unemployment .legend b { margin-left: auto; color: #191f28; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .sec-unemployment .gauge-dot, .sec-unemployment .pbar { transition: none; } }
 .sec-unemployment .viz + .list { margin-top: 14px; }
+
+/* 자동차세 화면 */
+.sec-cartax .list { margin: 8px -20px 0; }
+.sec-cartax .viz { margin: 16px 0 4px; }
+.sec-cartax .viz figcaption { font-size: 14px; color: #4e5968; margin-bottom: 6px; }
+.sec-cartax .viz figcaption b { color: #191f28; }
+.sec-cartax .bars { display: grid; }
+.sec-cartax .bars button { display: grid; grid-template-columns: 36px 1fr 72px; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #6b7684; text-align: left; }
+.sec-cartax .bars .track { display: block; border-radius: 6px; background: #f2f4f6; }
+.sec-cartax .bars .fill { display: block; height: 20px; border-radius: 6px; background: #b0b8c1; transition: width 0.3s ease-out; }
+.sec-cartax .bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+.sec-cartax .bars .on { color: #191f28; font-weight: 700; }
+.sec-cartax .bars .on .fill { background: #3182f6; }
+.sec-cartax .bars .over { color: #6b7684; font-weight: 400; }
+.sec-cartax .bars .over .fill { background: #e5e8eb; }
+.sec-cartax .fields { gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .sec-cartax .bars .fill { transition: none; } }

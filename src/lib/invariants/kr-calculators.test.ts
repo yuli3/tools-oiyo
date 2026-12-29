@@ -14,6 +14,7 @@ import { computeSalaryBreakdownWon } from "../finance/salary-calculator.ts";
 import { simplifiedWithholding } from "../kr-payroll-month-2026.ts";
 import { severanceEstimate } from "../kr-tax-scenarios.ts";
 import { acquisitionTax, capitalGainsTax, propertyTax, type GainsInput, type HouseCount } from "../kr-real-estate-tax.ts";
+import { autoTax, prepayPlan } from "../kr-auto-tax.ts";
 import { comprehensiveRealEstateTax } from "../kr-home-tax-2026.ts";
 
 const N = 1500;
@@ -321,5 +322,24 @@ test("종부세: 공시가격이 오르면 줄지 않는다", () => {
   const xs = samples(26, 600, 1_000_000, 20_000_000_000, [9 * EOK, 12 * EOK]);
   for (const oneHouse of [true, false]) {
     assert.equal(monotoneBreak((p) => comprehensiveRealEstateTax({ prices: [p], oneHouse, age: 50, holdYears: 3 }).totalTax, xs), null, `1주택${oneHouse}`);
+  }
+});
+
+test("자동차세: 배기량이 늘면 줄지 않고, 차가 오래되면 늘지 않으며, 연납은 빨리 낼수록 더 깎인다", () => {
+  for (let taxYear = 2026; taxYear <= 2028; taxYear++) {
+    for (let age = 0; age <= 20; age++) {
+      for (const regHalf of ["first", "second"] as const) {
+        const of = (cc: number) => ({ fuel: "engine" as const, cc, taxYear, regYear: taxYear - age, regHalf });
+        const cc = samples(27, 200, 600, 7_000, [1_000, 1_600]);
+        assert.equal(monotoneBreak((x) => autoTax(of(x)).total, cc), null);
+        for (const x of cc) {
+          const { base, options } = prepayPlan(of(x));
+          // 하반기에 처음 등록한 해(age 0)는 상반기 세금이 없어 법정 계산식의 1월·6월 순서가 뒤집힐 수 있어요.
+          if (age > 0) for (let i = 1; i < options.length; i++) assert.ok(options[i].saving <= options[i - 1].saving + 10, `${taxYear} ${age} ${x}`);
+          assert.ok(options.every((o) => o.credit >= 0 && o.credit <= base.carTax * 0.05 && o.total <= base.total));
+          if (age > 0) assert.ok(autoTax({ ...of(x), taxYear: taxYear + 1 }).total <= base.total);
+        }
+      }
+    }
   }
 });
