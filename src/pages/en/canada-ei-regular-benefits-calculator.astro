@@ -1,0 +1,54 @@
+---
+// Other-country depth ③ (2026-12-29). Engine: lib/world-tax-season-4-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { CaEiRegular as T } from '../../components/tools/world/TaxSeason4';
+const c = {
+  "introTitle": "How much EI will I get each week?",
+  "intro": "EI regular benefits pay 55% of your average insurable weekly earnings. The average uses your best 14 to 22 weeks, depending on the unemployment rate in your region. Earnings above the yearly maximum do not count: $68,900 in 2026 (about $729 a week at most) and $70,800 in 2027 (about $749).",
+  "formulaTitle": "How it works (canada.ca)",
+  "formulas": [
+    {
+      "title": "Rate",
+      "body": "55% of average insurable weekly earnings."
+    },
+    {
+      "title": "Best weeks",
+      "body": "22 weeks at 6% regional unemployment or less, one week fewer for each extra point, 14 weeks above 13%."
+    },
+    {
+      "title": "Maximum insurable earnings",
+      "body": "2026: $68,900. 2027: $70,800."
+    },
+    {
+      "title": "Family Supplement",
+      "body": "Up to 80% for low-income families with children on the Canada Child Benefit (net family income $25,921 or less)."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Pick the claim year.",
+    "Enter the regional unemployment rate and last year's insurable earnings.",
+    "In expert mode enter the total of your best weeks from your Records of Employment."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "How many weeks will I be paid?",
+      "answer": "Between 14 and 45 weeks, set by your insurable hours and your region's unemployment rate. This tool shows the weekly amount only."
+    },
+    {
+      "question": "Is EI taxed?",
+      "answer": "Yes, the amount shown is before income tax."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not an EI decision. Service Canada decides eligibility and the amount."
+};
+const sources: [string, string][] = [["canada.ca — EI regular benefits: How much you could receive", "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/benefit-amount.html"], ["canada.ca — Maximum insurable earnings for 2027", "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program/2027-maximum-insurable-earnings.html"], ["canada.ca — EI regular benefits: Do you qualify", "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/eligibility.html"]];
+---
+<DebtReliefPage slug="canada-ei-regular-benefits-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="canada.ca checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>

@@ -1,0 +1,54 @@
+---
+// Other-country depth ③ (2026-12-29). Engine: lib/world-tax-season-4-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { AuMls as T } from '../../components/tools/world/TaxSeason4';
+const c = {
+  "introTitle": "Will I pay the Medicare levy surcharge?",
+  "intro": "If your income for MLS purposes is above the base tier and you do not hold an appropriate private hospital cover, you pay the Medicare levy surcharge of 1%, 1.25% or 1.5% on top of the 2% Medicare levy. For 2026-27 the singles base tier is $105,000 and the family base tier $210,000, plus $1,500 for each dependent child after the first.",
+  "formulaTitle": "Thresholds (ATO)",
+  "formulas": [
+    {
+      "title": "2026-27 singles",
+      "body": "Up to $105,000 0%, to $123,000 1%, to $164,000 1.25%, above 1.5%."
+    },
+    {
+      "title": "2026-27 families",
+      "body": "Up to $210,000 0%, to $246,000 1%, to $328,000 1.25%, above 1.5%."
+    },
+    {
+      "title": "2025-26",
+      "body": "Singles $101,000 / $118,000 / $158,000; families $202,000 / $236,000 / $316,000."
+    },
+    {
+      "title": "What it is charged on",
+      "body": "Taxable income plus reportable fringe benefits, for the days without cover."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Choose the income year.",
+    "Tick family if you have a spouse or dependent children.",
+    "Enter income for MLS purposes. In expert mode add fringe benefits and days without cover."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "What counts as income for MLS purposes?",
+      "answer": "Taxable income plus reportable fringe benefits, total net investment losses and reportable super contributions, among other items. Families add both spouses' incomes."
+    },
+    {
+      "question": "Does extras-only cover help?",
+      "answer": "No. Only appropriate private patient hospital cover avoids the surcharge."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice. Check the ATO for income items and cover rules."
+};
+const sources: [string, string][] = [["ATO — Medicare levy surcharge income, thresholds and rates", "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"], ["ATO — Paying the Medicare levy surcharge", "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/paying-the-medicare-levy-surcharge"]];
+---
+<DebtReliefPage slug="australia-medicare-levy-surcharge-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="ATO checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>
