@@ -90,3 +90,17 @@ test("퇴직금: 1년 미만 0, 월 300만 × 5년 ≈ 1,480만 원", () => {
   assert.ok(g > 14_500_000 && g < 15_200_000, String(g));
   closes(S.severanceBridge({ monthly: 3_000_000, years: 5, bonus: 1_000_000, leavePay: 0 }));
 });
+
+// WHY queue #16: freeze complete outputs captured before the UI redesign, including tax credits and both refund components.
+test('연말정산 화면 변경 전후: 136개 입력의 전체 결과가 같아요', async () => {
+  const { readFileSync } = await import('node:fs');
+  const cases = JSON.parse(readFileSync(new URL('./fixtures/year-end-ui-before.json', import.meta.url), 'utf8')) as { input: S.YearEndLite; result: ReturnType<typeof S.yearEndResult> }[];
+  assert.equal(cases.length, 136);
+  assert.ok(cases.some((c) => (c.result.refund?.total ?? 0) < 0));
+  assert.ok(cases.some((c) => (c.result.refund?.total ?? 0) > 0));
+  assert.ok(cases.some((c) => (c.result.refund?.total ?? 0) === 0));
+  for (const { input, result } of cases) {
+    assert.deepEqual(S.yearEndResult(input), result, JSON.stringify(input));
+    assert.equal(S.yearEndRefund(input), result.refund?.total ?? 0);
+  }
+});

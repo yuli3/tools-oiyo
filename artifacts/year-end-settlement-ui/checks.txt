@@ -1,0 +1,9 @@
+npm run lint: 통과 (종료 코드 0)
+astro check: 2693 files, 0 errors, 0 warnings, 43 hints
+lint:shadcn: 통과. 기존 ui alias 안내는 남아 있어요. components.json·검사 기준선은 바꾸지 않았어요.
+npm run audit:nested-cards: 42 candidates, baseline 42, PASS
+node scripts/check-plain-words.mjs: 통과
+node scripts/check-test-wiring.mjs: 기존 추적 파일 350개 연결됨. 새 scripts/year-end-ui.test.mjs는 test:utility -> test:year-end-ui로 CI에 연결했어요.
+node --check scripts/capture-year-end-ui.mjs: 통과
+계산 엔진 4개 파일 git diff: 없음 (kr-tax-scenarios.ts, kr-year-end-2026.ts, kr-payroll-2026.ts, kr-rates-2026.mjs)
+git diff --check: 통과

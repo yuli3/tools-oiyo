@@ -1,158 +1,161 @@
-// 연말정산 한국어판 (2026-11-16 쉬운 설명·가정 변화 적용). 핵심 9개 항목만 묻고, 나머지 공제는 아래 전체 계산기에서 넣어요.
-// 영어판은 YearEndSettlementCalculator 그대로. 계산: lib/kr-year-end-2026.ts, 가정·문장: lib/kr-tax-scenarios.ts.
-import { estimateWithheld, YEAR_END_ASSUMPTIONS, yearEndBridge, yearEndPlain, yearEndRefund, yearEndResult, yearEndTaxBridge, type YearEndLite } from "../../lib/kr-tax-scenarios";
-import NumberField from "./payroll/NumberField";
-import ResultSteps from "./payroll/ResultSteps";
-import BridgeChart from "./viz/BridgeChart";
-import MoneyField from "./viz/MoneyField";
-import ScenarioTool from "./viz/ScenarioTool";
-import { exactWon } from "./viz/format";
-import YearEndSettlementCalculator from "./YearEndSettlementCalculator";
-import SimplifiedPdfImport from "./nts/SimplifiedPdfImport";
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { estimateWithheld, YEAR_END_ASSUMPTIONS, yearEndRefund, yearEndResult, type YearEndLite } from '../../lib/kr-tax-scenarios';
+import { YEAR_END_AS_OF } from '../../lib/kr-year-end-2026';
+import { sweep, tornado } from '../../lib/scenario';
+import { YEAR_END_KEYS, YEAR_END_LANGUAGES, YEAR_END_UI, type YearEndKey } from '../../data/year-end-preview-ui';
+import { VIZ_TEXT, VizLangProvider, money, type VizLang } from './viz/i18n';
+import SweepChart from './viz/SweepChart';
+import { useScenario } from './viz/useScenario';
+import YearEndSettlementCalculator from './YearEndSettlementCalculator';
+import SimplifiedPdfImport from './nts/SimplifiedPdfImport';
 
-const KEYS = ["salary", "persons", "children", "withheld", "credit", "debit", "pension", "medical", "rent"] as const;
-type Key = (typeof KEYS)[number];
+// WHY #16: preserve the previous example and every calculation adapter; only the presentation changes.
 const EXAMPLE: YearEndLite = { salary: 50_000_000, persons: 1, children: 0, withheld: estimateWithheld(50_000_000, 1), credit: 10_000_000, debit: 5_000_000, pension: 0, medical: 0, rent: 0 };
+const PENSION = YEAR_END_ASSUMPTIONS.find((a) => a.key === 'pension')!;
+const MONEY_ASSUMPTIONS = YEAR_END_ASSUMPTIONS.filter((a) => ['credit', 'debit', 'pension', 'medical', 'rent'].includes(a.key));
+const LINK = 'inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4';
+const SECONDARY = 'motion-press min-h-11 px-3 text-sm font-semibold text-primary underline underline-offset-4 disabled:opacity-40';
 
-export default function KrYearEndScenario() {
-  return (
-    <ScenarioTool<YearEndLite, Key>
-      toolId="year-end-settlement-calculator"
-      example={EXAMPLE}
-      assumptions={YEAR_END_ASSUMPTIONS}
-      keys={KEYS}
-      evaluate={yearEndRefund}
-      resultName="돌려받을 돈(−면 더 냄)"
-      questions={({ input, edit }) => [
-        {
-          title: "올해 연봉(세전)은 얼마인가요?",
-          keys: ["salary", "withheld"],
-          body: (
-            <div className="space-y-3">
-              <SimplifiedPdfImport
-                note="쉬운 계산에는 카드(일반)·연금저축·IRP·의료비·월세만 넣어요. 전통시장·대중교통·보험료 같은 나머지는 아래 '전체 항목으로 계산하기'에서 PDF를 한 번 더 넣으면 채워져요."
-                onApply={(f) => edit(
-                  { credit: f.credit ?? 0, debit: f.debit ?? 0, pension: (f.pensionSavings ?? 0) + (f.irp ?? 0), medical: (f.medical ?? 0) + (f.medicalSpecific ?? 0), rent: f.rent ?? 0 },
-                  ["credit", "debit", "pension", "medical", "rent"],
-                )}
-              />
-              <MoneyField label="1년 연봉(식대 같은 비과세는 빼고)" value={input.salary} onChange={(v) => edit({ salary: v, withheld: estimateWithheld(v, input.persons) }, ["salary"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
-              <MoneyField label="회사가 1년 동안 뗀 소득세(모르면 그대로 두세요)" value={input.withheld} onChange={(v) => edit({ withheld: v }, ["withheld"])} />
-              <p className="text-xs text-muted-foreground">급여명세서의 소득세를 12달 더한 값이에요. 비워 두면 연봉으로 어림한 값을 써요.</p>
-            </div>
-          ),
-        },
-        {
-          title: "나를 포함해 부양가족은 몇 명인가요?",
-          keys: ["persons", "children"],
-          body: (
-            <div className="grid grid-cols-2 gap-3">
-              <NumberField label="나 + 소득 없는 가족" value={input.persons} onChange={(v) => edit({ persons: v }, ["persons"])} suffix="명" step={1} min={1} />
-              <NumberField label="그중 8~20세 자녀" value={input.children} onChange={(v) => edit({ children: v }, ["children"])} suffix="명" step={1} min={0} />
-            </div>
-          ),
-        },
-        {
-          title: "카드는 1년에 얼마나 썼나요?",
-          keys: ["credit", "debit"],
-          body: (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <MoneyField label="신용카드" value={input.credit} onChange={(v) => edit({ credit: v }, ["credit"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
-              <MoneyField label="체크카드·현금영수증" value={input.debit} onChange={(v) => edit({ debit: v }, ["debit"])} quick={[1_000_000, 5_000_000, 10_000_000]} />
-            </div>
-          ),
-        },
-        {
-          title: "연금저축·IRP, 병원비, 월세가 있었나요?",
-          keys: ["pension", "medical", "rent"],
-          body: (
-            <div className="space-y-3">
-              <MoneyField label="연금저축·IRP에 넣은 돈" value={input.pension} onChange={(v) => edit({ pension: v }, ["pension"])} />
-              <MoneyField label="병원·약값(실손보험으로 받은 돈은 빼고)" value={input.medical} onChange={(v) => edit({ medical: v }, ["medical"])} />
-              <MoneyField label="1년 월세(무주택·연봉 8천만 이하)" value={input.rent} onChange={(v) => edit({ rent: v }, ["rent"])} />
-            </div>
-          ),
-        },
-      ]}
-      expert={({ input, edit }) => (
-        <div className="space-y-3">
-          <p className="rounded-md border border-primary/40 bg-background px-3 py-2 text-sm text-foreground">간소화 PDF가 있으면 아래 결과의 '전체 항목으로 계산하기'를 열고 PDF를 넣으세요. 보험료·카드·연금·기부금 칸이 한 번에 채워져요(브라우저 안에서만 읽어요).</p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <MoneyField label="총급여" value={input.salary} onChange={(v) => edit({ salary: v }, ["salary"])} />
-            <MoneyField label="기납부세액(소득세)" value={input.withheld} onChange={(v) => edit({ withheld: v }, ["withheld"])} />
-            <div className="grid grid-cols-2 gap-3">
-              <NumberField label="기본공제" value={input.persons} onChange={(v) => edit({ persons: v }, ["persons"])} suffix="명" step={1} min={1} />
-              <NumberField label="자녀공제" value={input.children} onChange={(v) => edit({ children: v }, ["children"])} suffix="명" step={1} min={0} />
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <MoneyField label="신용카드" value={input.credit} onChange={(v) => edit({ credit: v }, ["credit"])} />
-            <MoneyField label="직불·현금영수증" value={input.debit} onChange={(v) => edit({ debit: v }, ["debit"])} />
-            <MoneyField label="연금저축+IRP" value={input.pension} onChange={(v) => edit({ pension: v }, ["pension"])} />
-            <MoneyField label="일반 의료비" value={input.medical} onChange={(v) => edit({ medical: v }, ["medical"])} />
-            <MoneyField label="월세액" value={input.rent} onChange={(v) => edit({ rent: v }, ["rent"])} />
-          </div>
-          <p className="text-xs text-muted-foreground">4대 보험료는 총급여로 어림했어요. 주택자금·교육비·기부금·추가공제는 아래 전체 계산기에서 넣어 주세요.</p>
+export default function KrYearEndScenario({ locale = 'ko' }: { locale?: VizLang } = {}) {
+  const [lang, setLang] = useState<VizLang>(locale);
+  const [expert, setExpert] = useState(false);
+  const [step, setStep] = useState(0);
+  const [pdfOpened, setPdfOpened] = useState(false);
+  const [fullOpened, setFullOpened] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const state = useScenario<YearEndLite, YearEndKey>('year-end-settlement-calculator', EXAMPLE, YEAR_END_ASSUMPTIONS, YEAR_END_KEYS);
+  const { input, edit, tags, hasExample, hasGuess } = state;
+  const resultRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLHeadingElement>(null);
+  const t = YEAR_END_UI[lang];
+  const v = VIZ_TEXT[lang];
+  const format = (n: number) => money(n, lang, 'KRW');
+  const currentKey = YEAR_END_KEYS[step];
+  const fieldValid = (key: YearEndKey) => Number.isFinite(input[key]) && input[key] >= (key === 'persons' ? 1 : 0)
+    && (!['persons', 'children'].includes(key) || Number.isInteger(input[key]));
+  const valid = YEAR_END_KEYS.every(fieldValid) && input.children < input.persons;
+  const result = useMemo(() => {
+    if (!valid) return null;
+    try { return yearEndResult(input); } catch { return null; }
+  }, [input, valid]);
+  const points = useMemo(() => result ? sweep(input, PENSION, yearEndRefund, [PENSION.range(input.pension)[0], Math.max(PENSION.range(input.pension)[1], input.pension)]) : [], [input, result]);
+  const drivers = useMemo(() => result ? tornado(input, MONEY_ASSUMPTIONS, yearEndRefund) : [], [input, result]);
+  const driver = drivers.find((d) => d.span > 0);
+  const refund = result?.refund?.total ?? 0;
+  const moveToInput = () => {
+    setFinished(false);
+    requestAnimationFrame(() => {
+      const firstInvalid = YEAR_END_KEYS.find((key) => !fieldValid(key)) ?? (input.children >= input.persons ? 'children' : YEAR_END_KEYS[step]);
+      const index = YEAR_END_KEYS.indexOf(firstInvalid);
+      setStep(index);
+      requestAnimationFrame(() => document.getElementById(`ye-preview-${firstInvalid}`)?.focus());
+    });
+  };
+  const changeStep = (n: number) => { setStep(n); setFinished(false); };
+  useEffect(() => {
+    if (step > 0) questionRef.current?.focus();
+  }, [step]);
+  const showResult = () => {
+    setFinished(true);
+    requestAnimationFrame(() => { resultRef.current?.focus(); resultRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' }); });
+  };
+  const update = (key: YearEndKey, value: number) => {
+    // WHY #16: salary changes still refresh the same withholding estimate used by the old screen.
+    if (key === 'salary' && Number.isFinite(value)) edit({ salary: value, withheld: estimateWithheld(value, input.persons) }, ['salary']);
+    else edit({ [key]: value }, [key]);
+  };
+  const field = (key: YearEndKey) => {
+    const count = key === 'persons' || key === 'children';
+    return <div key={key} className="space-y-3">
+      <label className="block font-semibold" htmlFor={`ye-preview-${key}`}>{t.fields[key]}</label>
+      <input id={`ye-preview-${key}`} type="number" inputMode="numeric" min={key === 'persons' ? 1 : 0} step={count ? 1 : 'any'}
+        value={Number.isFinite(input[key]) ? input[key] : ''} onChange={(e) => update(key, e.target.value === '' ? NaN : Number(e.target.value))}
+        aria-describedby={`ye-preview-${key}-hint`} aria-invalid={!fieldValid(key) || (key === 'children' && input.children >= input.persons)}
+        className="min-h-14 w-full min-w-0 rounded-md border border-border bg-background px-4 text-xl font-semibold tabular-nums focus:outline-2 focus:outline-offset-2 focus:outline-primary" />
+      <p id={`ye-preview-${key}-hint`} className="text-sm leading-relaxed text-muted-foreground">{t.hints[key]}</p>
+      {tags[key] && <p className="text-sm font-medium text-primary">{tags[key] === 'example' ? v.tagExample : v.tagGuess}</p>}
+    </div>;
+  };
+  return <VizLangProvider value={{ lang, currency: 'KRW' }}>
+    <section data-year-end-preview lang={lang} aria-label={t.title} className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+        <div role="group" aria-label={v.modeGroup} className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={!expert} onClick={() => setExpert(false)} className={`${SECONDARY} ${!expert ? 'bg-muted' : ''}`}>{v.easy}</button>
+          <button type="button" aria-pressed={expert} onClick={() => setExpert(true)} className={`${SECONDARY} ${expert ? 'bg-muted' : ''}`}>{v.expert}</button>
         </div>
-      )}
-      summary={yearEndPlain}
-      metrics={(i, s) => {
-        const r = yearEndResult(i);
-        const t = r.refund?.total ?? 0;
-        return [
-          { label: t >= 0 ? "돌려받을 돈" : "더 낼 돈", value: s.money(Math.abs(t)), tone: "primary" },
-          { label: "올해 확정된 세금", value: s.money(r.totalTax) },
-          { label: "세액공제 합계", value: s.money(r.totalCredits) },
-        ];
-      }}
-      sliders={["credit", "debit", "pension", "medical"]}
-      sweeps={["pension", "credit", "debit", "rent", "medical", "children"]}
-      sweepCaption={(a) =>
-        a.key === "pension"
-          ? "연금저축은 600만 원, IRP를 더해 900만 원까지만 공제돼요. 그 뒤로는 곡선이 평평해져요."
-          : a.key === "credit" || a.key === "debit"
-            ? "연봉의 25%를 넘게 쓴 몫부터 공제가 시작되고, 한도(300만 원 안팎)에서 멈춰요."
-            : a.key === "medical"
-              ? "의료비는 연봉의 3%를 넘게 쓴 몫부터 15%를 빼 줘요."
-              : undefined
-      }
-      charts={(i, s) => (
-        <>
-          <BridgeChart title="세금이 정해지는 순서" steps={yearEndTaxBridge(i)} format={s.money} />
-          <BridgeChart title="이미 뗀 세금과 비교하면" steps={yearEndBridge(i)} format={s.money} />
-        </>
-      )}
-      ask={[
-        "부양가족은 연 소득 100만 원(근로소득만 있으면 총급여 500만 원) 이하여야 해요. 맞벌이는 한 사람만 공제받을 수 있어요.",
-        "월세 공제는 무주택 세대주, 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하, 전입신고가 필요해요.",
-        "주택청약, 전세대출 이자, 교육비, 기부금이 있으면 아래 '전체 항목으로 계산하기'에서 더 넣어 보세요.",
-      ]}
-      expertFooter={(i) => {
-        const r = yearEndResult(i);
-        return (
-          <div className="space-y-4">
-            <ResultSteps
-              steps={[
-                `총급여 ${exactWon(i.salary)} − 근로소득공제 ${exactWon(r.earnedDeduction)} = 근로소득금액 ${exactWon(r.earnedIncome)}`,
-                `소득공제(인적·보험료·카드 ${exactWon(r.cardDeduction)} 등) ${exactWon(r.incomeDeductions)} → 과세표준 ${exactWon(r.taxBase)}`,
-                `산출세액 ${exactWon(r.calculatedTax)} − 세액공제 ${exactWon(r.totalCredits)} = 결정세액 ${exactWon(r.finalTax)}, 지방소득세 ${exactWon(r.localTax)}`,
-                `기납부 ${exactWon(i.withheld)}(+지방세) 차감 → ${(r.refund?.total ?? 0) >= 0 ? "환급" : "추가 납부"} ${exactWon(Math.abs(r.refund?.total ?? 0))}`,
-                r.usedStandard ? "특별공제보다 표준세액공제(13만 원)가 유리해 표준세액공제를 적용했어요." : "특별공제·월세 합계가 표준세액공제보다 커서 항목별 공제를 적용했어요.",
-              ]}
-              next={[
-                { href: "/ko/salary-calculator/", label: "월급 실수령액 계산기" },
-                { href: "/ko/comprehensive-income-tax-calculator/", label: "종합소득세 계산기" },
-              ]}
-            />
-            <details className="rounded-md border border-border bg-background px-4 py-3">
-              <summary className="cursor-pointer text-sm font-semibold text-foreground">전체 항목으로 계산하기(주택자금·교육비·기부금·추가공제 등)</summary>
-              <div className="mt-3">
-                <YearEndSettlementCalculator locale="ko" />
-              </div>
-            </details>
+        <label className="flex min-h-11 items-center gap-2 text-sm">Language
+          <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as VizLang)} className="min-h-11 max-w-full rounded-md border border-border bg-background px-2 text-base">
+            {YEAR_END_LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="space-y-2">
+        <h2 className="text-2xl font-bold">{t.title}</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
+      </div>
+      <div className="grid items-start gap-8 md:grid-cols-2">
+        <div className="min-w-0 space-y-5">
+          {expert ? <div className="space-y-6">{YEAR_END_KEYS.map(field)}</div> : <>
+            <p className="border-b border-border pb-3 text-sm font-semibold text-primary">{v.question(step + 1, YEAR_END_KEYS.length)}</p>
+            <h3 ref={questionRef} tabIndex={-1} className="sr-only">{t.fields[currentKey]}</h3>
+            {field(currentKey)}
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+              <button type="button" disabled={step === 0} onClick={() => changeStep(step - 1)} className={SECONDARY}>{v.prev}</button>
+              <button type="button" onClick={() => { edit({ [currentKey]: fieldValid(currentKey) ? input[currentKey] : EXAMPLE[currentKey] }, [currentKey], 'guess'); step < YEAR_END_KEYS.length - 1 ? changeStep(step + 1) : showResult(); }} className={SECONDARY}>{v.unknown}</button>
+              <button type="button" disabled={!fieldValid(currentKey) || (step === YEAR_END_KEYS.length - 1 && !valid)} onClick={() => { edit({}, [currentKey]); step < YEAR_END_KEYS.length - 1 ? changeStep(step + 1) : showResult(); }}
+                className="motion-press ml-auto min-h-14 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-40">{step === YEAR_END_KEYS.length - 1 ? v.seeResult : t.confirm}</button>
+            </div>
+          </>}
+          {lang === 'ko' && <details onToggle={(e) => { if (e.currentTarget.open) setPdfOpened(true); }} className="border-t border-border pt-2">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">간소화 PDF로 채우기</summary>
+            {pdfOpened && <SimplifiedPdfImport
+              note="이 쉬운 계산에는 카드·연금·의료비·월세만 넣어요. 보험료·기부금 등은 아래 전체 항목 계산기에서 PDF를 다시 넣어 주세요."
+              onApply={(f) => edit({ credit: f.credit ?? 0, debit: f.debit ?? 0, pension: (f.pensionSavings ?? 0) + (f.irp ?? 0), medical: (f.medical ?? 0) + (f.medicalSpecific ?? 0), rent: f.rent ?? 0 }, ['credit', 'debit', 'pension', 'medical', 'rent'])} /> }
+          </details>}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => { edit({ ...EXAMPLE }, YEAR_END_KEYS, 'example'); changeStep(0); }} className={SECONDARY}>{t.restart}</button>
+            {!expert && <button type="button" disabled={!valid} onClick={showResult} className={SECONDARY}>{v.seeResult}</button>}
           </div>
-        );
-      }}
-    />
-  );
+        </div>
+        <div ref={resultRef} tabIndex={-1} data-year-end-result className="min-w-0 space-y-5 border-t border-border pt-5 focus:outline-2 focus:outline-offset-4 focus:outline-primary md:border-t-0 md:border-l md:pl-6 md:pt-0">
+          {!result ? <div role="alert" className="space-y-2 text-sm leading-relaxed"><p>{t.invalid}</p><button type="button" onClick={moveToInput} className={SECONDARY}>{t.edit}</button></div> : <>
+            <div aria-live="polite" aria-atomic="true" className="space-y-3 bg-muted px-4 py-6">
+              <p className="text-sm font-medium">{t.estimate}</p>
+              <p data-refund={refund} className="break-words text-4xl font-bold leading-tight tabular-nums text-primary">{format(Math.abs(refund))}</p>
+              <p className="font-semibold">{refund === 0 ? t.zero : refund > 0 ? t.refund : t.due}</p>
+            </div>
+            {(hasExample || hasGuess) && <p className="text-sm leading-relaxed text-muted-foreground">{hasExample && t.example} {hasGuess && v.hasGuess}</p>}
+            <p className="text-sm leading-relaxed">{driver ? `${t.driver} ${t.fields[driver.key as YearEndKey]}` : t.none}</p>
+            <p className="text-sm text-muted-foreground">{t.asOf} {YEAR_END_AS_OF}</p>
+            <details className="border-t border-border pt-2">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold">{t.basis}</summary>
+              <dl className="divide-y divide-border text-sm">
+                {[[t.paid, input.withheld], [t.credits, result.totalCredits], [t.tax, result.finalTax], [t.local, result.localTax]].map(([label, amount]) =>
+                  <div key={String(label)} className="flex flex-wrap justify-between gap-2 py-3"><dt>{label}</dt><dd className="font-semibold tabular-nums">{format(Number(amount))}</dd></div>)}
+              </dl>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.assumptions}</p>
+            </details>
+            {finished && <button type="button" onClick={moveToInput} className={SECONDARY}>{t.edit}</button>}
+          </>}
+        </div>
+      </div>
+      {result && <div className="space-y-3 border-t border-border pt-5">
+        <SweepChart title={t.chart} caption={t.chartHint} points={points} current={{ x: input.pension, y: refund }} formatX={format} formatY={format}
+          xLabel={t.fields.pension} yLabel={v.caseHead[1]} />
+        <label htmlFor="ye-preview-pension-range" className="block text-sm font-semibold">{t.fields.pension} {format(input.pension)}</label>
+        <input id="ye-preview-pension-range" type="range" min={PENSION.range(input.pension)[0]} max={Math.max(PENSION.range(input.pension)[1], input.pension)} step={10000} value={input.pension}
+          onChange={(e) => edit({ pension: Number(e.target.value) }, ['pension'])} className="min-h-11 w-full accent-primary" />
+      </div>}
+      <nav aria-label={t.sources} className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4">
+        <a className={LINK} href="https://www.hometax.go.kr/">{lang === 'ko' ? '국세청 홈택스' : 'Hometax'}</a>
+        <a className={LINK} href="https://www.nts.go.kr/">{t.official}</a>
+      </nav>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t.rules}</p>
+      <details onToggle={(e) => { if (e.currentTarget.open) setFullOpened(true); }} className="border-t border-border pt-3">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold">{t.full}</summary>
+        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{t.fullNote}</p>
+        {fullOpened && <div lang={lang === 'ko' ? 'ko' : 'en'}><YearEndSettlementCalculator locale={lang === 'ko' ? 'ko' : 'en'} /></div>}
+      </details>
+    </section>
+  </VizLangProvider>;
 }

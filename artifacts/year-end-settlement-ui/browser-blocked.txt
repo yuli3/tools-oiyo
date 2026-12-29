@@ -1,0 +1,11 @@
+화면 촬영: 못 돌림
+수정 전 캡처를 heavy-slot.sh로 감싸 시도했어요.
+Astro 개발 서버: Dev server process exited before becoming ready.
+Playwright Chromium: Target page, context or browser has been closed.
+설치된 chromium-1254의 Google Chrome for Testing 실행 직후 signal=SIGABRT로 종료됐어요.
+프로세스 정리 로그에는 kill EPERM도 나왔어요.
+실제 /Applications/Google Chrome.app은 실행하지 않았어요.
+샌드박스 우회나 권한 확대를 시도하지 않았어요.
+375px·1280px 전후 PNG는 생성되지 않았어요.
+빈 저장 상태의 실제 조작·가로 넘침·키보드·PDF 가져오기는 미확인이고, 화면 비교에 따른 3회 수정도 못 했어요.
+서버 렌더링 검사는 실제 브라우저 검증을 대신하지 않아요.

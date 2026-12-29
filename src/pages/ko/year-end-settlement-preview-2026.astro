@@ -3,7 +3,9 @@
 import TossSalaryAppLink from "../../components/TossSalaryAppLink.astro";
 import KrFinancePage from "../../components/KrFinancePage.astro";
 import Tool from "../../components/tools/nts/YearEndPreview2026";
+import Calculator from "../../components/tools/KrYearEndScenario";
 import { NTS_BULK, NTS_CARD, YE_PREVIEW_AS_OF } from "../../lib/kr-year-end-preview-2026";
+import RatesAsOf from "../../components/RatesAsOf.astro";
 import YearEndSeasonTools from "../../components/YearEndSeasonTools.astro";
 
 const title = "2026년 귀속 연말정산 일정 — 간소화 자료, 1월 할 일, 바뀐 공제";
@@ -32,12 +34,14 @@ const faqs = [
   { q: "공제를 빠뜨리면 어떻게 하나요?", a: "5월 종합소득세 신고 기간(2027년 5월 31일까지)에 근로소득 신고로 추가할 수 있어요. 월세·교육비·기부금·혼인 세액공제가 자주 빠지는 항목이에요." },
 ];
 ---
-<KrFinancePage slug="year-end-settlement-preview-2026" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly>
-  <section aria-labelledby="ye-quick" class="mb-4 rounded-md border border-border bg-card px-4 py-4 text-sm leading-6">
-    <h2 id="ye-quick" class="text-base font-semibold">연말정산, 1월에 뭘 언제 해야 하나요?</h2>
-    <p class="mt-2">12월 31일까지 쓴 돈과 낸 돈만 2026년 공제에 들어가요. 회사가 일괄제공 서비스를 쓰면 회사는 2027년 1월 14일까지 근로자 명단을 올리고, 근로자와 부양가족은 1월 19일까지 홈택스에서 동의해요. 국세청은 1월 20일부터 간소화 자료를 회사로 보내요. 빠뜨린 공제는 2027년 5월 31일까지 종합소득세 신고로 더할 수 있어요. 간소화 서비스 개통일은 국세청 발표 전이에요.</p>
-  </section>
-  <Tool client:load />
+<KrFinancePage slug="year-end-settlement-preview-2026" locale="ko" title={title} description={description} shell={ko} faqs={faqs} koOnly lead="연봉과 쓴 돈을 하나씩 넣고 예상 환급금을 확인해요. 2026년 귀속, 한국 근로소득 기준이에요.">
+  <p class="border-y border-border bg-muted px-4 py-3 text-sm leading-relaxed">2026년 지출·납입은 12월 31일까지예요. 회사가 일괄제공을 쓰면 1월 19일까지 자료 제공에 동의해요. 회사 제출일은 회사에 확인해요.</p>
+  <Calculator client:load />
+  <RatesAsOf />
+  <details class="border-t border-border pt-3">
+    <summary class="min-h-11 cursor-pointer py-3 font-semibold">연말정산 일정과 내 상황별 준비물</summary>
+    <Tool client:visible />
+  </details>
   <YearEndSeasonTools />
   <TossSalaryAppLink text="토스 「실수령액 계산기」의 연말정산 메뉴에 연봉과 쓴 돈을 넣으면 돌려받을 돈을 어림해 줘요. 월급·퇴직금, 연차, 실업급여도 같은 앱에 있어요." />
   <p class="mt-4 text-xs text-muted-foreground">근거: {NTS_CARD}, {NTS_BULK}, 소득세법 제5조·제70조·제128조·제137조·제140조·제164조. <a class="underline" href="/ko/year-end-settlement-calculator/">연말정산 계산기</a> · <a class="underline" href="/ko/dependent-deduction-checker/">부양가족 공제 체크</a> · <a class="underline" href="/ko/medical-expense-tax-credit-calculator/">의료비 세액공제</a> · <a class="underline" href="/ko/monthly-rent-tax-credit-calculator/">월세 세액공제</a> · <a class="underline" href="/ko/tax-season-checklist-2027/">1~3월 세무 시즌 점검표</a></p>
