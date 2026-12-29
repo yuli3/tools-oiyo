@@ -3,6 +3,7 @@
 // 홈 화면에 두기 안내, 다른 간단계산기 큰 버튼 목록을 한 곳에서 그려요. ToolShell보다 단순하고 커요.
 import { SIMPLE_COPY, SIMPLE_ICON, SIMPLE_TOOLS, SIMPLE_UI, simpleHref, type SimpleTool } from '../data/simple-calculators';
 import type { Locale } from '../lib/i18n';
+import '../styles/simple-calculators.css';
 interface Props { locale: Locale; title: string; lead?: string; current?: SimpleTool }
 const { locale, title, lead, current } = Astro.props;
 const ui = SIMPLE_UI[locale];
@@ -14,11 +15,11 @@ const others = SIMPLE_TOOLS.filter((t) => t !== current);
 </script>
 <article data-simple-shell class="mx-auto max-w-2xl space-y-6 px-4 py-6 text-lg sm:py-8">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <a href={simpleHref(locale)} class="inline-flex min-h-12 items-center gap-2 text-lg font-bold text-primary underline underline-offset-4">
+    <a href={simpleHref(locale)} class="inline-flex min-h-14 items-center gap-2 text-lg font-bold text-primary underline underline-offset-4">
       <span aria-hidden="true">🧮</span>{current ? ui.home : ui.brand}
     </a>
-    <button type="button" data-simple-size aria-pressed="false" class="min-h-12 rounded-xl border-2 border-border bg-card px-4 text-lg font-bold text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
-      <span aria-hidden="true">🔍 </span><span data-label-big>{ui.bigger}</span><span data-label-normal hidden>{ui.smaller}</span>
+    <button type="button" data-simple-size aria-pressed="false" class="min-h-14 rounded-xl border-2 border-border bg-card px-4 text-lg font-bold text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
+      <span aria-hidden="true">🔍 </span>{ui.bigger}
     </button>
   </div>
   <header class="space-y-3">
@@ -39,7 +40,7 @@ const others = SIMPLE_TOOLS.filter((t) => t !== current);
   <section class="space-y-2 rounded-xl border-2 border-border p-4">
     <h2 class="text-xl font-bold text-foreground"><span aria-hidden="true">📱 </span>{ui.install}</h2>
     <p class="text-lg leading-relaxed text-foreground">{ui.installHow}</p>
-    <p class="text-base leading-relaxed text-muted-foreground">{ui.seniorNote}</p>
+    <p class="text-lg leading-relaxed text-muted-foreground">{ui.seniorNote}</p>
   </section>
 </article>
 <script>
@@ -47,8 +48,6 @@ const others = SIMPLE_TOOLS.filter((t) => t !== current);
   const sync = () => {
     const on = document.documentElement.classList.contains('simple-xl');
     btn?.setAttribute('aria-pressed', String(on));
-    btn?.querySelector('[data-label-big]')?.toggleAttribute('hidden', on);
-    btn?.querySelector('[data-label-normal]')?.toggleAttribute('hidden', !on);
   };
   sync();
   btn?.addEventListener('click', () => {

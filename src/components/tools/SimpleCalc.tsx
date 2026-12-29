@@ -154,15 +154,15 @@ function Answer({ locale, main, sub, speech }: { locale: Locale; main: string; s
   const { speak, speaking, supported, spoken, at } = useSpeech(ui.speechLang);
   return (
     <section className="space-y-4 rounded-2xl border-2 border-primary bg-primary/5 p-5">
-      <div aria-live="polite" aria-atomic="true">
-        <p className="text-2xl font-black leading-snug text-foreground sm:text-3xl">{main}</p>
+      <div role="status" aria-label={W_[locale].display} aria-live="polite" aria-atomic="true">
+        <p className="break-words text-2xl font-black leading-snug text-foreground sm:text-3xl">{main}</p>
         {sub && <p className="mt-2 text-lg leading-relaxed text-foreground">{sub}</p>}
       </div>
       {supported ? (
         <button type="button" onClick={() => speak(speech ?? [main, sub].filter(Boolean).join(' '))} aria-pressed={speaking} className={`${bigBtn} ${btnOn} w-full`}>
           <span aria-hidden="true">{speaking ? '⏹ ' : '🔊 '}</span>{speaking ? ui.stop : ui.listen}
         </button>
-      ) : <p className="text-base text-muted-foreground">{ui.noSpeech}</p>}
+      ) : <p className="text-lg text-muted-foreground">{ui.noSpeech}</p>}
       {speaking && at >= 0 && <ReadAlong text={spoken} at={at} />}
     </section>
   );
@@ -182,7 +182,7 @@ function AmountInput({ locale, id, label, value, onChange, suffix }: { locale: L
     onChange(dec !== undefined ? `${grouped || '0'}.${dec}` : grouped);
   };
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <label htmlFor={id} className={labelCls}>{label}{suffix ? <span className="ml-2 text-lg font-semibold text-muted-foreground">({suffix})</span> : null}</label>
       <input id={id} className={inputCls} type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done" value={group ? value : value.replace('.', ',')} onChange={(e) => handle(e.target.value)} />
     </div>
@@ -195,7 +195,7 @@ function Stepper({ id, label, value, min, max, onChange, show, fewer, more }: { 
       <p id={id} className={labelCls}>{label}</p>
       <div className="flex items-stretch gap-3" role="group" aria-labelledby={id}>
         <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={fewer} className={`${stepBtn} disabled:opacity-40`}>−</button>
-        <output aria-live="polite" className="flex min-h-16 flex-1 items-center justify-center rounded-xl border-2 border-input bg-background text-3xl font-black tabular-nums text-foreground">{show(value)}</output>
+        <output aria-labelledby={id} aria-live="polite" aria-atomic="true" className="flex min-h-16 min-w-0 flex-1 items-center justify-center break-words rounded-xl border-2 border-input bg-background px-1 text-center text-3xl font-black tabular-nums text-foreground">{show(value)}</output>
         <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={more} className={`${stepBtn} disabled:opacity-40`}>+</button>
       </div>
     </div>
@@ -207,7 +207,7 @@ function Chips<T extends string | number>({ label, options, value, onChange, sho
     <fieldset className="space-y-2">
       <legend className={labelCls}>{label}</legend>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {options.map((o) => <button key={String(o)} type="button" aria-pressed={value === o} onClick={() => onChange(o)} className={`${bigBtn} ${value === o ? btnOn : btnOff}`}>{show(o)}</button>)}
+        {options.map((o) => <button key={String(o)} type="button" aria-pressed={value === o} onClick={() => onChange(o)} className={`${bigBtn} ${value === o ? btnOn : btnOff}`}><span aria-hidden="true">{value === o ? '✓ ' : ''}</span>{show(o)}</button>)}
       </div>
     </fieldset>
   );
@@ -281,7 +281,7 @@ function ExchangeRate({ locale }: { locale: Locale }) {
       <fieldset className="space-y-2">
         <legend className={labelCls}>{w.currency[reverse ? to : from] ?? ''}</legend>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {options.map((c) => <button key={c} type="button" aria-pressed={cur === c} onClick={() => setCur(c)} className={`${bigBtn} ${cur === c ? btnOn : btnOff} text-lg`}>{w.currency[c]}</button>)}
+          {options.map((c) => <button key={c} type="button" aria-pressed={cur === c} onClick={() => setCur(c)} className={`${bigBtn} ${cur === c ? btnOn : btnOff} text-lg`}><span aria-hidden="true">{cur === c ? '✓ ' : ''}</span>{w.currency[c]}</button>)}
         </div>
       </fieldset>
       <AmountInput locale={locale} id="sc-fx" label={w.fxFrom} value={amount} onChange={setAmount} suffix={w.currency[from]} />
@@ -685,8 +685,8 @@ function Temperature({ locale }: { locale: Locale }) {
   const sub = value && celsius >= 35 && celsius <= 43 ? w.fever : undefined;
   return (
     <div className="space-y-6">
-      <div className="flex items-end gap-3">
-        <div className="flex-1"><AmountInput locale={locale} id="sc-temp" label={w.temp} value={value} onChange={setValue} suffix={sym(from)} /></div>
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="min-w-0 basis-48 flex-1"><AmountInput locale={locale} id="sc-temp" label={w.temp} value={value} onChange={setValue} suffix={sym(from)} /></div>
         <button type="button" aria-pressed={neg} onClick={() => setNeg((v) => !v)} className={`${bigBtn} ${neg ? btnOn : btnOff} min-h-16 text-lg`}>{w.minus}</button>
       </div>
       <button type="button" onClick={() => setFrom(to)} className={`${bigBtn} ${btnOff} w-full text-lg`}>⇅ {w.reverse}: {sym(to)} → {sym(from)}</button>
@@ -724,7 +724,7 @@ function DeskCalculator({ locale }: { locale: Locale }) {
     <div className="space-y-4">
       <div className="rounded-2xl border-2 border-primary bg-primary/5 p-4 text-right">
         <p className="min-h-7 text-lg text-muted-foreground" aria-hidden="true">{s.expr.replace(/-?\d+(\.\d+)?/g, (m) => nf.format(Number(m)))}</p>
-        <output aria-label={w.display} className="block break-all text-5xl font-black tabular-nums text-foreground">{main}</output>
+        <output aria-label={w.display} aria-live="off" className="block break-all text-5xl font-black tabular-nums text-foreground">{main}</output>
       </div>
       <div role="group" aria-label={w.keypad} className="grid grid-cols-4 gap-3">
         {KEYS.map((k) => {

@@ -1,0 +1,338 @@
+{
+  "ko/calculator": [
+    "12 + 3 = 15"
+  ],
+  "ko/split-bill": [
+    "한 사람당 3,330원씩 보내면 돼요.",
+    "결제한 분은 남는 11원을 더해 3,341원을 내요."
+  ],
+  "ko/discount": [
+    "내실 돈은 8,642원이에요.",
+    "3,704원 아껴요."
+  ],
+  "ko/unit-price": [
+    "둘째 물건이 17% 더 싸요.",
+    "양 1당 가격: 첫째 6원, 둘째 5원."
+  ],
+  "ko/percent-change": [
+    "23% 올랐어요.",
+    "예전보다 2,300원 더 내요."
+  ],
+  "ko/exchange-rate": [
+    "100달러는 약 14만원이에요.",
+    "1 USD = 1,400원 (2026-12-29 기준, 은행 수수료 제외)"
+  ],
+  "ko/days-left": [
+    "2027년 1월 5일 화요일까지 6일 남았어요."
+  ],
+  "ko/age": [
+    "만 66세예요.",
+    "쥐띠예요. 다음 생일까지 61일 남았어요. (띠는 양력 연도 기준, 설 전에 태어났으면 앞 해 띠예요)"
+  ],
+  "ko/time-after": [
+    "내일 오전 5:45이에요."
+  ],
+  "ko/pills": [
+    "10일 치 남았어요. 1월 8일 (금)까지 드실 수 있어요.",
+    "1월 5일 (화)쯤 미리 병원이나 약국에 가 보세요. (1알이 더 남아요.)"
+  ],
+  "ko/bmi": [
+    "BMI 22.5, &#x27;정상&#x27;이에요.",
+    "키 170cm의 정상 몸무게는 53.5kg~66.2kg예요. 대한비만학회 기준(23 미만 정상, 25부터 비만)이고, 근육이 많으면 높게 나올 수 있어요."
+  ],
+  "ko/interest": [
+    "만기에 이자 25만 3,800원을 받아요.",
+    "세금 15.4% 4만 6,200원을 뗀 금액이에요(세전 30만원). 만기에 모두 1,025만 3,800원을 받아요. 단리 기준이에요."
+  ],
+  "ko/card-installment": [
+    "한 달에 약 2만 1,540원씩 나가요.",
+    "첫 달 2만 2,222원, 수수료는 모두 5,761원이에요. (연 16% 가정, 카드사마다 달라요)"
+  ],
+  "ko/area": [
+    "34평은 112.4㎡예요."
+  ],
+  "ko/temperature": [
+    "98.6℉는 37℃예요.",
+    "몸 온도라면 37.5℃ 이상은 열이 있는 편이에요."
+  ],
+  "en/calculator": [
+    "12 + 3 = 15"
+  ],
+  "en/split-bill": [
+    "Each person sends $3,333.66.",
+    "The person who paid covers the extra $0.02 and pays $3,333.68."
+  ],
+  "en/discount": [
+    "You pay $8,641.50.",
+    "You save $3,703.50."
+  ],
+  "en/unit-price": [
+    "Item 2 is cheaper by 17%.",
+    "Price per unit: item 1 $6, item 2 $5."
+  ],
+  "en/percent-change": [
+    "It went up 23%.",
+    "You pay $2,300.00 more."
+  ],
+  "en/exchange-rate": [
+    "$100.00 is about $100.00.",
+    "1 USD = $1.00 (as of 2026-12-29, before bank fees)"
+  ],
+  "en/days-left": [
+    "6 days left until Tuesday, January 5, 2027."
+  ],
+  "en/age": [
+    "66 years old.",
+    "61 days until the next birthday."
+  ],
+  "en/time-after": [
+    "Tomorrow at 5:45 AM."
+  ],
+  "en/pills": [
+    "10 days left. They last until Fri, January 8.",
+    "Ask for a refill around Tue, January 5. (1 extra left over.)"
+  ],
+  "en/bmi": [
+    "BMI 22.5: “Healthy weight”.",
+    "For 170 cm, a healthy weight is 53.5 kg to 72.0 kg (WHO: 18.5 to 24.9). Muscle can push BMI up."
+  ],
+  "en/interest": [
+    "You earn $300,000.00 in interest.",
+    "Total at maturity: $10,300,000.00. Simple interest, before tax."
+  ],
+  "en/card-installment": [
+    "About $21,916.28 a month.",
+    "First payment $21,916.28; total interest $8,041.67. (Assumes 22% APR; your card may differ.)"
+  ],
+  "en/area": [
+    "34 sq ft is 3.16 m²."
+  ],
+  "en/temperature": [
+    "98.6℉ is 37℃.",
+    "For body temperature, 100.4°F (38°C) or higher is a fever."
+  ],
+  "ja/calculator": [
+    "12 + 3 = 15"
+  ],
+  "ja/split-bill": [
+    "1人￥3,333ずつ送ればよいです。",
+    "支払った人は端数￥2を足して￥3,335を負担します。"
+  ],
+  "ja/discount": [
+    "支払う金額は￥8,642です。",
+    "￥3,704お得です。"
+  ],
+  "ja/unit-price": [
+    "2つ目の商品の方が17%安いです。",
+    "量1あたり：1つ目 ￥6、2つ目 ￥5。"
+  ],
+  "ja/percent-change": [
+    "23%上がりました。",
+    "前より￥2,300多く払います。"
+  ],
+  "ja/exchange-rate": [
+    "$100.00は約￥14,000です。",
+    "1 USD = ￥140（2026-12-29時点・銀行手数料を除く）"
+  ],
+  "ja/days-left": [
+    "2027年1月5日火曜日まであと6日です。"
+  ],
+  "ja/age": [
+    "満66歳です。",
+    "子（ねずみ）年生まれです。次の誕生日まであと61日です。"
+  ],
+  "ja/time-after": [
+    "明日の5:45です。"
+  ],
+  "ja/pills": [
+    "10日分あります。1月8日(金)まで飲めます。",
+    "1月5日(火)ごろ、早めに病院か薬局へ行きましょう。 （1錠余ります）"
+  ],
+  "ja/bmi": [
+    "BMI 22.5で「普通体重」です。",
+    "身長170cmの普通体重は53.5kg〜72.0kgです（日本肥満学会：25以上は肥満）。筋肉が多いと高めに出ます。"
+  ],
+  "ja/interest": [
+    "満期の利息は￥239,055です。",
+    "税金20.315%（￥60,945）を引いた額です（税引前￥300,000）。満期に合計￥10,239,055を受け取ります。単利で計算しています。"
+  ],
+  "ja/card-installment": [
+    "毎月約￥21,486です。",
+    "初回￥21,486、手数料の合計は￥5,457です。（実質年率15%と仮定、カード会社で異なります）"
+  ],
+  "ja/area": [
+    "34坪は112.4㎡です。"
+  ],
+  "ja/temperature": [
+    "98.6℉は37℃です。",
+    "体温なら、37.5℃以上は発熱の目安です。"
+  ],
+  "zh/calculator": [
+    "12 + 3 = 15"
+  ],
+  "zh/split-bill": [
+    "每人转 ¥3,333.66 即可。",
+    "付款人多承担零头 ¥0.02，共 ¥3,333.68。"
+  ],
+  "zh/discount": [
+    "应付 ¥8,641.50。",
+    "省下 ¥3,703.50。"
+  ],
+  "zh/unit-price": [
+    "第二件更便宜，便宜 17%。",
+    "每单位价格：第一件 ¥6，第二件 ¥5。"
+  ],
+  "zh/percent-change": [
+    "涨了 23%。",
+    "比原来多付 ¥2,300.00。"
+  ],
+  "zh/exchange-rate": [
+    "US$100.00 约等于 ¥700.00。",
+    "1 USD = ¥7.00（2026-12-29，不含银行手续费）"
+  ],
+  "zh/days-left": [
+    "离2027年1月5日星期二还有 6 天。"
+  ],
+  "zh/age": [
+    "66周岁。",
+    "属鼠（按公历年份估算，春节前出生属上一年）。距离下次生日还有 61 天。"
+  ],
+  "zh/time-after": [
+    "明天 5:45。"
+  ],
+  "zh/pills": [
+    "还够 10 天，可以吃到1月8日周五。",
+    "请在1月5日周二左右提前去医院或药店配药。 （还多出 1 片）"
+  ],
+  "zh/bmi": [
+    "BMI 22.5，属于“正常”。",
+    "身高170cm的正常体重是53.5kg~69.1kg（中国成人标准：24起超重，28起肥胖）。肌肉多的人数值会偏高。"
+  ],
+  "zh/interest": [
+    "到期利息 ¥300,000.00。",
+    "到期本息合计 ¥10,300,000.00。按单利计算，存款利息目前免征个人所得税。"
+  ],
+  "zh/card-installment": [
+    "每月约还 ¥21,316.74。",
+    "首期 ¥21,316.74，手续费合计 ¥4,444.44。（按每期费率 0.6% 估算，各银行不同）"
+  ],
+  "zh/area": [
+    "34平方米 等于 365.97平方英尺。"
+  ],
+  "zh/temperature": [
+    "98.6℉ 等于 37℃。",
+    "如果是体温，37.3℃以上算发热。"
+  ],
+  "fr/calculator": [
+    "12 + 3 = 15"
+  ],
+  "fr/split-bill": [
+    "Chacun envoie 3 333,66 €.",
+    "Celui qui a payé ajoute les 0,02 € restants et paie 3 333,68 €."
+  ],
+  "fr/discount": [
+    "Vous payez 8 641,50 €.",
+    "Vous économisez 3 703,50 €."
+  ],
+  "fr/unit-price": [
+    "Le produit 2 est moins cher de 17 %.",
+    "Prix par unité : produit 1 6 €, produit 2 5 €."
+  ],
+  "fr/percent-change": [
+    "Hausse de 23 %.",
+    "Vous payez 2 300,00 € de plus."
+  ],
+  "fr/exchange-rate": [
+    "100,00 $US valent environ 93,33 €.",
+    "1 USD = 0,93 € (au 2026-12-29, hors frais bancaires)"
+  ],
+  "fr/days-left": [
+    "Il reste 6 jours avant le mardi 5 janvier 2027."
+  ],
+  "fr/age": [
+    "66 ans.",
+    "Prochain anniversaire dans 61 jours."
+  ],
+  "fr/time-after": [
+    "Demain à 5:45."
+  ],
+  "fr/pills": [
+    "Il reste 10 jours. Ils durent jusqu’au ven. 8 janvier.",
+    "Pensez à renouveler vers le mar. 5 janvier. (1 en plus)"
+  ],
+  "fr/bmi": [
+    "IMC 22,5 : « Poids normal ».",
+    "Pour 170 cm, le poids normal va de 53,5 kg à 72,0 kg (OMS : 18,5 à 24,9). Les muscles font monter l’IMC."
+  ],
+  "fr/interest": [
+    "Vous touchez 300 000,00 € d’intérêts.",
+    "Total à l’échéance : 10 300 000,00 €. Intérêts simples, avant impôts."
+  ],
+  "fr/card-installment": [
+    "Environ 21 485,52 € par mois.",
+    "Première mensualité 21 485,52 € ; frais au total 5 457,11 €. (TAEG supposé 15 %, selon votre carte)"
+  ],
+  "fr/area": [
+    "34 m² = 365,97 pieds carrés."
+  ],
+  "fr/temperature": [
+    "98,6 ℉ = 37 ℃.",
+    "Pour la température du corps, on parle de fièvre à partir de 38 °C."
+  ],
+  "es/calculator": [
+    "12 + 3 = 15"
+  ],
+  "es/split-bill": [
+    "Cada uno envía 3333,66 €.",
+    "Quien pagó pone los 0,02 € sobrantes y paga 3333,68 €."
+  ],
+  "es/discount": [
+    "Pagas 8641,50 €.",
+    "Ahorras 3703,50 €."
+  ],
+  "es/unit-price": [
+    "El producto 2 es más barato, un 17 %.",
+    "Precio por unidad: producto 1 6 €, producto 2 5 €."
+  ],
+  "es/percent-change": [
+    "Ha subido un 23 %.",
+    "Pagas 2300,00 € más."
+  ],
+  "es/exchange-rate": [
+    "100,00 US$ son unos 93,33 €.",
+    "1 USD = 0,93 € (a 2026-12-29, sin comisiones bancarias)"
+  ],
+  "es/days-left": [
+    "Faltan 6 días para el martes, 5 de enero de 2027."
+  ],
+  "es/age": [
+    "66 años.",
+    "Faltan 61 días para el próximo cumpleaños."
+  ],
+  "es/time-after": [
+    "Mañana a las 5:45."
+  ],
+  "es/pills": [
+    "Quedan para 10 días. Llegan hasta el vie, 8 de enero.",
+    "Pide más hacia el mar, 5 de enero. (sobran 1)"
+  ],
+  "es/bmi": [
+    "IMC 22,5: «Peso normal».",
+    "Para 170 cm, el peso normal va de 53,5 kg a 72,0 kg (OMS: 18,5 a 24,9). El músculo sube el IMC."
+  ],
+  "es/interest": [
+    "Recibes 300.000,00 € de intereses.",
+    "Total al vencimiento: 10.300.000,00 €. Interés simple, antes de impuestos."
+  ],
+  "es/card-installment": [
+    "Unos 21.792,80 € al mes.",
+    "Primera cuota 21.792,80 €; intereses en total 7300,78 €. (Supone TAE del 20 %, según tu tarjeta)"
+  ],
+  "es/area": [
+    "34 m² = 365,97 pies cuadrados."
+  ],
+  "es/temperature": [
+    "98,6 ℉ = 37 ℃.",
+    "Si es la temperatura del cuerpo, desde 38 °C se considera fiebre."
+  ]
+}

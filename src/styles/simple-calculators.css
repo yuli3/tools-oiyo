@@ -1,0 +1,29 @@
+/* 간단계산기에서만 경계를 진하게 해 저시력 사용자도 입력과 단추를 찾게 해요. */
+[data-simple-shell] :where(button, input, a.border-2) {
+  border-color: var(--color-primary);
+}
+
+/* 링 색과 바탕이 붙도록 띄워서, 선택된 단추 위에서도 초점이 보여요. */
+[data-simple-shell] :where(a, button, input):focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 4px;
+}
+
+/* 글씨 확대와 긴 번역에도 입력칸이 화면을 밀어내지 않게 해요. */
+[data-simple-shell] {
+  overflow-wrap: anywhere;
+}
+
+[data-simple-shell] :where(input, fieldset) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-simple-shell] :where(button, a) {
+  white-space: normal;
+  scroll-margin-block: 6rem;
+}
+
+[data-simple-shell] button {
+  padding-block: 0.5rem;
+}
