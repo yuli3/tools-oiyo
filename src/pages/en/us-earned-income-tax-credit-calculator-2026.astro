@@ -1,0 +1,58 @@
+---
+// Filing-season depth US/UK/JP (2026-12-29). Engine: lib/world-tax-season-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UsEitc as T } from '../../components/tools/world/TaxSeason3';
+const c = {
+  "introTitle": "How much Earned Income Tax Credit can you get for 2026?",
+  "intro": "The Earned Income Tax Credit (EITC) is a refundable credit for working people with low to moderate income. For tax year 2026 it is up to $8,231 with three or more qualifying children, $7,316 with two, $4,427 with one and $664 with none. It grows with earned income, then shrinks once income passes the phaseout threshold.",
+  "formulaTitle": "2026 EITC (Rev. Proc. 2025-32)",
+  "formulas": [
+    {
+      "title": "No qualifying child",
+      "body": "7.65% of earned income up to $8,680 (max $664). Phaseout from $10,860 ($18,140 joint), zero at $19,540 ($26,820). Age 25 to 64."
+    },
+    {
+      "title": "1 child",
+      "body": "34% up to $13,020 (max $4,427). Phaseout 15.98% from $23,890 ($31,160 joint), zero at $51,593 ($58,863)."
+    },
+    {
+      "title": "2 children",
+      "body": "40% up to $18,290 (max $7,316). Phaseout 21.06%, zero at $58,629 ($65,899 joint)."
+    },
+    {
+      "title": "3 or more",
+      "body": "45% up to $18,290 (max $8,231). Phaseout 21.06%, zero at $62,974 ($70,244 joint)."
+    },
+    {
+      "title": "Investment income",
+      "body": "$12,200 or less, or no credit."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Pick the number of qualifying children.",
+    "Enter your 2026 wages and self-employment earnings.",
+    "In expert mode add AGI and investment income if they differ."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "When will I get an EITC refund?",
+      "answer": "The IRS cannot issue refunds that include the EITC before mid-February, so most arrive from late February."
+    },
+    {
+      "question": "Does my state have its own EITC?",
+      "answer": "Many states add a percentage of the federal credit. This calculator shows the federal credit only."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice. The IRS EIC Table works in $50 steps, so your return may differ by a few dollars."
+};
+const sources: [string, string][] = [["IRS — Rev. Proc. 2025-32 §4.06 (2026 EITC amounts)", "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"], ["IRS — Earned income and EITC tables", "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"], ["IRS — Publication 596 (2026)", "https://www.irs.gov/publications/p596"]];
+---
+<DebtReliefPage slug="us-earned-income-tax-credit-calculator-2026" c={c} sources={sources} sourcesTitle="Sources" checked="IRS checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>

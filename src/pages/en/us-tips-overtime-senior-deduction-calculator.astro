@@ -1,0 +1,54 @@
+---
+// Filing-season depth US/UK/JP (2026-12-29). Engine: lib/world-tax-season-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UsNewDeductions as T } from '../../components/tools/world/TaxSeason3';
+const c = {
+  "introTitle": "How much can you deduct for tips, overtime and being 65+?",
+  "intro": "For tax years 2025 to 2028 you can deduct qualified tips (up to $25,000), the premium part of overtime pay (up to $12,500, or $25,000 on a joint return) and an extra $6,000 for each person aged 65 or older. You claim them on Schedule 1-A whether or not you itemize. Each phases out at higher incomes.",
+  "formulaTitle": "Schedule 1-A deductions",
+  "formulas": [
+    {
+      "title": "Tips (26 U.S.C. §224)",
+      "body": "Up to $25,000. Reduced by $100 for each $1,000 of modified AGI over $150,000 ($300,000 joint)."
+    },
+    {
+      "title": "Overtime (§225)",
+      "body": "Only the pay above your regular rate, such as the half in time-and-a-half. Up to $12,500 ($25,000 joint), same reduction."
+    },
+    {
+      "title": "Seniors (§151(d)(5)(C))",
+      "body": "$6,000 per person 65+. Reduced by 6% of modified AGI over $75,000 ($150,000 joint)."
+    },
+    {
+      "title": "Who can claim",
+      "body": "Married people must file jointly. A valid SSN is required."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Enter your modified AGI (usually your AGI).",
+    "Enter tips and the overtime premium from your W-2 or statement.",
+    "Choose how many people on the return are 65 or older."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "Do I still pay Social Security and Medicare tax on tips?",
+      "answer": "Yes. These deductions only reduce federal income tax."
+    },
+    {
+      "question": "Is the full overtime pay deductible?",
+      "answer": "No, only the premium above your regular rate that the Fair Labor Standards Act requires."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice. Income is counted in whole $1,000 steps for the tips and overtime reduction."
+};
+const sources: [string, string][] = [["26 U.S. Code § 224 — Qualified tips (uscode.house.gov)", "https://uscode.house.gov/us/usc/119-118/t26/s224/"], ["26 U.S. Code § 225 — Qualified overtime (Cornell LII)", "https://law.cornell.edu/uscode/text/26/225"], ["26 U.S. Code § 151 — Senior deduction (Cornell LII)", "https://www.law.cornell.edu/uscode/text/26/151"], ["IRS — Deductions for working Americans and seniors", "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"]];
+---
+<DebtReliefPage slug="us-tips-overtime-senior-deduction-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="IRS and U.S. Code checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>
