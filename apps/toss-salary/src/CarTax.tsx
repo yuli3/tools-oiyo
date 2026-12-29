@@ -44,8 +44,8 @@ export default function CarTax() {
   const today = localIsoDate();
   const taxYear = defaultTaxYear(today);
   const year = Number(s.regYear);
-  const ok = year >= 1980 && year <= taxYear && (s.fuel === "electric" || s.cc > 0);
-  const { base, options } = prepayPlan({ fuel: s.fuel, cc: s.cc, taxYear, regYear: ok ? year : taxYear, regHalf: s.regHalf });
+  const ok = year >= 1980 && year < taxYear && (s.fuel === "electric" || s.cc > 0);
+  const { base, options } = prepayPlan({ fuel: s.fuel, cc: s.cc, taxYear, regYear: ok ? year : taxYear - 1, regHalf: s.regHalf });
   const month = picked ?? nextPrepayMonth(today, options);
   const pick = options.find((o) => o.month === month) ?? options[0];
   const max = Math.max(1, ...options.map((o) => o.saving));
@@ -57,16 +57,16 @@ export default function CarTax() {
         <p>1년 세금을 한 번에 내면 얼마나 덜 내는지 보여 드려요.</p>
       </header>
       <section className="hero" aria-live="polite">
-        <p className="hero-title">{taxYear}년 {month}월에 한 번에 내면</p>
+        <p className="hero-title">{taxYear}년 {pick.month}월에 한 번에 내면</p>
         <p className="hero-amount">{ok ? `${won(pick.saving)} 덜 내요` : "차 정보를 확인해 주세요"}</p>
-        <p className="hero-sub">{ok ? `1년 세금 ${won(base.total)} → ${won(pick.total)}` : `등록 연도는 ${taxYear}년까지 넣을 수 있어요`}</p>
+        <p className="hero-sub">{ok ? `1년 세금 ${won(base.total)} → ${won(pick.total)}` : `${taxYear - 1}년까지 등록한 차를 계산해요. ${taxYear}년에 산 차는 날짜로 나눠 내요.`}</p>
       </section>
       {ok ? (
         <figure className="viz">
           <figcaption>막대를 누르면 달이 바뀌어요. <b>빨리 낼수록 더 깎여요.</b></figcaption>
           <div className="bars">
             {options.map((o) => (
-              <button key={o.month} type="button" className={o.month === month ? "on" : undefined} aria-pressed={o.month === month} onClick={() => setPicked(o.month)}>
+              <button key={o.month} type="button" className={o.month === pick.month ? "on" : undefined} aria-pressed={o.month === pick.month} onClick={() => setPicked(o.month)}>
                 <span className="m">{o.month}월</span>
                 <span className="track"><span className="fill" style={{ width: `${(o.saving / max) * 100}%` }} /></span>
                 <span className="v">{won(o.saving)}</span>
@@ -91,7 +91,7 @@ export default function CarTax() {
       </div>
       {ok ? (
         <section className="list">
-          <Row label="신청하고 내는 기간" value={`${day(pick.opens)}~${day(pick.closes)}`} strong />
+          <Row label={pick.automatic ? "신청 없이 저절로 깎여요" : "신청하고 내는 기간"} value={pick.automatic ? `${day(pick.closes)}까지` : `${day(pick.opens)}~${day(pick.closes)}`} strong />
           <Row label="6월분 자동차세" value={won(base.periods[0].tax)} />
           <Row label="12월분 자동차세" value={won(base.periods[1].tax)} />
           <Row label="지방교육세 (30%)" value={won(base.educationTax)} />

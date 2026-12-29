@@ -335,7 +335,7 @@ test("자동차세: 배기량이 늘면 줄지 않고, 차가 오래되면 늘�
         for (const x of cc) {
           const { base, options } = prepayPlan(of(x));
           // 하반기에 처음 등록한 해(age 0)는 상반기 세금이 없어 법정 계산식의 1월·6월 순서가 뒤집힐 수 있어요.
-          if (age > 0) for (let i = 1; i < 4; i++) assert.ok(options[i].saving <= options[i - 1].saving + 10, `${taxYear} ${age} ${x}`);
+          if (age > 0) for (let i = 1; i < options.length; i++) assert.ok(options[i].saving <= options[i - 1].saving + 10, `${taxYear} ${age} ${x}`);
           assert.ok(options.every((o) => o.credit >= 0 && o.credit <= base.carTax * 0.05 && o.total <= base.total));
           if (age > 0) assert.ok(autoTax({ ...of(x), taxYear: taxYear + 1 }).total <= base.total);
         }
