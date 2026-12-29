@@ -69,3 +69,12 @@ test('보여 줄 연도와 다음 신청 달을 날짜로 골라요', () => {
   assert.equal(nextPrepayMonth('2027-02-01', options), 1);
   assert.equal(nextPrepayMonth('2027-02-02', options), 3);
 });
+
+test('연세액 10만 원 이하는 6월에 저절로 깎이고 9월 연납이 없어요 (제128조 제4항)', () => {
+  const ev = prepayPlan({ fuel: 'electric', cc: 0, taxYear: 2027, regYear: 2024, regHalf: 'first' });
+  assert.equal(ev.oneBill, true);
+  assert.deepEqual(ev.options.map((o) => [o.month, o.automatic, o.credit]), [[1, false, 4_570], [3, false, 3_760], [6, true, 2_500]]);
+  // 998cc 경차(79,840원)도 같아요.
+  assert.equal(prepayPlan({ fuel: 'engine', cc: 998, taxYear: 2027, regYear: 2026, regHalf: 'first' }).oneBill, true);
+  assert.equal(prepayPlan({ fuel: 'engine', cc: 1998, taxYear: 2027, regYear: 2026, regHalf: 'first' }).oneBill, false);
+});

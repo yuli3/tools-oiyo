@@ -74,15 +74,22 @@ export function annualPaymentCredit(tax: { carTax: number; secondHalf: number },
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
+/** 연세액이 이 금액 이하면 6월에 1년 치가 한꺼번에 고지되고 2기분 공제가 저절로 붙어요(제128조 제4항). */
+export const ONE_BILL_LIMIT = 100_000;
+
 /** 달마다 신청 기간, 공제액, 지방교육세까지 줄어든 총액. 마감이 쉬는 날이면 다음 평일까지예요(지방세기본법 제24조). */
 export function prepayPlan(input: AutoTaxInput) {
   const base = autoTax(input);
-  const options = PREPAY_MONTHS.map((month) => {
+  // 연세액 10만 원 이하: 6월 고지에 전액이 나와서 6월은 신청이 필요 없고, 9월에는 남은 세금이 없어요.
+  const oneBill = base.carTax > 0 && base.carTax <= ONE_BILL_LIMIT;
+  const options = PREPAY_MONTHS.filter((month) => !(oneBill && month === 9)).map((month) => {
     const credit = annualPaymentCredit({ carTax: base.carTax, secondHalf: base.periods[1].tax }, input.taxYear, month);
     const carTax = base.carTax - credit;
     const total = carTax + floor10(carTax * EDUCATION_TAX_RATE);
     return {
       month,
+      /** true면 신청하지 않아도 6월 고지서에서 저절로 깎여요. */
+      automatic: oneBill && month === 6,
       opens: iso(new Date(Date.UTC(input.taxYear, month - 1, 16))),
       closes: iso(krTaxDeadlineUTC(new Date(Date.UTC(input.taxYear, month, 0)))),
       credit,
@@ -90,7 +97,7 @@ export function prepayPlan(input: AutoTaxInput) {
       saving: base.total - total,
     };
   });
-  return { base, options };
+  return { base, options, oneBill };
 }
 
 /** 화면에서 먼저 보여 줄 과세연도: 9월 연납이 끝난 10월부터는 다음 해예요. */
