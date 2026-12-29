@@ -16,7 +16,8 @@ export function toolIcon(slug: string | undefined): string | undefined {
 }
 
 // 2026-12-14: 시즌 허브처럼 공유가 많은 쪽은 묶음 그림 대신 자기 공유 이미지를 써요(public/images/og/<slug>.jpg).
-const ownOg = new Set<string>(['year-end-settlement-preview-2026']);
+// 2026-12-29: 1월 대표 3쪽(연말정산·자동차세 연납·2027 청년 혜택)은 소셜에서 도구로 보낼 때 숫자가 보이는 그림을 써요.
+const ownOg = new Set<string>(['year-end-settlement-preview-2026', 'auto-tax-calculator', 'kkok-2027-youth']);
 
 export function toolOgImage(slug: string | undefined): string | undefined {
   if (slug && ownOg.has(slug)) return `https://tools.oiyo.net/images/og/${slug}.jpg`;
