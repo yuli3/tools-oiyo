@@ -1,4 +1,5 @@
 ---
+import LineShare from '../../components/LineShare.astro';
 import ToolShell from '../../components/ToolShell.astro';
 // Moved from blog.oiyo.net/{locale}/taiwan-salary-calculator/ on 2026-10-27 (W13).
 import Layout from '../../components/Layout.astro';
@@ -189,6 +190,7 @@ const schema = utilityJsonLd({ name: m.title, description: m.description, url, l
 <Layout title={m.title} description={m.description} locale={locale} availableLocales={[...locales]} canonicalURL={url}>
   <ToolShell title={m.title} description={m.description}>
     {locale === 'zh' ? <TaiwanSalaryScenario client:load /> : <TaiwanSalaryCalculator client:load locale="en" />}
+    {locale === 'zh' && <LineShare title={m.title} url={url} lang="zh-Hant-TW" />}
     <UtilityArticle c={c} />
     <RelatedUtilities locale={locale} current="taiwan-salary-calculator" group="money" />
   </ToolShell>

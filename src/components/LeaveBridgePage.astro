@@ -3,6 +3,7 @@
 // One shell so the five pages stay identical in structure; copy lives in each page.
 import Layout from './Layout.astro';
 import ToolShell from './ToolShell.astro';
+import LineShare from './LineShare.astro';
 import UtilityArticle, { type UtilityContent } from './UtilityArticle.astro';
 import WorldLeaveBridge2027 from './tools/WorldLeaveBridge2027';
 import { utilityJsonLd } from '../lib/utility-jsonld';
@@ -24,6 +25,7 @@ const isDe = p.country === 'de';
   shellOverride={isDe ? deShell : undefined} homeURL={isDe ? '/de/' : undefined} licenseURL={isDe ? 'https://blog.oiyo.net/en/license/' : undefined} familyTitle={isDe ? 'OIYO-Websites' : undefined}>
   <ToolShell title={p.title} description={p.description}>
     <WorldLeaveBridge2027 client:load country={p.country} />
+    <LineShare title={p.title} url={url} lang={p.languageTag} />
     <UtilityArticle c={p.c} />
     <section class="mt-8 space-y-2 border-t border-border pt-6">
       <h2 class="text-lg font-bold">{p.sourcesTitle}</h2>
