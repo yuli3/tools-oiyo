@@ -32,8 +32,14 @@ test("ledger numbers are the same numbers the calculators use", () => {
 });
 
 test("values that only have an announcement are never shown as enacted", () => {
-  for (const id of ["health-rate-2027", "ltc-rate-2027", "employment-rate-2027"]) {
-    assert.equal(KR_LEDGER.find((e) => e.id === id)!.status, "announced", id);
+  // 2026-12-29: 고용보험 2.0%는 시행령 제12조가 아직 1천분의 18이라 발표로 둔다.
+  assert.equal(KR_LEDGER.find((e) => e.id === "employment-rate-2027")!.status, "announced");
+  // 2026-12-29 원문 확인: 건강(시행령 제44조 1만분의 719), 장기요양(대통령령 제37003호 제4조 100만분의 9,994).
+  for (const id of ["health-rate-2027", "ltc-rate-2027"]) {
+    const e = KR_LEDGER.find((x) => x.id === id)!;
+    assert.equal(e.status, "enacted", id);
+    assert.match(e.url, /law\.go\.kr/, id);
+    assert.equal(e.checked, "2026-12-29", id);
   }
   // 2026-12-27 원문 확인: 국민연금법 부칙(법률 제20903호) 제4조라 확정.
   const p27 = KR_LEDGER.find((e) => e.id === "pension-rate-2027")!;

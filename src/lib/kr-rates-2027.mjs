@@ -15,7 +15,7 @@ export const KR_RATES_2027 = Object.freeze({
   // 2026-10-29: partial source evidence is not a complete payroll model. Keep
   // the legacy insurance aggregate unknown until every required field is checked.
   insuranceEvidence: Object.freeze({
-    checkedAt: "2026-11-02", complete: false,
+    checkedAt: "2026-12-29", complete: false,
     nationalPension: Object.freeze({
       total: 0.10, employee: 0.05, employer: 0.05, unit: "ratio",
       effectiveFrom: "2027-01-01", status: "enacted",
@@ -25,27 +25,35 @@ export const KR_RATES_2027 = Object.freeze({
       guidanceUrl: "https://ma.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108",
     }),
     healthInsurance: Object.freeze({
-      total: 0.0719, unit: "ratio", status: "decision_announced",
-      sourceDate: "2026-09-08",
-      sourceUrl: "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10606030000",
+      total: 0.0719, unit: "ratio", status: "enacted",
+      // 2026-12-29 원문 확인: 국민건강보험법 시행령 제44조① "각각 1만분의 719" (대통령령 제35931호, 2025-12-23).
+      // 2026년 12월에 제44조를 고친 개정령이 없어 2027년에도 그대로 적용(동결).
+      basis: "국민건강보험법 시행령 제44조 제1항", checkedAt: "2026-12-29",
+      sourceUrl: "https://www.law.go.kr/법령/국민건강보험법시행령/제44조",
+      announcementUrl: "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10606030000",
     }),
-    // WHY 2026-11-01: committee announcement is evidence, not implementing-law verification.
+    // 2026-12-29 원문 확인: 노인장기요양보험법 시행령 제4조 "100만분의 9,994"
+    // (대통령령 제37003호, 2026-12-29 공포, 2027-01-01 시행. 부칙 제2조: 시행일이 속하는 달의 월별 보험료부터).
+    // healthPremiumRatio(13.90%)는 시행령 문구가 아니라 2026-10-30 보도자료의 환산 값.
     longTermCare: Object.freeze({
       incomeRatio: 0.009994, healthPremiumRatio: 0.1390, unit: "ratio",
-      status: "decision_announced", sourceDate: "2026-10-30",
-      sourceUrl: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
-      implementingRuleVerified: false,
+      status: "enacted", basis: "노인장기요양보험법 시행령 제4조 (대통령령 제37003호)", checkedAt: "2026-12-29",
+      sourceUrl: "https://www.law.go.kr/법령/노인장기요양보험법시행령/(37003,20261229)",
+      announcementUrl: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+      implementingRuleVerified: true,
     }),
     // WHY 2026-11-02: MOEL reported the 1.8%->2.0% unemployment-account rise to the
     // Employment Insurance Committee for 2027; the decree amendment is still pending.
+    // 2026-12-29 확인: 징수법 시행령 최신 공포본은 대통령령 제35935호(2025-12-23)이고 제12조①2호는 "1천분의 18".
+    // 2.0% 개정령은 law.go.kr 공포 목록에 없음. 공포 전에는 계산에 넣지 않는다.
     employmentInsurance: Object.freeze({
       unemploymentAccountTotal: 0.020, employee: 0.010, employer: 0.010, unit: "ratio",
       effectiveFrom: "2027-01-01", status: "committee_deliberated", sourceDate: "2026-09-01",
       sourceUrl: "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19866",
-      implementingRuleVerified: false,
+      implementingRuleVerified: false, decreeCheckedAt: "2026-12-29",
       excludes: "employer-only job-stability/vocational-training rates (size-based) are not covered",
     }),
-    unresolved: Object.freeze(["healthImplementingRule", "longTermCareImplementingRule", "employmentInsuranceImplementingRule", "healthBounds", "pensionBoundsFromJuly2027"]),
+    unresolved: Object.freeze(["employmentInsuranceImplementingRule", "healthBounds", "pensionBoundsFromJuly2027"]),
   }),
   // 소득세법 제129조①3호(법률 제22151호, 2026-12-22 공포, 2027-01-01 시행) 원문 확인 2026-12-25(law.go.kr lsiSeq 292829).
   // 부칙 제16조: 2027-01-01 이후 지급분부터. 소득세 2% + 지방소득세 10% = 2.2%.

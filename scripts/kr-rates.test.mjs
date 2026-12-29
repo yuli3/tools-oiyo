@@ -30,7 +30,8 @@ test("year registry preserves unknown rates and rejects unsupported years", () =
   assert.equal(next.insuranceEvidence.complete, false);
   assert.equal(next.insuranceEvidence.nationalPension.employee, 0.05);
   assert.equal(next.insuranceEvidence.longTermCare.healthPremiumRatio, 0.139);
-  assert.equal(next.insuranceEvidence.longTermCare.implementingRuleVerified, false);
+  assert.equal(next.insuranceEvidence.longTermCare.implementingRuleVerified, true);
+  assert.equal(next.insuranceEvidence.employmentInsurance.implementingRuleVerified, false);
   assert.throws(() => minimumWageForYear(2028));
 });
 
