@@ -1,0 +1,54 @@
+---
+// Other-country depth ③ (2026-12-29). Engine: lib/world-tax-season-4-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { SgPropertyTax as T } from '../../components/tools/world/TaxSeason4';
+const c = {
+  "introTitle": "How much property tax will I pay in Singapore?",
+  "intro": "Singapore property tax is a percentage of the annual value, the yearly rent IRAS estimates for your property. The home you live in uses lower owner-occupier rates (0% on the first $12,000, rising to 32% above $140,000). Other homes pay 12% to 36%, and shops, offices and land pay a flat 10%. The 2027 bill arrives from December 2026 and is due by 31 January 2027.",
+  "formulaTitle": "Rates (IRAS, from 1 January 2025)",
+  "formulas": [
+    {
+      "title": "Owner-occupier",
+      "body": "First $12,000 0%, next $28,000 4%, next $10,000 6%, next $25,000 10%, next $10,000 14%, next $15,000 20%, next $40,000 26%, above $140,000 32%."
+    },
+    {
+      "title": "Non-owner-occupied homes",
+      "body": "First $30,000 12%, next $15,000 20%, next $15,000 28%, above $60,000 36%."
+    },
+    {
+      "title": "Non-residential",
+      "body": "10% of annual value."
+    },
+    {
+      "title": "2026 rebate",
+      "body": "Owner-occupied HDB flats 15%; owner-occupied private homes 10%, capped at $500."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Choose how the property is used.",
+    "Enter the annual value from your property tax bill.",
+    "In expert mode pick the bill year."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "Is the annual value my actual rent?",
+      "answer": "No. IRAS sets it from market rents of similar properties, so it can be higher or lower than the rent you get."
+    },
+    {
+      "question": "Does the 2027 bill have a rebate?",
+      "answer": "IRAS mentions a one-off rebate for owner-occupied homes in 2027, but the wording was not clear enough to compute, so this tool does not subtract it. Your bill shows the final amount."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice. IRAS decides the annual value and the tax on your bill."
+};
+const sources: [string, string][] = [["IRAS — Property tax rates", "https://www.iras.gov.sg/taxes/property-tax/property-owners/property-tax-rates"], ["gov.sg — Property tax on residential property", "https://www.gov.sg/article/property-tax-on-residential-property"], ["IRAS — 2026 one-off property tax rebate (28 Nov 2025)", "https://www.iras.gov.sg/news-events/newsroom/government-will-grant-one-off-property-tax-rebate-for-all-owner-occupied-residential-properties-in-2026"]];
+---
+<DebtReliefPage slug="singapore-property-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="IRAS checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>
