@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # git worktree
 .worktrees/
+
+# Local browser evidence stays outside pull requests.
+/artifacts/
