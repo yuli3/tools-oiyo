@@ -1,0 +1,54 @@
+---
+// Filing-season depth US/UK/JP (2026-12-29). Engine: lib/world-tax-season-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { UkDividendCgt as T } from '../../components/tools/world/TaxSeason3';
+const c = {
+  "introTitle": "How much tax on dividends and capital gains?",
+  "intro": "Dividends and capital gains are taxed after your other income. The first £500 of dividends and £3,000 of gains are tax-free. For 2025-26 (Self Assessment due 31 January 2027) dividends are taxed at 8.75%, 33.75% or 39.35%, and from 2026-27 at 10.75%, 35.75% or 39.35%. Gains are taxed at 18% within the basic rate band and 24% above it.",
+  "formulaTitle": "Rates (GOV.UK Budget 2025, Annex A)",
+  "formulas": [
+    {
+      "title": "Dividend allowance",
+      "body": "£500 at 0%, but it still uses up the band."
+    },
+    {
+      "title": "Dividend rates",
+      "body": "2025-26: 8.75% / 33.75% / 39.35%. 2026-27: 10.75% / 35.75% / 39.35%."
+    },
+    {
+      "title": "Capital Gains Tax",
+      "body": "£3,000 annual exempt amount, then 18% in the unused basic rate band and 24% above."
+    },
+    {
+      "title": "Payments on account",
+      "body": "Two payments of half last year's bill, 31 January and 31 July, unless that bill was under £1,000 or over 80% was taken at source."
+    }
+  ],
+  "howToTitle": "How to use",
+  "steps": [
+    "Choose the tax year.",
+    "Enter salary and other income, dividends and gains.",
+    "In expert mode add pension contributions or Gift Aid and last year's bill."
+  ],
+  "faqTitle": "Questions",
+  "faqs": [
+    {
+      "question": "Do I need to file if dividends are under £10,000?",
+      "answer": "If dividends above the allowance are under £10,000 you can usually ask HMRC to change your tax code instead of filing. Over £10,000 you need Self Assessment."
+    },
+    {
+      "question": "Are ISA dividends included?",
+      "answer": "No, dividends and gains inside an ISA are tax-free and do not count."
+    },
+    {
+      "question": "Is what I type saved?",
+      "answer": "No, it stays in your browser."
+    }
+  ],
+  "disclaimer": "General information, not tax advice. Income tax on salary or trading profit is not included."
+};
+const sources: [string, string][] = [["GOV.UK — Budget 2025 OOTLAR Annex A: rates and allowances", "https://www.gov.uk/government/publications/budget-2025-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances"], ["GOV.UK — Tax on dividends", "https://www.gov.uk/tax-on-dividends"], ["GOV.UK — Capital Gains Tax rates and allowances", "https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances"], ["GOV.UK — Payments on account", "https://www.gov.uk/understand-self-assessment-bill/payments-on-account"]];
+---
+<DebtReliefPage slug="uk-dividend-capital-gains-tax-calculator" c={c} sources={sources} sourcesTitle="Sources" checked="GOV.UK checked 2026-12-29">
+  <T client:load />
+</DebtReliefPage>

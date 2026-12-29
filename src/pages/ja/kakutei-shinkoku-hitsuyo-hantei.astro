@@ -1,0 +1,54 @@
+---
+// Filing-season depth US/UK/JP (2026-12-29). Engine: lib/world-tax-season-3-2026.ts
+import DebtReliefPage from '../../components/DebtReliefPage.astro';
+import { JpFilingRequired as T } from '../../components/tools/world/TaxSeason3';
+const c = {
+  "introTitle": "私は確定申告が必要？（令和8年分）",
+  "intro": "会社員の多くは年末調整で済みますが、副業などの所得が20万円を超える人、給与が2,000万円を超える人、2か所以上から給与をもらう人などは確定申告が必要です。年金を受け取る人は、年金収入400万円以下で他の所得が20万円以下なら申告不要です。令和8年分の申告期間は2027年2月16日から3月15日です。",
+  "formulaTitle": "確定申告が必要な主な条件（国税庁 No.1900・No.1600）",
+  "formulas": [
+    {
+      "title": "給与が2,000万円超",
+      "body": "年末調整の対象外なので申告が必要。"
+    },
+    {
+      "title": "副業などの所得が20万円超",
+      "body": "給与・退職以外の所得（収入−経費）の合計で判定。"
+    },
+    {
+      "title": "給与が2か所以上",
+      "body": "年末調整されなかった給与と他の所得の合計が20万円超なら必要（給与収入から所得控除を引いて150万円以下などの例外あり）。"
+    },
+    {
+      "title": "公的年金等",
+      "body": "年金収入400万円以下かつ他の所得20万円以下なら申告不要。外国の年金があると使えません。"
+    }
+  ],
+  "howToTitle": "使い方",
+  "steps": [
+    "源泉徴収票の支払金額を入力します。",
+    "副業などの所得（収入から経費を引いた額）を入力します。",
+    "年金を受け取っている人は年金収入も入力します。"
+  ],
+  "faqTitle": "よくある質問",
+  "faqs": [
+    {
+      "question": "20万円以下なら何もしなくていい？",
+      "answer": "所得税の確定申告は不要でも、住民税の申告は必要なことがあります。市区町村に確認してください。"
+    },
+    {
+      "question": "申告不要でも申告した方がいい場合は？",
+      "answer": "医療費控除やふるさと納税（6自治体以上）などで税金が戻る場合は、還付申告ができます。"
+    },
+    {
+      "question": "入力内容は保存されますか？",
+      "answer": "いいえ、ブラウザの中だけで計算します。"
+    }
+  ],
+  "disclaimer": "国税庁タックスアンサーに基づく一般的な情報です。個別の判断は税務署にご確認ください。"
+};
+const sources: [string, string][] = [["国税庁 No.1900 給与所得者で確定申告が必要な人", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"], ["国税庁 No.1600 公的年金等の課税関係", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm"]];
+---
+<DebtReliefPage slug="kakutei-shinkoku-hitsuyo-hantei" c={c} sources={sources} sourcesTitle="資料" checked="国税庁 2026-12-29 確認">
+  <T client:load />
+</DebtReliefPage>
