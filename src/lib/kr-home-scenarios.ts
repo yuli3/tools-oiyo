@@ -374,6 +374,8 @@ export interface ConvertLite {
   baseRate: number;
 }
 
+/** 한국은행 기준금리(2026-11-26 결정, 연 3.25%). 다음 결정은 2027-01-14. 바뀌면 여기 한 곳만 고쳐요. */
+export const BOK_BASE_RATE = { rate: 0.0325, asOf: "2026-11-26", next: "2027-01-14" } as const;
 /** 주택임대차보호법 시행령 제9조: 연 10%와 기준금리 + 2%p 중 낮은 값 */
 export const legalConversionCap = (baseRate: number) => Math.min(0.1, Math.max(0, baseRate) + 0.02);
 export const convertRent = (i: ConvertLite) => Math.max(0, Math.round(((Math.max(0, i.jeonse) - Math.max(0, i.deposit)) * Math.max(0, i.rate)) / 12));

@@ -1,6 +1,7 @@
 // 월세 이사 한 장: 한 번 넣은 보증금·월세·연봉이 중개보수 → 월세 세액공제 → 청년월세 지원으로 이어져요.
 // 계산: lib/kr-rent-move-flow-2026.ts (기존 엔진만 씀). 입력값은 서버로 보내지 않아요.
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { localIsoDate } from "../../../lib/local-date";
 import { rentMoveFlow, RENT_MOVE_AS_OF, type StepState } from "../../../lib/kr-rent-move-flow-2026";
 import MoneyField from "../viz/MoneyField";
 import NumberField from "../payroll/NumberField";
@@ -50,7 +51,11 @@ export default function RentMoveFlow() {
   const [knowParent, setKnowParent] = useState(false);
   const [parentIncome, setParentIncome] = useState(4_000_000);
   const [parentAssets, setParentAssets] = useState(200_000_000);
+  // 빌드한 해와 보는 해가 다를 수 있어 화면이 뜬 뒤에 올해로 맞춰요(2027년에 낸 월세부터 한도 1,400만 원).
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(Math.max(2026, Number(localIsoDate().slice(0, 4)))), []);
   const r = rentMoveFlow({
+    year,
     deposit, monthlyRent: rent, salary, age, rentCreditEligible: eligible, livesApart: apart, youthAssets: assets,
     parentIncome: knowParent ? parentIncome : undefined, parentAssets: knowParent ? parentAssets : undefined,
   });

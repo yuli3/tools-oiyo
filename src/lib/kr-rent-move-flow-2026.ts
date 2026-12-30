@@ -27,6 +27,8 @@ export interface RentMoveInput {
   parentIncome?: number;
   parentAssets?: number;
   parentExempt?: boolean;
+  /** 월세를 내는 해. 2027년 지급분부터 공제 대상 월세 한도가 연 1,000만 원에서 1,400만 원으로 늘어요(기본 2026). */
+  year?: number;
 }
 
 export type StepState = "ok" | "no" | "check";
@@ -71,8 +73,8 @@ export function rentMoveFlow(x: RentMoveInput): RentMoveResult {
   // 2) 월세 세액공제: 같은 월세·연봉. 청년월세 지원과 함께 받으면 공제 대상 월세에서 지원금을 뺄지 원문을 확인하지 못해,
   //    지원금만큼 뺀 월세로 보수적으로 계산해요(이득을 부풀리지 않는 쪽).
   const rentBase = Math.max(0, rent - (youthState === "ok" ? youthMonthly : 0));
-  const rc = monthlyRentCredit({ income: salary, incomeType: "wage", monthlyRent: rentBase, months: 12 });
-  const { actual, taxBefore } = rentCreditActualWage(salary, rentBase);
+  const rc = monthlyRentCredit({ income: salary, incomeType: "wage", monthlyRent: rentBase, months: 12, year: x.year });
+  const { actual, taxBefore } = rentCreditActualWage(salary, rentBase, 12, x.year);
   const rcState: StepState = rc.rate === 0 ? "no" : x.rentCreditEligible ? "ok" : "check";
   const rentCredit = {
     rate: rc.rate, potential: rc.total, actual, taxBefore, limitedByTax: actual < rc.total, rentBase,

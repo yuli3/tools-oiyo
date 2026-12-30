@@ -1,5 +1,5 @@
 // 전월세 전환 (2026-11-16 쉬운 설명·가정 변화 적용). 월세→전세 환산은 기존 계산기를 전문가 모드 아래에 남겨요.
-import { CONVERT_ASSUMPTIONS, convertPlain, convertRent, legalConversionCap, type ConvertLite } from "../../lib/kr-home-scenarios";
+import { BOK_BASE_RATE, CONVERT_ASSUMPTIONS, convertPlain, convertRent, legalConversionCap, type ConvertLite } from "../../lib/kr-home-scenarios";
 import JeonseMonthlyConverter from "./JeonseMonthlyConverter";
 import NumberField from "./payroll/NumberField";
 import ResultSteps from "./payroll/ResultSteps";
@@ -11,7 +11,7 @@ import { exactWon } from "./viz/format";
 
 const KEYS = ["jeonse", "deposit", "rate", "baseRate"] as const;
 type Key = (typeof KEYS)[number];
-const EXAMPLE: ConvertLite = { jeonse: 300_000_000, deposit: 50_000_000, rate: 4.5 / 100, baseRate: 2.5 / 100 };
+const EXAMPLE: ConvertLite = { jeonse: 300_000_000, deposit: 50_000_000, rate: 4.5 / 100, baseRate: BOK_BASE_RATE.rate };
 const pctField = (v: number) => Number((v * 100).toFixed(2));
 
 export default function KrRentConvertScenario() {
