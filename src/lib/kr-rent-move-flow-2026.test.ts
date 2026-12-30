@@ -65,3 +65,9 @@ test("a high-enough salary gets the full formula amount", () => {
   assert.equal(r.rentCredit.actual, 1_122_000);
   assert.equal(r.rentCredit.limitedByTax, false);
 });
+
+test("rent paid in 2027 uses the 14M won limit, 2026 keeps 10M", () => {
+  const x = { ...base, livesApart: false, monthlyRent: 1_200_000, salary: 50_000_000 };
+  assert.equal(rentMoveFlow(x).rentCredit.potential, monthlyRentCredit({ income: 50_000_000, incomeType: "wage", monthlyRent: 1_200_000, months: 12 }).total);
+  assert.equal(rentMoveFlow({ ...x, year: 2027 }).rentCredit.potential, Math.floor(14_000_000 * 0.17 * 1.1));
+});
