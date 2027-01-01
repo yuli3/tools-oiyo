@@ -1,12 +1,12 @@
 {
- "updatedAt": "2027-01-01T02:14:02.043Z",
+ "updatedAt": "2027-01-01T06:13:58.118Z",
  "counts": {
   "seoul": 324,
   "busan": 174,
   "daegu": 68,
   "incheon": 153,
   "gwangju-jeonnam": 63,
-  "daejeon": 183,
+  "daejeon": 184,
   "ulsan": 32,
   "sejong": 75,
   "gyeonggi": 197,
@@ -18,7 +18,7 @@
   "gyeongnam": 111,
   "jeju": 26,
   "etc": 140,
-  "all": 1653
+  "all": 1654
  },
  "sources": [
   {
