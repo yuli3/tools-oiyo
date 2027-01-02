@@ -104,8 +104,9 @@ export default function FirstHomeTaxCalculator() {
           )}
         </div>
 
+      <div className="space-y-4 text-cjk">
         {/* Detailed Breakdown */}
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-xs tabular-nums">
           <div className="flex justify-between text-muted-foreground">
             <span>취득세 법정 기본세율</span>
             <span className="font-bold text-foreground">{(baseRate * 100).toFixed(2)}%</span>
@@ -129,15 +130,17 @@ export default function FirstHomeTaxCalculator() {
         </div>
 
         {/* Requirement Notice */}
-        <div className="rounded-xl bg-muted/30 p-4 border border-border/70 text-xs text-muted-foreground space-y-1.5">
-          <div className="font-bold text-foreground flex items-center gap-1.5">
-            <span>⚠️ 생애최초 취득세 감면 필수 유지 조건</span>
+        <details className="rounded-xl bg-muted/30 p-4 border border-border/70 text-xs text-muted-foreground">
+          <summary className="cursor-pointer font-bold text-foreground">
+            ⚠️ 생애최초 취득세 감면 필수 유지 조건
+          </summary>
+          <div className="mt-2 space-y-1.5">
+            <p>• 매수가액 12억원 이하 주택에 한해 최대 200만원까지 감면됩니다. 2028년 12월 31일 취득분까지 적용돼요.</p>
+            <p>• 소형주택(전용 60㎡ 이하, 수도권 6억·비수도권 3억 이하인 아파트 외 공동주택·도시형생활주택·다가구주택)과 인구감소지역 주택은 300만원까지 감면돼요.</p>
+            <p>• 취득일로부터 3개월 이내에 상시 거주를 위한 주민등록 전입을 마쳐야 합니다.</p>
+            <p>• 취득 후 3년 이내에 매도, 증여하거나 전월세 임대를 놓을 경우 감면된 세액이 추징됩니다.</p>
           </div>
-          <p>• 매수가액 12억원 이하 주택에 한해 최대 200만원까지 감면됩니다. 2028년 12월 31일 취득분까지 적용돼요.</p>
-          <p>• 소형주택(전용 60㎡ 이하, 수도권 6억·비수도권 3억 이하인 아파트 외 공동주택·도시형생활주택·다가구주택)과 인구감소지역 주택은 300만원까지 감면돼요.</p>
-          <p>• 취득일로부터 3개월 이내에 상시 거주를 위한 주민등록 전입을 마쳐야 합니다.</p>
-          <p>• 취득 후 3년 이내에 매도, 증여하거나 전월세 임대를 놓을 경우 감면된 세액이 추징됩니다.</p>
-        </div>
+        </details>
       </div>
     </div>
   );

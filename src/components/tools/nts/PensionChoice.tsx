@@ -53,7 +53,10 @@ export default function PensionChoice() {
         xLabel="사적연금(연)"
         yLabel="분리 − 종합"
       />
-      <p className="text-xs leading-5 text-muted-foreground">{NTS_PACK_NOTE} 기준일 {NTS_PACK_AS_OF}. 입력값은 서버로 보내지 않아요.</p>
+      <details className="rounded-xl border border-border bg-card p-3 text-xs leading-5 text-muted-foreground text-cjk">
+        <summary className="cursor-pointer font-medium text-foreground">계산 근거 및 기준일</summary>
+        <p className="mt-1.5 tabular-nums">{NTS_PACK_NOTE} 기준일 {NTS_PACK_AS_OF}. 입력값은 서버로 보내지 않아요.</p>
+      </details>
     </div>
   );
 }

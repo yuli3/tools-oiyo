@@ -17,10 +17,10 @@ export default function ResultSteps({ steps, next }: Props) {
   const t = useVizText();
   const asText = () => [...steps.map((s, i) => `${i + 1}. ${s}`), typeof location === "undefined" ? "" : location.href].filter(Boolean).join("\n");
   return (
-    <div className="mt-4 space-y-4">
+    <div className="mt-4 space-y-4 text-cjk">
       <details open className="rounded-md border border-border bg-background px-4 py-3">
         <summary className="cursor-pointer text-sm font-semibold text-foreground">{t.howCalc}</summary>
-        <ol className="motion-stagger mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+        <ol className="motion-stagger mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-muted-foreground tabular-nums">
           {steps.map((step, i) => (
             <li key={i}>{step}</li>
           ))}

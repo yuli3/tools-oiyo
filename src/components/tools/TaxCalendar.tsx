@@ -236,11 +236,16 @@ export default function TaxCalendar({ locale }: Props) {
         })}
       </div>
 
-      <p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
-        {t.disclaimer}
-        {' '}<a href={HOMETAX} target="_blank" rel="noopener noreferrer" className="underline">Hometax</a>
-        {' · '}<a href={WETAX} target="_blank" rel="noopener noreferrer" className="underline">Wetax</a>
-      </p>
+      <details className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-3 text-xs leading-relaxed text-muted-foreground text-cjk">
+        <summary className="cursor-pointer font-medium text-foreground">
+          {lang === 'ko' ? '신고 일정 근거 및 공식 링크' : 'Filing schedule basis & official links'}
+        </summary>
+        <p className="mt-2 tabular-nums">
+          {t.disclaimer}
+          {' '}<a href={HOMETAX} target="_blank" rel="noopener noreferrer" className="underline">Hometax</a>
+          {' · '}<a href={WETAX} target="_blank" rel="noopener noreferrer" className="underline">Wetax</a>
+        </p>
+      </details>
     </div>
   );
 }
