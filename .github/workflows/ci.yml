@@ -23,7 +23,10 @@ jobs:
       - run: npm run type-check
       - name: shadcn lint
         run: npm run lint:shadcn
-      - name: Nested cards ratchet (OIYO 결)
+      # 2027-01-02: 모든 사이트 같은 테마. 옛 색·글꼴이 다시 들어오면 실패
+      - name: OIYO theme audit
+        run: npm run audit:theme
+      - name: Nested cards ratchet
         run: npm run audit:nested-cards
       - name: Hub coverage ratchet (OIYO 결 E8)
         run: node scripts/audit-hub-coverage.mjs
