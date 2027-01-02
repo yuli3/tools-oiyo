@@ -167,7 +167,7 @@ export default function CompetencyMap() {
       </ul>
       {list.length === 0 && <p className="text-sm text-muted-foreground">조건에 맞는 역량이 없어요. 필터를 하나 풀어 보세요.</p>}
       <p className="text-xs leading-5 text-muted-foreground">
-        스킬 원본과 묶음 zip: <a className="underline" href={SKILLS_REPO}>github.com/yuli3/oiyo-skills</a> · MCP 서버: <code className="break-all">{MCP_URL}</code>
+        스킬 원본과 묶음 zip: <a className="underline" href={SKILLS_REPO}>github.com/oiyo-net/oiyo-skills</a> · MCP 서버: <code className="break-all">{MCP_URL}</code>
       </p>
     </div>
   );

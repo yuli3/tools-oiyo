@@ -74,7 +74,7 @@ test("aiThemesJson produces machine-readable AI assistant discovery payload with
   const payload = aiThemesJson();
   assert.equal(payload.schema, "oiyo.tools.ai-themes/v1");
   assert.equal(payload.mcpEndpoint, "https://api.oiyo.net/mcp");
-  assert.equal(payload.skillsRepo, "https://github.com/yuli3/oiyo-skills");
+  assert.equal(payload.skillsRepo, "https://github.com/oiyo-net/oiyo-skills");
   assert.equal(payload.themes.length, 7);
   assert.equal(payload.publicJobsFeeds.indexUrl, "https://tools.oiyo.net/data/public-jobs/index.json");
   assert.equal(payload.publicJobsFeeds.regions.length, 17);
