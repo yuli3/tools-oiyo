@@ -1,5 +1,7 @@
 # OIYO tools (tools.oiyo.net)
 
+상위 정본: `oiyo-company-brain/standards/PRODUCT.md` · 분야 델타: `oiyo-company-brain/standards/domains/tools.md`
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
