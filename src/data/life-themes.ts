@@ -864,7 +864,7 @@ export function aiThemesJson() {
     mcpEndpoint: "https://api.oiyo.net/mcp",
     apiDocs: "https://api.oiyo.net/docs",
     llmsTxt: "https://tools.oiyo.net/llms.txt",
-    skillsRepo: "https://github.com/yuli3/oiyo-skills",
+    skillsRepo: "https://github.com/oiyo-net/oiyo-skills",
     description:
       "한국 사용자의 막연한 생활 질문(노후 대비, 청년 혜택·지원금, 연말정산, 부동산·이사, 퇴사·이직, 출산·육아, 공공일자리·취업)을 검증된 OIYO 계산기 묶음·공공일자리 JSON·스킬·MCP로 연결하는 AI 비서용 테마 색인입니다.",
     publicJobsFeeds: {

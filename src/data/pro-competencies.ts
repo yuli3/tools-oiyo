@@ -1,5 +1,5 @@
 // 전문 직업 역량 지도 (2026-11-17). 세운 요청: "각 전문가들에게 필요한 역량들을 리스트화·분류·카테고리화, 도구와 스킬 등을 연결".
-// 직업 13개(11-17 관세사·변리사·감정평가사·공인중개사·경영지도사 추가) × 역량 분류 7개. 역량마다 tools.oiyo.net 도구, Claude 스킬(github.com/yuli3/oiyo-skills), MCP 도구를 붙이고,
+// 직업 13개(11-17 관세사·변리사·감정평가사·공인중개사·경영지도사 추가) × 역량 분류 7개. 역량마다 tools.oiyo.net 도구, Claude 스킬(github.com/oiyo-net/oiyo-skills), MCP 도구를 붙이고,
 // 아직 도구가 없는 역량은 gap으로 남겨 다음 제작 목록이 되게 해요.
 // 이름 경계: 우리는 자격사가 아니에요. 직업 이름은 "누가 이 역량을 쓰는지" 설명할 때만 쓰고, 도구·페이지 이름에는 넣지 않아요.
 // exclusive: 그 자격사만 할 수 있는 업무와 맞닿은 역량. 도구는 원리·정보만 주고 대리·작성은 하지 않아요.
@@ -480,7 +480,7 @@ export const TOOL_NAMES: Record<string, string> = {
   "business-toolkit": "경영 도구 모음",
 };
 
-/** 링크할 수 있는 스킬. 소스는 tools-oiyo skills/, 공개 배포는 github.com/yuli3/oiyo-skills. */
+/** 링크할 수 있는 스킬. 소스는 tools-oiyo skills/, 공개 배포는 github.com/oiyo-net/oiyo-skills. */
 export const SKILLS: Record<string, { name: string; zip: string }> = {
   "oiyo-kr-law-guide": { name: "법령 길잡이 18분야", zip: "/downloads/oiyo-kr-law-guide-skill.zip" },
   "kr-tax-advisor": { name: "세무·회계 실무 보조", zip: "/downloads/oiyo-kr-tax-advisor-skill.zip" },
@@ -488,7 +488,7 @@ export const SKILLS: Record<string, { name: string; zip: string }> = {
   "oiyo-business-strategist": { name: "경영 전략 참모", zip: "/downloads/oiyo-business-strategist-skill.zip" },
   "oiyo-korea-expat-guide": { name: "외국인 생활 길잡이(영어)", zip: "/downloads/oiyo-korea-expat-guide-skill.zip" },
 };
-export const SKILLS_REPO = "https://github.com/yuli3/oiyo-skills";
+export const SKILLS_REPO = "https://github.com/oiyo-net/oiyo-skills";
 export const MCP_URL = "https://api.oiyo.net/mcp";
 
 /** api.oiyo.net/mcp에 실제로 있는 도구 이름(api-oiyo tools-spec, 2026-11-17 v1.22.0 기준). */
