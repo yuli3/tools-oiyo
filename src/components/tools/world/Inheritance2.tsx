@@ -13,7 +13,7 @@ const use = <T,>(id: string, init: T) => {
   return [x, upd] as const;
 };
 const Note = ({ text }: { text: string }) => <p className="text-xs leading-5 text-muted-foreground">{text} {INH2_AS_OF}</p>;
-const TONE = ["bg-primary", "bg-amber-500", "bg-emerald-600", "bg-sky-600", "bg-rose-500", "bg-violet-500", "bg-primary/40", "bg-amber-300"];
+const TONE = ["bg-primary", "bg-amber-500", "bg-emerald-600", "bg-sky-600", "bg-rose-500", "bg-teal-600", "bg-primary/40", "bg-amber-300"];
 const pct = (v: number) => `${Math.round(v * 1000) / 10}%`;
 /** One bar split by heir, with each heir's share listed under it. */
 const Shares = ({ heirs, names }: { heirs: Share[]; names: Record<string, string> }) => {

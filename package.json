@@ -5,6 +5,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "audit:theme": "node scripts/audit-brand-theme.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
